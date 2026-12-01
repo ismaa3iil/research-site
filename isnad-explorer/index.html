@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A bilingual Arabic–English research explorer for early Islamic reports, transmission networks, source coverage, and conditional reliability models.">
+  <meta name="theme-color" content="#122a38">
+  <title>Isnād Explorer · مستكشف الأسانيد</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content / انتقل إلى المحتوى</a>
+  <aside class="sidebar">
+    <a href="#overview" class="brand" aria-label="Isnād Explorer">
+      <svg viewBox="0 0 40 44" width="35" height="40" aria-hidden="true"><path d="M20 7v13M20 20 7 34M20 20l13 14" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="7" r="4"/><circle cx="20" cy="20" r="4"/><circle cx="7" cy="35" r="4"/><circle cx="33" cy="35" r="4"/></svg>
+      <span>ISNĀD<span class="brand-sub">RESEARCH EXPLORER</span></span>
+    </a>
+    <p class="sidebar-caption" id="nav-caption">READ THE SOURCES. TEST THE MODEL.</p>
+    <nav id="navigation" aria-label="Main navigation"></nav>
+    <div class="sidebar-bottom"><a href="../">ismaa3iil.fyi</a><p id="snapshot-note">Research snapshot<br>October 2026</p><span class="version">v1.0 · 2026</span></div>
+  </aside>
+  <div class="app-shell">
+    <header class="topbar">
+      <span id="breadcrumb">Research workspace</span>
+      <div class="top-actions"><button id="search-jump" class="quiet">Search sources <kbd>/</kbd></button><div class="language" role="group" aria-label="Language"><button id="lang-en" lang="en">EN</button><button id="lang-ar" lang="ar">العربية</button></div></div>
+    </header>
+    <main id="main" tabindex="-1"><div class="loading"><span class="spinner"></span><p>Opening the research archive…<br>جارٍ فتح أرشيف البحث…</p></div></main>
+    <footer id="footer"></footer>
+  </div>
+  <dialog id="record-dialog" aria-labelledby="record-heading"><div class="dialog-toolbar"><span id="record-heading"></span><button id="close-dialog" aria-label="Close / إغلاق">✕</button></div><div id="record-content"></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript><p>This research explorer requires JavaScript. Raw data: <a href="data/catalogue.json">catalogue</a> and <a href="data/manifest.json">manifest</a>. يحتاج المستكشف إلى جافاسكربت.</p></noscript>
+  <script type="module" src="app.js?v=1"></script>
+</body>
+</html>
