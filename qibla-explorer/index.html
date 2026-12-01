@@ -356,12 +356,12 @@
           lat: 13.922083,
           lon: 44.145944,
           phase: '1088–1089 CE (Sulayhid)',
-          status: 'Measured',
-          measuredBearing: 360.0,
+          status: 'Satellite estimate',
+          measuredBearing: 327.0,
           history:
-            'Converted in 480 AH from the Sulayhid Dar al-Izz palace on a basalt spur. Its elevated rectangular prayer hall (31.5 × 16.1 m) aligns cardinally north along the pre-existing palace foundations.',
+            'Converted in 480 AH from the Sulayhid Dar al-Izz palace on a basalt spur. The surviving elevated prayer hall faces northwest.',
           auditNote:
-            'Source: Al-Hakimi (2011); Al-Nehmi et al. (2025); David A. King (2019). Cardinal northern Qibla wall (~360°, or 350°–355° along the spur).'
+            'Provisional bearing of the surviving prayer hall: 327° (roughly ±4° for reading the image). Two hall edges in Esri World Imagery give northwest-facing normals of 326.6° and 327.4°. Al-Nehmi et al. (2026), fig. 3, identifies the mihrab side. The imagery does not date the alignment.'
         },
         {
           id: 'sanaa',
@@ -961,14 +961,14 @@
           lat: 33.449028,
           lon: 52.491806,
           phase: '1135–1156 CE (Seljuq)',
-          status: 'Measured',
-          measuredBearing: 215.0,
+          status: 'Satellite estimate',
+          measuredBearing: 226.8,
           labelDx: 9,
           labelDy: -6,
           history:
-            'Earliest dated four-iwan mosque in Iran (530 AH / 1135 CE unified brick core; 551 AH / 1156 CE stucco mihrab). Follows Zavareh\'s qanat-fed NE–SW Rasteh Ron urban grid (~210°–220°).',
+            'Twelfth-century four-iwan mosque in Iran with a domed sanctuary on the southwest side of the courtyard.',
           auditNote:
-            'Source: Nasrollahi (2013); Bonine (1979); Iravani et al. (2016). Midpoint 215.0° (error −11.18°; range −6.2° to −16.2°).'
+            'Provisional bearing of the surviving mosque: 226.8° (roughly ±3° for reading the image). Two exterior edges in Esri World Imagery give southwest axes of 225.6° and 227.9°. The plan reproduced by Takeo Kamiya identifies the sanctuary. The observed deviation from Makka is smaller than the reading allowance.'
         },
         {
           id: 'tarikhaneh',
@@ -2037,6 +2037,7 @@
         badgeEl.textContent = active.status;
         const badgeStyles = {
           Measured: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+          'Satellite estimate': 'bg-sky-500/15 text-sky-300 border-sky-500/30',
           'Dual-Reading': 'bg-amber-500/15 text-amber-300 border-amber-500/30',
           'Plan-Only': 'bg-violet-500/15 text-violet-300 border-violet-500/30',
           Excluded: 'bg-slate-700/40 text-slate-300 border-slate-600',
