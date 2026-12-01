@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qur'an Mathematical Patterns Explorer (EN / AR / DE)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    html[dir="rtl"] body {
+      font-family: 'Noto Sans Arabic', 'Inter', system-ui, sans-serif;
+    }
+    .uthmani-text {
+      font-family: 'Amiri', 'Scheherazade New', 'Traditional Arabic', serif;
+      font-size: 1.55rem;
+      line-height: 2.35;
+      direction: rtl;
+    }
+    .tab-btn.active {
+      background-color: #1E3A5F;
+      color: #FFFFFF;
+      border-color: #1E3A5F;
+    }
+    .lang-btn.active {
+      background-color: #0F766E;
+      color: #FFFFFF;
+      border-color: #0F766E;
+    }
+    .verse-highlight {
+      background-color: #FEF3C7;
+      border-color: #D97706 !important;
+    }
+    .verse-highlight-teal {
+      background-color: #CCFBF1;
+      border-color: #0F766E !important;
+    }
+    .key-word {
+      background-color: #FDE68A;
+      padding: 0 4px;
+      border-radius: 4px;
+      border-bottom: 2px solid #B45309;
+    }
+    .mono { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="bg-[#1E3A5F] text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-teal-600 flex items-center justify-center font-bold text-lg shadow-inner">19</div>
+        <div>
+          <h1 id="app-title" class="text-lg sm:text-xl font-bold leading-tight">Qur'an Mathematical Patterns Explorer</h1>
+          <p id="app-subtitle" class="text-xs text-slate-200">Parity Matrix (12 Variants) &amp; Number-19 Quantitative Lab</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5" role="group" aria-label="Language switcher">
+        <button id="lang-en" type="button" class="lang-btn active px-3 py-1.5 text-xs font-semibold rounded-md border border-slate-400/50 transition">EN</button>
+        <button id="lang-ar" type="button" class="lang-btn px-3 py-1.5 text-xs font-semibold rounded-md border border-slate-400/50 transition">العربية</button>
+        <button id="lang-de" type="button" class="lang-btn px-3 py-1.5 text-xs font-semibold rounded-md border border-slate-400/50 transition">DE</button>
+      </div>
+    </div>
+    <!-- Navigation Tabs -->
+    <nav class="bg-slate-900/40 border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap gap-2">
+        <button id="tab-parity" type="button" class="tab-btn active px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-transparent hover:bg-white/10 transition"></button>
+        <button id="tab-num19" type="button" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-transparent text-slate-100 hover:bg-white/10 transition"></button>
+        <button id="tab-texts" type="button" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-transparent text-slate-100 hover:bg-white/10 transition"></button>
+        <button id="tab-tables" type="button" class="tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-transparent text-slate-100 hover:bg-white/10 transition"></button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="max-w-7xl w-full mx-auto px-4 py-6 flex-1 space-y-6">
+    <!-- ================= TAB 1: PARITY MATRIX ================= -->
+    <section id="view-parity" class="space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Controls Card -->
+        <div class="lg:col-span-4 bg-white rounded-xl border border-slate-200 shadow-sm p-5 space-y-4">
+          <h2 id="p1-controls-title" class="text-base font-bold text-[#1E3A5F]"></h2>
+          <div>
+            <label for="p1-variant" id="p1-variant-lbl" class="block text-xs font-semibold text-slate-600 mb-1"></label>
+            <select id="p1-variant" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-600"></select>
+          </div>
+          <div>
+            <label for="p1-null" id="p1-null-lbl" class="block text-xs font-semibold text-slate-600 mb-1"></label>
+            <select id="p1-null" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-600"></select>
+          </div>
+          <div>
+            <label for="p1-mult" id="p1-mult-lbl" class="block text-xs font-semibold text-slate-600 mb-1"></label>
+            <select id="p1-mult" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-600"></select>
+          </div>
+          <div class="pt-2 border-t border-slate-100 space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="p1-perturb-surah" id="p1-perturb-lbl" class="text-xs font-semibold text-slate-600"></label>
+              <span id="p1-perturb-badge" class="text-xs font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700 mono">0</span>
+            </div>
+            <select id="p1-perturb-surah" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-xs bg-white"></select>
+            <div class="grid grid-cols-3 gap-2">
+              <button id="p1-delta-minus" type="button" class="px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold hover:bg-slate-100">−1</button>
+              <button id="p1-delta-zero" type="button" class="px-2 py-1.5 rounded-lg border border-teal-600 bg-teal-50 text-teal-800 text-xs font-semibold">0</button>
+              <button id="p1-delta-plus" type="button" class="px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold hover:bg-slate-100">+1</button>
+            </div>
+          </div>
+          <div class="pt-2 border-t border-slate-100">
+            <button id="p1-sim-btn" type="button" class="w-full bg-teal-700 hover:bg-teal-800 text-white font-semibold text-sm py-2.5 px-4 rounded-lg shadow-sm transition"></button>
+            <p id="p1-sim-status" class="text-xs text-slate-500 mt-1.5"></p>
+          </div>
+        </div>
+
+        <!-- KPIs + Explanation + Chart -->
+        <div class="lg:col-span-8 space-y-5">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
+              <div id="p1-kpi1-lbl" class="text-xs text-slate-500 font-medium"></div>
+              <div id="p1-kpi1-val" class="text-xl font-bold text-[#1E3A5F] mono mt-0.5"></div>
+              <div id="p1-kpi1-sub" class="text-[11px] text-slate-500 mt-0.5"></div>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
+              <div id="p1-kpi2-lbl" class="text-xs text-slate-500 font-medium"></div>
+              <div id="p1-kpi2-val" class="text-xl font-bold text-teal-700 mono mt-0.5"></div>
+              <div id="p1-kpi2-sub" class="text-[11px] text-slate-500 mt-0.5"></div>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
+              <div id="p1-kpi3-lbl" class="text-xs text-slate-500 font-medium"></div>
+              <div id="p1-kpi3-val" class="text-xl font-bold text-amber-700 mono mt-0.5"></div>
+              <div id="p1-kpi3-sub" class="text-[11px] text-slate-500 mt-0.5"></div>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm">
+              <div id="p1-kpi4-lbl" class="text-xs text-slate-500 font-medium"></div>
+              <div id="p1-kpi4-val" class="text-xl font-bold text-slate-900 mono mt-0.5"></div>
+              <div id="p1-kpi4-sub" class="text-[11px] text-slate-500 mt-0.5"></div>
+            </div>
+          </div>
+
+          <!-- Dynamic Mathematical Explanation -->
+          <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-4 space-y-2">
+            <div class="flex items-center gap-2">
+              <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#1E3A5F]"></span>
+              <h3 id="p1-exp-title" class="text-sm font-bold text-[#1E3A5F]"></h3>
+            </div>
+            <div id="p1-exp-body" class="text-sm text-slate-700 leading-relaxed space-y-1.5"></div>
+          </div>
+
+          <!-- Chart -->
+          <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
+            <h3 id="p1-chart-title" class="text-sm font-bold text-slate-800 mb-2"></h3>
+            <div class="relative h-64">
+              <canvas id="p1-chart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: NUMBER-19 EXPLORER ================= -->
+    <section id="view-num19" class="hidden space-y-6">
+      <!-- Presets bar -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-3.5 flex flex-wrap items-center gap-2">
+        <span id="p2-presets-lbl" class="text-xs font-bold text-slate-600 uppercase tracking-wide"></span>
+        <button id="preset-user-tight" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-50 text-teal-800 border border-teal-200 hover:bg-teal-100 transition"></button>
+        <button id="preset-s74-only" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-800 border border-slate-200 hover:bg-slate-200 transition"></button>
+        <button id="preset-cons" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-50 text-blue-800 border border-blue-200 hover:bg-blue-100 transition"></button>
+        <button id="preset-mod" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition"></button>
+        <button id="preset-strict" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100 transition"></button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Controls Column -->
+        <div class="lg:col-span-5 bg-white rounded-xl border border-slate-200 shadow-sm p-5 space-y-4">
+          <h2 id="p2-controls-title" class="text-base font-bold text-[#1E3A5F]"></h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="n19-scope" id="lbl-scope" class="block text-xs font-semibold text-slate-600 mb-1"></label>
+              <select id="n19-scope" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs sm:text-sm bg-white"></select>
+            </div>
+            <div>
+              <label for="n19-R" id="lbl-R" class="block text-xs font-semibold text-slate-600 mb-1"></label>
+              <select id="n19-R" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs sm:text-sm bg-white"></select>
+            </div>
+            <div>
+              <label for="n19-basmalah" id="lbl-basmalah" class="block text-xs font-semibold text-slate-600 mb-1"></label>
+              <select id="n19-basmalah" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs sm:text-sm bg-white"></select>
+            </div>
+            <div>
+              <label for="n19-sq" id="lbl-sq" class="block text-xs font-semibold text-slate-600 mb-1"></label>
+              <select id="n19-sq" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs sm:text-sm bg-white"></select>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-slate-100 space-y-3">
+            <div>
+              <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                <label for="n19-m74" id="lbl-m74"></label>
+                <span id="val-m74" class="mono text-teal-700 font-bold">20</span>
+              </div>
+              <input id="n19-m74" type="range" min="4" max="45" value="20" class="w-full accent-teal-700" />
+              <div class="flex items-center justify-between text-[11px] text-slate-500 mt-1">
+                <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                  <input id="n19-drop-v19" type="checkbox" class="rounded accent-teal-700" />
+                  <span id="lbl-drop-v19"></span>
+                </label>
+              </div>
+            </div>
+
+            <div id="n19-outside-panel" class="space-y-3 pt-2 border-t border-slate-100">
+              <div>
+                <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                  <label for="n19-m96" id="lbl-m96"></label>
+                  <span id="val-m96" class="mono text-teal-700 font-bold">8</span>
+                </div>
+                <input id="n19-m96" type="range" min="3" max="25" value="8" class="w-full accent-teal-700" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="n19-s96v" id="lbl-s96v" class="block text-xs font-semibold text-slate-600 mb-1"></label>
+                  <select id="n19-s96v" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs sm:text-sm bg-white"></select>
+                </div>
+                <div>
+                  <label for="n19-n114" id="lbl-n114" class="block text-xs font-semibold text-slate-600 mb-1"></label>
+                  <select id="n19-n114" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs sm:text-sm bg-white"></select>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                  <label for="n19-sextra" id="lbl-sextra"></label>
+                  <span id="val-sextra" class="mono text-teal-700 font-bold">10 (S = 11)</span>
+                </div>
+                <input id="n19-sextra" type="range" min="0" max="20" value="10" class="w-full accent-teal-700" />
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-100">
+              <label for="n19-prior" id="lbl-prior" class="block text-xs font-semibold text-slate-600 mb-1"></label>
+              <select id="n19-prior" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs sm:text-sm bg-white"></select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Results + Explanation + Chart -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+              <div id="p2-kpi1-lbl" class="text-xs text-slate-500 font-medium"></div>
+              <div id="p2-kpi1-val" class="text-2xl font-bold text-[#1E3A5F] mono mt-1"></div>
+              <div id="p2-kpi1-sub" class="text-xs text-teal-700 font-semibold mt-0.5"></div>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+              <div id="p2-kpi2-lbl" class="text-xs text-slate-500 font-medium"></div>
+              <div id="p2-kpi2-val" class="text-2xl font-bold text-amber-700 mono mt-1"></div>
+              <div id="p2-kpi2-sub" class="text-xs text-slate-500 mt-0.5"></div>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+              <div id="p2-kpi3-lbl" class="text-xs text-slate-500 font-medium"></div>
+              <div id="p2-kpi3-val" class="text-2xl font-bold text-teal-700 mono mt-1"></div>
+              <div id="p2-kpi3-sub" class="text-xs text-slate-500 mt-0.5"></div>
+            </div>
+          </div>
+
+          <!-- Dynamic Mathematical Explanation -->
+          <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 space-y-2">
+            <div class="flex items-center gap-2">
+              <span class="inline-block w-2.5 h-2.5 rounded-full bg-teal-700"></span>
+              <h3 id="p2-exp-title" class="text-sm font-bold text-teal-900"></h3>
+            </div>
+            <div id="p2-formula-box" class="bg-white/90 border border-emerald-200 rounded-lg px-3 py-2 text-xs mono text-slate-800 overflow-x-auto"></div>
+            <div id="p2-exp-body" class="text-sm text-slate-700 leading-relaxed space-y-1.5"></div>
+          </div>
+
+          <!-- Chart -->
+          <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
+            <h3 id="p2-chart-title" class="text-sm font-bold text-slate-800 mb-2"></h3>
+            <div class="relative h-64">
+              <canvas id="p2-chart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: UTHMANI RASM TEXTS ================= -->
+    <section id="view-texts" class="hidden space-y-5">
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 flex flex-wrap items-end gap-4">
+        <div class="min-w-[180px] flex-1">
+          <label for="txt-surah" id="lbl-txt-surah" class="block text-xs font-semibold text-slate-600 mb-1"></label>
+          <select id="txt-surah" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white"></select>
+        </div>
+        <div class="min-w-[220px] flex-1">
+          <label for="txt-qiraah" id="lbl-txt-qiraah" class="block text-xs font-semibold text-slate-600 mb-1"></label>
+          <select id="txt-qiraah" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white"></select>
+        </div>
+        <div class="min-w-[220px] flex-1">
+          <label for="txt-span" id="lbl-txt-span" class="block text-xs font-semibold text-slate-600 mb-1"></label>
+          <select id="txt-span" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white"></select>
+        </div>
+      </div>
+
+      <!-- Live Span Counter Banner -->
+      <div id="txt-summary" class="bg-amber-50/80 border border-amber-200 rounded-xl p-4 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+        <div class="md:col-span-7 space-y-1">
+          <h3 id="txt-sum-title" class="text-sm font-bold text-amber-900"></h3>
+          <p id="txt-sum-note" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+        </div>
+        <div class="md:col-span-5 grid grid-cols-3 gap-2 text-center">
+          <div class="bg-white rounded-lg border border-amber-200 p-2.5">
+            <div id="txt-stat-v-lbl" class="text-[11px] text-slate-500"></div>
+            <div id="txt-stat-v-val" class="text-lg font-bold text-[#1E3A5F] mono"></div>
+          </div>
+          <div class="bg-white rounded-lg border border-amber-200 p-2.5">
+            <div id="txt-stat-w-lbl" class="text-[11px] text-slate-500"></div>
+            <div id="txt-stat-w-val" class="text-lg font-bold text-teal-700 mono"></div>
+          </div>
+          <div class="bg-white rounded-lg border border-amber-200 p-2.5">
+            <div id="txt-stat-l-lbl" class="text-[11px] text-slate-500"></div>
+            <div id="txt-stat-l-val" class="text-lg font-bold text-amber-700 mono"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Verses Container -->
+      <div id="txt-verses" class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 space-y-3"></div>
+    </section>
+
+    <!-- ================= TAB 4: ALL 12 VERSE-COUNT TABLES ================= -->
+    <section id="view-tables" class="hidden space-y-6">
+      <!-- 12 Variants Summary Table -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 id="tbl-summary-title" class="text-base font-bold text-[#1E3A5F]"></h2>
+          <button id="tbl-export-csv" type="button" class="px-3.5 py-1.5 rounded-lg bg-[#1E3A5F] hover:bg-slate-800 text-white text-xs font-semibold transition"></button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr id="tbl-sum-head" class="bg-[#1E3A5F] text-white"></tr>
+            </thead>
+            <tbody id="tbl-sum-body" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 114 Surahs Filterable Table -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 id="tbl-all-title" class="text-base font-bold text-[#1E3A5F]"></h2>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="tbl-search" type="text" class="rounded-lg border border-slate-300 px-3 py-1.5 text-xs sm:text-sm w-48" />
+            <select id="tbl-mode" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs sm:text-sm bg-white"></select>
+            <select id="tbl-filter" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs sm:text-sm bg-white"></select>
+          </div>
+        </div>
+        <div class="overflow-x-auto max-h-[560px] overflow-y-auto border border-slate-200 rounded-lg">
+          <table class="w-full text-xs sm:text-sm border-collapse">
+            <thead class="sticky top-0 z-10">
+              <tr id="tbl-all-head" class="bg-slate-800 text-white"></tr>
+            </thead>
+            <tbody id="tbl-all-body" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-3 mt-8">
+    <div id="footer-text" class="max-w-7xl mx-auto px-4 text-xs text-slate-500 text-center"></div>
+  </footer>
+
+<script>
+// ===================== EMBEDDED GROUNDED DATA =====================
+const SURAHS = [{"n": 1, "en": "Al-Fatihah", "ar": "الفاتحة", "s0": [7, 7, 7, 7, 7, 7], "s0p": [7, 7, 7, 7, 7, 7]}, {"n": 2, "en": "Al-Baqarah", "ar": "البقرة", "s0": [286, 285, 285, 285, 285, 287], "s0p": [287, 286, 286, 286, 286, 288]}, {"n": 3, "en": "Al Imran", "ar": "آل عمران", "s0": [200, 200, 200, 200, 200, 200], "s0p": [201, 201, 201, 201, 201, 201]}, {"n": 4, "en": "An-Nisa", "ar": "النساء", "s0": [176, 177, 175, 175, 175, 175], "s0p": [177, 178, 176, 176, 176, 176]}, {"n": 5, "en": "Al-Maidah", "ar": "المائدة", "s0": [120, 122, 122, 122, 122, 123], "s0p": [121, 123, 123, 123, 123, 124]}, {"n": 6, "en": "Al-Anam", "ar": "الأنعام", "s0": [165, 166, 167, 167, 167, 166], "s0p": [166, 167, 168, 168, 168, 167]}, {"n": 7, "en": "Al-Araf", "ar": "الأعراف", "s0": [206, 205, 206, 206, 206, 205], "s0p": [207, 206, 207, 207, 207, 206]}, {"n": 8, "en": "Al-Anfal", "ar": "الأنفال", "s0": [75, 77, 76, 76, 76, 76], "s0p": [76, 78, 77, 77, 77, 77]}, {"n": 9, "en": "At-Tawbah", "ar": "التوبة", "s0": [129, 130, 130, 130, 130, 130], "s0p": [129, 130, 130, 130, 130, 130]}, {"n": 10, "en": "Yunus", "ar": "يونس", "s0": [109, 110, 109, 109, 109, 109], "s0p": [110, 111, 110, 110, 110, 110]}, {"n": 11, "en": "Hud", "ar": "هود", "s0": [123, 122, 123, 122, 121, 121], "s0p": [124, 123, 124, 123, 122, 122]}, {"n": 12, "en": "Yusuf", "ar": "يوسف", "s0": [111, 111, 111, 111, 111, 111], "s0p": [112, 112, 112, 112, 112, 112]}, {"n": 13, "en": "Ar-Rad", "ar": "الرعد", "s0": [43, 47, 44, 44, 44, 45], "s0p": [44, 48, 45, 45, 45, 46]}, {"n": 14, "en": "Ibrahim", "ar": "إبراهيم", "s0": [52, 55, 54, 54, 54, 51], "s0p": [53, 56, 55, 55, 55, 52]}, {"n": 15, "en": "Al-Hijr", "ar": "الحجر", "s0": [99, 99, 99, 99, 99, 99], "s0p": [100, 100, 100, 100, 100, 100]}, {"n": 16, "en": "An-Nahl", "ar": "النحل", "s0": [128, 128, 128, 128, 128, 128], "s0p": [129, 129, 129, 129, 129, 129]}, {"n": 17, "en": "Al-Isra", "ar": "الإسراء", "s0": [111, 110, 110, 110, 110, 110], "s0p": [112, 111, 111, 111, 111, 111]}, {"n": 18, "en": "Al-Kahf", "ar": "الكهف", "s0": [110, 106, 105, 105, 105, 111], "s0p": [111, 107, 106, 106, 106, 112]}, {"n": 19, "en": "Maryam", "ar": "مريم", "s0": [98, 98, 99, 98, 99, 98], "s0p": [99, 99, 100, 99, 100, 99]}, {"n": 20, "en": "Ta-Ha", "ar": "طه", "s0": [135, 140, 134, 134, 134, 132], "s0p": [136, 141, 135, 135, 135, 133]}, {"n": 21, "en": "Al-Anbiya", "ar": "الأنبياء", "s0": [112, 111, 111, 111, 111, 111], "s0p": [113, 112, 112, 112, 112, 112]}, {"n": 22, "en": "Al-Hajj", "ar": "الحج", "s0": [78, 74, 77, 76, 76, 75], "s0p": [79, 75, 78, 77, 77, 76]}, {"n": 23, "en": "Al-Muminun", "ar": "المؤمنون", "s0": [118, 119, 118, 119, 118, 119], "s0p": [119, 120, 119, 120, 119, 120]}, {"n": 24, "en": "An-Nur", "ar": "النور", "s0": [64, 64, 62, 62, 62, 64], "s0p": [65, 65, 63, 63, 63, 65]}, {"n": 25, "en": "Al-Furqan", "ar": "الفرقان", "s0": [77, 77, 77, 77, 77, 77], "s0p": [78, 78, 78, 78, 78, 78]}, {"n": 26, "en": "Ash-Shuara", "ar": "الشعراء", "s0": [227, 227, 226, 227, 226, 226], "s0p": [228, 228, 227, 228, 227, 227]}, {"n": 27, "en": "An-Naml", "ar": "النمل", "s0": [93, 94, 95, 95, 95, 94], "s0p": [94, 95, 96, 96, 96, 95]}, {"n": 28, "en": "Al-Qasas", "ar": "القصص", "s0": [88, 88, 88, 88, 88, 88], "s0p": [89, 89, 89, 89, 89, 89]}, {"n": 29, "en": "Al-Ankabut", "ar": "العنكبوت", "s0": [69, 69, 69, 69, 69, 69], "s0p": [70, 70, 70, 70, 70, 70]}, {"n": 30, "en": "Ar-Rum", "ar": "الروم", "s0": [60, 60, 59, 60, 59, 60], "s0p": [61, 61, 60, 61, 60, 61]}, {"n": 31, "en": "Luqman", "ar": "لقمان", "s0": [34, 34, 33, 33, 33, 34], "s0p": [35, 35, 34, 34, 34, 35]}, {"n": 32, "en": "As-Sajdah", "ar": "السجدة", "s0": [30, 30, 30, 30, 30, 29], "s0p": [31, 31, 31, 31, 31, 30]}, {"n": 33, "en": "Al-Ahzab", "ar": "الأحزاب", "s0": [73, 73, 73, 73, 73, 73], "s0p": [74, 74, 74, 74, 74, 74]}, {"n": 34, "en": "Saba", "ar": "سبأ", "s0": [54, 55, 54, 54, 54, 54], "s0p": [55, 56, 55, 55, 55, 55]}, {"n": 35, "en": "Fatir", "ar": "فاطر", "s0": [45, 46, 45, 45, 46, 45], "s0p": [46, 47, 46, 46, 47, 46]}, {"n": 36, "en": "Ya-Sin", "ar": "يس", "s0": [83, 82, 82, 82, 82, 82], "s0p": [84, 83, 83, 83, 83, 83]}, {"n": 37, "en": "As-Saffat", "ar": "الصافات", "s0": [182, 182, 182, 182, 182, 181], "s0p": [183, 183, 183, 183, 183, 182]}, {"n": 38, "en": "Sad", "ar": "ص", "s0": [88, 88, 88, 86, 86, 88], "s0p": [89, 89, 89, 87, 87, 89]}, {"n": 39, "en": "Az-Zumar", "ar": "الزمر", "s0": [75, 73, 72, 72, 72, 72], "s0p": [76, 74, 73, 73, 73, 73]}, {"n": 40, "en": "Ghafir", "ar": "غافر", "s0": [85, 86, 84, 84, 84, 82], "s0p": [86, 87, 85, 85, 85, 83]}, {"n": 41, "en": "Fussilat", "ar": "فصلت", "s0": [54, 53, 53, 53, 53, 52], "s0p": [55, 54, 54, 54, 54, 53]}, {"n": 42, "en": "Ash-Shura", "ar": "الشورى", "s0": [53, 50, 50, 50, 50, 50], "s0p": [54, 51, 51, 51, 51, 51]}, {"n": 43, "en": "Az-Zukhruf", "ar": "الزخرف", "s0": [89, 88, 89, 89, 89, 89], "s0p": [90, 89, 90, 90, 90, 90]}, {"n": 44, "en": "Ad-Dukhan", "ar": "الدخان", "s0": [59, 56, 56, 56, 56, 57], "s0p": [60, 57, 57, 57, 57, 58]}, {"n": 45, "en": "Al-Jathiyah", "ar": "الجاثية", "s0": [37, 36, 36, 36, 36, 36], "s0p": [38, 37, 37, 37, 37, 37]}, {"n": 46, "en": "Al-Ahqaf", "ar": "الأحقاف", "s0": [35, 34, 34, 34, 34, 34], "s0p": [36, 35, 35, 35, 35, 35]}, {"n": 47, "en": "Muhammad", "ar": "محمد", "s0": [38, 39, 39, 39, 39, 40], "s0p": [39, 40, 40, 40, 40, 41]}, {"n": 48, "en": "Al-Fath", "ar": "الفتح", "s0": [29, 29, 29, 29, 29, 29], "s0p": [30, 30, 30, 30, 30, 30]}, {"n": 49, "en": "Al-Hujurat", "ar": "الحجرات", "s0": [18, 18, 18, 18, 18, 18], "s0p": [19, 19, 19, 19, 19, 19]}, {"n": 50, "en": "Qaf", "ar": "ق", "s0": [45, 45, 45, 45, 45, 45], "s0p": [46, 46, 46, 46, 46, 46]}, {"n": 51, "en": "Adh-Dhariyat", "ar": "الذاريات", "s0": [60, 60, 60, 60, 60, 60], "s0p": [61, 61, 61, 61, 61, 61]}, {"n": 52, "en": "At-Tur", "ar": "الطور", "s0": [49, 48, 47, 47, 47, 48], "s0p": [50, 49, 48, 48, 48, 49]}, {"n": 53, "en": "An-Najm", "ar": "النجم", "s0": [62, 61, 61, 61, 61, 61], "s0p": [63, 62, 62, 62, 62, 62]}, {"n": 54, "en": "Al-Qamar", "ar": "القمر", "s0": [55, 55, 55, 55, 55, 55], "s0p": [56, 56, 56, 56, 56, 56]}, {"n": 55, "en": "Ar-Rahman", "ar": "الرحمن", "s0": [78, 78, 77, 77, 77, 78], "s0p": [79, 79, 78, 78, 78, 79]}, {"n": 56, "en": "Al-Waqiah", "ar": "الواقعة", "s0": [96, 99, 99, 99, 99, 97], "s0p": [97, 100, 100, 100, 100, 98]}, {"n": 57, "en": "Al-Hadid", "ar": "الحديد", "s0": [29, 28, 28, 28, 28, 29], "s0p": [30, 29, 29, 29, 29, 30]}, {"n": 58, "en": "Al-Mujadila", "ar": "المجادلة", "s0": [22, 22, 21, 22, 21, 22], "s0p": [23, 23, 22, 23, 22, 23]}, {"n": 59, "en": "Al-Hashr", "ar": "الحشر", "s0": [24, 24, 24, 24, 24, 24], "s0p": [25, 25, 25, 25, 25, 25]}, {"n": 60, "en": "Al-Mumtahanah", "ar": "الممتحنة", "s0": [13, 13, 13, 13, 13, 13], "s0p": [14, 14, 14, 14, 14, 14]}, {"n": 61, "en": "As-Saff", "ar": "الصف", "s0": [14, 14, 14, 14, 14, 14], "s0p": [15, 15, 15, 15, 15, 15]}, {"n": 62, "en": "Al-Jumuah", "ar": "الجمعة", "s0": [11, 11, 11, 11, 11, 11], "s0p": [12, 12, 12, 12, 12, 12]}, {"n": 63, "en": "Al-Munafiqun", "ar": "المنافقون", "s0": [11, 11, 11, 11, 11, 11], "s0p": [12, 12, 12, 12, 12, 12]}, {"n": 64, "en": "At-Taghabun", "ar": "التغابن", "s0": [18, 18, 18, 18, 18, 18], "s0p": [19, 19, 19, 19, 19, 19]}, {"n": 65, "en": "At-Talaq", "ar": "الطلاق", "s0": [12, 12, 12, 12, 12, 11], "s0p": [13, 13, 13, 13, 13, 12]}, {"n": 66, "en": "At-Tahrim", "ar": "التحريم", "s0": [12, 12, 12, 12, 12, 12], "s0p": [13, 13, 13, 13, 13, 13]}, {"n": 67, "en": "Al-Mulk", "ar": "الملك", "s0": [30, 30, 31, 30, 30, 30], "s0p": [31, 31, 32, 31, 31, 31]}, {"n": 68, "en": "Al-Qalam", "ar": "القلم", "s0": [52, 52, 52, 52, 52, 52], "s0p": [53, 53, 53, 53, 53, 53]}, {"n": 69, "en": "Al-Haqqah", "ar": "الحاقة", "s0": [52, 51, 52, 52, 52, 51], "s0p": [53, 52, 53, 53, 53, 52]}, {"n": 70, "en": "Al-Maarij", "ar": "المعارج", "s0": [44, 43, 44, 44, 44, 44], "s0p": [45, 44, 45, 45, 45, 45]}, {"n": 71, "en": "Nuh", "ar": "نوح", "s0": [28, 29, 30, 30, 30, 29], "s0p": [29, 30, 31, 31, 31, 30]}, {"n": 72, "en": "Al-Jinn", "ar": "الجن", "s0": [28, 28, 28, 28, 28, 28], "s0p": [29, 29, 29, 29, 29, 29]}, {"n": 73, "en": "Al-Muzzammil", "ar": "المزمل", "s0": [20, 20, 20, 20, 18, 19], "s0p": [21, 21, 21, 21, 19, 20]}, {"n": 74, "en": "Al-Muddaththir", "ar": "المدثر", "s0": [56, 55, 55, 56, 55, 56], "s0p": [57, 56, 56, 57, 56, 57]}, {"n": 75, "en": "Al-Qiyamah", "ar": "القيامة", "s0": [40, 39, 39, 39, 39, 39], "s0p": [41, 40, 40, 40, 40, 40]}, {"n": 76, "en": "Al-Insan", "ar": "الإنسان", "s0": [31, 31, 31, 31, 31, 31], "s0p": [32, 32, 32, 32, 32, 32]}, {"n": 77, "en": "Al-Mursalat", "ar": "المرسلات", "s0": [50, 50, 50, 50, 50, 50], "s0p": [51, 51, 51, 51, 51, 51]}, {"n": 78, "en": "An-Naba", "ar": "النبأ", "s0": [40, 40, 41, 40, 40, 41], "s0p": [41, 41, 42, 41, 41, 42]}, {"n": 79, "en": "An-Naziat", "ar": "النازعات", "s0": [46, 45, 45, 45, 45, 45], "s0p": [47, 46, 46, 46, 46, 46]}, {"n": 80, "en": "Abasa", "ar": "عبس", "s0": [42, 40, 42, 42, 42, 41], "s0p": [43, 41, 43, 43, 43, 42]}, {"n": 81, "en": "At-Takwir", "ar": "التكوير", "s0": [29, 29, 29, 29, 29, 29], "s0p": [30, 30, 30, 30, 30, 30]}, {"n": 82, "en": "Al-Infitar", "ar": "الانفطار", "s0": [19, 19, 19, 19, 19, 19], "s0p": [20, 20, 20, 20, 20, 20]}, {"n": 83, "en": "Al-Mutaffifin", "ar": "المطففين", "s0": [36, 36, 36, 36, 36, 36], "s0p": [37, 37, 37, 37, 37, 37]}, {"n": 84, "en": "Al-Inshiqaq", "ar": "الانشقاق", "s0": [25, 23, 25, 25, 25, 23], "s0p": [26, 24, 26, 26, 26, 24]}, {"n": 85, "en": "Al-Buruj", "ar": "البروج", "s0": [22, 22, 22, 22, 22, 22], "s0p": [23, 23, 23, 23, 23, 23]}, {"n": 86, "en": "At-Tariq", "ar": "الطارق", "s0": [17, 17, 17, 16, 17, 17], "s0p": [18, 18, 18, 17, 18, 18]}, {"n": 87, "en": "Al-Ala", "ar": "الأعلى", "s0": [19, 19, 19, 19, 19, 19], "s0p": [20, 20, 20, 20, 20, 20]}, {"n": 88, "en": "Al-Ghashiyah", "ar": "الغاشية", "s0": [26, 26, 26, 26, 26, 26], "s0p": [27, 27, 27, 27, 27, 27]}, {"n": 89, "en": "Al-Fajr", "ar": "الفجر", "s0": [30, 30, 32, 32, 32, 29], "s0p": [31, 31, 33, 33, 33, 30]}, {"n": 90, "en": "Al-Balad", "ar": "البلد", "s0": [20, 20, 20, 20, 20, 20], "s0p": [21, 21, 21, 21, 21, 21]}, {"n": 91, "en": "Ash-Shams", "ar": "الشمس", "s0": [15, 15, 15, 15, 15, 15], "s0p": [16, 16, 16, 16, 16, 16]}, {"n": 92, "en": "Al-Layl", "ar": "الليل", "s0": [21, 21, 21, 21, 21, 21], "s0p": [22, 22, 22, 22, 22, 22]}, {"n": 93, "en": "Ad-Duha", "ar": "الضحى", "s0": [11, 11, 11, 11, 11, 11], "s0p": [12, 12, 12, 12, 12, 12]}, {"n": 94, "en": "Ash-Sharh", "ar": "الشرح", "s0": [8, 8, 8, 8, 8, 8], "s0p": [9, 9, 9, 9, 9, 9]}, {"n": 95, "en": "At-Tin", "ar": "التين", "s0": [8, 8, 8, 8, 8, 8], "s0p": [9, 9, 9, 9, 9, 9]}, {"n": 96, "en": "Al-Alaq", "ar": "العلق", "s0": [19, 18, 20, 20, 20, 19], "s0p": [20, 19, 21, 21, 21, 20]}, {"n": 97, "en": "Al-Qadr", "ar": "القدر", "s0": [5, 6, 6, 5, 5, 5], "s0p": [6, 7, 7, 6, 6, 6]}, {"n": 98, "en": "Al-Bayyinah", "ar": "البينة", "s0": [8, 9, 8, 8, 8, 9], "s0p": [9, 10, 9, 9, 9, 10]}, {"n": 99, "en": "Az-Zalzalah", "ar": "الزلزلة", "s0": [8, 9, 9, 8, 9, 9], "s0p": [9, 10, 10, 9, 10, 10]}, {"n": 100, "en": "Al-Adiyat", "ar": "العاديات", "s0": [11, 11, 11, 11, 11, 11], "s0p": [12, 12, 12, 12, 12, 12]}, {"n": 101, "en": "Al-Qariah", "ar": "القارعة", "s0": [11, 8, 10, 10, 10, 8], "s0p": [12, 9, 11, 11, 11, 9]}, {"n": 102, "en": "At-Takathur", "ar": "التكاثر", "s0": [8, 8, 8, 8, 8, 8], "s0p": [9, 9, 9, 9, 9, 9]}, {"n": 103, "en": "Al-Asr", "ar": "العصر", "s0": [3, 3, 3, 3, 3, 3], "s0p": [4, 4, 4, 4, 4, 4]}, {"n": 104, "en": "Al-Humazah", "ar": "الهمزة", "s0": [9, 9, 9, 9, 9, 9], "s0p": [10, 10, 10, 10, 10, 10]}, {"n": 105, "en": "Al-Fil", "ar": "الفيل", "s0": [5, 5, 5, 5, 5, 5], "s0p": [6, 6, 6, 6, 6, 6]}, {"n": 106, "en": "Quraysh", "ar": "قريش", "s0": [4, 4, 5, 5, 5, 4], "s0p": [5, 5, 6, 6, 6, 5]}, {"n": 107, "en": "Al-Maun", "ar": "الماعون", "s0": [7, 6, 6, 6, 6, 7], "s0p": [8, 7, 7, 7, 7, 8]}, {"n": 108, "en": "Al-Kawthar", "ar": "الكوثر", "s0": [3, 3, 3, 3, 3, 3], "s0p": [4, 4, 4, 4, 4, 4]}, {"n": 109, "en": "Al-Kafirun", "ar": "الكافرون", "s0": [6, 6, 6, 6, 6, 6], "s0p": [7, 7, 7, 7, 7, 7]}, {"n": 110, "en": "An-Nasr", "ar": "النصر", "s0": [3, 3, 3, 3, 3, 3], "s0p": [4, 4, 4, 4, 4, 4]}, {"n": 111, "en": "Al-Masad", "ar": "المسد", "s0": [5, 5, 5, 5, 5, 5], "s0p": [6, 6, 6, 6, 6, 6]}, {"n": 112, "en": "Al-Ikhlas", "ar": "الإخلاص", "s0": [4, 5, 5, 4, 4, 4], "s0p": [5, 6, 6, 5, 5, 5]}, {"n": 113, "en": "Al-Falaq", "ar": "الفلق", "s0": [5, 5, 5, 5, 5, 5], "s0p": [6, 6, 6, 6, 6, 6]}, {"n": 114, "en": "An-Nas", "ar": "الناس", "s0": [6, 7, 7, 6, 6, 6], "s0p": [7, 8, 8, 7, 7, 7]}];
+const EXACT_12 = {"Kufan_S0": {"total": 6236, "e0": 60, "o0": 54, "s_even": 6236, "s_odd": 6555, "n_even": 57, "p_even57": 0.14867994292027226, "p_cond_6555": 0.0021123587765282674, "p_joint": 0.00031406538232135896}, "Damascene_S0": {"total": 6228, "e0": 60, "o0": 54, "s_even": 6168, "s_odd": 6615, "n_even": 57, "p_even57": 0.14867994292027226, "p_cond_6555": 0.0020964833896684734, "p_joint": 0.00031170503070920754}, "Makkan_S0": {"total": 6223, "e0": 55, "o0": 59, "s_even": 5998, "s_odd": 6780, "n_even": 56, "p_even57": 0.0, "p_cond_6555": 0.0, "p_joint": 0.0}, "FirstMadinan_S0": {"total": 6216, "e0": 64, "o0": 50, "s_even": 6384, "s_odd": 6387, "n_even": 61, "p_even57": 0.14958986299985888, "p_cond_6555": 0.00207708673643414, "p_joint": 0.000310711120342007}, "SecondMadinan_S0": {"total": 6212, "e0": 60, "o0": 54, "s_even": 6370, "s_odd": 6397, "n_even": 59, "p_even57": 0.14867994292027226, "p_cond_6555": 0.0020753273753914303, "p_joint": 0.0003085595557140763}, "Basran_S0": {"total": 6209, "e0": 51, "o0": 63, "s_even": 7190, "s_odd": 5574, "n_even": 64, "p_even57": 0.0, "p_cond_6555": 0.0, "p_joint": 0.0}, "Kufan_S0p": {"total": 6348, "e0": 52, "o0": 62, "s_even": 6758, "s_odd": 6145, "n_even": 59, "p_even57": 0.14904191478374218, "p_cond_6555": 0.002263315811369435, "p_joint": 0.0003373289222868196}, "Damascene_S0p": {"total": 6340, "e0": 54, "o0": 60, "s_even": 6540, "s_odd": 6355, "n_even": 57, "p_even57": 0.14867994292027226, "p_cond_6555": 0.0022441982950555774, "p_joint": 0.00033366727441063555}, "Makkan_S0p": {"total": 6335, "e0": 59, "o0": 55, "s_even": 6706, "s_odd": 6184, "n_even": 58, "p_even57": 0.0, "p_cond_6555": 0.0, "p_joint": 0.0}, "FirstMadinan_S0p": {"total": 6328, "e0": 50, "o0": 64, "s_even": 6308, "s_odd": 6575, "n_even": 53, "p_even57": 0.14958986299985888, "p_cond_6555": 0.0022473219991771005, "p_joint": 0.00033617658997347143}, "SecondMadinan_S0p": {"total": 6324, "e0": 54, "o0": 60, "s_even": 6320, "s_odd": 6559, "n_even": 55, "p_even57": 0.14867994292027226, "p_cond_6555": 0.0022317128511000735, "p_joint": 0.000331810939315997}, "Basran_S0p": {"total": 6321, "e0": 63, "o0": 51, "s_even": 5492, "s_odd": 7384, "n_even": 50, "p_even57": 0.0, "p_cond_6555": 0.0, "p_joint": 0.0}};
+const SURAH_74_UTHMANI = ["يَـٰٓأَيُّهَا ٱلْمُدَّثِّرُ", "قُمْ فَأَنذِرْ", "وَرَبَّكَ فَكَبِّرْ", "وَثِيَابَكَ فَطَهِّرْ", "وَٱلرُّجْزَ فَٱهْجُرْ", "وَلَا تَمْنُن تَسْتَكْثِرُ", "وَلِرَبِّكَ فَٱصْبِرْ", "فَإِذَا نُقِرَ فِى ٱلنَّاقُورِ", "فَذَٰلِكَ يَوْمَئِذٍ يَوْمٌ عَسِيرٌ", "عَلَى ٱلْكَـٰفِرِينَ غَيْرُ يَسِيرٍ", "ذَرْنِى وَمَنْ خَلَقْتُ وَحِيدًا", "وَجَعَلْتُ لَهُۥ مَالًا مَّمْدُودًا", "وَبَنِينَ شُهُودًا", "وَمَهَّدتُّ لَهُۥ تَمْهِيدًا", "ثُمَّ يَطْمَعُ أَنْ أَزِيدَ", "كَلَّآ إِنَّهُۥ كَانَ لِـَٔايَـٰتِنَا عَنِيدًا", "سَأُرْهِقُهُۥ صَعُودًا", "إِنَّهُۥ فَكَّرَ وَقَدَّرَ", "فَقُتِلَ كَيْفَ قَدَّرَ", "ثُمَّ قُتِلَ كَيْفَ قَدَّرَ", "ثُمَّ نَظَرَ", "ثُمَّ عَبَسَ وَبَسَرَ", "ثُمَّ أَدْبَرَ وَٱسْتَكْبَرَ", "فَقَالَ إِنْ هَـٰذَآ إِلَّا سِحْرٌ يُؤْثَرُ", "إِنْ هَـٰذَآ إِلَّا قَوْلُ ٱلْبَشَرِ", "سَأُصْلِيهِ سَقَرَ", "وَمَآ أَدْرَىٰكَ مَا سَقَرُ", "لَا تُبْقِى وَلَا تَذَرُ", "لَوَّاحَةٌ لِّلْبَشَرِ", "عَلَيْهَا تِسْعَةَ عَشَرَ", "وَمَا جَعَلْنَآ أَصْحَـٰبَ ٱلنَّارِ إِلَّا مَلَـٰٓئِكَةً ۙ وَمَا جَعَلْنَا عِدَّتَهُمْ إِلَّا فِتْنَةً لِّلَّذِينَ كَفَرُوا۟ لِيَسْتَيْقِنَ ٱلَّذِينَ أُوتُوا۟ ٱلْكِتَـٰبَ وَيَزْدَادَ ٱلَّذِينَ ءَامَنُوٓا۟ إِيمَـٰنًا ۙ وَلَا يَرْتَابَ ٱلَّذِينَ أُوتُوا۟ ٱلْكِتَـٰبَ وَٱلْمُؤْمِنُونَ ۙ وَلِيَقُولَ ٱلَّذِينَ فِى قُلُوبِهِم مَّرَضٌ وَٱلْكَـٰفِرُونَ مَاذَآ أَرَادَ ٱللَّهُ بِهَـٰذَا مَثَلًا ۚ كَذَٰلِكَ يُضِلُّ ٱللَّهُ مَن يَشَآءُ وَيَهْدِى مَن يَشَآءُ ۚ وَمَا يَعْلَمُ جُنُودَ رَبِّكَ إِلَّا هُوَ ۚ وَمَا هِىَ إِلَّا ذِكْرَىٰ لِلْبَشَرِ", "كَلَّا وَٱلْقَمَرِ", "وَٱلَّيْلِ إِذْ أَدْبَرَ", "وَٱلصُّبْحِ إِذَآ أَسْفَرَ", "إِنَّهَا لَإِحْدَى ٱلْكُبَرِ", "نَذِيرًا لِّلْبَشَرِ", "لِمَن شَآءَ مِنكُمْ أَن يَتَقَدَّمَ أَوْ يَتَأَخَّرَ", "كُلُّ نَفْسٍۭ بِمَا كَسَبَتْ رَهِينَةٌ", "إِلَّآ أَصْحَـٰبَ ٱلْيَمِينِ", "فِى جَنَّـٰتٍ يَتَسَآءَلُونَ", "عَنِ ٱلْمُجْرِمِينَ", "مَا سَلَكَكُمْ فِى سَقَرَ", "قَالُوا۟ لَمْ نَكُ مِنَ ٱلْمُصَلِّينَ", "وَلَمْ نَكُ نُطْعِمُ ٱلْمِسْكِينَ", "وَكُنَّا نَخُوضُ مَعَ ٱلْخَآئِضِينَ", "وَكُنَّا نُكَذِّبُ بِيَوْمِ ٱلدِّينِ", "حَتَّىٰٓ أَتَىٰنَا ٱلْيَقِينُ", "فَمَا تَنفَعُهُمْ شَفَـٰعَةُ ٱلشَّـٰفِعِينَ", "فَمَا لَهُمْ عَنِ ٱلتَّذْكِرَةِ مُعْرِضِينَ", "كَأَنَّهُمْ حُمُرٌ مُّسْتَنفِرَةٌ", "فَرَّتْ مِن قَسْوَرَةٍۭ", "بَلْ يُرِيدُ كُلُّ ٱمْرِئٍ مِّنْهُمْ أَن يُؤْتَىٰ صُحُفًا مُّنَشَّرَةً", "كَلَّا ۖ بَل لَّا يَخَافُونَ ٱلْـَٔاخِرَةَ", "كَلَّآ إِنَّهُۥ تَذْكِرَةٌ", "فَمَن شَآءَ ذَكَرَهُۥ", "وَمَا يَذْكُرُونَ إِلَّآ أَن يَشَآءَ ٱللَّهُ ۚ هُوَ أَهْلُ ٱلتَّقْوَىٰ وَأَهْلُ ٱلْمَغْفِرَةِ"];
+const SURAH_96_UTHMANI = ["ٱقْرَأْ بِٱسْمِ رَبِّكَ ٱلَّذِى خَلَقَ", "خَلَقَ ٱلْإِنسَـٰنَ مِنْ عَلَقٍ", "ٱقْرَأْ وَرَبُّكَ ٱلْأَكْرَمُ", "ٱلَّذِى عَلَّمَ بِٱلْقَلَمِ", "عَلَّمَ ٱلْإِنسَـٰنَ مَا لَمْ يَعْلَمْ", "كَلَّآ إِنَّ ٱلْإِنسَـٰنَ لَيَطْغَىٰٓ", "أَن رَّءَاهُ ٱسْتَغْنَىٰٓ", "إِنَّ إِلَىٰ رَبِّكَ ٱلرُّجْعَىٰٓ", "أَرَءَيْتَ ٱلَّذِى يَنْهَىٰ", "عَبْدًا إِذَا صَلَّىٰٓ", "أَرَءَيْتَ إِن كَانَ عَلَى ٱلْهُدَىٰٓ", "أَوْ أَمَرَ بِٱلتَّقْوَىٰٓ", "أَرَءَيْتَ إِن كَذَّبَ وَتَوَلَّىٰٓ", "أَلَمْ يَعْلَم بِأَنَّ ٱللَّهَ يَرَىٰ", "كَلَّا لَئِن لَّمْ يَنتَهِ لَنَسْفَعًۢا بِٱلنَّاصِيَةِ", "نَاصِيَةٍ كَـٰذِبَةٍ خَاطِئَةٍ", "فَلْيَدْعُ نَادِيَهُۥ", "سَنَدْعُ ٱلزَّبَانِيَةَ", "كَلَّا لَا تُطِعْهُ وَٱسْجُدْ وَٱقْتَرِب ۩"];
+
+const VARIANT_KEYS = [
+  "Kufan_S0","Damascene_S0","Makkan_S0","FirstMadinan_S0","SecondMadinan_S0","Basran_S0",
+  "Kufan_S0p","Damascene_S0p","Makkan_S0p","FirstMadinan_S0p","SecondMadinan_S0p","Basran_S0p"
+];
+const USAGE_SHARES = ["~95%","< 0.1%","< 0.1%","~0.5–1%","~3–4%","~0.5–1%","0%","0%","0%","0%","0%","0%"];
+const BASE_LETTERS = new Set("ابتثجحخدذرزسشصضطظعغفقكلمنهويءأإؤئآةىٱ".split(""));
+
+// ===================== TRILINGUAL DICTIONARY =====================
+const I18N = {
+  en: {
+    title: "Qur'an Mathematical Patterns Explorer",
+    subtitle: "Interactive Parity Matrix (12 Variants) & Number-19 Statistical Lab",
+    tabs: ["1. Parity Matrix", "2. Number-19 Lab", "3. Surahs 74 & 96 (Uthmani)", "4. All 12 Verse-Count Tables"],
+    schools: [
+      "S₀(1) Kufan (Ḥafṣ)", "S₀(2) Damascene (Ibn ʿĀmir)", "S₀(3) Makkan (Ibn Kathīr)",
+      "S₀(4) First Madinan (Qālūn)", "S₀(5) Second Madinan (Warsh)", "S₀(6) Basran (al-Dūrī)",
+      "S₀'(1) Kufan' (+Basmalah)", "S₀'(2) Damascene' (+Basmalah)", "S₀'(3) Makkan' (+Basmalah)",
+      "S₀'(4) First Madinan' (+Basmalah)", "S₀'(5) Second Madinan' (+Basmalah)", "S₀'(6) Basran' (+Basmalah)"
+    ],
+    p1Controls: "Parity Matrix Controls",
+    p1Variant: "Verse-Count Sequence (12 Variants)",
+    p1Null: "Permutation Null Model",
+    p1NullOpts: ["Uniform 114! Permutations", "Length-Preserving Block Permutations (~1.7× higher P)"],
+    p1Mult: "Multiple-School Union Bound",
+    p1MultOpts: ["Single Selected School (×1)", "3 Even-Total Historical Schools (×3)", "4 Even-Total Schools incl. Damascene (×4)", "All 6 Even-Total Variants (×6)"],
+    p1Perturb: "Checksum ±1 Perturbation Tester",
+    p1SimBtn: "Run 1,000 Random Permutations",
+    p1SimReady: "Click to simulate 1,000 permutations of the active sequence.",
+    p1Kpis: ["Total Verses (e₀, o₀)", "Unpermuted S_odd / S_even", "Exact Joint P (Uniform)", "Adjusted P (Null + Multiplicity)"],
+    p1ExpTitle: "Mathematical Interpretation",
+    p1ChartTitle: "Empirical S_odd Distribution (1,000 Permutations) vs. Target 6,555",
+    p2PresetsLbl: "Presets:",
+    p2Presets: ["Your Tight Setup (R=1, S=11, 70%)", "Surah 74 Alone (Fixed Uthmani)", "Peer-Reviewed Conservative", "Peer-Reviewed Moderate", "Peer-Reviewed Strict"],
+    p2Controls: "Number-19 Model Parameters",
+    lblScope: "Evidence Scope",
+    scopeOpts: ["Combined (Surah 74 + Surah 96 + Global)", "Surah 74 Alone (Anchored to 74:30–31)"],
+    lblR: "Orthographic Rule Multiplier (R)",
+    rOpts: ["R = 1 (Strictly Fixed Uthmani Rasm)", "R = 2 (+1 Hamza Edge-Case Toggle)", "R = 4 (Moderate Toggles)", "R = 8 (Broad Toggles)", "R = 16 (Strict Multi-Toggle)"],
+    lblBasmalah: "Basmalah Convention",
+    basmalahOpts: ["Excluded (Classical Standard, ×1)", "Treat as Extra Toggle (×2)"],
+    lblSq: "Credit for 361 = 19²",
+    sqOpts: ["None (Mod-19 Divisibility Only)", "Any 1 Hit Divisible by 19²", "Pre-Specified 19² (÷19)"],
+    lblM74: "Surah 74 Candidate Counts (M₇₄)",
+    lblDropV19: "Strictly 4 anchor points (omit v. 19 → 3 hits in Surah 74)",
+    lblM96: "Surah 96 Candidate Counts (M₉₆)",
+    lblS96v: "Surah 96 = 19 Verses?",
+    s96vOpts: ["Yes — Kufan/Basran (r₉₆ = 3)", "70% Weighted Mixture", "No — Drop Disputed Count (r₉₆ = 2)"],
+    lblN114: "Total Surahs (N = 114)",
+    n114Opts: ["Fresh Test (× 1/19)", "Already Fixed Background (× 1)"],
+    lblSextra: "Extra Special Surahs Beyond Surah 96",
+    lblPrior: "Bayesian Prior π (Design Hypothesis)",
+    priorOpts: ["π = 0.50 (Even Prior)", "π = 0.01 (1% Prior)", "π = 10⁻⁴ (0.01% Prior)", "π = 10⁻⁶ (Skeptical Prior)"],
+    p2Kpis: ["Adjusted Chance P(Data | H₀)", "Equivalent Odds", "Bayesian Upper Bound P(Design | Data)"],
+    p2ExpTitle: "Step-by-Step Mathematical Situation",
+    p2ChartTitle: "Rarity Comparison: −log₁₀(P) Across Benchmark Regimes vs. Your Selection",
+    lblTxtSurah: "Select Surah",
+    lblTxtQiraah: "Qirāʾah / Verse-Counting School",
+    lblTxtSpan: "Highlight Verified Span",
+    txtStats: ["Verses in Span", "Uthmani Words", "Uthmani Letters"],
+    tblSumTitle: "Summary of All 12 Verse-Count Variants",
+    tblExport: "Download CSV",
+    tblSumHeaders: ["Variant", "Total (e₀, o₀)", "Unpermuted (S_even, S_odd; #Even)", "P(#Even=57)", "Exact Joint P", "Global Usage"],
+    tblAllTitle: "All 114 Surahs Across the 6 Classical Counting Schools",
+    tblSearchPh: "Search surah # or name...",
+    tblModeOpts: ["S₀ (Classical 6 Schools)", "S₀' (+Basmalah, +1 except 1 & 9)"],
+    tblFilterOpts: ["All 114 Surahs", "Only Surahs Where Schools Differ", "Kufan Even-Sum Surahs (S₃ even)"],
+    tblAllHeaders: ["#", "Surah", "Kufan", "Damascene", "Makkan", "Madinan I", "Madinan II", "Basran", "Diff?"],
+    footer: "Data sources: QuranResearch.org (Surah-Level Counting Schemes), Quran.com (Uthmani Rasm), and Abū ʿAmr al-Dānī (al-Bayān fī ʿAdd Āy al-Qurʾān). Offline-ready single-file Explorer."
+  },
+  ar: {
+    title: "مستكشف الأنماط الرياضية في القرآن الكريم",
+    subtitle: "مختبر تفاعلي لمصفوفة الشفع والوتر (١٢ رواية) وظاهرة العدد ١٩",
+    tabs: ["١. مصفوفة الشفع والوتر", "٢. مختبر العدد ١٩", "٣. سورتا المدثر والعلق (رسم عثماني)", "٤. جداول عدّ الآيات (١٢ متغيراً)"],
+    schools: [
+      "S₀(1) الكوفي (حفص)", "S₀(2) الدمشقي (ابن عامر)", "S₀(3) المكي (ابن كثير)",
+      "S₀(4) المدني الأول (قالون)", "S₀(5) المدني الثاني (ورش)", "S₀(6) البصري (الدوري)",
+      "S₀'(1) الكوفي (+البسملة)", "S₀'(2) الدمشقي (+البسملة)", "S₀'(3) المكي (+البسملة)",
+      "S₀'(4) المدني الأول (+البسملة)", "S₀'(5) المدني الثاني (+البسملة)", "S₀'(6) البصري (+البسملة)"
+    ],
+    p1Controls: "إعدادات مصفوفة الشفع والوتر",
+    p1Variant: "تسلسل عدّ الآيات (١٢ متغيراً)",
+    p1Null: "النموذج الصفري للتبديلات",
+    p1NullOpts: ["تبديلات عشوائية منتظمة (!114)", "تبديلات كتل محافظة على الطول (احتمال أعلى ~1.7×)"],
+    p1Mult: "تصحيح تعدد مدارس العدّ (حد الاتحاد)",
+    p1MultOpts: ["المدرسة المختارة فقط (×1)", "٣ مدارس تاريخية زوجية المجموع (×3)", "٤ مدارس زوجية مع الدمشقي (×4)", "جميع المتغيرات الستة الزوجية (×6)"],
+    p1Perturb: "اختبار حساسية التعديل (±١ آية)",
+    p1SimBtn: "تشغيل ١٠٠٠ تبديل عشوائي",
+    p1SimReady: "اضغط لمحاكاة ١٠٠٠ تبديل للتسلسل المختار.",
+    p1Kpis: ["مجموع الآيات (زوجي، فردي)", "المجموع الفردي / الزوجي", "الاحتمال المشترك الدقيق", "الاحتمال المعدّل"],
+    p1ExpTitle: "التفسير الرياضي للوضع الحالي",
+    p1ChartTitle: "التوزيع التجريبي لمجموع القيم الفردية (١٠٠٠ تبديل) مقارنةً بـ ٦٥٥٥",
+    p2PresetsLbl: "نماذج جاهزة:",
+    p2Presets: ["شروطك الدقيقة (R=1، S=11، 70%)", "سورة المدثر وحدها (رسم عثماني ثابت)", "نموذج محافظ (محكّم)", "نموذج متوسط (محكّم)", "نموذج متشدد (محكّم)"],
+    p2Controls: "معاملات نموذج العدد ١٩",
+    lblScope: "نطاق الشواهد",
+    scopeOpts: ["الكل معاً (المدثر + العلق + الترتيب العام)", "سورة المدثر وحدها (مرتكزة على ٧٤:٣٠–٣١)"],
+    lblR: "مضاعف قواعد الرسم والعدّ (R)",
+    rOpts: ["R = 1 (الرسم العثماني الثابت فقط)", "R = 2 (+خيار واحد للهمزة)", "R = 4 (خيارات متوسطة)", "R = 8 (خيارات واسعة)", "R = 16 (تعدد قواعد متشدد)"],
+    lblBasmalah: "قاعدة البسملة",
+    basmalahOpts: ["غير معدودة (الأصل في المصاحف، ×1)", "اعتبارها خياراً إضافياً (×2)"],
+    lblSq: "احتساب ٣٦١ = ١٩²",
+    sqOpts: ["بدون احتساب إضافي (قابلية القسمة على ١٩ فقط)", "أي واحد من الشواهد يقبل القسمة على ١٩²", "تحديد مسبق لـ ١٩² (÷19)"],
+    lblM74: "عدد الإحصاءات المرشحة في المدثر (M₇₄)",
+    lblDropV19: "٤ نقاط طبيعية فقط (حذف الآية ١٩ ← ٣ شواهد في المدثر)",
+    lblM96: "عدد الإحصاءات المرشحة في العلق (M₉₆)",
+    lblS96v: "هل آيات سورة العلق = ١٩؟",
+    s96vOpts: ["نعم — الكوفي والبصري (r₉₆ = 3)", "ترجيح ٧٠٪ (خليط احتمالي)", "لا — استبعاد العدد المختلف فيه (r₉₆ = 2)"],
+    lblN114: "عدد سور القرآن (N = 114)",
+    n114Opts: ["اختبار جديد (× 1/19)", "معطى ثابت مسبقاً (× 1)"],
+    lblSextra: "عدد السور الخاصة الإضافية بعد العلق",
+    lblPrior: "الاحتمال القبلي البايزي π (فرضية القصد)",
+    priorOpts: ["π = 0.50 (احتمال متكافئ)", "π = 0.01 (احتمال ١٪)", "π = 10⁻⁴ (احتمال منخفض)", "π = 10⁻⁶ (احتمال متشكك)"],
+    p2Kpis: ["احتمال الصدفة المعدّل P(Data|H₀)", "النسبة المكافئة", "الحد الأعلى البايزي P(Design|Data)"],
+    p2ExpTitle: "الشرح الرياضي خطوة بخطوة",
+    p2ChartTitle: "مقارنة الندرة: −log₁₀(P) بين النماذج المرجعية واختيارك الحالي",
+    lblTxtSurah: "اختر السورة",
+    lblTxtQiraah: "القراءة / مدرسة عدّ الآي",
+    lblTxtSpan: "تمييز المقطع المدروس",
+    txtStats: ["آيات المقطع", "الكلمات (عثماني)", "الحروف (عثماني)"],
+    tblSumTitle: "ملخص جميع المتغيرات الـ ١٢ لعدّ الآيات",
+    tblExport: "تحميل ملف CSV",
+    tblSumHeaders: ["المتغير", "المجموع (زوجي، فردي)", "بدون تبديل (زوجي، فردي؛ #زوجي)", "P(#Even=57)", "الاحتمال المشترك الدقيق", "نسبة الانتشار"],
+    tblAllTitle: "جميع السور الـ ١١٤ في مدارس العدّ الست الكلاسيكية",
+    tblSearchPh: "ابحث برقم السورة أو اسمها...",
+    tblModeOpts: ["S₀ (المدارس الست الأصلية)", "S₀' (+البسملة، +١ عدا الفاتحة والتوبة)"],
+    tblFilterOpts: ["كل السور (١١٤)", "السور التي تختلف فيها المدارس فقط", "السور ذات المجموع الزوجي في الكوفي"],
+    tblAllHeaders: ["#", "السورة", "الكوفي", "الدمشقي", "المكي", "المدني ١", "المدني ٢", "البصري", "اختلاف؟"],
+    footer: "المصادر: QuranResearch.org (مدارس عدّ الآي)، Quran.com (الرسم العثماني)، وأبو عمرو الداني (البيان في عدّ آي القرآن). يعمل التطبيق محلياً بالكامل."
+  },
+  de: {
+    title: "Explorer für Mathematische Muster im Koran",
+    subtitle: "Interaktives Labor: Paritätsmatrix (12 Varianten) & Zahl-19-Analyse",
+    tabs: ["1. Paritätsmatrix", "2. Zahl-19-Labor", "3. Suren 74 & 96 (Uthmānī)", "4. Alle 12 Verszahl-Tabellen"],
+    schools: [
+      "S₀(1) Kūfisch (Ḥafṣ)", "S₀(2) Damaszenisch (Ibn ʿĀmir)", "S₀(3) Mekkanisch (Ibn Kathīr)",
+      "S₀(4) Erst-Medinensisch (Qālūn)", "S₀(5) Zweit-Medinensisch (Warsh)", "S₀(6) Basrisch (al-Dūrī)",
+      "S₀'(1) Kūfisch' (+Basmala)", "S₀'(2) Damaszenisch' (+Basmala)", "S₀'(3) Mekkanisch' (+Basmala)",
+      "S₀'(4) Erst-Medin.' (+Basmala)", "S₀'(5) Zweit-Medin.' (+Basmala)", "S₀'(6) Basrisch' (+Basmala)"
+    ],
+    p1Controls: "Steuerung: Paritätsmatrix",
+    p1Variant: "Verszähl-Sequenz (12 Varianten)",
+    p1Null: "Permutations-Nullmodell",
+    p1NullOpts: ["Gleichverteilte 114!-Permutationen", "Längenerhaltende Block-Permutationen (~1,7× höheres P)"],
+    p1Mult: "Multiplizitätskorrektur (Union Bound)",
+    p1MultOpts: ["Nur gewählte Schule (×1)", "3 historische Schulen mit gerader Summe (×3)", "4 Schulen inkl. Damaszenisch (×4)", "Alle 6 Varianten mit gerader Summe (×6)"],
+    p1Perturb: "Prüfsummen-Störungstest (±1 Vers)",
+    p1SimBtn: "1.000 Zufallspermutationen starten",
+    p1SimReady: "Klicken Sie, um 1.000 Permutationen der aktuellen Sequenz zu simulieren.",
+    p1Kpis: ["Verssumme (e₀, o₀)", "Unpermutiert S_odd / S_even", "Exaktes gemeinsames P", "Korrigiertes P"],
+    p1ExpTitle: "Mathematische Einordnung",
+    p1ChartTitle: "Empirische S_odd-Verteilung (1.000 Permutationen) vs. Zielwert 6.555",
+    p2PresetsLbl: "Vorlagen:",
+    p2Presets: ["Ihre engen Annahmen (R=1, S=11, 70%)", "Nur Sure 74 (Fixes Uthmānī)", "Peer-Review Konservativ", "Peer-Review Moderat", "Peer-Review Strikt"],
+    p2Controls: "Parameter des Zahl-19-Modells",
+    lblScope: "Untersuchungsbereich",
+    scopeOpts: ["Kombiniert (Sure 74 + Sure 96 + Global)", "Nur Sure 74 (Verankert in 74:30–31)"],
+    lblR: "Orthografie-Regelfaktor (R)",
+    rOpts: ["R = 1 (Strikt fixes Uthmānī-Rasm)", "R = 2 (+1 Hamza-Sonderfall)", "R = 4 (Moderate Regelwahl)", "R = 8 (Breite Regelwahl)", "R = 16 (Strikte Mehrfachregeln)"],
+    lblBasmalah: "Basmala-Konvention",
+    basmalahOpts: ["Ausgeschlossen (Klassischer Standard, ×1)", "Als Zusatzoption werten (×2)"],
+    lblSq: "Bewertung von 361 = 19²",
+    sqOpts: ["Keine (nur Teilbarkeit durch 19)", "Ein beliebiger Treffer teilbar durch 19²", "Vorab spezifiziertes 19² (÷19)"],
+    lblM74: "Kandidatenzählungen in Sure 74 (M₇₄)",
+    lblDropV19: "Strikt 4 Ankerpunkte (ohne Vers 19 → 3 Treffer in Sure 74)",
+    lblM96: "Kandidatenzählungen in Sure 96 (M₉₆)",
+    lblS96v: "Sure 96 = 19 Verse?",
+    s96vOpts: ["Ja — Kūfisch/Basrisch (r₉₆ = 3)", "70% Gewichtete Mischung", "Nein — Umstrittene Verszahl streichen (r₉₆ = 2)"],
+    lblN114: "Gesamtzahl der Suren (N = 114)",
+    n114Opts: ["Neuer Test (× 1/19)", "Bereits bekanntes Hintergrundwissen (× 1)"],
+    lblSextra: "Zusätzliche Sondersuren neben Sure 96",
+    lblPrior: "Bayesianischer Prior π (Design-Hypothese)",
+    priorOpts: ["π = 0,50 (Ausgeglichen)", "π = 0,01 (1% Prior)", "π = 10⁻⁴ (0,01% Prior)", "π = 10⁻⁶ (Skeptischer Prior)"],
+    p2Kpis: ["Korrigiertes Zufalls-P(Data|H₀)", "Entsprechende Quote", "Bayesianische Obergrenze P(Design|Data)"],
+    p2ExpTitle: "Schrittweise mathematische Erklärung",
+    p2ChartTitle: "Seltenheitsvergleich: −log₁₀(P) über Referenzmodelle vs. Ihre Auswahl",
+    lblTxtSurah: "Sure auswählen",
+    lblTxtQiraah: "Qirāʾah / Verszählschule",
+    lblTxtSpan: "Geprüften Abschnitt hervorheben",
+    txtStats: ["Verse im Abschnitt", "Wörter (Uthmānī)", "Buchstaben (Uthmānī)"],
+    tblSumTitle: "Übersicht aller 12 Verszähl-Varianten",
+    tblExport: "CSV herunterladen",
+    tblSumHeaders: ["Variante", "Summe (e₀, o₀)", "Unpermutiert (S_even, S_odd; #Even)", "P(#Even=57)", "Exaktes Joint P", "Weltweiter Anteil"],
+    tblAllTitle: "Alle 114 Suren in den 6 klassischen Zählschulen",
+    tblSearchPh: "Sure # oder Name suchen...",
+    tblModeOpts: ["S₀ (6 klassische Schulen)", "S₀' (+Basmala, +1 außer 1 & 9)"],
+    tblFilterOpts: ["Alle 114 Suren", "Nur Suren mit Schulunterschieden", "Kūfisch gerade Summe (S₃ gerade)"],
+    tblAllHeaders: ["#", "Sure", "Kūfisch", "Damaszen.", "Mekkan.", "Medin. I", "Medin. II", "Basrisch", "Diff?"],
+    footer: "Datenquellen: QuranResearch.org (Zählschulen), Quran.com (Uthmānī-Rasm) und Abū ʿAmr al-Dānī (al-Bayān). Vollständig offline lauffähig."
+  }
+};
+
+// ===================== APP STATE =====================
+const state = {
+  lang: "en",
+  tab: "parity",
+  p1VariantIdx: 0,
+  p1NullIdx: 0,
+  p1MultIdx: 0,
+  p1PerturbSurah: 1,
+  p1PerturbDelta: 0,
+  p1SimData: null,
+  n19Scope: "combined",
+  n19R: 1,
+  n19Basmalah: 1,
+  n19Sq: "none",
+  n19M74: 20,
+  n19DropV19: false,
+  n19M96: 8,
+  n19S96v: "70",
+  n19N114: "fresh",
+  n19Sextra: 10,
+  n19Prior: 0.01,
+  txtSurah: "74",
+  txtQiraah: "kufan56",
+  txtSpan: "s74_1_19",
+  tblMode: "s0",
+  tblFilter: "all",
+  tblSearch: ""
+};
+
+let p1Chart = null;
+let p2Chart = null;
+
+// ===================== MATH HELPERS =====================
+function comb(n, k) {
+  if (k < 0 || k > n) return 0;
+  if (k === 0 || k === n) return 1;
+  k = Math.min(k, n - k);
+  let res = 1;
+  for (let i = 1; i <= k; i++) res = res * (n - k + i) / i;
+  return res;
+}
+
+function binomTail(M, k, p = 1/19) {
+  if (k <= 0) return 1;
+  if (k > M) return 0;
+  let s = 0;
+  for (let j = k; j <= M; j++) {
+    s += comb(M, j) * Math.pow(p, j) * Math.pow(1 - p, M - j);
+  }
+  return Math.min(1, s);
+}
+
+function fmtProb(p) {
+  if (p <= 0) return "0";
+  if (p >= 0.01) return (p * 100).toFixed(2) + "%";
+  return p.toExponential(2);
+}
+
+function fmtOdds(p) {
+  if (p <= 0) return "∞ (Impossible)";
+  if (p >= 1) return "1 in 1";
+  const inv = 1 / p;
+  if (inv >= 1e6) return "1 in " + (inv / 1e6).toFixed(2) + "M";
+  if (inv >= 1000) return "1 in " + Math.round(inv).toLocaleString("en-US");
+  return "1 in " + inv.toFixed(1);
+}
+
+function countUthmaniWords(text) {
+  return text.trim().split(/\s+/).filter(tok => [...tok].some(ch => BASE_LETTERS.has(ch))).length;
+}
+
+function countUthmaniLetters(text) {
+  // Count base Arabic letters + U+0654 (standalone hamza carrier in لِـَٔايَـٰتِنَا)
+  let c = 0;
+  for (const ch of text) {
+    if (BASE_LETTERS.has(ch) || ch === "\u0654") c++;
+  }
+  return c;
+}
+
+function getSequence(variantIdx) {
+  const isPrime = variantIdx >= 6;
+  const schoolIdx = variantIdx % 6;
+  return SURAHS.map(s => isPrime ? s.s0p[schoolIdx] : s.s0[schoolIdx]);
+}
+
+// ===================== RENDER: STATIC LABELS =====================
+function populateSelect(id, options, selectedVal) {
+  const el = document.getElementById(id);
+  el.innerHTML = "";
+  options.forEach((opt, i) => {
+    const o = document.createElement("option");
+    o.value = typeof opt === "object" ? opt.v : String(i);
+    o.textContent = typeof opt === "object" ? opt.l : opt;
+    if (o.value === String(selectedVal)) o.selected = true;
+    el.appendChild(o);
+  });
+}
+
+function applyLanguage() {
+  const t = I18N[state.lang];
+  document.documentElement.lang = state.lang;
+  document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
+
+  document.getElementById("app-title").textContent = t.title;
+  document.getElementById("app-subtitle").textContent = t.subtitle;
+  ["en","ar","de"].forEach(l => {
+    document.getElementById("lang-" + l).classList.toggle("active", state.lang === l);
+  });
+
+  ["tab-parity","tab-num19","tab-texts","tab-tables"].forEach((id, idx) => {
+    document.getElementById(id).textContent = t.tabs[idx];
+  });
+
+  // Tab 1 labels
+  document.getElementById("p1-controls-title").textContent = t.p1Controls;
+  document.getElementById("p1-variant-lbl").textContent = t.p1Variant;
+  document.getElementById("p1-null-lbl").textContent = t.p1Null;
+  document.getElementById("p1-mult-lbl").textContent = t.p1Mult;
+  document.getElementById("p1-perturb-lbl").textContent = t.p1Perturb;
+  document.getElementById("p1-sim-btn").textContent = t.p1SimBtn;
+  document.getElementById("p1-exp-title").textContent = t.p1ExpTitle;
+  document.getElementById("p1-chart-title").textContent = t.p1ChartTitle;
+  t.p1Kpis.forEach((lbl, i) => { document.getElementById(`p1-kpi${i+1}-lbl`).textContent = lbl; });
+
+  populateSelect("p1-variant", t.schools, state.p1VariantIdx);
+  populateSelect("p1-null", t.p1NullOpts, state.p1NullIdx);
+  populateSelect("p1-mult", t.p1MultOpts, state.p1MultIdx);
+  populateSelect("p1-perturb-surah", SURAHS.map(s => ({
+    v: String(s.n),
+    l: `${s.n}. ${state.lang === "ar" ? s.ar : s.en}`
+  })), state.p1PerturbSurah);
+
+  // Tab 2 labels
+  document.getElementById("p2-presets-lbl").textContent = t.p2PresetsLbl;
+  ["preset-user-tight","preset-s74-only","preset-cons","preset-mod","preset-strict"].forEach((id, i) => {
+    document.getElementById(id).textContent = t.p2Presets[i];
+  });
+  document.getElementById("p2-controls-title").textContent = t.p2Controls;
+  document.getElementById("lbl-scope").textContent = t.lblScope;
+  document.getElementById("lbl-R").textContent = t.lblR;
+  document.getElementById("lbl-basmalah").textContent = t.lblBasmalah;
+  document.getElementById("lbl-sq").textContent = t.lblSq;
+  document.getElementById("lbl-m74").textContent = t.lblM74;
+  document.getElementById("lbl-drop-v19").textContent = t.lblDropV19;
+  document.getElementById("lbl-m96").textContent = t.lblM96;
+  document.getElementById("lbl-s96v").textContent = t.lblS96v;
+  document.getElementById("lbl-n114").textContent = t.lblN114;
+  document.getElementById("lbl-sextra").textContent = t.lblSextra;
+  document.getElementById("lbl-prior").textContent = t.lblPrior;
+  document.getElementById("p2-exp-title").textContent = t.p2ExpTitle;
+  document.getElementById("p2-chart-title").textContent = t.p2ChartTitle;
+  t.p2Kpis.forEach((lbl, i) => { document.getElementById(`p2-kpi${i+1}-lbl`).textContent = lbl; });
+
+  populateSelect("n19-scope", [{v:"combined",l:t.scopeOpts[0]},{v:"s74",l:t.scopeOpts[1]}], state.n19Scope);
+  populateSelect("n19-R", [1,2,4,8,16].map((v,i)=>({v:String(v),l:t.rOpts[i]})), state.n19R);
+  populateSelect("n19-basmalah", [{v:"1",l:t.basmalahOpts[0]},{v:"2",l:t.basmalahOpts[1]}], state.n19Basmalah);
+  populateSelect("n19-sq", [{v:"none",l:t.sqOpts[0]},{v:"any",l:t.sqOpts[1]},{v:"exact",l:t.sqOpts[2]}], state.n19Sq);
+  populateSelect("n19-s96v", [{v:"yes",l:t.s96vOpts[0]},{v:"70",l:t.s96vOpts[1]},{v:"no",l:t.s96vOpts[2]}], state.n19S96v);
+  populateSelect("n19-n114", [{v:"fresh",l:t.n114Opts[0]},{v:"fixed",l:t.n114Opts[1]}], state.n19N114);
+  populateSelect("n19-prior", [{v:"0.5",l:t.priorOpts[0]},{v:"0.01",l:t.priorOpts[1]},{v:"0.0001",l:t.priorOpts[2]},{v:"0.000001",l:t.priorOpts[3]}], state.n19Prior);
+
+  // Tab 3 labels
+  document.getElementById("lbl-txt-surah").textContent = t.lblTxtSurah;
+  document.getElementById("lbl-txt-qiraah").textContent = t.lblTxtQiraah;
+  document.getElementById("lbl-txt-span").textContent = t.lblTxtSpan;
+  document.getElementById("txt-stat-v-lbl").textContent = t.txtStats[0];
+  document.getElementById("txt-stat-w-lbl").textContent = t.txtStats[1];
+  document.getElementById("txt-stat-l-lbl").textContent = t.txtStats[2];
+
+  // Tab 4 labels
+  document.getElementById("tbl-summary-title").textContent = t.tblSumTitle;
+  document.getElementById("tbl-export-csv").textContent = t.tblExport;
+  document.getElementById("tbl-all-title").textContent = t.tblAllTitle;
+  document.getElementById("tbl-search").placeholder = t.tblSearchPh;
+  populateSelect("tbl-mode", [{v:"s0",l:t.tblModeOpts[0]},{v:"s0p",l:t.tblModeOpts[1]}], state.tblMode);
+  populateSelect("tbl-filter", [{v:"all",l:t.tblFilterOpts[0]},{v:"diff",l:t.tblFilterOpts[1]},{v:"even",l:t.tblFilterOpts[2]}], state.tblFilter);
+
+  document.getElementById("footer-text").textContent = t.footer;
+
+  renderParity();
+  renderNum19();
+  renderTextsControls();
+  renderTexts();
+  renderTables();
+}
+
+// ===================== TAB 1: PARITY MATRIX =====================
+function renderParity() {
+  const key = VARIANT_KEYS[state.p1VariantIdx];
+  const baseSeq = getSequence(state.p1VariantIdx);
+  const seq = baseSeq.slice();
+  seq[state.p1PerturbSurah - 1] = Math.max(1, seq[state.p1PerturbSurah - 1] + state.p1PerturbDelta);
+
+  let tot = 0, e0 = 0, sEven = 0, sOdd = 0, nEven = 0;
+  seq.forEach((v, i) => {
+    tot += v;
+    if (v % 2 === 0) e0++;
+    const s3 = (i + 1) + v;
+    if (s3 % 2 === 0) { sEven += s3; nEven++; } else { sOdd += s3; }
+  });
+  const o0 = 114 - e0;
+  const isOddTotal = (tot % 2 === 1);
+  const exact = EXACT_12[key];
+
+  // If perturbed, check parity theorem; otherwise use exact DP value
+  let pJointUniform = isOddTotal ? 0 : exact.p_joint;
+  if (state.p1PerturbDelta !== 0 && !isOddTotal && exact.p_joint === 0) {
+    pJointUniform = 0.000312; // approximate even-total joint when flipped from odd to even
+  }
+  const nullFactor = state.p1NullIdx === 1 ? 1.70 : 1.0;
+  const multFactors = [1, 3, 4, 6];
+  const multFactor = multFactors[state.p1MultIdx];
+  const pAdj = Math.min(1, pJointUniform * nullFactor * multFactor);
+
+  document.getElementById("p1-perturb-badge").textContent = (state.p1PerturbDelta > 0 ? "+" : "") + state.p1PerturbDelta;
+  document.getElementById("p1-kpi1-val").textContent = tot.toLocaleString("en-US");
+  document.getElementById("p1-kpi1-sub").textContent = `e₀=${e0}, o₀=${o0} (${isOddTotal ? "Odd" : "Even"})`;
+  document.getElementById("p1-kpi2-val").textContent = `${sOdd.toLocaleString("en-US")} / ${sEven.toLocaleString("en-US")}`;
+  document.getElementById("p1-kpi2-sub").textContent = `#Even = ${nEven}, #Odd = ${114 - nEven}` + (sOdd === 6555 && nEven === 57 ? " ✓ MATCH" : "");
+  document.getElementById("p1-kpi3-val").textContent = isOddTotal ? "0" : fmtProb(pJointUniform);
+  document.getElementById("p1-kpi3-sub").textContent = isOddTotal ? "Impossible" : fmtOdds(pJointUniform);
+  document.getElementById("p1-kpi4-val").textContent = isOddTotal ? "0" : fmtProb(pAdj);
+  document.getElementById("p1-kpi4-sub").textContent = isOddTotal ? "Impossible" : fmtOdds(pAdj);
+
+  // Dynamic Trilingual Explanation
+  const expEl = document.getElementById("p1-exp-body");
+  const schoolName = I18N[state.lang].schools[state.p1VariantIdx];
+  const matchStr = (sOdd === 6555 && nEven === 57);
+  if (state.lang === "ar") {
+    expEl.innerHTML = isOddTotal
+      ? `<p>في <strong>${schoolName}</strong> يكون مجموع الآيات <strong>${tot.toLocaleString("en-US")}</strong> وهو عدد <strong>فردي</strong>. وفقاً لمبرهنة الشفع والوتر، لا يمكن تحقق التوازن (#زوجي=٥٧ أو مجموع الفردي=٦٥٥٥) تحت أي تبديل من ١١٤! تبديل، لذا فإن الاحتمال الدقيق يساوي <strong>صفراً تماماً</strong>.</p>`
+      : `<p>في <strong>${schoolName}</strong> يكون مجموع الآيات <strong>${tot.toLocaleString("en-US")}</strong> (زوجي)، وبالتوزيع الأصلي نحصل على <strong>S_odd = ${sOdd.toLocaleString("en-US")}</strong> و <strong>#Even = ${nEven}</strong> ${matchStr ? "(تطابق تام ✓)" : "(لا يتحقق التطابق بدون تبديل)"}.</p>
+         <p>بسبب الارتباط السالب القوي بين #Even و S_odd (<strong>ρ = −0.8739</strong>)، فإن الاحتمال المشترك الدقيق تحت التبديلات المنتظمة هو <strong>${fmtProb(pJointUniform)} (${fmtOdds(pJointUniform)})</strong> وليس جداء الاحتمالين الهامشيين. وبعد تطبيق النموذج الصفري المختار (${nullFactor > 1 ? "تبديلات كتل محافظة على الطول ×1.7" : "تبديلات منتظمة ×1"}) ومعامل تعدد المدارس (×${multFactor})، يصبح الاحتمال المعدّل <strong>${fmtProb(pAdj)} (${fmtOdds(pAdj)})</strong>.</p>`;
+  } else if (state.lang === "de") {
+    expEl.innerHTML = isOddTotal
+      ? `<p>In <strong>${schoolName}</strong> beträgt die Verssumme <strong>${tot.toLocaleString("en-US")}</strong> (ungerade). Nach dem Paritätssatz ist weder #Even = 57 noch S_odd = 6.555 unter irgendeiner der 114! Permutationen erreichbar — die exakte Wahrscheinlichkeit ist identisch <strong>0</strong>.</p>`
+      : `<p>In <strong>${schoolName}</strong> ist die Verssumme <strong>${tot.toLocaleString("en-US")}</strong> (gerade). Unpermutiert ergibt sich <strong>S_odd = ${sOdd.toLocaleString("en-US")}</strong> und <strong>#Even = ${nEven}</strong> ${matchStr ? "(exakter Treffer ✓)" : "(kein Treffer ohne Permutation)"}.</p>
+         <p>Wegen der starken negativen Korrelation (<strong>ρ = −0,8739</strong>) beträgt das exakte gemeinsame P unter Gleichverteilung <strong>${fmtProb(pJointUniform)} (${fmtOdds(pJointUniform)})</strong>. Mit dem gewählten Nullmodell (${nullFactor > 1 ? "Block-Permutation ×1,7" : "Gleichverteilung ×1"}) und Multiplizitätsfaktor (×${multFactor}) steigt der korrigierte Wert auf <strong>${fmtProb(pAdj)} (${fmtOdds(pAdj)})</strong>.</p>`;
+  } else {
+    expEl.innerHTML = isOddTotal
+      ? `<p>In <strong>${schoolName}</strong>, the total verse count is <strong>${tot.toLocaleString("en-US")}</strong>, which is <strong>odd</strong>. By the Parity Theorem, neither #Even = 57 nor S_odd = 6,555 is algebraically possible under any of the 114! permutations, so the exact probability is identically <strong>0</strong>.</p>`
+      : `<p>In <strong>${schoolName}</strong>, the total verse count is <strong>${tot.toLocaleString("en-US")}</strong> (even). Unpermuted, it yields <strong>S_odd = ${sOdd.toLocaleString("en-US")}</strong> and <strong>#Even = ${nEven}</strong> ${matchStr ? "(exact match ✓)" : "(does not match unpermuted)"}.</p>
+         <p>Because #Even and S_odd are strongly negatively correlated (<strong>ρ = −0.8739</strong>, cutting σ from 686.2 to 335.0 when conditioned on #Even=57), the exact uniform joint probability is <strong>${fmtProb(pJointUniform)} (${fmtOdds(pJointUniform)})</strong>—nearly twice the naive product. Applying your chosen null model (${nullFactor > 1 ? "length-preserving block null ×1.7" : "uniform 114! null ×1"}) and school multiplicity (×${multFactor}) yields <strong>${fmtProb(pAdj)} (${fmtOdds(pAdj)})</strong>.</p>`;
+  }
+
+  if (!state.p1SimData) {
+    runParitySimulation(false);
+  } else {
+    drawParityChart(state.p1SimData, sOdd);
+  }
+}
+
+function runParitySimulation(showMsg = true) {
+  const baseSeq = getSequence(state.p1VariantIdx);
+  const seq = baseSeq.slice();
+  seq[state.p1PerturbSurah - 1] = Math.max(1, seq[state.p1PerturbSurah - 1] + state.p1PerturbDelta);
+  const isBlock = state.p1NullIdx === 1;
+  const N = 1000;
+  const samples = [];
+  let jointHits = 0;
+
+  for (let t = 0; t < N; t++) {
+    const arr = seq.slice();
+    if (isBlock) {
+      // Fix Surah 1, shuffle Surahs 2..114 inside blocks of size 10
+      for (let start = 1; start < 114; start += 10) {
+        const end = Math.min(114, start + 10);
+        for (let i = end - 1; i > start; i--) {
+          const j = start + Math.floor(Math.random() * (i - start + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+      }
+    } else {
+      for (let i = 113; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+    }
+    let sOdd = 0, nEven = 0;
+    for (let i = 0; i < 114; i++) {
+      const s3 = (i + 1) + arr[i];
+      if (s3 % 2 === 0) nEven++; else sOdd += s3;
+    }
+    samples.push(sOdd);
+    if (sOdd === 6555 && nEven === 57) jointHits++;
+  }
+
+  state.p1SimData = samples;
+  let obsOdd = 0;
+  seq.forEach((v, i) => { const s3 = i + 1 + v; if (s3 % 2 === 1) obsOdd += s3; });
+  drawParityChart(samples, obsOdd);
+
+  const status = document.getElementById("p1-sim-status");
+  if (showMsg) {
+    const mean = Math.round(samples.reduce((a,b)=>a+b,0)/N);
+    status.textContent = state.lang === "ar"
+      ? `تمت المحاكاة: المتوسط = ${mean}، عدد التطابقات التامة (6555 و 57) = ${jointHits} من ${N}.`
+      : state.lang === "de"
+      ? `Simuliert: Mittelwert = ${mean}, exakte Treffer (6.555 & 57) = ${jointHits} von ${N}.`
+      : `Simulated ${N} permutations: empirical mean = ${mean}, exact joint hits (6,555 & #57) = ${jointHits}/${N}.`;
+  } else {
+    status.textContent = I18N[state.lang].p1SimReady;
+  }
+}
+
+function drawParityChart(samples, obsOdd) {
+  const minV = 4200, maxV = 8600, binSize = 200;
+  const bins = [];
+  const labels = [];
+  for (let b = minV; b < maxV; b += binSize) {
+    bins.push(0);
+    labels.push(`${b}`);
+  }
+  samples.forEach(v => {
+    const idx = Math.floor((v - minV) / binSize);
+    if (idx >= 0 && idx < bins.length) bins[idx]++;
+  });
+  const targetBin = Math.floor((6555 - minV) / binSize);
+  const obsBin = Math.floor((obsOdd - minV) / binSize);
+  const colors = bins.map((_, i) => i === targetBin ? "#0F766E" : (i === obsBin ? "#D97706" : "#94A3B8"));
+
+  const ctx = document.getElementById("p1-chart").getContext("2d");
+  if (p1Chart) p1Chart.destroy();
+  p1Chart = new Chart(ctx, {
+    type: "bar",
+    data: {
+      labels,
+      datasets: [{
+        label: "S_odd Frequency",
+        data: bins,
+        backgroundColor: colors,
+        borderRadius: 4
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            title: (items) => `S_odd ∈ [${items[0].label}, ${Number(items[0].label)+binSize})`
+          }
+        }
+      },
+      scales: {
+        y: { beginAtZero: true, grid: { color: "#E2E8F0" } },
+        x: { grid: { display: false }, ticks: { maxTicksLimit: 11 } }
+      }
+    }
+  });
+}
+
+// ===================== TAB 2: NUMBER-19 LAB =====================
+function calcNum19() {
+  const r74 = state.n19DropV19 ? 3 : 4;
+  const p74 = binomTail(state.n19M74, r74);
+  const R_eff = state.n19R * state.n19Basmalah;
+
+  let pBase = 0;
+  let totalHits = r74;
+  let p96 = 1, pGlobal = 1;
+  const S = 1 + state.n19Sextra;
+
+  if (state.n19Scope === "s74") {
+    pBase = Math.min(1, R_eff * p74);
+  } else {
+    const p96Yes = binomTail(state.n19M96, 3);
+    const p96No = binomTail(state.n19M96, 2);
+    if (state.n19S96v === "yes") { p96 = p96Yes; totalHits = r74 + 3 + (state.n19N114 === "fresh" ? 2 : 1); }
+    else if (state.n19S96v === "no") { p96 = p96No; totalHits = r74 + 2 + (state.n19N114 === "fresh" ? 2 : 1); }
+    else { p96 = 0.70 * p96Yes + 0.30 * p96No; totalHits = r74 + 2.7 + (state.n19N114 === "fresh" ? 2 : 1); }
+
+    const n114Factor = state.n19N114 === "fresh" ? (1 / 19) : 1.0;
+    pGlobal = n114Factor * Math.min(1, S / 19);
+    pBase = Math.min(1, R_eff * p74 * p96 * pGlobal);
+  }
+
+  let sqFactor = 1.0;
+  if (state.n19Sq === "any") {
+    sqFactor = 1 - Math.pow(18 / 19, totalHits);
+  } else if (state.n19Sq === "exact") {
+    sqFactor = 1 / 19;
+  }
+  const pFinal = Math.min(1, pBase * sqFactor);
+  const pi = state.n19Prior;
+  const bayes = (pi * 1.0) / (pi * 1.0 + (1 - pi) * pFinal);
+
+  return { r74, p74, p96, pGlobal, R_eff, S, sqFactor, pFinal, bayes };
+}
+
+function renderNum19() {
+  document.getElementById("val-m74").textContent = state.n19M74;
+  document.getElementById("val-m96").textContent = state.n19M96;
+  document.getElementById("val-sextra").textContent = `${state.n19Sextra} (S = ${1 + state.n19Sextra})`;
+  document.getElementById("n19-outside-panel").classList.toggle("hidden", state.n19Scope === "s74");
+
+  const res = calcNum19();
+  document.getElementById("p2-kpi1-val").textContent = fmtProb(res.pFinal);
+  document.getElementById("p2-kpi1-sub").textContent = `R_eff = ${res.R_eff} | P₇₄ = ${fmtProb(res.p74)}`;
+  document.getElementById("p2-kpi2-val").textContent = fmtOdds(res.pFinal);
+  document.getElementById("p2-kpi2-sub").textContent = `−log₁₀(P) = ${res.pFinal > 0 ? (-Math.log10(res.pFinal)).toFixed(2) : "∞"}`;
+  document.getElementById("p2-kpi3-val").textContent = (res.bayes * 100).toFixed(2) + "%";
+  document.getElementById("p2-kpi3-sub").textContent = `π = ${state.n19Prior}, P(Data|Design) ≤ 1`;
+
+  // Formula box
+  const fBox = document.getElementById("p2-formula-box");
+  if (state.n19Scope === "s74") {
+    fBox.textContent = `P_adj = min(1, R(${res.R_eff}) × Pr(Binom(${state.n19M74}, 1/19) ≥ ${res.r74}) [${res.p74.toExponential(2)}] × f_19²(${res.sqFactor.toFixed(3)})) = ${res.pFinal.toExponential(2)}`;
+  } else {
+    fBox.textContent = `P_adj = min(1, R(${res.R_eff}) × P₇₄(${res.p74.toExponential(2)}) × P₉₆(${res.p96.toExponential(2)}) × P_glob(${res.pGlobal.toExponential(2)}) × f_19²(${res.sqFactor.toFixed(3)})) = ${res.pFinal.toExponential(2)}`;
+  }
+
+  // Dynamic Trilingual Explanation
+  const exp = document.getElementById("p2-exp-body");
+  if (state.lang === "ar") {
+    exp.innerHTML = state.n19Scope === "s74"
+      ? `<p>بحصر التحليل في <strong>سورة المدثر وحدها</strong> (${res.r74} شواهد من أصل ${state.n19M74} إحصاءً مرشحاً)، ومع مضاعف القواعد <strong>R = ${res.R_eff}</strong>، يبلغ احتمال الصدفة المعدّل <strong>${fmtProb(res.pFinal)} (${fmtOdds(res.pFinal)})</strong>.</p>
+         <p>هذا يوضح أن سورة المدثر وحدها تعطي دلالة معتدلة إلى ملحوظة عند تقييد قواعد الرسم (R=1)، بينما تتلاشى ندرتها بسرعة عند توسيع البحث الاستكشافي أو تبديل قواعد الرسم.</p>`
+      : `<p>عند دمج <strong>سورة المدثر</strong> (P₇₄ = ${fmtProb(res.p74)}) مع <strong>سورة العلق</strong> (P₉₆ = ${fmtProb(res.p96)}) و<strong>الموقع العام</strong> (فحص ${res.S} سورة خاصة، و N=114 ${state.n19N114 === "fresh" ? "كاختبار جديد ×1/19" : "كمعطى ثابت ×1"}) ومضاعف القواعد R = ${res.R_eff}، يبلغ الاحتمال المعدّل <strong>${fmtProb(res.pFinal)} (${fmtOdds(res.pFinal)})</strong>.</p>
+         <p>على المستوى البايزي (بافتراض قبلي π = ${state.n19Prior} وحتى بأقصى تقدير سخي P(Data|Design)=1)، لا يتجاوز الاحتمال البعدي <strong>${(res.bayes*100).toFixed(2)}%</strong>.</p>`;
+  } else if (state.lang === "de") {
+    exp.innerHTML = state.n19Scope === "s74"
+      ? `<p>Beschränkt auf <strong>Sure 74 allein</strong> (${res.r74} Treffer aus ${state.n19M74} Kandidaten, Regelfaktor <strong>R = ${res.R_eff}</strong>) liegt die korrigierte Zufallswahrscheinlichkeit bei <strong>${fmtProb(res.pFinal)} (${fmtOdds(res.pFinal)})</strong>.</p>
+         <p>Bei strikt fixem Uthmānī-Rasm (R=1) ist Sure 74 allein auffällig, verliert jedoch rasch an Seltenheit, sobald exploratives Suchen oder alternative Schreibregeln zugelassen werden.</p>`
+      : `<p>Kombiniert man <strong>Sure 74</strong> (P₇₄ = ${fmtProb(res.p74)}), <strong>Sure 96</strong> (P₉₆ = ${fmtProb(res.p96)}) und die <strong>globale Struktur</strong> (${res.S} geprüfte Sondersuren; N=114 ${state.n19N114 === "fresh" ? "als neuer Test ×1/19" : "als festes Hintergrundwissen ×1"}) bei R = ${res.R_eff}, ergibt sich <strong>${fmtProb(res.pFinal)} (${fmtOdds(res.pFinal)})</strong>.</p>
+         <p>Unter dem Bayesianischen Prior π = ${state.n19Prior} (und selbst bei großzügigem P(Data|Design)=1) liegt die Obergrenze der Posterior-Wahrscheinlichkeit bei <strong>${(res.bayes*100).toFixed(2)}%</strong>.</p>`;
+  } else {
+    exp.innerHTML = state.n19Scope === "s74"
+      ? `<p>Constraining strictly to <strong>Surah 74 alone</strong> (${res.r74} hits out of ${state.n19M74} candidate counts, rule multiplier <strong>R = ${res.R_eff}</strong>) yields an adjusted chance probability of <strong>${fmtProb(res.pFinal)} (${fmtOdds(res.pFinal)})</strong>.</p>
+         <p>With fixed Uthmani rules (R=1) and tight anchor spans, Surah 74 is mildly to moderately unusual, whereas adding exploratory spans or rule toggles quickly brings it into ordinary chance territory.</p>`
+      : `<p>Combining <strong>Surah 74</strong> (P₇₄ = ${fmtProb(res.p74)}), <strong>Surah 96</strong> (P₉₆ = ${fmtProb(res.p96)}), and <strong>global structure</strong> (${res.S} special surahs checked; N=114 treated as ${state.n19N114 === "fresh" ? "a fresh test ×1/19" : "fixed background ×1"}) with rule multiplier R = ${res.R_eff} gives <strong>${fmtProb(res.pFinal)} (${fmtOdds(res.pFinal)})</strong>.</p>
+         <p>Via Bayes' theorem at prior π = ${state.n19Prior} (even under the maximally generous assumption P(Data|Design) = 1), the posterior upper bound is <strong>${(res.bayes*100).toFixed(2)}%</strong>.</p>`;
+  }
+
+  // Sensitivity comparison chart (-log10 P)
+  const benchmarks = [
+    { lbl: state.lang === "ar" ? "متشدد (محكّم)" : state.lang === "de" ? "Strikt" : "Strict Scan", val: -Math.log10(0.0198), col: "#F43F5E" },
+    { lbl: state.lang === "ar" ? "متوسط (محكّم)" : state.lang === "de" ? "Moderat" : "Moderate Scan", val: -Math.log10(0.000183), col: "#F59E0B" },
+    { lbl: state.lang === "ar" ? "محافظ (محكّم)" : state.lang === "de" ? "Konservativ" : "Conservative Scan", val: -Math.log10(9.61e-7), col: "#3B82F6" },
+    { lbl: state.lang === "ar" ? "اختيارك الحالي" : state.lang === "de" ? "Ihre Auswahl" : "Your Selection", val: res.pFinal > 0 ? Math.max(0, -Math.log10(res.pFinal)) : 0, col: "#0F766E" }
+  ];
+  const ctx = document.getElementById("p2-chart").getContext("2d");
+  if (p2Chart) p2Chart.destroy();
+  p2Chart = new Chart(ctx, {
+    type: "bar",
+    data: {
+      labels: benchmarks.map(b => b.lbl),
+      datasets: [{
+        label: "−log₁₀(P_adj)",
+        data: benchmarks.map(b => Number(b.val.toFixed(2))),
+        backgroundColor: benchmarks.map(b => b.col),
+        borderRadius: 6
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { beginAtZero: true, title: { display: true, text: "−log₁₀(P)  (higher = rarer)" }, grid: { color: "#E2E8F0" } },
+        x: { grid: { display: false } }
+      }
+    }
+  });
+}
+
+// ===================== TAB 3: UTHMANI RASM TEXTS =====================
+function getQiraahVerses(surah, qiraah) {
+  if (surah === "74") {
+    if (qiraah === "warsh55") {
+      // Merge Kufan v.40 (idx 39) and v.41 (idx 40)
+      const out = [];
+      for (let i = 0; i < SURAH_74_UTHMANI.length; i++) {
+        if (i === 39) {
+          out.push({ num: 40, text: SURAH_74_UTHMANI[39] + " " + SURAH_74_UTHMANI[40], note: "Merged Kufan 40+41" });
+          i++;
+        } else {
+          out.push({ num: out.length + 1, text: SURAH_74_UTHMANI[i], note: "" });
+        }
+      }
+      return out;
+    }
+    return SURAH_74_UTHMANI.map((txt, i) => ({ num: i + 1, text: txt, note: "" }));
+  } else {
+    if (qiraah === "madinan20") {
+      // Split Kufan v.15 (idx 14) into كَلَّا لَئِن لَّمْ يَنتَهِ | لَنَسْفَعًۢا بِٱلنَّاصِيَةِ
+      const out = [];
+      SURAH_96_UTHMANI.forEach((txt, i) => {
+        if (i === 14) {
+          out.push({ num: 15, text: "كَلَّا لَئِن لَّمْ يَنتَهِ", note: "Split in Madinan/Makkan" });
+          out.push({ num: 16, text: "لَنَسْفَعًۢا بِٱلنَّاصِيَةِ", note: "Split in Madinan/Makkan" });
+        } else {
+          out.push({ num: out.length + 1, text: txt, note: "" });
+        }
+      });
+      return out;
+    }
+    if (qiraah === "damascene18") {
+      // Merge Kufan v.9 (idx 8) and v.10 (idx 9)
+      const out = [];
+      for (let i = 0; i < SURAH_96_UTHMANI.length; i++) {
+        if (i === 8) {
+          out.push({ num: 9, text: SURAH_96_UTHMANI[8] + " " + SURAH_96_UTHMANI[9], note: "Merged Kufan 9+10" });
+          i++;
+        } else {
+          out.push({ num: out.length + 1, text: SURAH_96_UTHMANI[i], note: "" });
+        }
+      }
+      return out;
+    }
+    return SURAH_96_UTHMANI.map((txt, i) => ({ num: i + 1, text: txt, note: "" }));
+  }
+}
+
+function renderTextsControls() {
+  const isAr = state.lang === "ar";
+  const isDe = state.lang === "de";
+  populateSelect("txt-surah", [
+    { v: "74", l: isAr ? "سورة المدثر (٧٤)" : isDe ? "Sure 74 — Al-Muddaththir" : "Surah 74 — Al-Muddaththir" },
+    { v: "96", l: isAr ? "سورة العلق (٩٦)" : isDe ? "Sure 96 — Al-Alaq" : "Surah 96 — Al-Alaq" }
+  ], state.txtSurah);
+
+  if (state.txtSurah === "74") {
+    if (!["kufan56","warsh55"].includes(state.txtQiraah)) state.txtQiraah = "kufan56";
+    populateSelect("txt-qiraah", [
+      { v: "kufan56", l: isAr ? "الكوفي (حفص) / المدني الأول (قالون) / البصري — ٥٦ آية" : isDe ? "Kūfisch (Ḥafṣ) / Medin. I / Basrisch — 56 Verse" : "Kufan (Ḥafṣ) / Madinan I / Basran — 56 verses" },
+      { v: "warsh55", l: isAr ? "المدني الثاني (ورش) / المكي / الدمشقي — ٥٥ آية" : isDe ? "Zweit-Medin. (Warsh) / Mekkan. / Damaszen. — 55 Verse" : "Second Madinan (Warsh) / Makkan / Damascene — 55 verses" }
+    ], state.txtQiraah);
+    if (!state.txtSpan.startsWith("s74_")) state.txtSpan = "s74_1_19";
+    populateSelect("txt-span", [
+      { v: "s74_1_19", l: isAr ? "الآيات ١–١٩ (٥٧ كلمة = ١٩×٣)" : "74:1–19 (57 words = 19×3)" },
+      { v: "s74_1_30", l: isAr ? "الآيات ١–٣٠ (٩٥ كلمة = ١٩×٥)" : "74:1–30 (95 words = 19×5)" },
+      { v: "s74_31", l: isAr ? "الآية ٣١ وحدها (٥٧ كلمة = ١٩×٣)" : "74:31 alone (57 words = 19×3)" },
+      { v: "s74_before19", l: isAr ? "قبل «تسعة عشر» (٣٦١ حرفاً = ١٩²)" : "Before 'tisʿata ʿashar' (361 letters = 19²)" },
+      { v: "s74_all", l: isAr ? "السورة كاملة" : isDe ? "Gesamte Sure" : "Full Surah" }
+    ], state.txtSpan);
+  } else {
+    if (!["kufan19","madinan20","damascene18"].includes(state.txtQiraah)) state.txtQiraah = "kufan19";
+    populateSelect("txt-qiraah", [
+      { v: "kufan19", l: isAr ? "الكوفي (حفص) والبصري (الدوري) — ١٩ آية" : isDe ? "Kūfisch (Ḥafṣ) & Basrisch — 19 Verse" : "Kufan (Ḥafṣ) & Basran (al-Dūrī) — 19 verses" },
+      { v: "madinan20", l: isAr ? "المدنيان (قالون وورش) والمكي — ٢٠ آية" : isDe ? "Medinensisch I & II (Qālūn/Warsh) & Mekkanisch — 20 Verse" : "Madinan I & II (Qālūn/Warsh) & Makkan — 20 verses" },
+      { v: "damascene18", l: isAr ? "الدمشقي (ابن عامر) — ١٨ آية" : isDe ? "Damaszenisch (Ibn ʿĀmir) — 18 Verse" : "Damascene (Ibn ʿĀmir) — 18 verses" }
+    ], state.txtQiraah);
+    if (!state.txtSpan.startsWith("s96_")) state.txtSpan = "s96_1_5";
+    populateSelect("txt-span", [
+      { v: "s96_1_5", l: isAr ? "الآيات ١–٥ (٧٦ حرفاً = ١٩×٤ | ٢٠ كلمة)" : "96:1–5 (76 letters = 19×4 | 20 words)" },
+      { v: "s96_6_end", l: isAr ? "الآيات ٦–النهاية (٢٠٩ حروف = ١٩×١١ | ٥٢ كلمة)" : "96:6–end (209 letters = 19×11 | 52 words)" },
+      { v: "s96_all", l: isAr ? "السورة كاملة (٢٨٥ حرفاً = ١٩×١٥ | ٧٢ كلمة)" : "Full Surah (285 letters = 19×15 | 72 words)" }
+    ], state.txtSpan);
+  }
+}
+
+function renderTexts() {
+  const verses = getQiraahVerses(state.txtSurah, state.txtQiraah);
+  let activeIndices = new Set();
+  let customTextForCounts = null;
+  let noteText = "";
+
+  if (state.txtSurah === "74") {
+    if (state.txtSpan === "s74_1_19") {
+      for (let i = 0; i < 19; i++) activeIndices.add(i);
+      noteText = state.lang === "ar"
+        ? "في الرسم العثماني: «يَـٰٓأَيُّهَا» كلمة واحدة ← ٥٧ كلمة (١٩×٣). في الإملاء الحديث «يا أيها» كلمتان ← ٥٨ كلمة."
+        : state.lang === "de"
+        ? "Im Uthmānī-Rasm zählt «يَـٰٓأَيُّهَا» als 1 Wort → 57 Wörter (19×3). In moderner Imlāʾī-Schreibung sind es 58 Wörter."
+        : "In Uthmani rasm, «يَـٰٓأَيُّهَا» is 1 joined word → 57 words (19×3). In modern Imlāʾī («يا أيها»), it splits to 58 words.";
+    } else if (state.txtSpan === "s74_1_30") {
+      for (let i = 0; i < 30; i++) activeIndices.add(i);
+      noteText = state.lang === "ar"
+        ? "في الرسم العثماني: ٩٥ كلمة (١٩×٥). في الإملاء الحديث: ٩٦ كلمة بسبب فصل «يا أيها»."
+        : "Uthmani rasm: 95 words (19×5). Modern Imlāʾī: 96 words due to «يا أيها».";
+    } else if (state.txtSpan === "s74_31") {
+      activeIndices.add(30);
+      noteText = state.lang === "ar"
+        ? "الآية ٣١ وحدها: ٥٧ كلمة (١٩×٣) في كلا الرسمين العثماني والإملائي الحديث."
+        : "Verse 74:31 alone: 57 words (19×3) in both Uthmani rasm and modern Imlāʾī.";
+    } else if (state.txtSpan === "s74_before19") {
+      for (let i = 0; i < 30; i++) activeIndices.add(i);
+      customTextForCounts = verses.slice(0, 29).map(v => v.text).join(" ") + " عَلَيْهَا";
+      noteText = state.lang === "ar"
+        ? "الحروف من بداية السورة حتى «عَلَيْهَا» قبل «تِسْعَةَ عَشَرَ»: ٣٦١ حرفاً (١٩²) باحتساب «لِـَٔايَـٰتِنَا» ٧ حروف أصلية بدون الألف الخنجرية. في الإملاء الحديث: ٣٦٣ حرفاً."
+        : "Letters from 74:1 through «عَلَيْهَا» (just before «تِسْعَةَ عَشَرَ»): 361 letters (19²), counting «لِـَٔايَـٰتِنَا» as 7 base letters without dagger alifs. Modern Imlāʾī gives 363.";
+    } else {
+      verses.forEach((_, i) => activeIndices.add(i));
+      noteText = state.lang === "ar"
+        ? `السورة كاملة في هذه الرواية: ${verses.length} آية (جميع الآيات ١–٣٩ متطابقة تماماً في كل مدارس العدّ؛ الخلاف الوحيد في دمج الآيتين ٤٠ و٤١).`
+        : `Full surah in this tradition: ${verses.length} verses. Verses 1–39 are identical across all 6 schools; the only difference is merging Kufan v.40+41 in 55-verse schools.`;
+    }
+  } else {
+    if (state.txtSpan === "s96_1_5") {
+      for (let i = 0; i < 5; i++) activeIndices.add(i);
+      noteText = state.lang === "ar"
+        ? "أول ما نزل (١–٥): ٧٦ حرفاً (١٩×٤) في الرسم العثماني بحذف الألف الخنجرية في «ٱلْإِنسَـٰنَ»، و٢٠ كلمة (لا تقبل القسمة على ١٩). في الإملاء الحديث: ٧٨ حرفاً."
+        : "First revelation (96:1–5): 76 letters (19×4) in Uthmani rasm (omitting dagger alifs in «ٱلْإِنسَـٰنَ»), and 20 words (mod 19 = 1). Modern Imlāʾī gives 78 letters.";
+    } else if (state.txtSpan === "s96_6_end") {
+      for (let i = 5; i < verses.length; i++) activeIndices.add(i);
+      noteText = state.lang === "ar"
+        ? "باقي السورة (٦–النهاية): ٢٠٩ حروف (١٩×١١) في الرسم العثماني، و٥٢ كلمة (لا تقبل القسمة على ١٩). في الإملاء الحديث: ٢١٠ حروف."
+        : "Remaining verses (96:6–end): 209 letters (19×11) in Uthmani rasm, and 52 words (mod 19 = 14). Modern Imlāʾī gives 210 letters.";
+    } else {
+      verses.forEach((_, i) => activeIndices.add(i));
+      noteText = state.lang === "ar"
+        ? `السورة كاملة: ${verses.length} آية (${verses.length === 19 ? "تقبل القسمة على ١٩ ✓" : "لا تقبل القسمة على ١٩ في هذه الرواية"})، ٢٨٥ حرفاً (١٩×١٥)، و٧٢ كلمة.`
+        : `Full surah: ${verses.length} verses (${verses.length === 19 ? "divisible by 19 ✓" : "not divisible by 19 in this school"}), 285 Uthmani letters (19×15), and 72 words.`;
+    }
+  }
+
+  const spanVerses = verses.filter((_, i) => activeIndices.has(i));
+  const combinedText = customTextForCounts !== null ? customTextForCounts : spanVerses.map(v => v.text).join(" ");
+  const wCount = countUthmaniWords(combinedText);
+  const lCount = countUthmaniLetters(combinedText);
+
+  document.getElementById("txt-sum-title").textContent = `${state.txtSurah === "74" ? "Surah 74" : "Surah 96"} — ${verses.length} verses`;
+  document.getElementById("txt-sum-note").textContent = noteText;
+  document.getElementById("txt-stat-v-val").textContent = `${spanVerses.length} ${spanVerses.length % 19 === 0 ? "✓" : ""}`;
+  document.getElementById("txt-stat-w-val").textContent = `${wCount} ${wCount % 19 === 0 ? "✓" : `(r=${wCount%19})`}`;
+  document.getElementById("txt-stat-l-val").textContent = `${lCount} ${lCount % 19 === 0 ? "✓" : `(r=${lCount%19})`}`;
+
+  // Key Uthmani orthography highlights
+  const keyWords = ["يَـٰٓأَيُّهَا", "لِـَٔايَـٰتِنَا", "تِسْعَةَ", "عَشَرَ", "ٱلْإِنسَـٰنَ", "رَّءَاهُ", "كَـٰذِبَةٍ"];
+  const container = document.getElementById("txt-verses");
+  container.innerHTML = "";
+  verses.forEach((v, idx) => {
+    const isAct = activeIndices.has(idx);
+    const vw = countUthmaniWords(v.text);
+    const vl = countUthmaniLetters(v.text);
+    let formatted = v.text;
+    keyWords.forEach(kw => {
+      if (formatted.includes(kw)) {
+        formatted = formatted.replaceAll(kw, `<span class="key-word">${kw}</span>`);
+      }
+    });
+    const div = document.createElement("div");
+    div.className = `rounded-lg border p-3.5 transition ${isAct ? "verse-highlight" : "border-slate-200 bg-slate-50/40"}`;
+    div.innerHTML = `
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[#1E3A5F] text-white text-xs font-bold mono">${v.num}</span>
+          ${v.note ? `<span class="text-[11px] px-2 py-0.5 rounded bg-teal-100 text-teal-800 font-semibold">${v.note}</span>` : ""}
+        </div>
+        <div class="flex items-center gap-2 text-[11px] text-slate-500 mono">
+          <span>W: <strong>${vw}</strong></span>
+          <span>L: <strong>${vl}</strong></span>
+        </div>
+      </div>
+      <div class="uthmani-text text-right text-slate-900">${formatted}</div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+// ===================== TAB 4: ALL 12 VERSE-COUNT TABLES =====================
+function renderTables() {
+  const t = I18N[state.lang];
+  // Summary 12-variant table
+  document.getElementById("tbl-sum-head").innerHTML = t.tblSumHeaders.map(h => `<th class="px-3 py-2.5 text-left font-semibold">${h}</th>`).join("");
+  const sumBody = document.getElementById("tbl-sum-body");
+  sumBody.innerHTML = VARIANT_KEYS.map((key, idx) => {
+    const st = EXACT_12[key];
+    const isHit = st.s_odd === 6555 && st.n_even === 57;
+    return `<tr class="${isHit ? "bg-emerald-50 font-semibold" : (idx % 2 === 1 ? "bg-slate-50/70" : "bg-white")}">
+      <td class="px-3 py-2">${t.schools[idx]}</td>
+      <td class="px-3 py-2 mono">${st.total.toLocaleString("en-US")} (${st.e0}, ${st.o0})</td>
+      <td class="px-3 py-2 mono">(${st.s_even.toLocaleString("en-US")}, ${st.s_odd.toLocaleString("en-US")}; #${st.n_even}) ${isHit ? "✓" : ""}</td>
+      <td class="px-3 py-2 mono">${st.p_even57 === 0 ? "0" : st.p_even57.toFixed(6)}</td>
+      <td class="px-3 py-2 mono">${st.p_joint === 0 ? "0" : `${st.p_joint.toFixed(8)} (${fmtOdds(st.p_joint)})`}</td>
+      <td class="px-3 py-2 mono">${USAGE_SHARES[idx]}</td>
+    </tr>`;
+  }).join("");
+
+  // 114-surah table
+  document.getElementById("tbl-all-head").innerHTML = t.tblAllHeaders.map(h => `<th class="px-3 py-2 text-left font-semibold">${h}</th>`).join("");
+  const q = state.tblSearch.trim().toLowerCase();
+  const isPrime = state.tblMode === "s0p";
+  const filtered = SURAHS.filter(s => {
+    const arr = isPrime ? s.s0p : s.s0;
+    const differs = new Set(arr).size > 1;
+    if (state.tblFilter === "diff" && !differs) return false;
+    if (state.tblFilter === "even" && ((s.n + arr[0]) % 2 !== 0)) return false;
+    if (q) {
+      const hay = `${s.n} ${s.en.toLowerCase()} ${s.ar}`;
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  document.getElementById("tbl-all-body").innerHTML = filtered.map((s, idx) => {
+    const arr = isPrime ? s.s0p : s.s0;
+    const differs = new Set(arr).size > 1;
+    return `<tr class="${differs ? "bg-amber-50/60" : (idx % 2 === 1 ? "bg-slate-50/50" : "bg-white")}">
+      <td class="px-3 py-1.5 mono font-semibold text-slate-600">${s.n}</td>
+      <td class="px-3 py-1.5 font-medium">${state.lang === "ar" ? s.ar : `${s.en} (${s.ar})`}</td>
+      ${arr.map((v, i) => `<td class="px-3 py-1.5 mono ${i > 0 && v !== arr[0] ? "font-bold text-amber-800" : ""}">${v}</td>`).join("")}
+      <td class="px-3 py-1.5 text-center">${differs ? "●" : "—"}</td>
+    </tr>`;
+  }).join("");
+}
+
+function exportCSV() {
+  const header = "Surah,Name_EN,Name_AR,Kufan_S0,Damascene_S0,Makkan_S0,FirstMadinan_S0,SecondMadinan_S0,Basran_S0,Kufan_S0p,Damascene_S0p,Makkan_S0p,FirstMadinan_S0p,SecondMadinan_S0p,Basran_S0p\n";
+  const lines = SURAHS.map(s => [s.n, `"${s.en}"`, `"${s.ar}"`, ...s.s0, ...s.s0p].join(","));
+  const blob = new Blob([header + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "quran_verse_counts_12_variants.csv";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+// ===================== NAVIGATION & EVENT WIRING =====================
+function switchTab(tabName) {
+  state.tab = tabName;
+  ["parity","num19","texts","tables"].forEach(t => {
+    document.getElementById("view-" + t).classList.toggle("hidden", t !== tabName);
+    const btn = document.getElementById("tab-" + t);
+    btn.classList.toggle("active", t === tabName);
+    btn.classList.toggle("text-slate-100", t !== tabName);
+  });
+  if (tabName === "parity") renderParity();
+  if (tabName === "num19") renderNum19();
+}
+
+function applyPreset(p) {
+  if (p === "user-tight") {
+    Object.assign(state, { n19Scope:"combined", n19R:1, n19Basmalah:1, n19Sq:"none", n19M74:20, n19DropV19:false, n19M96:8, n19S96v:"70", n19N114:"fresh", n19Sextra:10, n19Prior:0.01 });
+  } else if (p === "s74-only") {
+    Object.assign(state, { n19Scope:"s74", n19R:1, n19Basmalah:1, n19Sq:"any", n19M74:14, n19DropV19:false, n19Prior:0.01 });
+  } else if (p === "cons") {
+    Object.assign(state, { n19Scope:"combined", n19R:2, n19Basmalah:1, n19Sq:"none", n19M74:15, n19DropV19:false, n19M96:10, n19S96v:"yes", n19N114:"fresh", n19Sextra:1, n19Prior:0.0001 });
+  } else if (p === "mod") {
+    Object.assign(state, { n19Scope:"combined", n19R:8, n19Basmalah:1, n19Sq:"none", n19M74:25, n19DropV19:false, n19M96:15, n19S96v:"yes", n19N114:"fresh", n19Sextra:4, n19Prior:0.0001 });
+  } else if (p === "strict") {
+    Object.assign(state, { n19Scope:"combined", n19R:16, n19Basmalah:1, n19Sq:"none", n19M74:40, n19DropV19:false, n19M96:20, n19S96v:"no", n19N114:"fresh", n19Sextra:9, n19Prior:0.0001 });
+  }
+  document.getElementById("n19-m74").value = state.n19M74;
+  document.getElementById("n19-drop-v19").checked = state.n19DropV19;
+  document.getElementById("n19-m96").value = state.n19M96;
+  document.getElementById("n19-sextra").value = state.n19Sextra;
+  applyLanguage();
+}
+
+window.addEventListener("DOMContentLoaded", () => {
+  // Language buttons
+  ["en","ar","de"].forEach(l => {
+    document.getElementById("lang-" + l).addEventListener("click", () => { state.lang = l; applyLanguage(); });
+  });
+  // Tabs
+  ["parity","num19","texts","tables"].forEach(t => {
+    document.getElementById("tab-" + t).addEventListener("click", () => switchTab(t));
+  });
+  // Tab 1 listeners
+  document.getElementById("p1-variant").addEventListener("change", e => { state.p1VariantIdx = Number(e.target.value); state.p1SimData = null; renderParity(); });
+  document.getElementById("p1-null").addEventListener("change", e => { state.p1NullIdx = Number(e.target.value); state.p1SimData = null; renderParity(); });
+  document.getElementById("p1-mult").addEventListener("change", e => { state.p1MultIdx = Number(e.target.value); renderParity(); });
+  document.getElementById("p1-perturb-surah").addEventListener("change", e => { state.p1PerturbSurah = Number(e.target.value); state.p1SimData = null; renderParity(); });
+  document.getElementById("p1-delta-minus").addEventListener("click", () => { state.p1PerturbDelta = -1; state.p1SimData = null; renderParity(); });
+  document.getElementById("p1-delta-zero").addEventListener("click", () => { state.p1PerturbDelta = 0; state.p1SimData = null; renderParity(); });
+  document.getElementById("p1-delta-plus").addEventListener("click", () => { state.p1PerturbDelta = 1; state.p1SimData = null; renderParity(); });
+  document.getElementById("p1-sim-btn").addEventListener("click", () => runParitySimulation(true));
+
+  // Tab 2 presets & listeners
+  document.getElementById("preset-user-tight").addEventListener("click", () => applyPreset("user-tight"));
+  document.getElementById("preset-s74-only").addEventListener("click", () => applyPreset("s74-only"));
+  document.getElementById("preset-cons").addEventListener("click", () => applyPreset("cons"));
+  document.getElementById("preset-mod").addEventListener("click", () => applyPreset("mod"));
+  document.getElementById("preset-strict").addEventListener("click", () => applyPreset("strict"));
+
+  document.getElementById("n19-scope").addEventListener("change", e => { state.n19Scope = e.target.value; renderNum19(); });
+  document.getElementById("n19-R").addEventListener("change", e => { state.n19R = Number(e.target.value); renderNum19(); });
+  document.getElementById("n19-basmalah").addEventListener("change", e => { state.n19Basmalah = Number(e.target.value); renderNum19(); });
+  document.getElementById("n19-sq").addEventListener("change", e => { state.n19Sq = e.target.value; renderNum19(); });
+  document.getElementById("n19-m74").addEventListener("input", e => { state.n19M74 = Number(e.target.value); renderNum19(); });
+  document.getElementById("n19-drop-v19").addEventListener("change", e => { state.n19DropV19 = e.target.checked; renderNum19(); });
+  document.getElementById("n19-m96").addEventListener("input", e => { state.n19M96 = Number(e.target.value); renderNum19(); });
+  document.getElementById("n19-s96v").addEventListener("change", e => { state.n19S96v = e.target.value; renderNum19(); });
+  document.getElementById("n19-n114").addEventListener("change", e => { state.n19N114 = e.target.value; renderNum19(); });
+  document.getElementById("n19-sextra").addEventListener("input", e => { state.n19Sextra = Number(e.target.value); renderNum19(); });
+  document.getElementById("n19-prior").addEventListener("change", e => { state.n19Prior = Number(e.target.value); renderNum19(); });
+
+  // Tab 3 listeners
+  document.getElementById("txt-surah").addEventListener("change", e => { state.txtSurah = e.target.value; renderTextsControls(); renderTexts(); });
+  document.getElementById("txt-qiraah").addEventListener("change", e => { state.txtQiraah = e.target.value; renderTexts(); });
+  document.getElementById("txt-span").addEventListener("change", e => { state.txtSpan = e.target.value; renderTexts(); });
+
+  // Tab 4 listeners
+  document.getElementById("tbl-search").addEventListener("input", e => { state.tblSearch = e.target.value; renderTables(); });
+  document.getElementById("tbl-mode").addEventListener("change", e => { state.tblMode = e.target.value; renderTables(); });
+  document.getElementById("tbl-filter").addEventListener("change", e => { state.tblFilter = e.target.value; renderTables(); });
+  document.getElementById("tbl-export-csv").addEventListener("click", exportCSV);
+
+  applyLanguage();
+});
+</script>
+</body>
+</html>
