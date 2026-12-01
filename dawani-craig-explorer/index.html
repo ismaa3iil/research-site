@@ -1,0 +1,2444 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dawānī & Craig — Trilingual Philosophical Explorer (AR / EN / DE)</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-alt: #f0ece3;
+      --primary: #1b365d;
+      --primary-light: #2b4c7e;
+      --accent: #8b6234;
+      --accent-soft: #f5ebd9;
+      --dawani: #165b4c;
+      --dawani-soft: #e6f3ef;
+      --craig: #6b2d5c;
+      --craig-soft: #f6eaf3;
+      --text: #1e242b;
+      --muted: #5a6573;
+      --border: #ddd6c7;
+      --shadow: 0 4px 18px rgba(27, 54, 93, 0.08);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Arabic", "Noto Sans", Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body[dir="rtl"] {
+      font-family: "Noto Sans Arabic", "Geeza Pro", "Tahoma", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* Header */
+    .topbar {
+      background: linear-gradient(135deg, var(--primary) 0%, #102442 100%);
+      color: #fff;
+      padding: 18px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      margin: 2px 0 0 0;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      background: rgba(255,255,255,0.12);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: #e2e8f0;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .lang-btn.active {
+      background: #fff;
+      color: var(--primary);
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 24px;
+      max-width: 100%;
+    }
+
+    .nav-tabs-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tab-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      max-width: 340px;
+      min-width: 210px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .search-input:focus {
+      outline: 2px solid var(--primary-light);
+      border-color: transparent;
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 22px 20px 60px;
+    }
+
+    .view-panel { display: none; }
+    .view-panel.active { display: block; }
+
+    /* Trilemma Banner */
+    .trilemma-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .trilemma-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .trilemma-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .trilemma-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .trilemma-node {
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 12px 14px;
+      border-inline-start: 4px solid var(--accent);
+    }
+
+    .trilemma-node h4 {
+      margin: 0 0 4px 0;
+      font-size: 0.94rem;
+      color: var(--primary);
+    }
+
+    .trilemma-node p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Explorer Grid */
+    .explorer-layout {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .explorer-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .topic-sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 90px;
+      max-height: calc(100vh - 115px);
+      overflow-y: auto;
+    }
+
+    @media (max-width: 900px) {
+      .topic-sidebar {
+        position: static;
+        max-height: none;
+      }
+    }
+
+    .topic-item {
+      width: 100%;
+      text-align: start;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: all 0.15s ease;
+      color: var(--text);
+    }
+
+    .topic-item:hover {
+      background: var(--surface-alt);
+    }
+
+    .topic-item.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .topic-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: rgba(0,0,0,0.08);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .topic-item.active .topic-num {
+      background: rgba(255,255,255,0.22);
+      color: #fff;
+    }
+
+    .topic-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .topic-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .topic-tag {
+      font-size: 0.74rem;
+      opacity: 0.78;
+    }
+
+    /* Detail Card */
+    .detail-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .detail-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+
+    .detail-header h2 {
+      margin: 6px 0 8px 0;
+      font-size: 1.45rem;
+      color: var(--primary);
+    }
+
+    .detail-question {
+      font-size: 1rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin: 0 0 10px 0;
+    }
+
+    .detail-summary {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .positions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .positions-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pos-box {
+      border-radius: 10px;
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .pos-box.dawani {
+      background: var(--dawani-soft);
+      border-color: rgba(22, 91, 76, 0.28);
+    }
+
+    .pos-box.craig {
+      background: var(--craig-soft);
+      border-color: rgba(107, 45, 92, 0.28);
+    }
+
+    .pos-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .pos-box.dawani .pos-label { color: var(--dawani); }
+    .pos-box.craig .pos-label { color: var(--craig); }
+
+    .pos-text {
+      margin: 6px 0 0 0;
+      font-size: 0.93rem;
+      line-height: 1.65;
+    }
+
+    .source-refs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .ref-btn {
+      border: 1px solid rgba(0,0,0,0.16);
+      background: #fff;
+      color: var(--primary);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .ref-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .synthesis-box {
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 16px 18px;
+      border-inline-start: 4px solid var(--primary);
+      margin-bottom: 18px;
+    }
+
+    .synthesis-box h3 {
+      margin: 0 0 6px 0;
+      font-size: 1rem;
+      color: var(--primary);
+    }
+
+    .synthesis-box p {
+      margin: 0;
+      font-size: 0.92rem;
+    }
+
+    .concept-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip-btn:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Interactive Visualizers */
+    .viz-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-top: 18px;
+    }
+
+    .viz-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .viz-svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: #faf9f5;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    /* Dictionary Grid */
+    .dict-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .filter-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .dict-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .dict-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dict-card.highlighted {
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    .dict-term-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .dict-term {
+      margin: 0;
+      font-size: 1.08rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .dict-cat {
+      font-size: 0.74rem;
+      background: var(--surface-alt);
+      color: var(--muted);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .dict-orig {
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .dict-example {
+      background: var(--surface-alt);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      border-inline-start: 3px solid var(--accent);
+    }
+
+    /* Primary Texts / Help Library */
+    .library-layout {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .library-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .passage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .passage-card.highlighted {
+      border: 2px solid var(--primary);
+      box-shadow: 0 0 0 4px rgba(27,54,93,0.12);
+    }
+
+    .passage-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .author-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .author-pill.dawani { background: var(--dawani-soft); color: var(--dawani); }
+    .author-pill.craig { background: var(--craig-soft); color: var(--craig); }
+
+    .arabic-original {
+      background: #faf7f0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin: 12px 0;
+      direction: rtl;
+      text-align: right;
+      font-family: "Noto Sans Arabic", "Geeza Pro", serif;
+      font-size: 1rem;
+      line-height: 1.85;
+      color: #1a202c;
+    }
+
+    .passage-body {
+      font-size: 0.94rem;
+      line-height: 1.7;
+      margin: 10px 0;
+    }
+
+    .chapter-outline {
+      background: var(--surface-alt);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      margin-top: 10px;
+    }
+
+    .chapter-outline ul {
+      margin: 6px 0 0 0;
+      padding-inline-start: 20px;
+    }
+
+    /* Comparison Matrix Table */
+    .matrix-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      box-shadow: var(--shadow);
+    }
+
+    table.matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+    }
+
+    table.matrix-table th {
+      background: var(--primary);
+      color: #fff;
+      text-align: start;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+    }
+
+    table.matrix-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      font-size: 0.88rem;
+    }
+
+    table.matrix-table tr:nth-child(even) td {
+      background: #faf9f5;
+    }
+
+    /* Modal for Quick Source Preview */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 36, 66, 0.55);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 780px;
+      width: 100%;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .close-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body dir="ltr">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1 id="app-title"></h1>
+        <p id="app-subtitle"></p>
+      </div>
+      <div class="controls-bar">
+        <div class="lang-switcher" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn" data-lang="ar">العربية</button>
+          <button type="button" class="lang-btn active" data-lang="en">English</button>
+          <button type="button" class="lang-btn" data-lang="de">Deutsch</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-tabs">
+    <div class="nav-tabs-inner">
+      <div class="tab-group">
+        <button type="button" class="tab-btn active" data-tab="explorer" id="tab-explorer"></button>
+        <button type="button" class="tab-btn" data-tab="matrix" id="tab-matrix"></button>
+        <button type="button" class="tab-btn" data-tab="dictionary" id="tab-dictionary"></button>
+        <button type="button" class="tab-btn" data-tab="library" id="tab-library"></button>
+      </div>
+      <div class="search-box">
+        <input type="search" id="global-search" class="search-input" placeholder="Search...">
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: COMPARISON EXPLORER -->
+    <section id="view-explorer" class="view-panel active">
+      <div class="trilemma-card">
+        <div class="trilemma-header">
+          <div>
+            <span class="trilemma-badge" id="trilemma-badge"></span>
+            <h2 id="trilemma-title" style="margin:6px 0 4px 0;font-size:1.2rem;color:var(--primary);"></h2>
+            <p id="trilemma-desc" style="margin:0;font-size:0.9rem;color:var(--muted);"></p>
+          </div>
+        </div>
+        <div class="trilemma-grid" id="trilemma-nodes"></div>
+      </div>
+
+      <div class="explorer-layout">
+        <aside class="topic-sidebar" id="topic-sidebar"></aside>
+        <div id="topic-detail"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: MATRIX -->
+    <section id="view-matrix" class="view-panel">
+      <div class="matrix-wrap">
+        <table class="matrix-table" id="matrix-table"></table>
+      </div>
+    </section>
+
+    <!-- TAB 3: PHILOSOPHICAL DICTIONARY -->
+    <section id="view-dictionary" class="view-panel">
+      <div class="trilemma-card" style="margin-bottom:16px;">
+        <h2 id="dict-intro-title" style="margin:0 0 6px 0;color:var(--primary);font-size:1.25rem;"></h2>
+        <p id="dict-intro-desc" style="margin:0;color:var(--muted);font-size:0.92rem;"></p>
+      </div>
+      <div class="dict-controls" id="dict-filters"></div>
+      <div class="dict-grid" id="dict-grid"></div>
+    </section>
+
+    <!-- TAB 4: PRIMARY TEXTS & HELP LIBRARY -->
+    <section id="view-library" class="view-panel">
+      <div class="trilemma-card" style="margin-bottom:16px;">
+        <h2 id="lib-intro-title" style="margin:0 0 6px 0;color:var(--primary);font-size:1.25rem;"></h2>
+        <p id="lib-intro-desc" style="margin:0;color:var(--muted);font-size:0.92rem;"></p>
+      </div>
+      <div class="library-layout">
+        <aside class="topic-sidebar" id="library-sidebar"></aside>
+        <div id="library-content"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- QUICK SOURCE READER MODAL -->
+  <div class="modal-backdrop" id="source-modal" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-title" style="margin:0;color:var(--primary);"></h3>
+        <button type="button" class="close-btn" id="modal-close-btn">✕</button>
+      </div>
+      <div id="modal-body"></div>
+      <div style="margin-top:16px;display:flex;justify-content:flex-end;gap:10px;">
+        <button type="button" class="btn-primary" id="modal-open-library-btn"></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const UI = {
+      en: {
+        title: "Al-Dawānī & William Lane Craig: Philosophical Explorer",
+        subtitle: "Self-Contained Trilingual Comparative Workbench — Infinity, Geometry, Kalām & Simple Omniscience",
+        tabs: {
+          explorer: "1. Comparison Explorer (11 Areas)",
+          matrix: "2. Master Matrix",
+          dictionary: "3. Philosophical Dictionary",
+          library: "4. Primary Texts & Help Library"
+        },
+        searchPlaceholder: "Filter areas, concepts, or passages...",
+        trilemmaBadge: "Central Thesis: The Finitist's Trilemma",
+        trilemmaTitle: "Why Rejecting Actual Infinity Reshapes Theology, Geometry, and Omniscience",
+        trilemmaDesc: "Both Jalāl al-Dīn al-Dawānī (1426–1502) and William Lane Craig (b. 1949) anchor God's existence in the finitude of the past—but doing so creates a three-way pressure across cosmology, mathematics, and divine knowledge.",
+        trilemmaNodes: [
+          { h: "1. Cosmological Finitism", p: "An actual infinite cannot exist in concrete reality; therefore, the past universe had a beginning (ḥudūth) caused by a free, personal Creator." },
+          { h: "2. Geometrical & Mathematical Spillover", p: "If actual infinities cannot exist, how do we explain Euclidean tangents, endless line division, and Cantorian bijections?" },
+          { h: "3. The Omniscience Paradox", p: "How can God know infinitely many truths (like all digits of π = 3.14159... and endless future events) without an actual infinite in the Divine Mind?" }
+        ],
+        dawaniLabel: "Jalāl al-Dīn al-Dawānī (1426–1502 CE)",
+        craigLabel: "William Lane Craig (b. 1949 CE)",
+        synthesisLabel: "Comparative Synthesis & Critical Asymmetry",
+        relatedConcepts: "Key Concepts in Dictionary:",
+        viewInHelp: "Read Passage in Help Library",
+        openFullLibrary: "Open Full Chapter & Passage in Help Library",
+        dictIntroTitle: "Accessible Philosophical Dictionary & Question Guide",
+        dictIntroDesc: "Every technical concept and philosophical puzzle in the Dawānī–Craig comparison, explained in plain language with concrete everyday examples.",
+        dictExampleLabel: "Concrete Example:",
+        dictGoToArea: "See in Comparison Area",
+        dictAll: "All Categories",
+        libIntroTitle: "Primary Texts & Help Library (Whole Passages & Chapter Outlines)",
+        libIntroDesc: "Self-contained repository of verbatim passages, chapter architectures, and historical commentaries from Dawānī, al-Ījī, al-Afghānī & ʿAbduh, Muṣṭafā Ṣabrī, and William Lane Craig.",
+        matrixHeaders: ["Comparison Area", "Al-Dawānī's Position", "Craig's Position", "Core Asymmetry / Convergence"],
+        vizLineTitle: "Interactive Explorer: Line Segment Bijection vs. Potential Division",
+        vizAtomTitle: "Interactive Explorer: Circle Tangent vs. Ashʿarī Atom (6 Orthogonal Neighbors)"
+      },
+      ar: {
+        title: "المستكشف الفلسفي المقارن: جلال الدين الدواني وويليام لين كريغ",
+        subtitle: "منصة مقارنة ثلاثية اللغات مستقلة — الحدوث، اللانهاية الفعلية، الهندسة، والعلم الإلهي البسيط",
+        tabs: {
+          explorer: "1. مستكشف محاور المقارنة (11 محوراً)",
+          matrix: "2. مصفوفة المقارنة الشاملة",
+          dictionary: "3. المعجم الفلسفي الميسر",
+          library: "4. مكتبة النصوص الأولية والمساعدة"
+        },
+        searchPlaceholder: "ابحث في المحاور أو المفاهيم أو النصوص...",
+        trilemmaBadge: "الأطروحة المركزية: معضلة التناهي الثلاثية",
+        trilemmaTitle: "لماذا يعيد نفي اللانهاية الفعلية تشكيل اللاهوت والهندسة والعلم الإلهي؟",
+        trilemmaDesc: "يؤسس كل من جلال الدين الدواني (830–908هـ) وويليام لين كريغ (ولد 1949م) وجود الله على تناهي الماضي وحدوث العالم؛ غير أن هذا المبدأ يولد ضغطاً ثلاثياً مترابطاً في الكونيات والرياضيات والعلم الإلهي.",
+        trilemmaNodes: [
+          { h: "1. التناهي الكوني (الحدوث)", p: "استحالة تحقق اللانهاية الفعلية في الأعيان تقتضي بداية للكون يوجده فاعل مريد مختار." },
+          { h: "2. الامتداد الرياضي والهندسي", p: "إذا امتنعت اللانهاية الفعلية، فكيف نفسر مماسة الدائرة وانقسام الخط وتكافؤ المجموعات الكانتورية؟" },
+          { h: "3. مأزق العلم الإلهي", p: "كيف يحيط الله بما لا يتناهى (كمنازل العدد باي π = 3.14159... وخلود الجنة) دون لانهاية فعلية في علمه؟" }
+        ],
+        dawaniLabel: "جلال الدين الدواني (830–908هـ)",
+        craigLabel: "ويليام لين كريغ (1949م–)",
+        synthesisLabel: "الخلاصة المقارنة ومواطن التقاطع والتمايز",
+        relatedConcepts: "مفاهيم ذات صلة في المعجم:",
+        viewInHelp: "اقرأ النص الأصلي في المكتبة",
+        openFullLibrary: "افتح النص الكامل والفصل في مكتبة المساعدة",
+        dictIntroTitle: "المعجم الفلسفي الميسر ودليل المسائل",
+        dictIntroDesc: "شرح ميسر وعميق لجميع المصطلحات الكلامية والفلسفية والأسئلة الرياضية المطروحة في المقارنة، مقروناً بأمثلة واقعية واضحة.",
+        dictExampleLabel: "مثال توضيحي:",
+        dictGoToArea: "انتقل إلى المحور",
+        dictAll: "جميع التصنيفات",
+        libIntroTitle: "مكتبة النصوص الأولية والمساعدة (نصوص كاملة وفصول مرجعية)",
+        libIntroDesc: "مستودع معرفي مدمج يضم النصوص الحرفية والفصول المرجعية من مؤلفات الدواني، والإيجي، والأفغاني وعبده، ومصطفى صبري، وويليام لين كريغ.",
+        matrixHeaders: ["محور المقارنة", "موقف جلال الدين الدواني", "موقف ويليام لين كريغ", "التقاطع أو التمايز الجوهري"],
+        vizLineTitle: "مستكشف تفاعلي: تقابل القطعة القصيرة والطويلة مقابل الانقسام بالقوة",
+        vizAtomTitle: "مستكشف تفاعلي: مماسة الدائرة مقابل الجوهر الفرد (6 جيران أصليين)"
+      },
+      de: {
+        title: "Al-Dawānī & William Lane Craig: Philosophischer Explorer",
+        subtitle: "Autarke dreisprachige Vergleichsplattform — Endlichkeit, Geometrie, Kalām & Einfache Allwissenheit",
+        tabs: {
+          explorer: "1. Vergleichs-Explorer (11 Bereiche)",
+          matrix: "2. Gesamtmatrix",
+          dictionary: "3. Philosophisches Wörterbuch",
+          library: "4. Primärtexte & Hilfebibliothek"
+        },
+        searchPlaceholder: "Bereiche, Begriffe oder Texte suchen...",
+        trilemmaBadge: "Kernthese: Das Trilemma des Finitismus",
+        trilemmaTitle: "Warum das Verbot des Aktual-Unendlichen Theologie, Geometrie und Allwissenheit neu formt",
+        trilemmaDesc: "Sowohl Ǧalāl al-Dīn al-Dawānī (1426–1502) als auch William Lane Craig (geb. 1949) gründen den Gottesbeweis auf die Endlichkeit der Vergangenheit — was jedoch ein dreifaches Spannungsfeld erzeugt.",
+        trilemmaNodes: [
+          { h: "1. Kosmologischer Finitismus", p: "Ein Aktual-Unendliches kann real nicht existieren; daher hat das Universum einen zeitlichen Anfang (ḥudūṯ) durch einen freien Schöpfer." },
+          { h: "2. Geometrie & Mathematik", p: "Wie erklären wir euklidische Tangenten, endlose Streckenteilung und Cantorsche Bijektionen ohne aktuale Unendlichkeit?" },
+          { h: "3. Das Allwissenheits-Paradoxon", p: "Wie weiß Gott unendlich viele Wahrheiten (z. B. alle Nachkommastellen von π = 3,14159...), ohne dass sein Geist aktual unendlich wird?" }
+        ],
+        dawaniLabel: "Ǧalāl al-Dīn al-Dawānī (1426–1502)",
+        craigLabel: "William Lane Craig (geb. 1949)",
+        synthesisLabel: "Vergleichende Synthese & Kritische Asymmetrie",
+        relatedConcepts: "Schlüsselbegriffe im Wörterbuch:",
+        viewInHelp: "Textstelle in Hilfebibliothek lesen",
+        openFullLibrary: "Vollständige Passage in Hilfebibliothek öffnen",
+        dictIntroTitle: "Verständliches Philosophisches Wörterbuch & Fragenführer",
+        dictIntroDesc: "Alle Fachbegriffe und Grundfragen des Vergleichs zwischen al-Dawānī und Craig — verständlich erklärt mit konkreten Beispielen.",
+        dictExampleLabel: "Konkretes Beispiel:",
+        dictGoToArea: "Zum Vergleichsbereich",
+        dictAll: "Alle Kategorien",
+        libIntroTitle: "Primärtexte & Hilfebibliothek (Vollständige Passagen & Kapitelübersichten)",
+        libIntroDesc: "Integriertes Quellenarchiv mit Originalpassagen und Kapitelstrukturen von al-Dawānī, al-Īǧī, al-Afġānī & ʿAbduh, Muṣṭafā Ṣabrī und William Lane Craig.",
+        matrixHeaders: ["Vergleichsbereich", "Position al-Dawānīs", "Position Craigs", "Kernkonvergenz / Asymmetrie"],
+        vizLineTitle: "Interaktiver Explorer: Strecken-Bijektion vs. Potenzielle Teilung",
+        vizAtomTitle: "Interaktiver Explorer: Kreistangente vs. Unteilbares Atom (6 Nachbarn)"
+      }
+    };
+
+    const AREAS = [
+      {
+        id: "milieu",
+        num: "00",
+        tag: { en: "Context & Reception", ar: "البيئة والسياق", de: "Kontext & Rezeption" },
+        title: {
+          en: "Theological Milieus: Friends vs. Foes",
+          ar: "البيئتان اللاهوتية والفلسفية: بين الأصدقاء والخصوم",
+          de: "Theologische Milieus: Freunde vs. Gegner"
+        },
+        question: {
+          en: "How did Shiraz (15th c.) and Analytic Philosophy of Religion (20th/21st c.) shape their battles with both allies and opponents?",
+          ar: "كيف شكلت بيئة شيراز في القرن 9هـ وفلسفة الدين التحليلية المعاصرة معارك الرجلين مع الأصدقاء والخصوم؟",
+          de: "Wie prägten Schiras (15. Jh.) und die Analytische Religionsphilosophie ihre Kämpfe mit Verbündeten und Gegnern?"
+        },
+        summary: {
+          en: "Both thinkers stood at the crossroads of competing traditions, provoking simultaneous pushback from external naturalist/eternalist foes and conservative intra-confessional allies.",
+          ar: "وقف كلا المفكرين في مفترق طرق فلسفية متنازعة، مما عرضهما لنقد مزدوج من الخصوم الفلاسفة/الطبيعيين ومن الأصدقاء المحافظين داخل مدرستيهما.",
+          de: "Beide Denker standen im Kreuzfeuer zwischen externen Gegnern und konservativen Vertretern ihrer eigenen Tradition."
+        },
+        dawani: {
+          en: "Operating in Timurid/Aq Qoyunlu Shiraz as Chief Judge, Dawānī synthesized Ashʿarī kalām (al-Rāzī, al-Ījī), Avicennan-Ṭūsian philosophy, and Suhrawardian Ishrāq. He dueled with Ṣadr al-Dīn al-Dashtakī over logical truth and faced attacks from later Ashʿarī/Māturīdī glossators (al-Siyālkūtī, al-Kalanbawī) for seeming too close to philosophers and Muʿtazilīs.",
+          ar: "نشأ الدواني في شيراز حيث تلاقت مدرسة الأشاعرة المحققين (الرازي والإيجي) والمدرسة الطوسية وحكمة الإشراق. نافح خصومه من المشائين ومدرسة صدر الدين الدشتكي، كما هاجمه أصدقاؤه من محشي الأشاعرة (السيالكوتي والكلنبوي) لاتجاهه في العلم البسيط والهيولى.",
+          de: "Als Oberrichter in Schiras verband al-Dawānī aschʿaritischen Kalām, Ṭūsī-Philosophie und Illuminationismus (Išrāq). Er stritt mit al-Daštakī und wurde von späteren aschʿaritischen Kommentatoren (al-Siyālkūtī, al-Kalanbawī) scharf kritisiert."
+        },
+        craig: {
+          en: "An evangelical Protestant analytic philosopher, Craig revived al-Ghazālī's kalām argument (1979). He battles naturalist foes (Grünbaum, Smith, Oppy, Morriston) over Cantorian infinity and Big Bang cosmology, while clashing with Christian allies—Thomists (Feser, Leftow) over divine timelessness/simplicity and Christian Platonists (Plantinga) over mathematical objects.",
+          ar: "أحيا كريغ (وهو بروتستانتي إنجيلي تحليلي) حجة الكلام الغزالية منذ 1979م، فواجه خصومه الملاحدة (غرونباوم وسميث وأوبي وموريستون) حول اللانهاية الكانتورية والانفجار العظيم، وصادم أصدقاءه التوماويين (فيزر وليفتو) في البساطة والزمان، والأفلاطونيين (بلانتينغا) في الكيانات الرياضية.",
+          de: "Als analytischer Religionsphilosoph belebte Craig 1979 das Kalām-Argument neu. Er bekämpft Naturalisten (Grünbaum, Oppy, Morriston) und stößt gleichzeitig bei Thomisten (Feser, Leftow) und christlichen Platonisten (Plantinga) auf Widerspruch."
+        },
+        synthesis: {
+          en: "Neither thinker is a mere textbook repeater: both are internal reformers whose insistence on logical consistency across cosmology and theology forced them to break with orthodoxy inside their own camps.",
+          ar: "لم يكن أي منهما مقلداً تقليدياً؛ بل قاد كلاهما ثورة تصحيحية داخل مدرسته أدت إلى صدام حتمي مع المحافظين من الأصدقاء بقدر ما أربكت الخصوم.",
+          de: "Keiner von beiden ist ein bloßer Schulphilosoph: Beide sind interne Reformer, deren Konsequenz Spannungen im eigenen Lager auslöste."
+        },
+        dawaniRefs: ["p_fayyumi_95", "p_dawani_milieu"],
+        craigRefs: ["p_craig_kca_intro", "p_craig_feser"],
+        concepts: ["trilemma", "nafs_al_amr"]
+      },
+      {
+        id: "other_proofs",
+        num: "01",
+        tag: { en: "Axis 1", ar: "المحور 1", de: "Achse 1" },
+        title: {
+          en: "Proofs of God Beyond Ḥudūth",
+          ar: "أدلة الوجود الإلهي ما وراء دليل الحدوث",
+          de: "Gottesbeweise jenseits des Ḥudūṯ-Arguments"
+        },
+        question: {
+          en: "What other arguments for God's existence do Dawānī and Craig employ alongside the temporal origination argument?",
+          ar: "ما هي الأدلة الأخرى التي يعتمد عليها الدواني وكريغ إلى جانب دليل الحدوث؟",
+          de: "Welche weiteren Gottesbeweise nutzen al-Dawānī und Craig neben dem kosmologischen Kalām-Argument?"
+        },
+        summary: {
+          en: "While ḥudūth is the flagship argument in their polemics, both thinkers weave cumulative natural-theology systems incorporating contingency, teleology, and ontological/light proofs.",
+          ar: "رغم مركزية دليل الحدوث، يبني كلاهما منظومة برهانية متكاملة تضم الإمكان والنظام والقيومية.",
+          de: "Obwohl ḥudūṯ zentral ist, stützen sich beide auf ein kumulatives Netz aus Kontingenz-, Teleologie- und ontologischen Argumenten."
+        },
+        dawani: {
+          en: "1) Contingency Proof (Burhān al-Imkān): his primary proof in Risālatay Ithbāt al-Wājib—contingents require a Necessary Being since circularity and regress are impossible. 2) Illuminationist Light Proof (Shavākil al-Ḥūr): contingent lights depend on the Light of Lights (Nūr al-Anwār). 3) Teleological Order & Wisdom (Niẓām).",
+          ar: "1) برهان الإمكان والوجوب (العمدة في رسالتي إثبات الواجب). 2) برهان النور والقيومية الإشراقي في شواكل الحور والزوراء. 3) برهان النظام والإتقان والعناية في الأفلاك والأبدان.",
+          de: "1) Kontingenzbeweis (Burhān al-Imkān in Ithbāt al-Wāǧib); 2) Illuminationistischer Lichtbeweis (Nūr al-Anwār in Šavākil al-Ḥūr); 3) Teleologisches Ordnungsargument (Niẓām)."
+        },
+        craig: {
+          en: "1) Leibnizian Contingency Argument (Principle of Sufficient Reason). 2) Fine-Tuning Teleological Argument (physical constants). 3) Moral Argument (objective moral duties). 4) Plantinga's Modal Ontological Argument (S5). 5) Applicability of Mathematics (Wigner's puzzle).",
+          ar: "1) حجة الإمكان الكونية لليبنتز. 2) الحجة الغائية من الضبط الدقيق للكون (Fine-Tuning). 3) الحجة الأخلاقية الموضوعية. 4) الحجة الأنطولوجية التوجيهية لبلانتينغا. 5) حجة انطباق الرياضيات على الفيزياء.",
+          de: "1) Leibnizsches Kontingenzargument; 2) Feinabstimmungs-Teleologie; 3) Moralisches Argument; 4) Plantingas modales ontologisches Argument; 5) Anwendbarkeit der Mathematik."
+        },
+        synthesis: {
+          en: "Both combine cosmological finitism (ḥudūth) with modal contingency (imkān) and teleology, though Dawānī adds Suhrawardian experiential light-metaphysics while Craig adds analytic moral and modal-ontological arguments.",
+          ar: "يتفقان في الجمع بين الحدوث والإمكان والنظام، وينفرد الدواني بالمسلك الإشراقي العرفاني وكريغ بالحجة الأخلاقية والأنطولوجية التوجيهية.",
+          de: "Beide kombinieren ḥudūṯ mit Kontingenz und Teleologie; al-Dawānī ergänzt Lichtmetaphysik, Craig Moral- und Modalontologie."
+        },
+        dawaniRefs: ["p_dawani_ithbat", "p_dawani_order"],
+        craigRefs: ["p_craig_cumulative"],
+        concepts: ["imkan", "takhsis"]
+      },
+      {
+        id: "attributes",
+        num: "02",
+        tag: { en: "Axis 2", ar: "المحور 2", de: "Achse 2" },
+        title: {
+          en: "Deriving Divine Attributes from Ḥudūth",
+          ar: "استثمار دليل الحدوث في إثبات الصفات الإلهية",
+          de: "Ableitung göttlicher Eigenschaften aus Ḥudūṯ"
+        },
+        question: {
+          en: "Which attributes beyond bare existence does Craig derive from the KCA, how heavily does he rely on it, and how does Dawānī compare?",
+          ar: "ما الصفات التي يستدل عليها كريغ بدليل الحدوث؟ وما درجة اعتماده عليه؟ وكيف هو الأمر لدى الدواني؟",
+          de: "Welche Eigenschaften leitet Craig aus dem KCA ab, wie stark stützt er sich darauf, und wie verfährt al-Dawānī?"
+        },
+        summary: {
+          en: "Both rely decisively on the Principle of Determination (takhṣīṣ) to prove that the First Cause is a free, personal, knowing mind—while acknowledging limits to what ḥudūth alone can prove.",
+          ar: "يعتمد كلاهما على «برهان التخصيص» لإثبات الإرادة الحرة والعلم والقدرة، مع تحديد دقيق لما يعجز دليل الحدوث عن إثباته وحده.",
+          de: "Beide nutzen das Bestimmungsprinzip (taḫṣīṣ) zum Nachweis von Personalität, freiem Willen und Wissen, kennen aber die Grenzen des Arguments."
+        },
+        dawani: {
+          en: "In Sharḥ al-ʿAḍudiyya (§7–15, §75–95), Dawānī derives Eternity, Necessity, Incorporeality, Power, Volitional Choice (qādir mukhtār), Knowledge, and Life from cosmic origination and specification. However, Oneness (waḥdāniyya) needs burhān al-tamānuʿ, and Hearing, Sight, and Speech rely on revelation (samʿiyyāt).",
+          ar: "يستنبط الدواني من الحدوث والتخصيص: القدم والبقاء والمخالفة للحوادث، وكونه «قادراً مختاراً مريداً عالماً حياً»؛ لكنه يحيل الوحدانية إلى برهان التمانع، وعموم التعلق إلى أدلة الكمال، والسمع والبصر والكلام إلى الدلائل السمعية (§152، §162).",
+          de: "Aus ḥudūṯ und taḫṣīṣ folgert al-Dawānī Ewigkeit, Unkörperlichkeit, Macht, freien Willen, Wissen und Leben; Einheit (waḥdāniyya) und Offenbarungseigenschaften bedürfen eigener Beweise."
+        },
+        craig: {
+          en: "Craig derives immateriality, spacelessness, timelessness (sans creation), uncausedness, unimaginable power, and—crucially—Personhood & Free Will via (a) ontological elimination (abstract objects are causally effete, leaving an unembodied mind) and (b) Ghazālī's takhṣīṣ (temporal effect from eternal cause requires agent causation). Yet moral perfection requires the Moral Argument.",
+          ar: "يشتق كريغ اللامادية واللامكانية والأزلية والقدرة الفائقة، ثم يثبت «الشخصانية والإرادة الحرة والعلم» بالحصر الأنطولوجي (عقل غير متجسد) وبرهان التخصيص الغزالي؛ لكنه يقر بأن الكمال الأخلاقي والوجوب المطلق يتطلبان الحجج الأخرى.",
+          de: "Craig leitet Immaterialität, Raumlosigkeit, Macht und Personalität/Willensfreiheit (via Ghazālīs taḫṣīṣ und Agentenkausalität) ab; moralische Vollkommenheit erfordert jedoch das Moralargument."
+        },
+        synthesis: {
+          en: "Strikingly, Craig's conceptual analysis of the First Cause is a direct analytic translation of the Ashʿarī takhṣīṣ argument found in al-Ghazālī and Dawānī.",
+          ar: "التحليل المفهومي للعلة الأولى عند كريغ هو ترجمة تحليلية معاصرة لبرهان التخصيص الأشعري عند الغزالي والدواني.",
+          de: "Craigs Begriffsanalyse der Ersten Ursache ist faktisch eine moderne analytische Übersetzung des aschʿaritischen taḫṣīṣ-Arguments."
+        },
+        dawaniRefs: ["p_dawani_takhsis", "p_dawani_attributes"],
+        craigRefs: ["p_craig_agent"],
+        concepts: ["takhsis", "agent_causation"]
+      },
+      {
+        id: "beginning",
+        num: "03",
+        tag: { en: "Axis 3", ar: "المحور 3", de: "Achse 3" },
+        title: {
+          en: "Proving Cosmic Beginning: Philosophy vs. Physics",
+          ar: "الاستدلال على حدوث العالم بين الفلسفة والفيزياء",
+          de: "Beweis des Weltanfangs: Philosophie vs. Physik"
+        },
+        question: {
+          en: "Does Dawānī share Craig's two philosophical arguments for a cosmic beginning, and how do their relationships to natural science compare?",
+          ar: "هل يشترك الدواني مع كريغ في الدليلين الفلسفيين على الحدوث؟ وكيف يختلف موقفهما من العلم الطبيعي؟",
+          de: "Teilt al-Dawānī Craigs zwei philosophische Argumente für den Weltanfang, und wie verhalten sich beide zur Naturwissenschaft?"
+        },
+        summary: {
+          en: "They share both philosophical proofs verbatim, while standing in exact historical inversion regarding the physics of their times.",
+          ar: "يشتركان تماماً في الدليلين الفلسفيين، بينما يقفان في موقعين متعاكسين تاريخياً تجاه فيزياء عصريهما.",
+          de: "Sie teilen beide philosophischen Beweise wörtlich, stehen aber zur Physik ihrer jeweiligen Epoche im umgekehrten Verhältnis."
+        },
+        dawani: {
+          en: "Dawānī shares both philosophical proofs: (1) impossibility of an actual infinite in simultaneous or successive series (taṭbīq & taḍāyuf), and (2) impossibility of today's event occurring if it depended on completing an infinite past (§20–28). Scientifically, he had to dismantle Ptolemaic-Aristotelian eternal celestial motion via corporeal homogeneity and the non-stable essence of motion.",
+          ar: "يشترك الدواني في الدليلين: (1) امتناع اللانهاية الفعلية في المجتمعات والمتعاقبات، و(2) امتناع توقف الحاضر على انقضاء ما لا يتناهى (§20–28). أما علمياً، ففكك الفلك الأرسطي-البطلمي القائل بأزلية حركة الأفلاك بإثبات تماثل الأجسام وتجدد الحركة.",
+          de: "Al-Dawānī teilt beide philosophischen Beweise (Unmöglichkeit des Aktual-Unendlichen und des Durchlaufens einer unendlichen Vergangenheit), musste aber die aristotelisch-ptolemäische Himmelsphysik dekonstruieren."
+        },
+        craig: {
+          en: "Craig offers two a priori philosophical proofs: (1) an actual infinite cannot exist in reality, and (2) an actual infinite cannot be formed by successive addition. He pairs them with two modern scientific confirmations: (1) Big Bang cosmology & the Borde-Guth-Vilenkin (BGV) theorem, and (2) the Second Law of Thermodynamics (entropy / heat death).",
+          ar: "يقدم كريغ الدليلين الفلسفيين (امتناع اللانهاية الفعلية، وامتناع تكوينها بالإضافة المتعاقبة)، ويستأنس علمياً بفيزياء الانفجار العظيم ومبرهنة (BGV 2003) والقانون الثاني للديناميكا الحرارية (الإنتروبيا والموت الحراري).",
+          de: "Craig führt die beiden philosophischen Beweise an und stützt sie empirisch durch Urknallkosmologie (BGV-Theorem 2003) sowie den Zweiten Hauptsatz der Thermodynamik."
+        },
+        synthesis: {
+          en: "The philosophical core is identical across five centuries; only the empirical backdrop shifted from an eternalist cosmos (Aristotle/Ptolemy) to an expanding thermodynamic cosmos (BGV).",
+          ar: "الجوهر الفلسفي متطابق عبر خمسة قرون؛ وإنما تحول العلم الطبيعي من نصير للأزلية (أرسطو) إلى مؤيد للحدوث (الانفجار العظيم).",
+          de: "Der philosophische Kern ist identisch; gewandelt hat sich nur das physikalische Weltbild von Aristoteles zur modernen Kosmologie."
+        },
+        dawaniRefs: ["p_dawani_successive", "p_dawani_celestial"],
+        craigRefs: ["p_craig_bgv"],
+        concepts: ["actual_potential", "successive_addition"]
+      },
+      {
+        id: "tatbiq",
+        num: "04",
+        tag: { en: "Axis 4", ar: "المحور 4", de: "Achse 4" },
+        title: {
+          en: "Burhān al-Taṭbīq (Correspondence) & Hilbert's Hotel",
+          ar: "برهان التطبيق بين تطوير الدواني وتعاطف كريغ",
+          de: "Burhān al-Taṭbīq & Hilberts Hotel"
+        },
+        question: {
+          en: "How does Craig sympathize with the Correspondence Argument without using its Cantorian-challenged form, and how did Dawānī fortify it?",
+          ar: "كيف يتعاطف كريغ مع برهان التطبيق دون التصادم الصوري مع كانتور؟ وما دور الدواني في تطوير البرهان في التراث الإسلامي؟",
+          de: "Wie sympathisiert Craig mit dem Korrespondenzargument, und welche Rolle spielte al-Dawānī bei dessen Verteidigung?"
+        },
+        summary: {
+          en: "Dawānī rescued taṭbīq from Ibn Sīnā and al-Ṭūsī using nafs al-amr and al-dahr, while Craig translates taṭbīq into Hilbert's Hotel to defend Euclid's Maxim metaphysically.",
+          ar: "حصّن الدواني برهان التطبيق ضد ابن سينا والطوسي بنظرية «نفس الأمر» و«الدهر»، بينما ترجمه كريغ إلى «فندق هيلبرت» دفاعاً عن بديهية إقليدس في الأعيان.",
+          de: "Al-Dawānī rettete taṭbīq durch nafs al-amr und al-dahr vor Ibn Sīnā und al-Ṭūsī; Craig übersetzt es in Hilberts Hotel zur Verteidigung von Euklids Axiom."
+        },
+        dawani: {
+          en: "Against al-Ṭūsī's objection that past events are non-existent and finite minds cannot map infinite units, Dawānī (Sharḥ al-ʿAḍudiyya, pp. 50–51) proved: (1) synoptic conceptual mapping suffices in nafs al-amr, where part-whole equality violates the very nature of quantity; (2) successive events have real existence in time and in metatemporal al-dahr; (3) coupling taṭbīq with taḍāyuf closes two-sided infinity.",
+          ar: "رد الدواني على الطوسي في شرح العضدية (ص 50–51) بثلاثة إبداعات: (1) يكفي التطبيق الإجمالي في «نفس الأمر» لأن مساواة الجزء للكل محال في نفس طبيعة الكم والعدد؛ (2) الوجود في الزمان على سبيل التعاقب وفي «الدهر» نحو من الوجود الخارجي؛ (3) قرنه ببرهان التضايف.",
+          de: "Gegen al-Ṭūsī bewies al-Dawānī (S. 50–51): (1) Eine synoptische Zuordnung in nafs al-amr genügt, da Teil-Ganzes-Gleichheit dem Wesen der Quantität widerspricht; (2) sukzessive Ereignisse existieren real in der Zeit und in al-dahr."
+        },
+        craig: {
+          en: "Because Cantor and Dedekind defined infinite sets via one-to-one correspondence with a proper subset (dropping Euclid's Maxim in math), Craig avoids claiming a formal contradiction in ZFC. Instead, he deploys Hilbert's Hotel—a physicalized taṭbīq—to show that violating Euclid's Maxim ('the whole is greater than the part') in concrete reality is metaphysically absurd.",
+          ar: "لأن كانتور وديدكيند اتخذا التطبيق تعريفاً للمجموعة اللانهائية، يتحاشى كريغ ادعاء التناقض الصوري داخل نظرية المجموعات، لكنه يجسد برهان التطبيق في «فندق هيلبرت» ليؤكد أن بديهية إقليدس («الكل أعظم من الجزء») ضرورة ميتافيزيقية في الأعيان الخارجية.",
+          de: "Da Cantor Bijektionen mit echten Teilmengen als Definition unendlicher Mengen nutzt, meidet Craig einen rein logischen Widerspruch in ZFC und überführt taṭbīq in Hilberts Hotel, um Euklids Axiom metaphysisch zu retten."
+        },
+        synthesis: {
+          en: "Modern Islamic critics (Afghānī, ʿAbduh, al-Laknawī) rejected taṭbīq as sophistry, prompting Muṣṭafā Ṣabrī's defense of Dawānī; meanwhile, analytic finitists (Pruss, Koons) shifted toward Causal Finitism (Grim Reaper) after Benacerraf's critique of supertasks.",
+          ar: "هاجم الأفغاني وعبده واللكنوي برهان التطبيق فدافع عنه مصطفى صبري، بينما مال فلاسفة تحليليون كـ(بروس وكوونز) إلى التناهي السببي (حاصد الأرواح) لتجاوز الجدل حول المهام الفائقة.",
+          de: "Während al-Afġānī und ʿAbduh taṭbīq verwarfen (von Ṣabrī verteidigt), wichen moderne Analytiker (Pruss, Koons) auf kausalen Finitismus aus."
+        },
+        dawaniRefs: ["p_dawani_tatbiq", "p_sabri_afghani"],
+        craigRefs: ["p_craig_hilbert"],
+        concepts: ["tatbiq", "hilberts_hotel", "nafs_al_amr", "dahr", "causal_finitism"]
+      },
+      {
+        id: "geometry",
+        num: "05",
+        tag: { en: "Axis 5", ar: "المحور 5", de: "Achse 5" },
+        title: {
+          en: "Infinity in Geometry: Tangents, Circles & Line Segments",
+          ar: "اللانهاية في الهندسة: الدائرة والمماس والقطع المستقيمة",
+          de: "Unendlichkeit in der Geometrie: Tangenten & Strecken"
+        },
+        question: {
+          en: "Do a circle and tangent meet at one point? How many points are in a circle or in short vs. long line segments? Can division reach a point?",
+          ar: "هل تلتقي الدائرة ومماسها في نقطة واحدة؟ وكم نقطة في الدائرة وفي القطعة القصيرة والطويلة؟ وهل ينتهي التقسيم إلى نقطة؟",
+          de: "Treffen sich Kreis und Tangente in einem Punkt? Wie viele Punkte hat eine kurze vs. lange Strecke? Endet Teilung in Punkten?"
+        },
+        summary: {
+          en: "Both thinkers defend classical Euclidean/Aristotelian continuum geometry: points are boundaries designated potentially, never actual infinite building blocks.",
+          ar: "يتبنى كلاهما تصور المتصل الإقليدي-الأرسطي: النقاط حدود فرضية بالقوة وليست أجزاء فعلية غير متناهية تتألف منها الخطوط.",
+          de: "Beide vertreten ein aristotelisch-euklidisches Kontinuum: Punkte sind bloß potenzielle Grenzen, keine aktual-unendlichen Bausteine."
+        },
+        dawani: {
+          en: "(1) Circle & tangent meet at 1 indivisible boundary point (otherwise the circle becomes a polygon). (2) Actual points in a circle = 0 prior to mental designation; points exist only potentially. (3) Endless division never yields a point—each cut yields a smaller extended line. (4) Via geometric taṭbīq, equating points in short vs. long lines is a reductio against actual points.",
+          ar: "(1) تلتقي الدائرة والمماس في نقطة واحدة (طرف لا بُعد له)؛ (2) لا توجد نقاط حاصلة بالفعل في الدائرة بل بالقوة؛ (3) التقسيم اللانهائي ينتج دائماً قطعاً ممتدة لا نقاطاً؛ (4) تساوي نقاط الخط القصير والطويل بالتطبيق دليل خُلف عنده على امتناع تألف الخط من نقاط فعلية.",
+          de: "(1) Kreis und Tangente treffen sich in 1 Grenzpunkt; (2) vor dem Setzen existieren 0 aktuale Punkte im Kreis; (3) Teilung liefert stets kleinere Strecken, nie Punkte; (4) Strecken-taṭbīq widerlegt aktuale Punkte."
+        },
+        craig: {
+          en: "(1) Tangent meets circle at one zero-dimensional boundary. (2) Circle is a continuous whole not composed of points (0 actual points). (3) Dividing a segment is a potential infinite that never terminates in zero-dimensional points. (4) Cantorian equal cardinality (c = 2^ℵ₀) between a 1-inch and 1-light-year segment proves lines aren't made of actual points.",
+          ar: "(1) المماس يلاقي الدائرة في حد صفري؛ (2) الدائرة لا تتألف من نقاط فعلية؛ (3) تنصيف القطعة لانهاية بالقوة لا تنتهي لنقاط؛ (4) تساوي الكاردينالية الكانتورية (c) بين قطعة بطول بوصة وأخرى بطول سنة ضوئية برهان بالخلف ضد تألف المكان من نقاط فعلية.",
+          de: "(1) Tangente berührt in einem 0-dimensionalen Grenzpunkt; (2) der Kreis besteht nicht aus Punkten; (3) Streckenteilung bleibt potenziell unendlich; (4) gleiche Mächtigkeit (c) kurzer und langer Strecken widerlegt aktuale Punktmengen."
+        },
+        synthesis: {
+          en: "Remarkable total convergence: both wield the short-vs-long line paradox against actual point-atomism.",
+          ar: "تطابق تام بين الفيلسوفين في استثمار مفارقة القطعة القصيرة والطويلة لإبطال تألف المتصل من نقاط فعلية.",
+          de: "Vollständige Übereinstimmung: Beide nutzen das Streckenparadoxon gegen einen aktualen Punkt-Atomismus."
+        },
+        dawaniRefs: ["p_iji_tangent", "p_dawani_continuum"],
+        craigRefs: ["p_craig_geometry"],
+        concepts: ["circle_tangent", "line_paradox", "actual_potential"],
+        visualizer: "line"
+      },
+      {
+        id: "atomism",
+        num: "06",
+        tag: { en: "Axis 6", ar: "المحور 6", de: "Achse 6" },
+        title: {
+          en: "Atomism (al-Jawhar al-Fard), Void & Prime Matter (al-Hayūlā)",
+          ar: "الجوهر الفرد، أبعاده وجيرانه والخلاء، وموقف الدواني من الهيولى",
+          de: "Atomismus (al-Ǧauhar al-Fard), Leere & Urmaterie (al-Hayūlā)"
+        },
+        question: {
+          en: "Are the atom's dimensions zero? How many neighbors does it have? Is inter-atomic void possible? Does Dawānī accept or reject prime matter?",
+          ar: "هل أبعاد الجوهر الفرد صفر؟ كم جاره؟ هل يجوز الخلاء بين الجواهر؟ وهل يقبل الدواني الهيولى أم يرفضها؟",
+          de: "Hat das Atom die Dimension Null? Wie viele Nachbarn hat es? Gibt es Leere? Akzeptiert al-Dawānī die Urmaterie?"
+        },
+        summary: {
+          en: "Dawānī explains the Ashʿarī atom's non-zero minimal extension, 6 cardinal neighbors, and void, yet personally pivots toward Suhrawardī's continuous corporeal magnitude—aligning with Craig's anti-atomism.",
+          ar: "يحرر الدواني مذهب المتكلمين في الجوهر المتحيز وجيرانه الستة وجواز الخلاء، لكنه يرفض الهيولى المشائية ويميل في كتبه الإشراقية للمقدار المتصل، متقاطعاً مع كريغ.",
+          de: "Al-Dawānī erläutert das nicht-nulldimensionale Atom und die Leere, neigt aber selbst zu Suhrawardīs kontinuierlicher Ausdehnung — ähnlich wie Craig."
+        },
+        dawani: {
+          en: "In kalām (Sharḥ al-ʿAḍudiyya §177, p. 93), the atom is NOT zero-dimensional (unlike a mass-point with infinite density); it has minimal spatial occupancy (ḥayyiz), 6 direct orthogonal neighbors (26 in a 3×3×3 cube), and allows void (khalāʾ). Yet Dawānī rejects Peripatetic prime matter (al-hayūlā al-ūlā) and, in Shavākil al-Ḥūr, favors Suhrawardī's self-subsistent continuous magnitude (al-miqdār al-jawharī).",
+          ar: "الجوهر الفرد عند المتكلمين (شرح العضدية §177، ص 93) ليس صفري الأبعاد (تلافياً للانهاية الكثافة في الكتلة النقطية)، بل له حيز أولي و6 جيران مماسين في الجهات الست (و26 في الشبكة المكعبية) مع جواز الخلاء. لكن الدواني يرفض «الهيولى المشائية» ويميل في شواكل الحور لمذهب السهروردي في «المقدار الجوهري المتصل».",
+          de: "Im Kalām besitzt das Atom ein minimales Volumen (ḥayyiz), 6 direkte Nachbarn und lässt Leere (ḫalāʾ) zu. Al-Dawānī lehnt jedoch die peripatetische Urmaterie (hayūlā) ab und bevorzugt Suhrawardīs kontinuierliche Körpergröße."
+        },
+        craig: {
+          en: "Craig rejects discrete spatial-temporal atomism (e.g., Zeno's stadium paradox and Pythagorean diagonal issues), preferring an Aristotelian continuous space and time that are only potentially divisible.",
+          ar: "يرفض كريغ الذرية المكانية-الزمانية المتقطعة لما تفضي إليه من مفارقات هندسية (كمفارقة الملعب وفيثاغورس)، ويتبنى اتصال المكان والزمان القابلين للانقسام بالقوة.",
+          de: "Craig lehnt diskreten Raum-Zeit-Atomismus wegen Zenons Paradoxien und der Diagonale ab und vertritt ein aristotelisches Kontinuum."
+        },
+        synthesis: {
+          en: "As an astronomer, Dawānī realized Suhrawardī's continuous magnitude saved Euclidean geometry without committing to Avicenna's prime matter—converging with Craig's continuum.",
+          ar: "بصفته عالماً بالفلك والهندسة، أدرك الدواني أن «المقدار المتصل الإشراقي» يحفظ الهندسة الإقليدية دون التزام بالهيولى المشائية، فالتقى مع كريغ.",
+          de: "Als Astronom erkannte al-Dawānī, dass Suhrawardīs kontinuierliche Ausdehnung die Geometrie ohne Urmaterie rettet — ganz im Sinne Craigs."
+        },
+        dawaniRefs: ["p_dawani_atom_hayula", "p_dawani_shavakil"],
+        craigRefs: ["p_craig_geometry"],
+        concepts: ["jawhar_fard", "hayula"],
+        visualizer: "atom"
+      },
+      {
+        id: "math_ontology",
+        num: "07",
+        tag: { en: "Axis 7", ar: "المحور 7", de: "Achse 7" },
+        title: {
+          en: "Ontology of Math, Logic & Divine Omnipotence",
+          ar: "أنطولوجيا الرياضيات والمنطق وعلاقتها بالقدرة الإلهية",
+          de: "Ontologie der Mathematik, Logik & göttliche Allmacht"
+        },
+        question: {
+          en: "Does mathematical possibility equal metaphysical possibility? Do math and logic constrain God, or could God create a world with different logical/math laws?",
+          ar: "هل الإمكانية الرياضية تكافئ الإمكانية الميتافيزيقية؟ وهل تفرض الرياضيات والمنطق نفسها على الله أم يمكن خلق عالم بقوانين مغايرة؟",
+          de: "Entspricht mathematische der metaphysischen Möglichkeit? Binden Logik und Mathematik Gott von außen?"
+        },
+        summary: {
+          en: "Both sever formal mathematical stipulations from metaphysical possibility and reject both Platonism and Cartesian universal possibilism—yet they differ sharply on whether Cantorian math is even conceptually coherent.",
+          ar: "يفصل كلاهما بين التقدير الرياضي والإمكان الميتافيزيقي، ويرفضان الأفلاطونية والتطوعية المطلقة، لكنهما يفترقان في مكانة رياضيات كانتور.",
+          de: "Beide trennen formale Mathematik von metaphysischer Möglichkeit und lehnen Platonismus ab, unterscheiden sich aber in der Bewertung Cantors."
+        },
+        dawani: {
+          en: "In Nafs al-Amr (El-Rouayheb 2025), mathematical truths need no Platonic realm or Active Intellect; they flow from conceptual essences. Thus, Cantorian part-whole equality is false even conceptually. Omnipotence covers all possibles (§149–156); logical impossibilities have no essence (lā shayʾiyya lahā), while physical laws (ʿādāt) are freely alterable.",
+          ar: "الصدق الرياضي في «نفس الأمر» نابع من ذات المفهوم لا من مثل أفلاطونية، ولذا يرفض الدواني تناقض الجزء والكل حتى رياضياً. والقدرة تتعلق بالممكنات، أما الممتنع الذاتي فلا شيئية له، بخلاف السنن الفيزيائية العادية القابلة للتبديل (§149–156).",
+          de: "In nafs al-amr folgen mathematische Wahrheiten aus den Begriffswesenheiten (keine platonischen Ideen). Cantors Teil-Ganzes-Gleichheit ist selbst begrifflich falsch. Allmacht bezieht sich auf Mögliches; Naturgesetze sind kontingent."
+        },
+        craig: {
+          en: "In God Over All (2016), Craig adopts Mathematical Fictionalism/Anti-Realism: ZFC sets are useful fictions, not real objects. Logic and math are not external constraints on God, but reflections of God's essential cognitive rationality; God cannot make 2+2=5 logically, though He can create worlds with non-Euclidean physical geometries.",
+          ar: "يتبنى كريغ في (God Over All) اللاواقعية/الخيالية الرياضية؛ فقوانين المنطق ليست قيوداً أفلاطونية خارجية بل انعكاس لعقلانية الله الذاتية، ولا يمكن خلق عالم يتناقض منطقياً وإن أمكن خلق فيزياء وهندسة فضائية مغايرة.",
+          de: "Craig vertritt in God Over All einen mathematischen Fiktionalismus. Logik ist keine äußere Schranke, sondern Ausdruck von Gottes eigener Rationalität; physikalische Geometrien bleiben kontingent."
+        },
+        synthesis: {
+          en: "Major Asymmetry: Craig's fictionalism concedes ZFC's internal coherence; Dawānī's conceptual realism in nafs al-amr rejects it at the conceptual root.",
+          ar: "مفارقة تحليلية كبرى: خيالية كريغ تسلم باتساق نظام كانتور صورياً، بينما ترفضه واقعية الدواني المفهومية في «نفس الأمر» من جذوره.",
+          de: "Wichtige Asymmetrie: Craigs Fiktionalismus akzeptiert ZFCs Konsistenz, während al-Dawānīs Begriffsrealismus sie verwirft."
+        },
+        dawaniRefs: ["p_dawani_omnipotence", "p_dawani_tatbiq"],
+        craigRefs: ["p_craig_fictionalism"],
+        concepts: ["nafs_al_amr", "fictionalism", "omnipotence_logic"]
+      },
+      {
+        id: "omniscience_pi",
+        num: "08",
+        tag: { en: "Axis 8", ar: "المحور 8", de: "Achse 8" },
+        title: {
+          en: "The Omniscience Crisis, Digits of π, and Simple Knowledge",
+          ar: "معضلة اللانهاية والعلم الإلهي، أرقام باي (π)، وحل العلم البسيط",
+          de: "Allwissenheitskrise, Ziffern von π und Einfaches Wissen"
+        },
+        question: {
+          en: "How does Simple Divine Knowledge resolve the infinity paradox? Doesn't God know all decimal digits of π = 3.14159...?",
+          ar: "كيف يحل «العلم الإلهي البسيط» معضلة اللانهاية الفعلية؟ ألا يعلم الله كل أرقام باي في النظام العشري 3.14159...؟",
+          de: "Wie löst einfaches göttliches Wissen das Unendlichkeitsproblem? Kennt Gott nicht alle Dezimalstellen von π = 3,14159...?"
+        },
+        summary: {
+          en: "Both resolve the paradox by denying that God holds infinitely many discrete mental states/propositions, replacing them with a single, simple cognitive act.",
+          ar: "يحل كلاهما المعضلة بنفي تعدد الصور أو القضايا الذهنية في الذات الإلهية، وإثبات كشف واحد بسيط غير متجزئ.",
+          de: "Beide lösen das Paradoxon, indem sie unendlich viele getrennte Geisteszustände in Gott verneinen und eine einzige einfache Intuition annehmen."
+        },
+        dawani: {
+          en: "In Sharḥ al-ʿAḍudiyya (§118–146, esp. §137), Dawānī rejects infinite conceptual attachments (taʿalluqāt). God's knowledge is one simple reality ('synoptic in that Knowledge is one while known objects are many' — kawn al-ʿilm wāḥidan wa-al-maʿlūm mutaʿaddidan), disclosing every detail including any decimal place of π without partitioning.",
+          ar: "يرفض الدواني (§118–146، ولا سيما §137) تكثر الصور وتكثر التعلقات الوجودية، ويقرر أن علمه تعالى «واحد بسيط» («ومعنى الإجمال: كون العلم واحداً والمعلوم متعدداً»)، فينكشف له كل رقم من مراتب π انكشافاً تاماً في ذلك الكشف الواحد بلا تجزؤ.",
+          de: "In §137 lehrt al-Dawānī, dass Gottes Wissen eine einzige einfache Wirklichkeit ist ('Wissen ist eines, das Gewusste vielfältig'), die jede Stelle von π ohne mentale Teilung erschließt."
+        },
+        craig: {
+          en: "Following William Alston ('Does God Have Beliefs?'), Craig holds that God's knowledge is non-propositional: a single, simple, undivided intuition of all reality. God knows the ratio π and every digit we could ever carve out in finite sequential propositions, without possessing ℵ₀ separate propositional beliefs.",
+          ar: "يتبنى كريغ أطروحة ويليام ألستون في أن العلم الإلهي «حدس واحد بسيط غير قضوي»؛ فالله يدرك نسبة π وكل منزلة عشرية منها دفعة واحدة دون أن ينقسم وعيه إلى ℵ₀ من القضايا المتقطعة.",
+          de: "Nach William Alston vertritt Craig ein nicht-propositionales Wissen: eine einzige einfache Intuition aller Realität, die alle Stellen von π erfasst, ohne ℵ₀ Einzelsätze zu bilden."
+        },
+        synthesis: {
+          en: "God knows π neither by algorithmic calculation (ʿilm istintājī) nor by storing an actual infinite of discrete files, but via unified non-discursive insight.",
+          ar: "يعلم الله أرقام باي لا بالحساب الاستنتاجي المتعاقب ولا بتخزين لانهاية فعلية من الصور المنفصلة، بل بإحاطة حضورية واحدة بسيطة.",
+          de: "Gott kennt π weder durch schrittweises Rechnen noch durch Speicherung aktual unendlicher Einzelsätze, sondern durch ungeteilte Schau."
+        },
+        dawaniRefs: ["p_dawani_simple", "p_fayyumi_71"],
+        craigRefs: ["p_craig_alston"],
+        concepts: ["simple_knowledge", "pi_digits", "taalluqat"]
+      },
+      {
+        id: "backlash",
+        num: "09",
+        tag: { en: "Axis 9", ar: "المحور 9", de: "Achse 9" },
+        title: {
+          en: "Intra-Confessional Backlash & The Simplicity Paradox",
+          ar: "هجوم الأشاعرة على الدواني، ومفارقة كريغ مع بلانتينغا والغزالي",
+          de: "Innerkonfessionelle Kritik & Das Einfachheits-Paradoxon"
+        },
+        question: {
+          en: "Why did Ashʿarīs attack Dawānī for Muʿtazilī tendencies, and how can Craig reject Divine Simplicity (with Plantinga & Ghazālī) yet defend Simple Knowledge?",
+          ar: "لماذا هاجم الأشاعرة الدواني واتهموه بالتناغم مع المعتزلة؟ وكيف يرفض كريغ البساطة الإلهية (مع بلانتينغا والغزالي) ثم يدافع عن العلم البسيط؟",
+          de: "Warum griffen Aschʿariten al-Dawānī wegen muʿtazilitischer Nähe an, und wie trennt Craig göttliche Einfachheit (DDS) von einfachem Wissen?"
+        },
+        summary: {
+          en: "Dawānī's denial of infinite taʿalluqāt looked like Muʿtazilī/Avicennan attribute-reduction; Craig avoids contradiction by distinguishing Ontological Simplicity (DDS) from Cognitive Simplicity.",
+          ar: "رأى الأشاعرة في نفي الدواني للتعلقات المتعددة تقارباً مع المعتزلة والفلاسفة، بينما حل كريغ مفارقته بالفصل بين «البساطة الأنطولوجية» و«البساطة الإدراكية».",
+          de: "Aschʿariten sahen in al-Dawānīs Entwurf muʿtazilitische/avicennische Anklänge; Craig trennt ontologische Einfachheit (DDS) scharf von kognitiver Einfachheit."
+        },
+        dawani: {
+          en: "Al-Siyālkūtī, al-Kalanbawī, and al-Akkirmānī (ʿIqd al-Laʾālī) attacked Dawānī because eliminating multiple taʿalluqāt and harmonizing Ashʿarīs, Muʿtazilīs, and philosophers in al-Zawrāʾ echoed Abū Hāshim's aḥwāl and Abū al-Ḥusayn al-Baṣrī's simple knowledge, as well as Ibn Sīnā's ʿilm ijmālī.",
+          ar: "هاجمه السيالكوتي والكلنبوي والأفكرماني (عقد اللآلي) لأن نفي التعلقات التفصيلية وميله في الزوراء لتقريب الأشاعرة والمعتزلة والفلاسفة بدا متناغماً مع أحوال أبي هاشم الجبائي وعلم أبي الحسين البصري البسيط وإجمالي ابن سينا.",
+          de: "Al-Siyālkūtī, al-Kalanbawī und al-Akkirmānī warfen al-Dawānī vor, die Verneinung der taʿalluqāt nähere ihn den Muʿtaziliten (aḥwāl / einfaches Wissen) und Avicennas ʿilm iǧmālī an."
+        },
+        craig: {
+          en: "With Plantinga and Ghazālī's Modal Collapse objection (if God's knowledge/will of the world is identical to His necessary essence, creation becomes necessary), Craig rejects Ontological Simplicity (DDS). Yet he embraces Cognitive Simplicity (Alston): God's cognitive state is contingent on which world He creates, but within that world it is a single, non-propositional intuition.",
+          ar: "يرفض كريغ (مع بلانتينغا وبحجج الغزالي ضد ابن سينا) «البساطة الأنطولوجية التوماوية» لأنها توجب الانهيار الموجه (Modal Collapse) وتبطل الحرية الإلهية؛ لكنه يثبت «البساطة الإدراكية» (مع ألستون): فعلمه بالعالم ممكن متغير بتغير اختياره، لكنه في نمطه حدس واحد بسيط.",
+          de: "Mit Plantinga und Ghazālīs Modal-Collapse-Einwand lehnt Craig die ontologische Einfachheit (DDS) ab, verteidigt aber kognitive Einfachheit als kontingenten, nicht-propositionalen Modus göttlichen Erkennens."
+        },
+        synthesis: {
+          en: "Dawānī leans toward ontological synthesis in his Sufi works (al-Zawrāʾ) while keeping conceptual distinction in kalām; Craig strictly rejects ontological simplicity to save libertarian divine freedom.",
+          ar: "يميل الدواني للتوحيد التحقيقي في الزوراء مع حفظ التمايز المفهومي في المتون الكلامية، بينما يرفض كريغ البساطة الأنطولوجية قطعاً صيانةً للاختيار الإلهي.",
+          de: "Al-Dawānī tendiert in al-Zawrāʾ zur ontologischen Einheit, während Craig die ontologische Einfachheit strikt ablehnt, um göttliche Freiheit zu retten."
+        },
+        dawaniRefs: ["p_fayyumi_95", "p_fayyumi_60"],
+        craigRefs: ["p_craig_simplicity"],
+        concepts: ["dds_vs_cognitive", "modal_collapse", "taalluqat"]
+      },
+      {
+        id: "revolution",
+        num: "10",
+        tag: { en: "Axis 10", ar: "المحور 10", de: "Achse 10" },
+        title: {
+          en: "Revolutionary Legacy & The 'Two Programmers' Critique",
+          ar: "الموقع الثوري للنظريتين ونقد «المبرمجَين» للزمان الإلهي",
+          de: "Revolutionäre Bedeutung & Die 'Zwei Programmierer'-Kritik"
+        },
+        question: {
+          en: "Why were both theories revolutionary in their traditions, and how does Dawānī's timelessness outperform Craig's temporalist model?",
+          ar: "أين تكمن ثورية النظريتين في سياقيهما؟ وكيف يتفوق التنزيه الزماني عند الدواني على زمنية كريغ؟",
+          de: "Worin liegt das Revolutionäre beider Theorien, und warum ist al-Dawānīs Zeitlosigkeit Craigs Temporalismus überlegen?"
+        },
+        summary: {
+          en: "Both reshaped centuries of theological orthodoxy, yet our comparative critique reveals that Craig's Divine Temporality clashes with finitism in an endless future—a flaw Dawānī's timeless al-dahr escapes.",
+          ar: "أحدث كلاهما ثورة منهجية كبرى، غير أن المقارنة تكشف تفوق نموذج الدواني المنزه عن الزمان على زمنية كريغ أمام معضلة الخلود الأبدي في الجنة.",
+          de: "Beide revolutionierten ihre Traditionen; doch der Vergleich zeigt, dass Craigs göttliche Zeitlichkeit an der endlosen Zukunft scheitert, während al-Dawānīs Zeitlosigkeit stabil bleibt."
+        },
+        dawani: {
+          en: "Dawānī unified Ashʿarī kalām under a single nafs al-amr consistency standard, dominating Ottoman, Mughal, and Persian curricula for four centuries down to al-Afghānī and ʿAbduh. His strict Divine Timelessness (tanzīh zamānī / al-dahr) ensures that an endless future never imposes a ticking clock on God.",
+          ar: "وحّد الدواني معيار الصدق في علم الكلام الأشعري عبر «نفس الأمر»، فقاد الدرس الكلامي العثماني والهندي والإيراني لأربعة قرون حتى الأفغاني وعبده. وتنزيهه الزماني يحمي العلم البسيط من التغير والانقسام عبر المستقبل الأبدي.",
+          de: "Al-Dawānī einte den Kalām unter dem Standard von nafs al-amr und prägte osmanische und indische Lehrpläne vier Jahrhunderte lang. Seine strikte göttliche Zeitlosigkeit schützt das einfache Wissen vor zeitlicher Veränderung."
+        },
+        craig: {
+          en: "Craig overturned centuries of Thomistic rejection of kalām, challenged Christian mathematical Platonism, and broke the analytic consensus on propositional omniscience. However, his A-Theory Divine Temporality means that in an endless Paradise, the growing count of created events acts as an objective clock on God ('Programmer I'), prompting some finitists (Rasmussen) toward open theism.",
+          ar: "أطاح كريغ بهيمنة التوماوية الرافضة لدليل الكلام، وثار على الأفلاطونية الرياضية، وكسر الإجماع التحليلي حول القضوية؛ لكن قوله بـ«جريان الزمن على الله بعد الخلق» يجعله كـ«المبرمج الأول» الخاضع لساعة المحاكاة مع تزايد مخلوقات الجنة إلى غير نهاية.",
+          de: "Craig brach mit dem thomistischen Kalām-Verbot, dem christlichen Platonismus und dem Propositionalismus. Doch seine A-Theorie der göttlichen Zeitlichkeit macht Gott zum 'Programmierer I', dessen Bewusstsein an der wachsenden Weltuhr hängt."
+        },
+        synthesis: {
+          en: "The 'Two Programmers' analogy shows Dawānī's timeless simple knowledge is superior to Craig's temporalist synthesis—yet it leaves finitists with a deep question: why not restrict finitism to beginningless causal regresses (Pruss/Koons) rather than banning all actual infinities?",
+          ar: "يكشف «مثال المبرمجَين» تفوق تنزيه الدواني (المبرمج الثاني المتعالي على ساعة الكون)، ويطرح السؤال النهائي: ألا يكفي منع السلاسل السببية اللانهائية دون حظر اللانهاية الفعلية مطلقاً؟",
+          de: "Die Analogie der 'Zwei Programmierer' zeigt die Überlegenheit von al-Dawānīs Zeitlosigkeit, wirft aber die Frage auf, ob nicht ein rein kausaler Finitismus genügt."
+        },
+        dawaniRefs: ["p_fayyumi_34", "p_dawani_tatbiq"],
+        craigRefs: ["p_craig_temporal", "p_two_programmers"],
+        concepts: ["dahr", "two_programmers", "causal_finitism"]
+      }
+    ];
+
+    const DICTIONARY = [
+      {
+        id: "actual_potential",
+        cat: "infinity",
+        term: { en: "Actual vs. Potential Infinite", ar: "اللانهاية الفعلية مقابل اللانهاية بالقوة", de: "Aktual vs. Potenziell Unendlich" },
+        orig: "اللانهاية بالفعل / بالقوة (اللايقفية) | Actual vs. Potential Infinite",
+        explain: {
+          en: "An actual infinite is a completed totality containing infinitely many existing members all at once. A potential infinite is a finite collection that grows or divides without ever reaching a final limit.",
+          ar: "اللانهاية الفعلية هي مجموعة مكتملة تضم عناصر غير متناهية موجودة معاً في الوقت نفسه. أما اللانهاية بالقوة فهي عملية تزايد أو انقسام مستمرة لا تقف عند حد، لكنها تبقى في كل لحظة متناهية.",
+          de: "Das Aktual-Unendliche ist eine vollendete Gesamtheit mit unendlich vielen Elementen zugleich. Das Potenziell-Unendliche ist ein endlicher Prozess, der ohne Grenze weiterwächst."
+        },
+        example: {
+          en: "A library with infinitely many books already sitting on its shelves is an actual infinite; a scribe writing one new book every day forever is a potential infinite.",
+          ar: "مكتبة تضم الآن كتباً لا نهاية لعددها هي لانهاية فعلية؛ أما كاتب يؤلف كتاباً جديداً كل يوم إلى الأبد فما ألفه في أي لحظة هو لانهاية بالقوة.",
+          de: "Eine Bibliothek mit bereits unendlich vielen Büchern ist aktual unendlich; ein Autor, der jeden Tag endlos ein neues Buch schreibt, bildet ein potenziell Unendliches."
+        },
+        areaId: "beginning"
+      },
+      {
+        id: "tatbiq",
+        cat: "infinity",
+        term: { en: "Proof of Correspondence (Burhān al-Taṭbīq)", ar: "برهان التطبيق", de: "Korrespondenzbeweis (Burhān al-Taṭbīq)" },
+        orig: "برهان التطبيق | Correspondence / Mapping Argument",
+        explain: {
+          en: "The flagship kalām proof against infinite regresses: pair a supposedly infinite series term-by-term with a shorter series missing its first few items. If pairing never runs out, the proper part equals the whole—violating Euclid's maxim.",
+          ar: "أشهر براهين المتكلمين لإبطال التسلسل: نقابل بين سلسلة مفترضة غير متناهية وأخرى تنقص عنها بواحد أو أكثر واحداً بواحد؛ فإن استمر التقابل بلا انقطاع لزم مساواة الجزء للكل وهو محال.",
+          de: "Das Hauptargument des Kalām gegen infinite Regresse: Man ordnet einer vermeintlich unendlichen Reihe eine um ein Glied verkürzte Teilreihe paarweise zu, was zur Gleichheit von Teil und Ganzem führt."
+        },
+        example: {
+          en: "Line up every year from today back into the past alongside every year from 100 years ago back into the past: Year 1↔101, Year 2↔102... If both never end, both sets have the exact same size despite missing 100 years.",
+          ar: "قابل كل سنة من اليوم إلى الماضي بكل سنة من قبل 100 سنة إلى الماضي: السنة 1 مع 101، و2 مع 102... فإن لم تفرغ الناقصة لزم تساويهما رغم نقصان مئة سنة.",
+          de: "Ordnet man jedes Jahr ab heute rückwärts dem Jahr vor 100 Jahren zu, hätten beide Reihen dieselbe Größe, obwohl 100 Jahre fehlen."
+        },
+        areaId: "tatbiq"
+      },
+      {
+        id: "hilberts_hotel",
+        cat: "infinity",
+        term: { en: "Hilbert's Hotel", ar: "فندق هيلبرت", de: "Hilberts Hotel" },
+        orig: "Das Hilbert-Hotel | Metaphysical Translation of Taṭbīq",
+        explain: {
+          en: "David Hilbert's thought experiment (popularized by Craig) of a fully booked hotel with infinitely many rooms that can still accommodate 1 or even infinitely many new guests by shifting guests from room n to n+1 or 2n.",
+          ar: "تجربة ذهنية شهيرة يوظفها كريغ: فندق فيه غرف لا نهاية لها وممتلئ تماماً، ومع ذلك يستقبل نزيلاً جديداً بنقل كل نزيل من الغرفة n إلى n+1، أو يستقبل ما لا نهاية من النزلاء بنقلهم إلى الغرف الزوجية 2n.",
+          de: "Ein voll belegtes Hotel mit unendlich vielen Zimmern, das dennoch neue Gäste aufnimmt, indem jeder Gast von Zimmer n nach n+1 oder 2n umzieht."
+        },
+        example: {
+          en: "When all odd-numbered guests check out, infinitely many guests leave, yet the hotel still has the exact same number of guests (ℵ₀ - ℵ₀ = ℵ₀). Craig argues this is absurd in real brick-and-mortar reality.",
+          ar: "إذا غادر نزلاء الغرف الفردية فقد خرج ما لا نهاية من النزلاء وبقي نفس العدد! يرى كريغ أن هذا التناقض يثبت استحالة تحقق اللانهاية في الواقع.",
+          de: "Checken alle Gäste in ungeraden Zimmern aus, bleiben dennoch genauso viele Gäste übrig. Für Craig beweist dies die metaphysische Unmöglichkeit."
+        },
+        areaId: "tatbiq"
+      },
+      {
+        id: "nafs_al_amr",
+        cat: "math",
+        term: { en: "Nafs al-Amr ('The Fact of the Matter')", ar: "نفس الأمر", de: "Nafs al-Amr ('Die Sache selbst')" },
+        orig: "نفس الأمر | Intrinsic Conceptual Reality",
+        explain: {
+          en: "In post-classical Islamic philosophy (and Dawānī's distinctive theory), nafs al-amr is the objective realm of truth independent of human whim. Necessary mathematical truths hold in nafs al-amr because of the concepts' own essences.",
+          ar: "في الفلسفة الإسلامية المتأخرة، «نفس الأمر» هو وعاء الصدق الموضوعي لحقائق الأشياء بغض النظر عن فرض الفارضين. ويرى الدواني أن أحكامه تنبع من ذات المفهوم نفسه لا من عالم المثل.",
+          de: "In der islamischen Philosophie bezeichnet nafs al-amr die objektive Wahrheitssphäre unabhängig von bloßer Einbildung. Bei al-Dawānī gründet sie direkt im Wesen der Begriffe."
+        },
+        example: {
+          en: "The fact that '3 is odd' or 'a part cannot equal its whole' is true in nafs al-amr even if no human is thinking about numbers right now—and even if a mathematician writes an axiom pretending otherwise.",
+          ar: "كون «الثلاثة فرداً» أو «الكل أعظم من الجزء» حق في نفس الأمر حتى لو لم يفكر به أحد، وحتى لو وضع رياضي مصادرة تفترض خلافه.",
+          de: "Dass '3 ungerade ist' oder 'das Ganze größer als der Teil ist', gilt objektiv in nafs al-amr, selbst wenn ein Axiomensystem etwas anderes stipuliert."
+        },
+        areaId: "math_ontology"
+      },
+      {
+        id: "dahr",
+        cat: "theology",
+        term: { en: "Al-Dahr (Metatemporal Duration) vs. Time", ar: "الدهر مقابل الزمان", de: "Al-Dahr (Überzeitlichkeit) vs. Zeit" },
+        orig: "الدهر / الزمان | Metatemporal Container",
+        explain: {
+          en: "Classical Islamic philosophers distinguish Time (zamān, the measure of physical motion) from al-Dahr (the non-changing relation of timeless realities to all moments of time at once).",
+          ar: "يميز الحكماء بين «الزمان» (مقدار الحركة المتجددة) و«الدهر» (وعاء الزمان ونسبة الثابت إلى المتغير، حيث تحضر الأزمنة كلها دفعة واحدة دون تغير).",
+          de: "Die islamische Philosophie trennt Zeit (zamān, Maß der Bewegung) von al-dahr (dem überzeitlichen Horizont, in dem alle Zeitpunkte zugleich präsent sind)."
+        },
+        example: {
+          en: "Time is like the frames inside a movie reel playing second by second; al-Dahr is the perspective of holding the entire film strip in your hand at once.",
+          ar: "الزمان يشبه تتابع لقطات الفيلم على الشاشة لحظة بلحظة؛ أما الدهر فهو رؤية شريط الفيلم كله دفعة واحدة دون انقسام.",
+          de: "Zeit gleicht den einzelnen Bildern eines laufenden Films; al-dahr entspricht dem Blick auf die gesamte Filmrolle auf einmal."
+        },
+        areaId: "tatbiq"
+      },
+      {
+        id: "takhsis",
+        cat: "theology",
+        term: { en: "Principle of Determination (Takhṣīṣ)", ar: "برهان التخصيص", de: "Prinzip der Bestimmung (Taḫṣīṣ)" },
+        orig: "التخصيص | Volitional Specification",
+        explain: {
+          en: "When an effect could equally have existed earlier or later, or with different size/direction, its actualization at one specific moment or shape requires a free, conscious Agent who chooses (yukhaṣṣiṣ) one option over another.",
+          ar: "تساوي الممكنات في قبول الوجود والعدم والأوقات والمقادير يقتضي «مخصصاً» مريداً عالماً يختار هذا الوقت والمقدار بعينه دون غيره.",
+          de: "Wenn etwas ebenso früher, später oder anders hätte sein können, erfordert seine konkrete Verwirklichung einen freien, wissenden Akteur."
+        },
+        example: {
+          en: "If a timelessly hot stove is placed next to water, it heats it immediately—it cannot wait until 3:00 PM to start heating unless a free agent turns the switch on at 3:00 PM.",
+          ar: "النار الموجبة بالذات لا تتأخر عن الإحراق؛ أما بدء العالم في لحظة معينة عن علة أزلية فلا يفسره إلا فاعل مختار أراد إيجاده عند تلك اللحظة.",
+          de: "Eine ewig wirkende Naturursache würde ihre Wirkung ewig hervorbringen; ein zeitlicher Anfang verlangt freie Entscheidung."
+        },
+        areaId: "attributes"
+      },
+      {
+        id: "imkan",
+        cat: "theology",
+        term: { en: "Contingency Proof (Burhān al-Imkān)", ar: "برهان الإمكان والوجوب", de: "Kontingenzbeweis (Burhān al-Imkān)" },
+        orig: "برهان الإمكان | Proof from Contingency",
+        explain: {
+          en: "An argument from the fact that things exist yet do not have to exist (contingent); since an infinite chain of dependent causes cannot explain itself, there must be a Necessary Being whose existence is inherent.",
+          ar: "الاستدلال بافتقار الممكن (الذي يتساوى وجوده وعدمه) إلى علة مرجحة، ومع بطلان الدور والتسلسل ينتهي الأمر بالضرورة إلى واجب الوجود لذاته.",
+          de: "Da kontingente Dinge nicht aus sich selbst existieren müssen und eine endlose Ursachenkette unmöglich ist, muss ein notwendiges Wesen existieren."
+        },
+        example: {
+          en: "A train car cannot move on its own; even a chain of infinitely many unpowered train cars still needs an engine at the front to move.",
+          ar: "عربة القطار لا تتحرك بذاتها، ولو ربطنا مليون عربة بلا قاطرة فلن تتحرك؛ فلا بد من قاطرة أصلية هي المحرك الواجب.",
+          de: "Ein Güterwaggon bewegt sich nicht selbst; auch eine endlose Kette von Waggons braucht eine Lokomotive."
+        },
+        areaId: "other_proofs"
+      },
+      {
+        id: "agent_causation",
+        cat: "theology",
+        term: { en: "Agent Causation vs. Event Causation", ar: "سببية الفاعل المختار مقابل سببية الحوادث", de: "Akteurskausalität vs. Ereigniskausalität" },
+        orig: "فاعلية المختار / الإيجاب بالذات | Libertarian Agency",
+        explain: {
+          en: "Event causation is when one physical state automatically triggers another by law. Agent causation is when a conscious person freely initiates an action without being forced by a prior physical state.",
+          ar: "سببية الحوادث هي ترتب أثر طبيعي على سبب سابق بالإيجاب، بينما سببية الفاعل المختار هي صدور الفعل عن ذات مريدة عالمة بالاختيار الحر.",
+          de: "Ereigniskausalität folgt mechanischen Gesetzen; Akteurskausalität bedeutet, dass eine bewusste Person eine Handlung frei initiiert."
+        },
+        example: {
+          en: "A timeless God freely deciding to create a universe with a beginning is like a person sitting eternally in stillness who freely chooses to stand up—producing a new temporal effect without a prior physical trigger.",
+          ar: "إيجاد العالم الحادث عن العلة الأزلية لا يتم بالإيجاب الميكانيكي بل بقصد الفاعل الحر الذي يخصص لحظة البدء بإرادته.",
+          de: "Ein zeitloser Schöpfer, der sich frei zur Schöpfung entschließt, initiiert eine neue zeitliche Wirkung ohne vorherigen physikalischen Auslöser."
+        },
+        areaId: "attributes"
+      },
+      {
+        id: "successive_addition",
+        cat: "infinity",
+        term: { en: "Successive Addition / Traversing the Infinite", ar: "الإضافة المتعاقبة وقطع ما لا يتناهى", de: "Sukzessive Addition" },
+        orig: "انقضاء ما لا يتناهى | Traversing the Infinite",
+        explain: {
+          en: "Adding finite units one after another (1, 2, 3...) can never reach an actual infinite. Therefore, if the past had no beginning, an infinite number of days would have had to finish before today could arrive—which is impossible.",
+          ar: "تكوين مجموعة بالإضافة المتعاقبة لا يبلغ اللانهاية الفعلية أبداً؛ فلو لم يكن للماضي بداية لتوقف وصول اليوم الحاضر على انقضاء ما لا يتناهى، وما لا يتناهى لا ينقضي.",
+          de: "Durch schrittweises Hinzufügen endlicher Einheiten erreicht man niemals das Aktual-Unendliche; die Gegenwart könnte nach unendlicher Vergangenheit nie eintreten."
+        },
+        example: {
+          en: "You can never finish counting down from infinity to zero (..., -3, -2, -1, 0) because there is no starting number to count from.",
+          ar: "لا يمكنك إنهاء العد التنازلي من اللانهاية حتى تصل إلى الصفر اليوم؛ لأنه لا توجد نقطة بداية تبدأ منها العد أصلاً.",
+          de: "Man kann niemals von minus Unendlich bis null herunterzählen (..., -3, -2, -1, 0), um heute bei null anzukommen."
+        },
+        areaId: "beginning"
+      },
+      {
+        id: "circle_tangent",
+        cat: "geometry",
+        term: { en: "Circle & Tangent Meeting at One Point", ar: "التقاء الدائرة ومماسها في نقطة واحدة", de: "Kreis und Tangente in einem Punkt" },
+        orig: "مماسة الدائرة للخط المستقيم | Tangency Problem",
+        explain: {
+          en: "In Euclidean geometry, a straight tangent touches a circle at exactly one zero-dimensional point. Early atomists struggled with this because if the atom has size, the tangent would touch a flat side—making the circle a polygon.",
+          ar: "في الهندسة الإقليدية يلاقي المماس الدائرة في نقطة واحدة لا تنقسم؛ ولو كانت الدائرة مؤلفة من جواهر منفصلة ذات حجم لكانت كثيرة الأضلاع لا دائرة حقيقية.",
+          de: "Eine Gerade berührt einen Kreis genau in einem punktgroßen Grenzort. Bestünde der Kreis aus ausgedehnten Atomen, wäre er ein Vieleck."
+        },
+        example: {
+          en: "A perfect wheel resting on a flat floor touches at a single dimensionless boundary point, yet neither the wheel nor the floor is built by gluing zero-width points together.",
+          ar: "العجلة الدائرية التامة تلامس الأرض المستوية في نقطة واحدة هي حد هندسي لا بُعد له، دون أن تكون العجلة مبنية من نقاط متلاصقة.",
+          de: "Ein idealer Reifen berührt den Boden nur an einer einzigen dimensionslosen Grenze, ohne selbst aus solchen Punkten zusammengesetzt zu sein."
+        },
+        areaId: "geometry"
+      },
+      {
+        id: "line_paradox",
+        cat: "geometry",
+        term: { en: "Short vs. Long Line Segment Paradox", ar: "مفارقة نقاط القطعة القصيرة والطويلة", de: "Paradoxon der kurzen vs. langen Strecke" },
+        orig: "تساوي الكاردينالية (c = 2^ℵ₀) | Cantor's Bijection",
+        explain: {
+          en: "Modern set theory pairs every point on a 1 cm line with a unique point on a 10 cm line (f(x) = 10x), giving both the same infinite number of points. Dawānī and Craig argue this proves lines are not made of actual points.",
+          ar: "تثبت رياضيات كانتور تساوي عدد النقاط في قطعة طولها 1 سم وقطعة طولها 10 سم؛ ويستدل الدواني وكريغ بذلك على أن الخط متصل واحد لا يتألف من نقاط فعلية.",
+          de: "Cantor ordnet jeden Punkt einer 1-cm-Strecke einem Punkt einer 10-cm-Strecke zu. Dawānī und Craig schließen daraus, dass Strecken nicht aus aktualen Punkten bestehen."
+        },
+        example: {
+          en: "If a 1-meter stick and a 10-meter stick were literally built out of the exact same number of zero-width points, there would be no reason for one stick to be 10 times longer!",
+          ar: "لو كانت مسطرة بطول متر ومسطرة بطول عشرة أمتار مؤلفتين فعلاً من نفس العدد من النقاط، لما كان هناك سبب لزيادة طول الثانية!",
+          de: "Bestünden ein 1-m- und ein 10-m-Stab aus exakt gleich vielen Nulldimensional-Punkten, bliebe der Längenunterschied unerklärlich."
+        },
+        areaId: "geometry"
+      },
+      {
+        id: "jawhar_fard",
+        cat: "physics",
+        term: { en: "Al-Jawhar al-Fard (Indivisible Atom)", ar: "الجوهر الفرد (الجزء الذي لا يتجزأ)", de: "Das unteilbare Atom (al-Ǧauhar al-Fard)" },
+        orig: "الجوهر الفرد / الجزء الذي لا يتجزأ | Kalām Atomism",
+        explain: {
+          en: "The basic building block of matter in Ashʿarī kalām: it has a tiny non-zero spatial occupancy (ḥayyiz), touches 6 direct neighbors (up, down, left, right, front, back), allows void between atoms, and cannot be split.",
+          ar: "أصغر وحدة مادية عند الأشاعرة: ليست صفراً كالنقطة بل لها حيز أولي تمنع به غيرها، وتماسها 6 جواهر في الجهات الست الأصلية (و26 في الشبكة المكعبية)، ويجوز تخلل الخلاء بينها.",
+          de: "Der kleinste Baustein im Aschʿarī-Kalām: besitzt minimales Volumen (ḥayyiz), 6 direkte Nachbarn, lässt Leere zu und ist physisch wie gedanklich unteilbar."
+        },
+        example: {
+          en: "Think of a 3D pixel (voxel) in a digital grid: a central cube touches 6 neighboring cubes on its 6 faces, unlike a zero-size mathematical point which would have infinite density if it held mass.",
+          ar: "تخيل مكعباً صغيراً في شبكة ثلاثية الأبعاد (فوكسل): يلامس من وجوهه الستة ستة مكعبات مجاورة، بخلاف الكتلة النقطية الصفرية التي تلزم منها كثافة لا نهائية.",
+          de: "Wie ein 3D-Voxel im Gitter: Ein Würfel berührt 6 Nachbarn an seinen 6 Flächen — im Gegensatz zu einem Massenpunkt mit unendlicher Dichte."
+        },
+        areaId: "atomism"
+      },
+      {
+        id: "hayula",
+        cat: "physics",
+        term: { en: "Al-Hayūlā (Prime Matter) & Illuminationist Magnitude", ar: "الهيولى والمقدار الجوهري الإشراقي", de: "Urmaterie (Hayūlā) & Išrāqī-Ausdehnung" },
+        orig: "الهيولى الأولى / المقدار الجوهري | Hylomorphism",
+        explain: {
+          en: "Aristotle and Ibn Sīnā claimed bodies consist of formless Prime Matter (hayūlā) + Corporeal Form. Dawānī rejects hayūlā entirely and adopts Suhrawardī's view that a body is simply continuous self-subsistent magnitude.",
+          ar: "الهيولى المشائية هي مادة مبهمة لا امتداد لها تحل فيها الصورة الجسمية. يرفض الدواني الهيولى ويميل لمذهب السهروردي أن الجسم هو «المقدار الجوهري المتصل» القائم بذاته.",
+          de: "Aristoteles und Ibn Sīnā lehrten formlose Urmaterie + Form. Al-Dawānī lehnt hayūlā ab und folgt Suhrawardī: Der Körper ist selbstständige kontinuierliche Ausdehnung."
+        },
+        example: {
+          en: "Instead of imagining a piece of clay as an invisible, sizeless ghost-stuff ('prime matter') wearing a '3D-size coat', Suhrawardī and Dawānī say the 3D extended stuff itself is the basic substance.",
+          ar: "بدلاً من افتراض مادة خفية لا حجم لها تلبس ثوب الحجم، يرى السهروردي والدواني أن الامتداد الحجمي المتصل نفسه هو الجوهر الجسمي.",
+          de: "Statt eines unsichtbaren Trägers unter der Ausdehnung ist bei Suhrawardī und al-Dawānī die dreidimensionale Ausdehnung selbst die Substanz."
+        },
+        areaId: "atomism"
+      },
+      {
+        id: "fictionalism",
+        cat: "math",
+        term: { en: "Mathematical Fictionalism / Anti-Realism", ar: "الخيالية / اللاواقعية الرياضية", de: "Mathematischer Fiktionalismus" },
+        orig: "اللاواقعية الرياضية | Anti-Platonism",
+        explain: {
+          en: "Craig's philosophy of mathematics (in God Over All): numbers, sets, and transfinite cardinals do not really exist as uncreated Platonic objects; they are useful conceptual fictions like characters in a novel.",
+          ar: "مذهب كريغ في فلسفة الرياضيات: الأعداد والمجموعات اللانهائية ليست موجودات مستقلة في الخارج كالمثل الأفلاطونية، بل هي أدوات تصورية ورمزية مفيدة لا واقع ميتافيزيقي لها.",
+          de: "Craigs Position in God Over All: Zahlen und transfinite Mengen existieren nicht real als platonische Objekte, sondern sind nützliche begriffliche Fiktionen."
+        },
+        example: {
+          en: "Saying '7 is prime' or 'ℵ₀ + 1 = ℵ₀' is like saying 'Sherlock Holmes lives on Baker Street': true within the story's rules, without committing us to Sherlock Holmes existing in real life.",
+          ar: "القول بأن ℵ₀ + 1 = ℵ₀ يشبه القول إن «شارلوك هولمز يسكن في شارع بيكر»: عبارة صادقة داخل قواعد الرواية، ولا تلزمنا بوجوده في الواقع.",
+          de: "Sätze über ℵ₀ sind wahr innerhalb der Spielregeln der Mengenlehre wie Aussagen über Sherlock Holmes innerhalb des Romans."
+        },
+        areaId: "math_ontology"
+      },
+      {
+        id: "omnipotence_logic",
+        cat: "theology",
+        term: { en: "Omnipotence & Laws of Logic", ar: "تعلق القدرة الإلهية بقوانين المنطق والرياضيات", de: "Allmacht & Gesetze der Logik" },
+        orig: "القدرة والممتنع الذاتي | Essential Rationality",
+        explain: {
+          en: "Neither Dawānī nor Craig thinks God can make a square circle or 2+2=5—not because logic is an external boss over God, but because contradictions are meaningless non-entities and contradict God's own rational nature.",
+          ar: "عدم تعلق القدرة الإلهية بالممتنع الذاتي (كاجتماع النقيضين) لا ينتقص القدرة لأن الممتنع عدم لا شيئية له؛ أما قوانين الفيزياء فهي سنن عادية يمكن تغييرها.",
+          de: "Weder al-Dawānī noch Craig meinen, Gott könne Widersprüche schaffen — nicht wegen einer äußeren Schranke, sondern weil Widersprüche Nicht-Seiendes sind."
+        },
+        example: {
+          en: "Asking why God cannot create a square circle is like asking why a master artist cannot paint 'loudness'—it is not a failure of power, just a nonsensical combination of words.",
+          ar: "السؤال: لماذا لا يخلق الله دائرة مربعة؟ يشبه السؤال: لماذا لا يرسم الرسام «صوتاً»؟ العبارة نفسها لا معنى لها لتقبل الإيجاد.",
+          de: "Zu fragen, warum Gott keinen runden Kreis-Viereck schafft, ist wie die Frage, warum ein Maler keinen Klang malen kann: sprachlicher Unsinn."
+        },
+        areaId: "math_ontology"
+      },
+      {
+        id: "simple_knowledge",
+        cat: "omniscience",
+        term: { en: "Simple / Non-Propositional Divine Knowledge", ar: "العلم الإلهي البسيط / غير القضوي", de: "Einfaches / Nicht-propositionales Wissen" },
+        orig: "العلم البسيط (الإجمالي الكاشف) | Simple Intuition",
+        explain: {
+          en: "Dawānī (al-ʿilm al-basīṭ) and Craig (following Alston) hold that God does not think in infinitely many separate sentences or mental images; God has one unified, simple grasp of all reality.",
+          ar: "يرى الدواني وكريغ أن علم الله ليس مؤلفاً من جمل ذهنية أو صور متقطعة لا نهاية لها، بل هو كشف واحد بسيط يحيط بالواقع كله دفعة واحدة.",
+          de: "Gott denkt nicht in unendlich vielen getrennten Sätzen, sondern besitzt eine einzige, ungeteilte Intuition der gesamten Wirklichkeit."
+        },
+        example: {
+          en: "When you look at a friend's face, you grasp the whole face in one unified glance; only afterward do you break it down into separate sentences ('her eyes are brown', 'she is smiling'). God's knowledge is like that single unified glance—without human vagueness.",
+          ar: "عندما تنظر إلى لوحة فنية تدركها بنظرة واحدة شاملة قبل أن تفككها في ذهنك إلى جمل متتابعة؛ وعلم الله كشف واحد أعلى وأجل يحيط بكل التفاصيل بلا تجزؤ.",
+          de: "Man erfasst das Gesicht eines Freundes in einem einzigen Blick und zerlegt es erst nachträglich in Einzelsätze. Gottes Wissen ist eine vollkommene, ungeteilte Schau."
+        },
+        areaId: "omniscience_pi"
+      },
+      {
+        id: "pi_digits",
+        cat: "omniscience",
+        term: { en: "The Digits of π (3.14159...) Paradox", ar: "معضلة معرفة أرقام باي (π)", de: "Das Paradoxon der Ziffern von π" },
+        orig: "منازل باي غير المتناهية | Infinite Mathematical Truths",
+        explain: {
+          en: "Since π has infinitely many non-repeating decimal digits, does God store an actual infinite list of digits in His mind? Dawānī and Craig say no: God grasps the geometric essence/ratio in one simple act, which entails every digit without infinite mental states.",
+          ar: "بما أن منازل العدد π غير متناهية، فهل يختزن الله سلسلة لانهائية من الحالات الذهنية؟ يجيب الدواني وكريغ بالنفي: فالله يحيط بنسبة الدائرة والقطر بكشف واحد بسيط تنكشف به أي منزلة عشرية بلا تعدد.",
+          de: "Da π unendlich viele Nachkommastellen hat, müsste ein propositionales Wissen unendlich viele Einzelfakten speichern. Durch einfache Intuition kennt Gott das geometrische Verhältnis direkt."
+        },
+        example: {
+          en: "Knowing the exact recipe/law of a circle gives you every digit of π without having to memorize an already-completed infinite printout.",
+          ar: "إحاطة العالم بالقانون الهندسي الدقيق للدائرة وقطرها تغني عن افتراض شريط مكتمل لانهائي من الأرقام المنفصلة في الذات الإلهية.",
+          de: "Wer das exakte geometrische Gesetz des Kreises intuitiv durchdringt, kennt jede Stelle von π ohne eine aktual-unendliche Ziffernliste."
+        },
+        areaId: "omniscience_pi"
+      },
+      {
+        id: "taalluqat",
+        cat: "omniscience",
+        term: { en: "Taʿalluqāt (Epistemic Attachments)", ar: "تعلقات العلم الإلهي", de: "Taʿalluqāt (Wissensrelationen)" },
+        orig: "التعلقات الاعتبارية والتفصيلية | Epistemic Relations",
+        explain: {
+          en: "Earlier Ashʿarīs said God's Knowledge is one, but its 'attachments' (taʿalluqāt) to objects are infinitely many and merely conceptual. Dawānī rejected this because even conceptual infinities in nafs al-amr fall under taṭbīq.",
+          ar: "قال متأخرو الأشاعرة إن صفة العلم واحدة وتعلقاتها بالمعلومات غير متناهية وهي أمور اعتبارية؛ فرد الدواني بأنها إن تحققت في نفس الأمر جرى فيها برهان التطبيق، فأنكر تكثر التعلقات.",
+          de: "Frühere Aschʿariten nahmen unendlich viele bloß begriffliche Relationen (taʿalluqāt) des einen Wissens an. Al-Dawānī verwarf dies mittels taṭbīq."
+        },
+        example: {
+          en: "Classical Ashʿarīs compared God's one knowledge to one sun shining on infinite objects; Dawānī replied that if there are actually infinite sunbeams ('attachments') in reality, they still form a forbidden actual infinite!",
+          ar: "شبه الأشاعرة العلم الواحد بشمس واحدة تقع على أشياء لا تتناهى؛ فرد الدواني بأن تعدد تلك النسب في نفس الأمر يوقع في محال اللانهاية الفعلية.",
+          de: "Wie eine Sonne mit unendlich vielen Strahlen: Al-Dawānī wandte ein, dass aktual unendlich viele Relationen in nafs al-amr unmöglich bleiben."
+        },
+        areaId: "backlash"
+      },
+      {
+        id: "dds_vs_cognitive",
+        cat: "omniscience",
+        term: { en: "Ontological Simplicity (DDS) vs. Cognitive Simplicity", ar: "البساطة الأنطولوجية مقابل البساطة الإدراكية", de: "Ontologische (DDS) vs. Kognitive Einfachheit" },
+        orig: "بساطة الذات (نفي الصفات) / بساطة الإدراك | Modal Collapse",
+        explain: {
+          en: "Ontological Simplicity (Aquinas/Ibn Sīnā) identifies God's essence with His will and knowledge—which Craig & Plantinga reject (via Ghazālī) because it causes Modal Collapse. Cognitive Simplicity only means the mode of God's knowledge is one undivided intuition.",
+          ar: "البساطة الأنطولوجية تعني عينية الصفات للذات (يرفضها كريغ مع بلانتينغا والغزالي لأنها توجب قدم العالم وبطلان الاختيار). أما البساطة الإدراكية فتعني وحدة نمط العلم الإلهي دون نفي الصفات.",
+          de: "Ontologische Einfachheit identifiziert Gottes Wesen mit seinem Willen (was laut Craig/Ghazālī zum Modal Collapse führt). Kognitive Einfachheit betrifft nur die ungeteilte Erkenntnisweise."
+        },
+        example: {
+          en: "Modal Collapse: if God's decision 'Create Earth' were literally identical to God's necessary Essence, then God could never have chosen NOT to create Earth!",
+          ar: "الانهيار الموجه: لو كانت إرادة الله لخلق هذا العالم هي عين ذاته الواجبة، لاستحال أن يختار عدم خلقه ولصار العالم واجباً قديماً.",
+          de: "Modal Collapse: Wäre Gottes Schöpfungswille mit seinem notwendigen Wesen identisch, hätte er die Welt niemals nicht schaffen können."
+        },
+        areaId: "backlash"
+      },
+      {
+        id: "two_programmers",
+        cat: "theology",
+        term: { en: "The 'Two Programmers' Analogy & Divine Temporality", ar: "مثال المبرمجَين وإشكالية زمنية الإله عند كريغ", de: "Die 'Zwei Programmierer'-Analogie" },
+        orig: "التنزيه الزماني / جريان الزمن | Timelessness vs. A-Theory",
+        explain: {
+          en: "Programmer I watches his simulation run frame-by-frame in real time (Craig's temporal God). Programmer II authors the entire 4D spacetime block from outside its clock (Dawānī's timeless God). Programmer II avoids an endless future ticking upon God.",
+          ar: "المبرمج الأول يشاهد المحاكاة تجري عليه لحظة بلحظة (نموذج كريغ الزمني)، بينما المبرمج الثاني يكتب شريط الزمكان كله متعالياً عن ساعته الداخلية (نموذج الدواني المنزه عن الزمان).",
+          de: "Programmierer I erlebt die Simulation Bild für Bild mit (Craigs zeitlicher Gott); Programmierer II erschafft den gesamten Raumzeit-Block jenseits seiner inneren Uhr (al-Dawānī)."
+        },
+        example: {
+          en: "If believers live forever in Paradise, Craig's temporal God experiences 'Now there are 1 million days... now 1 trillion days...'—meaning created time imposes an ever-changing measure on God.",
+          ar: "في خلود الجنة الأبدي، يصبح عدد أيام المخلوقات مقياساً متغيراً يجري على علم الله الزمني عند كريغ، بخلاف التنزيه الزماني عند الدواني.",
+          de: "In einer endlosen Zukunft des Paradieses zählt Craigs zeitlicher Gott ständig wachsende Tage mit; al-Dawānīs zeitloser Gott bleibt davon völlig unberührt."
+        },
+        areaId: "revolution"
+      },
+      {
+        id: "causal_finitism",
+        cat: "infinity",
+        term: { en: "Causal Finitism (Grim Reaper Paradox)", ar: "التناهي السببي (مفارقة حاصد الأرواح)", de: "Kausaler Finitismus (Grim-Reaper-Paradoxon)" },
+        orig: "التناهي في العلل دون المعلولات المستقلة | Pruss & Koons",
+        explain: {
+          en: "A modern refinement by Pruss and Koons (2014): instead of banning all actual infinities (like infinite simultaneous stars), it bans only infinite causally connected sequences, using the Grim Reaper paradox.",
+          ar: "تطوير تحليلي معاصر (بروس وكوونز 2014) يقتصر على منع السلاسل السببية اللانهائية عبر مفارقة حاصد الأرواح، دون منع خلق مجموعة لانهائية متزامنة لا ترابط سببي بينها.",
+          de: "Eine moderne Verfeinerung (Pruss/Koons): Statt alle aktualen Unendlichkeiten zu verbieten, werden nur unendliche Kausalketten ausgeschlossen."
+        },
+        example: {
+          en: "An infinite row of dominoes falling cannot have no first domino; yet an infinite field of motionless statues standing side by side has no causal paradox.",
+          ar: "سلسلة دومينو متساقطة لا يمكن أن تخلو من قطعة أولى، لكن اصطفاف تماثيل لا نهاية لها دفعة واحدة بلا علاقة سببية بينها لا يوقع في دور ولا تسلسل سببي.",
+          de: "Eine unendliche Reihe fallender Dominosteine ist kausal unmöglich; unendlich viele unabhängige Statuen nebeneinander erzeugen keinen Kausalregress."
+        },
+        areaId: "tatbiq"
+      }
+    ];
+
+    const PASSAGES = [
+      {
+        id: "p_dawani_tatbiq",
+        author: "dawani",
+        work: {
+          en: "Jalāl al-Dīn al-Dawānī — Sharḥ al-ʿAqāʾid al-ʿAḍudiyya (§29–35, pp. 50–51)",
+          ar: "جلال الدين الدواني — شرح العقائد العضدية (الفقرات 29–35، ص 50–51)",
+          de: "Ǧalāl al-Dīn al-Dawānī — Šarḥ al-ʿAqāʾid al-ʿAḍudiyya (§29–35, S. 50–51)"
+        },
+        title: {
+          en: "Chapter on Refuting Infinite Regress via Taṭbīq in Nafs al-Amr & Al-Dahr",
+          ar: "فصل: تحقيق برهان التطبيق في الزمانيات المتعاقبة ونفس الأمر والدهر",
+          de: "Kapitel: Verteidigung von Burhān al-Taṭbīq über Nafs al-Amr und Al-Dahr"
+        },
+        arabicOriginal: "«والسلسلة غير المتناهية المفروضة هاهنا، وإن لم تكن موجودة مجتمعة، فهي موجودة متعاقبة، فإن جميع الحوادث موجودة في جميع الأزمنة، بمعنى أن كل واحد من آحادها موجود في جزء من تلك الأزمنة. والوجود أعم من أن يكون في الآن أو في الزمان، والوجود في الزمان أعم من أن يكون على سبيل الاجتماع أو على سبيل التعاقب. بل للوجود عند الفلاسفة فرد آخر ينسبونه إلى الدهر، فإنهم يقولون: إن المبادئ العالية موجودة في الدهر، والدهر وعاء الزمان. فالوجود في الزمان على سبيل التعاقب نحو من الوجود الخارجي، فإخراجه من الوجود الخارجي تحكم... فإن العدد الذي يساوي جزؤه كله، مستحيل في نفس الأمر، بمعنى أنه يستحيل عروضه في نفس الأمر لشيء من الأشياء، سواء كانت آحاده مجتمعة، أو غير مجتمعة. فإن البداهة حاكمة بأن طبيعة العدد، بل الكم مطلقاً يأبى عن قبول مساواة جزئه كله».",
+        translation: {
+          en: "Dawānī directly answers Ibn Sīnā and Naṣīr al-Dīn al-Ṭūsī here: (1) He rejects restricting external existence to simultaneous presence in the instantaneous 'Now', proving that successive events exist externally in time and timelessly in al-Dahr (the philosophers' own 'container of time'). (2) He removes the need for a finite human mind to inspect every infinite member individually, showing that the impossibility of part-whole equality holds objectively in nafs al-amr for quantity and number as such.",
+          ar: "يرد الدواني هنا مباشرة على ابن سينا ونصير الدين الطوسي بثلاث خطوات محكمة: (1) إبطال حصر الوجود الخارجي في «الآن الحاضر»؛ (2) إلزام الفلاسفة بوعاء «الدهر» الذي تحضر فيه الأزمنة كلها؛ (3) نقل برهان التطبيق من التفصيل الوهمي إلى الحكم العقلي الإجمالي في «نفس الأمر» لأن طبيعة الكم والعدد تأبى مساواة الجزء للكل.",
+          de: "Al-Dawānī widerlegt hier Ibn Sīnā und al-Ṭūsī: (1) Sukzessive Ereignisse existieren real in der Zeit und im überzeitlichen al-Dahr; (2) die Unmöglichkeit der Teil-Ganzes-Gleichheit gilt objektiv in nafs al-amr für das Wesen der Quantität selbst."
+        },
+        outline: {
+          en: ["§7–15: Principle of Determination (takhṣīṣ) in celestial spheres & qualities", "§20–28: Impossibility of the present depending on an uncompleted infinite past", "§29–35: Fortification of burhān al-taṭbīq & burhān al-taḍāyuf via nafs al-amr and al-dahr"],
+          ar: ["§7–15: برهان التخصيص في الأجرام الفلكية والصفات", "§20–28: امتناع توقف الحاضر على انقضاء ما لا يتناهى", "§29–35: تحصين برهاني التطبيق والتضايف عبر نفس الأمر والدهر"],
+          de: ["§7–15: Prinzip der Bestimmung (taḫṣīṣ) bei Himmelssphären", "§20–28: Unmöglichkeit einer unendlichen Vergangenheit", "§29–35: Begründung von taṭbīq durch nafs al-amr und al-dahr"]
+        }
+      },
+      {
+        id: "p_dawani_simple",
+        author: "dawani",
+        work: {
+          en: "Jalāl al-Dīn al-Dawānī — Sharḥ al-ʿAqāʾid al-ʿAḍudiyya (§118–146, esp. §137)",
+          ar: "جلال الدين الدواني — شرح العقائد العضدية (مبحث العلم الإلهي، §118–146، ولا سيما §137)",
+          de: "Ǧalāl al-Dīn al-Dawānī — Šarḥ al-ʿAqāʾid al-ʿAḍudiyya (§118–146, bes. §137)"
+        },
+        title: {
+          en: "Chapter on Divine Knowledge: One Simple Cognition Disclosing Infinite Objects",
+          ar: "فصل: في أن علم الله واحد بسيط إجمالي في عين الكشف التفصيلي",
+          de: "Kapitel: Über das eine einfache Wissen Gottes bei unendlich vielen Objekten"
+        },
+        arabicOriginal: "«مسألة علم الواجب مما تحير فيه الأفهام... ومعنى الإجمال: كون العلم واحداً، والمعلوم متعدداً... اعلم أن المتكلمين ينفون الوجود الذهني، ويقولون إن علمه تعالى حقيقة واحدة بسيطة منزهة عن التكثر في الذات وفي التعلقات الحقيقية، ولكنها كاشفة لجميع المعلومات الكلية والجزئية، المتناهية وغير المتناهية، انكشافاً تاماً لا يعزب عنه مثقال ذرة».",
+        translation: {
+          en: "Rather than positing an actual infinity of mental forms (falāsifa) or an actual infinity of distinct epistemic attachments/taʿalluqāt (earlier Ashʿarīs, §198–199), Dawānī defines God's knowledge as 'synoptic' solely in the sense that the cognitive attribute is strictly One while the known objects are Many—preserving both omniscience over infinites and strict finitism.",
+          ar: "بدلاً من افتراض صور ذهنية متكثرة (كالفلاسفة) أو تعلّقات اعتبارية غير متناهية في نفس الأمر (كجمهور الأشاعرة)، يحرر الدواني أن علم الله حقيقة واحدة بسيطة تنكشف بها جميع التفاصيل والمعلومات غير المتناهية، فالإجمال راجع إلى وحدة العلم والتفصيل راجع إلى تعدد المعلوم.",
+          de: "Statt unendlich vieler Geistesformen oder Relationen (taʿalluqāt) definiert al-Dawānī Gottes Wissen als eine einzige einfache Wirklichkeit, durch die alle Einzelheiten vollständig erschlossen sind."
+        },
+        outline: {
+          en: ["§118–125: Critique of Avicennan mental forms (al-wujūd al-dhihnī)", "§137: Classic definition of al-ijmāl (one Knowledge, many knowns)", "§198–199: Critique of infinite taʿalluqāt in later Ashʿarism"],
+          ar: ["§118–125: نقد الوجود الذهني والصور المرتسمة", "§137: تحرير معنى الإجمال (وحدة العلم وتعدد المعلوم)", "§198–199: مناقشة مسلك التعلقات غير المتناهية"],
+          de: ["§118–125: Kritik an mentalen Formen", "§137: Definition von al-iǧmāl (ein Wissen, viele Objekte)", "§198–199: Kritik an unendlichen taʿalluqāt"]
+        }
+      },
+      {
+        id: "p_dawani_atom_hayula",
+        author: "dawani",
+        work: {
+          en: "Jalāl al-Dīn al-Dawānī — Sharḥ al-ʿAḍudiyya (p. 93, §177) & Shavākil al-Ḥūr",
+          ar: "جلال الدين الدواني — شرح العقائد العضدية (ص 93، §177) وشواكل الحور في شرح هياكل النور",
+          de: "Ǧalāl al-Dīn al-Dawānī — Šarḥ al-ʿAḍudiyya (S. 93) & Šavākil al-Ḥūr"
+        },
+        title: {
+          en: "On the Indivisible Atom, Rejection of Prime Matter, and Suhrawardī's Continuum",
+          ar: "في الجوهر الفرد ورفض الهيولى والميل إلى المقدار الجوهري الإشراقي",
+          de: "Über das unteilbare Atom, die Ablehnung von Hayūlā und Suhrawardīs Kontinuum"
+        },
+        arabicOriginal: "«الجوهر الفرد عند المتكلمين هو المتحيز بالذات الذي لا يقبل القسمة أصلاً لا قطعاً ولا وهماً ولا فرضاً، وله قدر أولي يشغل به حيزه وتحيط به ستة جواهر في الجهات الست، مع القول بجواز الخلاء... وأما الهيولى الأولى التي أثبتها المشاؤون فباطلة بالبرهان، والمختار عندنا في الحكمة الإشراقية أن حقيقة الجسم هي المقدار الجوهري المتصل القائم بذاته، القابل للقسمة الوهمية إلى غير نهاية بالقوة لا بالفعل».",
+        translation: {
+          en: "Dawānī accurately expounds Ashʿarī atomism (minimal positive occupancy, 6 cardinal neighbors, inter-atomic void) in his kalām commentary while unequivocally rejecting Avicennan prime matter (al-hayūlā al-ūlā) and endorsing Suhrawardī's continuous corporeal magnitude in Shavākil al-Ḥūr—resolving geometric tangency puzzles cleanly.",
+          ar: "يعرض الدواني مذهب المتكلمين في الجوهر الفرد بدقة (تحيز بالذات، ستة جيران، جواز الخلاء)، لكنه يرفض الهيولى الأولى المشائية رفضاً تاماً، ويختار في شواكل الحور مذهب السهروردي أن الجسم هو المقدار المتصل القائم بذاته القابل للقسمة بالقوة فقط.",
+          de: "Al-Dawānī legt den Kalām-Atomismus präzise dar, verwirft aber die aristotelische Urmaterie und übernimmt in Šavākil al-Ḥūr Suhrawardīs kontinuierliche Körpergröße."
+        },
+        outline: {
+          en: ["Kalām thesis: Atom has positive ḥayyiz, 6 orthogonal neighbors, void allowed", "Refutation of Peripatetic prime matter (al-hayūlā al-ūlā)", "Ishrāqī synthesis: Self-subsistent continuous magnitude (al-miqdār al-jawharī)"],
+          ar: ["مذهب المتكلمين: الحيز الأولي، الجيران الستة، الخلاء", "إبطال الهيولى المشائية", "الاختيار الإشراقي: المقدار الجوهري المتصل"],
+          de: ["Kalām-Atom: ḥayyiz, 6 Nachbarn, Leere", "Widerlegung der Urmaterie", "Išrāqī-Synthese: Kontinuierliche Ausdehnung"]
+        }
+      },
+      {
+        id: "p_fayyumi_71",
+        author: "dawani",
+        work: {
+          en: "Al-Afghānī & ʿAbduh / al-Fayyūmī — Al-Taʿlīqāt ʿalā Sharḥ al-Dawānī (pp. 60, 71, 95)",
+          ar: "الأفغاني ومحمد عبده / الفيومي — التعليقات على شرح الدواني للعقائد العضدية (ص 60، 71، 95)",
+          de: "Al-Afġānī & ʿAbduh / al-Fayyūmī — Al-Taʿlīqāt ʿalā Šarḥ al-Dawānī (S. 60, 71, 95)"
+        },
+        title: {
+          en: "19th-Century Reception & Ashʿarī Glossators' Critique of Dawānī",
+          ar: "شهادة الأفغاني وعبده في مراد الدواني وهجوم السيالكوتي والكلنبوي",
+          de: "Rezeption durch al-Afġānī/ʿAbduh und Kritik von Siyālkūtī & Kalanbawī"
+        },
+        arabicOriginal: "«ولأجل أن علمه تعالى واحد بسيط اختلفت عبارات المعبرين فيه، فمن قائل — وهم الحكماء — إنه إجمالي... وليس من رأي الشارح (الدواني) القول بأن للباري تعالى علماً تفصيلياً سوى هذا العلم الإجمالي، وإنما يعنون إذا قالوا ويفهمون إذا قيل لهم نحواً أعلى وأجل من كل ما يسمى علماً، لا يعزب عنه مثقال ذرة... وقد خطّأه السيالكوتي والكلنبوي لما رأوه من موافقة الحكماء والمعتزلة في نفي التعلقات التفصيلية».",
+        translation: {
+          en: "Al-Afghānī and Muḥammad ʿAbduh clarify that Dawānī genuinely held God's knowledge to be strictly one simple cognition without a separate detailed knowledge—explaining why al-Siyālkūtī and al-Kalanbawī accused him of aligning with the Falāsifa and Muʿtazilīs.",
+          ar: "يوضح الأفغاني ومحمد عبده أن الدواني لم يثبت علماً تفصيلياً وراء هذا العلم البسيط الواحد، وهو ما يفسر هجوم السيالكوتي والكلنبوي عليه واتهامه بموافقة الحكماء والمعتزلة.",
+          de: "Al-Afġānī und ʿAbduh bestätigen, dass al-Dawānī nur ein einziges einfaches Wissen annahm — weshalb ihn Siyālkūtī und Kalanbawī der Nähe zu Philosophen und Muʿtaziliten bezichtigten."
+        },
+        outline: {
+          en: ["p. 60: Muʿtazilī parallels (Abū Hāshim & Abū al-Ḥusayn al-Baṣrī)", "p. 71: Afghānī & ʿAbduh's defense of Dawānī's simple knowledge", "p. 95: Siyālkūtī & Kalanbawī's intra-Ashʿarī backlash"],
+          ar: ["ص 60: التقاطع مع المعتزلة (أبو هاشم وأبو الحسين البصري)", "ص 71: تحرير الأفغاني وعبده لمراد الدواني", "ص 95: هجوم السيالكوتي والكلنبوي"],
+          de: ["S. 60: Muʿtazilitische Parallelen", "S. 71: Verteidigung durch Afġānī & ʿAbduh", "S. 95: Kritik durch Siyālkūtī & Kalanbawī"]
+        }
+      },
+      {
+        id: "p_sabri_afghani",
+        author: "dawani",
+        work: {
+          en: "Muṣṭafā Ṣabrī — Mawqif al-ʿAql wa-al-ʿIlm wa-al-ʿĀlam (Vol. 3, pp. 365–366)",
+          ar: "شيخ الإسلام مصطفى صبري — موقف العقل والعلم والعالم من رب العالمين (ج 3، ص 365–366)",
+          de: "Muṣṭafā Ṣabrī — Mawqif al-ʿAql wa-al-ʿIlm wa-al-ʿĀlam (Bd. 3, S. 365–366)"
+        },
+        title: {
+          en: "Modern Kalām Debate: ʿAbduh's Dismissal of Taṭbīq vs. Muṣṭafā Ṣabrī's Rebuttal",
+          ar: "السجال الحديث: طعن محمد عبده في برهان التطبيق ورد شيخ الإسلام مصطفى صبري",
+          de: "Moderne Kalām-Debatte: ʿAbduhs Verwerfung von Taṭbīq vs. Muṣṭafā Ṣabrī"
+        },
+        arabicOriginal: "«حتى قال الشيخ محمد عبده في تعليقاته على شرح المحقق الدواني للعقائد العضدية: وجميع ما قالوه في إبطال التسلسل من البراهين فإنما هو مبني على أوهام كاذبة... وقال في ص 216 عن برهان التطبيق إنه سفسطة. وهذا كلام لا ينم على ما عند قائله من مزيد التهور فقط، لأن ما ثبت في العلوم العقلية يثبت ما يقرب من نصفه بالاستناد إلى بطلان التسلسل».",
+        translation: {
+          en: "Shows the seismic modern reception of Dawānī's commentary: while ʿAbduh (in al-Taʿlīqāt) and al-Laknawī (Umm al-Barāhīn) doubted burhān al-taṭbīq, Muṣṭafā Ṣabrī vigorously defended Dawānī and al-Fārābī's burhān al-asadd wa-al-akhṣar as the indispensable foundation of rational theology.",
+          ar: "يوثق هذا النص الانقسام الحديث حول شرح الدواني: حيث وصف محمد عبده برهان التطبيق بالسفسطة والأوهام الكاذبة، وتصدى له شيخ الإسلام مصطفى صبري مدافعاً عن الدواني والفارابي ومعتبراً بطلان التسلسل عماد نصف العلوم العقلية.",
+          de: "Dokumentiert die moderne Debatte um al-Dawānīs Kommentar: Während ʿAbduh taṭbīq als Sophisterei abtat, verteidigte Muṣṭafā Ṣabrī es als unverzichtbares Fundament."
+        },
+        outline: {
+          en: ["ʿAbduh's critique of taṭbīq in al-Taʿlīqāt", "Al-Laknawī's Umm al-Barāhīn & al-Ẓawāhirī's al-Taḥqīq al-Tāmm", "Muṣṭafā Ṣabrī's defense of Dawānī & al-Fārābī"],
+          ar: ["نقد محمد عبده للتطبيق", "أم البراهين للكنوي والتحقيق التام للظواهري", "دفاع مصطفى صبري عن الدواني والفارابي"],
+          de: ["ʿAbduhs Kritik an taṭbīq", "Al-Laknawīs Umm al-Barāhīn", "Muṣṭafā Ṣabrīs Verteidigung"]
+        }
+      },
+      {
+        id: "p_craig_hilbert",
+        author: "craig",
+        work: {
+          en: "William Lane Craig — The Kalām Cosmological Argument (1979) & Blackwell Companion (2009)",
+          ar: "ويليام لين كريغ — دليل الحدوث الكوني الكلامي (1979م) ودليل بلاكويل للاهوت الطبيعي (2009م)",
+          de: "William Lane Craig — The Kalām Cosmological Argument (1979) & Blackwell Companion (2009)"
+        },
+        title: {
+          en: "Chapter on Actual Infinity, Hilbert's Hotel, and Euclid's Maxim",
+          ar: "فصل: اللانهاية الفعلية، فندق هيلبرت، وبديهية إقليدس في الأعيان",
+          de: "Kapitel: Aktual-Unendliches, Hilberts Hotel und Euklids Axiom"
+        },
+        arabicOriginal: "خلاصة نص كريغ: «إن نظرية المجموعات الكانتورية تظل متسقة صورياً فقط ما دمنا نتعامل معها كأداة رمزية خيالية تتخلى عن بديهية إقليدس (الكل أعظم من الجزء)؛ أما في عالم الموجودات الواقعية فإن فندق هيلبرت يكشف التناقض الميتافيزيقي المحض لمساواة الجزء للكل وإجراء الطرح العكسي على اللانهايات».",
+        translation: {
+          en: "Craig explains why he avoids attacking ZFC internally while using Hilbert's Hotel as a metaphysical incarnation of the Correspondence Argument (burhān al-taṭbīq): in concrete reality, subtracting one set of infinite guests from another yields contradictory remainders (0, 1, or ℵ₀), proving that Euclid's Maxim ('the whole is greater than the part') governs all real entities.",
+          ar: "يشرح كريغ لماذا يتحاشى مصادمة نظرية المجموعات الكانتورية صورياً، بينما يوظف فندق هيلبرت كتجسيد ميتافيزيقي لبرهان التطبيق: فطرح مجموعة لانهائية من أخرى يعطي نتائج متناقضة (صفر، أو واحد، أو ℵ₀)، مما يثبت أن بديهية إقليدس حاكمة على الواقع.",
+          de: "Craig erklärt, warum er ZFC nicht rein formal angreift, sondern Hilberts Hotel als metaphysische Verkörperung von taṭbīq nutzt: In der realen Welt gilt Euklids Axiom uneingeschränkt."
+        },
+        outline: {
+          en: ["Ch. 2: The Philosophical Arguments (Actual Infinite & Successive Addition)", "Hilbert's Hotel & Inverse Operations (ℵ₀ - ℵ₀)", "Refutation of Adolf Grünbaum & Wes Morriston on Euclid's Maxim"],
+          ar: ["الفصل 2: الأدلة الفلسفية (اللانهاية الفعلية والإضافة المتعاقبة)", "فندق هيلبرت والعمليات العكسية", "الرد على غرونباوم وموريستون"],
+          de: ["Kap. 2: Philosophische Argumente", "Hilberts Hotel & Umkehroperationen", "Entgegnung auf Grünbaum & Morriston"]
+        }
+      },
+      {
+        id: "p_craig_alston",
+        author: "craig",
+        work: {
+          en: "William Lane Craig — Philosophical Foundations (2003, p. 526) & Faith and Philosophy (2000)",
+          ar: "ويليام لين كريغ وموريلاند — الأسس الفلسفية للرؤية المسيحية (2003، ص 526) ومجلة الإيمان والفلسفة (2000)",
+          de: "William Lane Craig & J.P. Moreland — Philosophical Foundations (2003, S. 526)"
+        },
+        title: {
+          en: "Chapter on Non-Propositional Simple Intuition & Omniscience of Infinite Truths",
+          ar: "فصل: الحدس الإلهي البسيط غير القضوي ومعرفة المعلومات غير المتناهية",
+          de: "Kapitel: Nicht-propositionale Intuition & Allwissenheit über unendliche Wahrheiten"
+        },
+        arabicOriginal: "خلاصة نص كريغ: «يمتلك الله حدساً واحداً بسيطاً غير متجزئ لجميع الحقيقة، يقوم العارفون المتناهون (البشر) بتقطيعه في أذهانهم إلى قضايا منفصلة... وبذلك يمتنع وجود لانهاية فعلية من الأفكار أو المعتقدات الإلهية في الذات الإلهية، دون أن ينتقص ذلك شيئاً من إحاطة علمه».",
+        translation: {
+          en: "\"God has a simple intuition of all of reality, which we human cognizers represent to ourselves propositionally... We finite knowers break up God's undivided intuition into separate ideas. Such a conception of divine knowledge enables us to avoid committing ourselves to an actual infinite of divine cognitions or Divine Ideas.\" (Moreland & Craig 2003, p. 526; citing William P. Alston, 'Does God Have Beliefs?', 1986).",
+          ar: "«يمتلك الله حدساً بسيطاً للواقع كله، نقوم نحن العارفين المتناهين بتصوره في صورة قضايا متقطعة... وهذا التصور يتيح لنا تجنب الالتزام بوجود لانهاية فعلية من الأفكار أو القضايا الإلهية في عقل الله» (موريلاند وكريغ، ص 526، اعتماداً على ألستون 1986).",
+          de: "\"Gott hat eine einfache Intuition der gesamten Realität, die wir endliche Erkennende in einzelne Sätze zerlegen... Dies vermeidet eine aktuale Unendlichkeit göttlicher Überzeugungen.\" (Moreland & Craig 2003, S. 526)."
+        },
+        outline: {
+          en: ["Alston's critique of propositional beliefs in God (1986)", "Separating cognitive simplicity from Thomistic DDS", "Morriston's (2002/2012) objection regarding future tensed truths"],
+          ar: ["نقد ألستون للاعتقادات القضوية عند الله", "فصل البساطة الإدراكية عن التوماوية", "اعتراض موريستون حول الحقائق الزمنية المستقبلية"],
+          de: ["Alstons Kritik an propositionalen Überzeugungen", "Trennung kognitiver Einfachheit von DDS", "Morristons Einwand bezüglich zukünftiger Tatsachen"]
+        }
+      },
+      {
+        id: "p_craig_simplicity",
+        author: "craig",
+        work: {
+          en: "William Lane Craig — God Over All (2016) & The Coherence of Theism (Simplicity)",
+          ar: "ويليام لين كريغ — الله فوق الجميع (2016م) واتساق التأله (مبحث البساطة الإلهية)",
+          de: "William Lane Craig — God Over All (2016) & The Coherence of Theism"
+        },
+        title: {
+          en: "Rejecting Thomistic Divine Simplicity (via Ghazālī & Plantinga) & Mathematical Platonism",
+          ar: "فصل: نقض البساطة الإلهية التوماوية (بحجج الغزالي وبلانتينغا) والخيالية الرياضية",
+          de: "Kapitel: Ablehnung der thomistischen Einfachheit (DDS) & Mathematischer Fiktionalismus"
+        },
+        arabicOriginal: "خلاصة حجة كريغ: «إذا كانت إرادة الله وعلمه بهذا العالم الحادث هما عين ذاته الواجبة البسيطة، لزم الانهيار الموجه ووجوب الخلق، وهو عين ما ألزم به الغزالي ابن سينا. أما الكيانات الرياضية المجردة فهي خيالات تصورية لا وجود لها مستقل عن العقل، والمنطق قائم في عقلانية الذات الإلهية».",
+        translation: {
+          en: "Craig unites Plantinga's critique ('Does God Have a Nature?') with al-Ghazālī's modal-collapse argument in Tahāfut al-Falāsifa: absolute ontological simplicity destroys divine freedom. Meanwhile, Mathematical Fictionalism preserves Divine Aseity against Platonism while grounding logic in God's essential rationality.",
+          ar: "يجمع كريغ بين نقد بلانتينغا وإلزام الغزالي لابن سينا في التهافت لإبطال البساطة الأنطولوجية وصيانة الاختيار الإلهي، بينما يحمي التوحيد والقيومية الإلهية من الأفلاطونية الرياضية عبر الخيالية الرياضية.",
+          de: "Craig verbindet Plantingas Kritik mit Ghazālīs Modal-Collapse-Argument gegen Avicenna und schützt Gottes Aseität vor dem Platonismus durch mathematischen Fiktionalismus."
+        },
+        outline: {
+          en: ["Ch. 2–4 of God Over All: Divine Aseity vs. Mathematical Platonism", "Modal Collapse argument (al-Ghazālī & Plantinga) against DDS", "Mathematical Fictionalism & Logic grounded in Divine Rationality"],
+          ar: ["رفض الأفلاطونية الرياضية حمايةً للقيومية الإلهية", "حجة الانهيار الموجه عند الغزالي وبلانتينغا", "الخيالية الرياضية وتأسيس المنطق على العقلانية الإلهية"],
+          de: ["Göttliche Aseität vs. Platonismus", "Modal-Collapse-Argument gegen DDS", "Fiktionalismus und göttliche Rationalität"]
+        }
+      },
+      {
+        id: "p_two_programmers",
+        author: "craig",
+        work: {
+          en: "William Lane Craig — God, Time, and Eternity (2001) & The 'Two Programmers' Critique",
+          ar: "ويليام لين كريغ — الله والزمان والأزلية (2001م) ونقد «المبرمجَين» في مقارنة الدواني",
+          de: "William Lane Craig — God, Time, and Eternity (2001) & Die 'Zwei Programmierer'-Kritik"
+        },
+        title: {
+          en: "Divine Temporality After Creation vs. Dawānī's Timeless Tanzīh",
+          ar: "فصل: جريان الزمن على الله بعد الخلق مقابل التنزيه الزماني عند الدواني",
+          de: "Kapitel: Göttliche Zeitlichkeit nach der Schöpfung vs. al-Dawānīs Zeitlosigkeit"
+        },
+        arabicOriginal: "خلاصة المسألة: «يرى كريغ أن الله يدخل في الزمان لحظة الخلق ليواكب المخلوقات في النظرية أ للزمن؛ غير أن النقد المقارن بمثال (المبرمج الأول المسرحي والمبرمج الثاني السينمائي) يظهر أن تزايد مخلوقات الجنة إلى غير نهاية يفرض ساعة متغيرة على الله، وهو ما ينجو منه التنزيه الزماني عند الدواني».",
+        translation: {
+          en: "Craig argues God is timeless sans creation but becomes temporal at t=0 to know tensed facts ('It is now t₁') and interact with creatures. Yet as shown in the 'Two Programmers' critique, an endless future in Paradise forces a ticking measure N(t) onto God's consciousness—revealing the superior internal coherence of Dawānī's timeless al-dahr.",
+          ar: "يرى كريغ أن الله منزه عن الزمان قبل الخلق ثم يجري عليه الزمان عند الخلق؛ لكن مقارنة ذلك بمثال «المبرمجَين» تكشف أن الخلود في الجنة يفرض مقياساً زمنياً متزايداً على الله، مما يبرز تفوق تنزيه الدواني الزماني.",
+          de: "Craig nimmt an, dass Gott ab der Schöpfung zeitlich wird. Das 'Zwei Programmierer'-Argument zeigt jedoch, dass dies Gott an die wachsende Weltuhr bindet — ein Fehler, den al-Dawānī vermeidet."
+        },
+        outline: {
+          en: ["Craig's A-Theory of Time & Divine Temporality (2001)", "The 'Two Programmers / Directors' Comparative Critique", "Why Pruss/Koons's Causal Finitism avoids the endless-future trap"],
+          ar: ["النظرية أ للزمن وجريان الزمن على الله عند كريغ", "حجة المبرمجَين / المخرجَين", "التناهي السببي (بروس وكوونز) كمخرج بديل"],
+          de: ["Craigs A-Theorie & göttliche Zeitlichkeit", "Die 'Zwei Programmierer'-Kritik", "Kausaler Finitismus als Alternative"]
+        }
+      }
+    ];
+
+    const state = {
+      lang: "en",
+      tab: "explorer",
+      areaId: "milieu",
+      dictCat: "all",
+      highlightDictId: null,
+      highlightPassageId: null,
+      search: "",
+      vizScale: 10,
+      vizCuts: 4,
+      vizMode: "circle"
+    };
+
+    function t(obj) {
+      if (!obj) return "";
+      if (typeof obj === "string") return obj;
+      return obj[state.lang] || obj.en || "";
+    }
+
+    function setLanguage(lang) {
+      state.lang = lang;
+      const isRtl = lang === "ar";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = isRtl ? "rtl" : "ltr";
+      document.body.dir = isRtl ? "rtl" : "ltr";
+      document.querySelectorAll(".lang-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.lang === lang);
+      });
+      renderAll();
+    }
+
+    function setTab(tab) {
+      state.tab = tab;
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === tab);
+      });
+      document.querySelectorAll(".view-panel").forEach(p => {
+        p.classList.toggle("active", p.id === `view-${tab}`);
+      });
+      renderAll();
+    }
+
+    function openSourceModal(passageId) {
+      const p = PASSAGES.find(x => x.id === passageId);
+      if (!p) return;
+      state.highlightPassageId = passageId;
+      document.getElementById("modal-title").textContent = t(p.work);
+      document.getElementById("modal-body").innerHTML = `
+        <div class="passage-meta">
+          <span class="author-pill ${p.author}">${p.author === "dawani" ? UI[state.lang].dawaniLabel : UI[state.lang].craigLabel}</span>
+          <strong>${t(p.title)}</strong>
+        </div>
+        <div class="arabic-original">${p.arabicOriginal}</div>
+        <div class="passage-body">${t(p.translation)}</div>
+        <div class="chapter-outline">
+          <strong>${state.lang === "ar" ? "هيكل الفصل والموضوعات:" : state.lang === "de" ? "Kapitelstruktur:" : "Chapter Structure & Key Sections:"}</strong>
+          <ul>${t(p.outline).map(x => `<li>${x}</li>`).join("")}</ul>
+        </div>
+      `;
+      document.getElementById("modal-open-library-btn").textContent = UI[state.lang].openFullLibrary;
+      document.getElementById("source-modal").classList.add("open");
+    }
+
+    function closeSourceModal() {
+      document.getElementById("source-modal").classList.remove("open");
+    }
+
+    function jumpToDictionary(conceptId) {
+      state.highlightDictId = conceptId;
+      state.dictCat = "all";
+      state.search = "";
+      document.getElementById("global-search").value = "";
+      setTab("dictionary");
+      setTimeout(() => {
+        const el = document.getElementById(`dict-${conceptId}`);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 60);
+    }
+
+    function jumpToLibrary(passageId) {
+      closeSourceModal();
+      state.highlightPassageId = passageId;
+      state.search = "";
+      document.getElementById("global-search").value = "";
+      setTab("library");
+      setTimeout(() => {
+        const el = document.getElementById(`passage-${passageId}`);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 60);
+    }
+
+    function renderHeaderAndTrilemma() {
+      const ui = UI[state.lang];
+      document.getElementById("app-title").textContent = ui.title;
+      document.getElementById("app-subtitle").textContent = ui.subtitle;
+      document.getElementById("tab-explorer").textContent = ui.tabs.explorer;
+      document.getElementById("tab-matrix").textContent = ui.tabs.matrix;
+      document.getElementById("tab-dictionary").textContent = ui.tabs.dictionary;
+      document.getElementById("tab-library").textContent = ui.tabs.library;
+      document.getElementById("global-search").placeholder = ui.searchPlaceholder;
+
+      document.getElementById("trilemma-badge").textContent = ui.trilemmaBadge;
+      document.getElementById("trilemma-title").textContent = ui.trilemmaTitle;
+      document.getElementById("trilemma-desc").textContent = ui.trilemmaDesc;
+      document.getElementById("trilemma-nodes").innerHTML = ui.trilemmaNodes
+        .map(n => `<div class="trilemma-node"><h4>${n.h}</h4><p>${n.p}</p></div>`)
+        .join("");
+    }
+
+    function renderVisualizer(vizType) {
+      const ui = UI[state.lang];
+      if (vizType === "line") {
+        const scale = state.vizScale;
+        const cuts = state.vizCuts;
+        let pts = "";
+        for (let i = 0; i <= cuts; i++) {
+          const xShort = 210 + (i / cuts) * 180;
+          const xLong = 80 + (i / cuts) * 440;
+          pts += `<line x1="300" y1="22" x2="${xLong}" y2="180" stroke="#8b6234" stroke-width="1.1" stroke-dasharray="4 3" opacity="0.7"/>`;
+          pts += `<circle cx="${xShort}" cy="100" r="3.5" fill="#165b4c"/>`;
+          pts += `<circle cx="${xLong}" cy="180" r="3.5" fill="#6b2d5c"/>`;
+        }
+        return `
+          <div class="viz-card">
+            <h3 style="margin:0 0 10px 0;color:var(--primary);font-size:1rem;">${ui.vizLineTitle}</h3>
+            <div class="viz-controls">
+              <label style="font-size:0.86rem;font-weight:600;">
+                ${state.lang === "ar" ? "نسبة الطول (1 : " + scale + ")" : state.lang === "de" ? "Längenverhältnis (1 : " + scale + ")" : "Length Ratio (1 : " + scale + ")"}
+                <input type="range" min="2" max="15" value="${scale}" id="viz-scale-slider" style="vertical-align:middle;margin-inline-start:8px;">
+              </label>
+              <label style="font-size:0.86rem;font-weight:600;">
+                ${state.lang === "ar" ? "عدد النقاط المعينة بالقوة:" : state.lang === "de" ? "Potenzielle Teilungspunkte:" : "Potentially Designated Cuts:"} (${cuts + 1})
+                <input type="range" min="2" max="12" value="${cuts}" id="viz-cuts-slider" style="vertical-align:middle;margin-inline-start:8px;">
+              </label>
+            </div>
+            <div class="viz-svg-wrap">
+              <svg viewBox="0 0 600 215" width="560" height="200" style="max-width:100%;height:auto;">
+                <circle cx="300" cy="22" r="4.5" fill="#1b365d"/>
+                ${pts}
+                <line x1="210" y1="100" x2="390" y2="100" stroke="#165b4c" stroke-width="3.5"/>
+                <line x1="80" y1="180" x2="520" y2="180" stroke="#6b2d5c" stroke-width="3.5"/>
+                <text x="300" y="90" text-anchor="middle" font-size="12" fill="#165b4c" font-weight="700">[0, 1]</text>
+                <text x="300" y="203" text-anchor="middle" font-size="12" fill="#6b2d5c" font-weight="700">[0, ${scale}]  |  f(x) = ${scale}x</text>
+              </svg>
+            </div>
+          </div>
+        `;
+      }
+      if (vizType === "atom") {
+        const mode = state.vizMode;
+        const isCircle = mode === "circle";
+        const svgContent = isCircle
+          ? `<svg viewBox="0 0 460 190" width="440" height="180" style="max-width:100%;height:auto;">
+               <circle cx="230" cy="82" r="62" fill="none" stroke="#1b365d" stroke-width="3"/>
+               <line x1="60" y1="144" x2="400" y2="144" stroke="#8b6234" stroke-width="2.5"/>
+               <circle cx="230" cy="144" r="5" fill="#c53030"/>
+               <text x="230" y="168" text-anchor="middle" font-size="12" fill="#1e242b" font-weight="600">${state.lang === "ar" ? "نقطة تماس واحدة (حد صفري الأبعاد، لا جزء مادي)" : state.lang === "de" ? "1 Berührungspunkt (0-dimensionale Grenze)" : "1 Tangent Point (Zero-Dimensional Boundary, 0 Actual Parts)"}</text>
+             </svg>`
+          : `<svg viewBox="0 0 460 190" width="440" height="180" style="max-width:100%;height:auto;">
+               <rect x="205" y="70" width="50" height="50" fill="#165b4c" stroke="#fff" stroke-width="2"/>
+               <rect x="205" y="18" width="50" height="50" fill="#e6f3ef" stroke="#165b4c" stroke-width="1.5"/>
+               <rect x="205" y="122" width="50" height="50" fill="#e6f3ef" stroke="#165b4c" stroke-width="1.5"/>
+               <rect x="153" y="70" width="50" height="50" fill="#e6f3ef" stroke="#165b4c" stroke-width="1.5"/>
+               <rect x="257" y="70" width="50" height="50" fill="#e6f3ef" stroke="#165b4c" stroke-width="1.5"/>
+               <text x="230" y="100" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">Atom</text>
+               <text x="385" y="98" text-anchor="middle" font-size="12" fill="#1e242b" font-weight="600">${state.lang === "ar" ? "6 جيران (+أمام/خلف)" : state.lang === "de" ? "6 Nachbarn (+vorn/hinten)" : "6 Neighbors (+front/back)"}</text>
+             </svg>`;
+        return `
+          <div class="viz-card">
+            <h3 style="margin:0 0 10px 0;color:var(--primary);font-size:1rem;">${ui.vizAtomTitle}</h3>
+            <div class="viz-controls">
+              <button type="button" class="filter-pill ${isCircle ? "active" : ""}" id="viz-btn-circle">${state.lang === "ar" ? "الدائرة والمماس" : state.lang === "de" ? "Kreis & Tangente" : "Circle & Tangent"}</button>
+              <button type="button" class="filter-pill ${!isCircle ? "active" : ""}" id="viz-btn-atom">${state.lang === "ar" ? "الجوهر الفرد (6 جيران)" : state.lang === "de" ? "Atom (6 Nachbarn)" : "Kalām Atom (6 Neighbors)"}</button>
+            </div>
+            <div class="viz-svg-wrap">${svgContent}</div>
+          </div>
+        `;
+      }
+      return "";
+    }
+
+    function renderExplorer() {
+      const ui = UI[state.lang];
+      const q = state.search.trim().toLowerCase();
+      const filtered = AREAS.filter(a => {
+        if (!q) return true;
+        return (
+          t(a.title).toLowerCase().includes(q) ||
+          t(a.question).toLowerCase().includes(q) ||
+          t(a.dawani).toLowerCase().includes(q) ||
+          t(a.craig).toLowerCase().includes(q)
+        );
+      });
+
+      const activeArea = filtered.find(a => a.id === state.areaId) || filtered[0] || AREAS[0];
+      state.areaId = activeArea.id;
+
+      document.getElementById("topic-sidebar").innerHTML = filtered
+        .map(a => `
+          <button type="button" class="topic-item ${a.id === activeArea.id ? "active" : ""}" data-area="${a.id}">
+            <span class="topic-num">${a.num}</span>
+            <span class="topic-title-wrap">
+              <span class="topic-title">${t(a.title)}</span>
+              <span class="topic-tag">${t(a.tag)}</span>
+            </span>
+          </button>
+        `).join("");
+
+      const dRefs = activeArea.dawaniRefs.map(rid => {
+        const p = PASSAGES.find(x => x.id === rid);
+        return p ? `<button type="button" class="ref-btn" data-open-passage="${rid}">📖 ${t(p.work).split("—")[1] || t(p.work)}</button>` : "";
+      }).join("");
+
+      const cRefs = activeArea.craigRefs.map(rid => {
+        const p = PASSAGES.find(x => x.id === rid);
+        return p ? `<button type="button" class="ref-btn" data-open-passage="${rid}">📖 ${t(p.work).split("—")[1] || t(p.work)}</button>` : "";
+      }).join("");
+
+      const chips = activeArea.concepts.map(cid => {
+        const c = DICTIONARY.find(x => x.id === cid);
+        return c ? `<button type="button" class="chip-btn" data-jump-dict="${cid}">${t(c.term)}</button>` : "";
+      }).join("");
+
+      document.getElementById("topic-detail").innerHTML = `
+        <article class="detail-card">
+          <div class="detail-header">
+            <span class="trilemma-badge">${t(activeArea.tag)}</span>
+            <h2>${t(activeArea.title)}</h2>
+            <p class="detail-question">${t(activeArea.question)}</p>
+            <p class="detail-summary">${t(activeArea.summary)}</p>
+          </div>
+          <div class="positions-grid">
+            <div class="pos-box dawani">
+              <div>
+                <div class="pos-label">● ${ui.dawaniLabel}</div>
+                <p class="pos-text">${t(activeArea.dawani)}</p>
+              </div>
+              <div class="source-refs">${dRefs}</div>
+            </div>
+            <div class="pos-box craig">
+              <div>
+                <div class="pos-label">● ${ui.craigLabel}</div>
+                <p class="pos-text">${t(activeArea.craig)}</p>
+              </div>
+              <div class="source-refs">${cRefs}</div>
+            </div>
+          </div>
+          <div class="synthesis-box">
+            <h3>${ui.synthesisLabel}</h3>
+            <p>${t(activeArea.synthesis)}</p>
+          </div>
+          <div class="concept-chips">
+            <strong style="font-size:0.86rem;color:var(--muted);">${ui.relatedConcepts}</strong>
+            ${chips}
+          </div>
+          ${renderVisualizer(activeArea.visualizer)}
+        </article>
+      `;
+
+      // Attach listeners for explorer
+      document.querySelectorAll("[data-area]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.areaId = btn.dataset.area;
+          renderExplorer();
+        });
+      });
+      document.querySelectorAll("[data-open-passage]").forEach(btn => {
+        btn.addEventListener("click", () => openSourceModal(btn.dataset.openPassage));
+      });
+      document.querySelectorAll("[data-jump-dict]").forEach(btn => {
+        btn.addEventListener("click", () => jumpToDictionary(btn.dataset.jumpDict));
+      });
+      const scaleSlider = document.getElementById("viz-scale-slider");
+      if (scaleSlider) {
+        scaleSlider.addEventListener("input", e => {
+          state.vizScale = Number(e.target.value);
+          renderExplorer();
+        });
+      }
+      const cutsSlider = document.getElementById("viz-cuts-slider");
+      if (cutsSlider) {
+        cutsSlider.addEventListener("input", e => {
+          state.vizCuts = Number(e.target.value);
+          renderExplorer();
+        });
+      }
+      const btnCircle = document.getElementById("viz-btn-circle");
+      const btnAtom = document.getElementById("viz-btn-atom");
+      if (btnCircle) btnCircle.addEventListener("click", () => { state.vizMode = "circle"; renderExplorer(); });
+      if (btnAtom) btnAtom.addEventListener("click", () => { state.vizMode = "atom"; renderExplorer(); });
+    }
+
+    function renderMatrix() {
+      const ui = UI[state.lang];
+      const q = state.search.trim().toLowerCase();
+      const rows = AREAS.filter(a => !q || t(a.title).toLowerCase().includes(q) || t(a.dawani).toLowerCase().includes(q) || t(a.craig).toLowerCase().includes(q));
+      document.getElementById("matrix-table").innerHTML = `
+        <thead>
+          <tr>${ui.matrixHeaders.map(h => `<th>${h}</th>`).join("")}</tr>
+        </thead>
+        <tbody>
+          ${rows.map(a => `
+            <tr>
+              <td><strong>${a.num}. ${t(a.title)}</strong></td>
+              <td>${t(a.dawani)}</td>
+              <td>${t(a.craig)}</td>
+              <td>${t(a.synthesis)}</td>
+            </tr>
+          `).join("")}
+        </tbody>
+      `;
+    }
+
+    function renderDictionary() {
+      const ui = UI[state.lang];
+      document.getElementById("dict-intro-title").textContent = ui.dictIntroTitle;
+      document.getElementById("dict-intro-desc").textContent = ui.dictIntroDesc;
+
+      const cats = [
+        { id: "all", label: ui.dictAll },
+        { id: "infinity", label: state.lang === "ar" ? "اللانهاية والتطبيق" : state.lang === "de" ? "Unendlichkeit" : "Infinity & Taṭbīq" },
+        { id: "geometry", label: state.lang === "ar" ? "الهندسة والمتصل" : state.lang === "de" ? "Geometrie" : "Geometry" },
+        { id: "physics", label: state.lang === "ar" ? "الجوهر الفرد والهيولى" : state.lang === "de" ? "Atomismus & Materie" : "Atomism & Matter" },
+        { id: "math", label: state.lang === "ar" ? "أنطولوجيا الرياضيات" : state.lang === "de" ? "Mathematik-Ontologie" : "Math Ontology" },
+        { id: "omniscience", label: state.lang === "ar" ? "العلم الإلهي البسيط" : state.lang === "de" ? "Allwissenheit" : "Omniscience" },
+        { id: "theology", label: state.lang === "ar" ? "الصفات والزمان" : state.lang === "de" ? "Theologie & Zeit" : "Theology & Time" }
+      ];
+
+      document.getElementById("dict-filters").innerHTML = cats
+        .map(c => `<button type="button" class="filter-pill ${state.dictCat === c.id ? "active" : ""}" data-dict-cat="${c.id}">${c.label}</button>`)
+        .join("");
+
+      const q = state.search.trim().toLowerCase();
+      const items = DICTIONARY.filter(d => {
+        const catOk = state.dictCat === "all" || d.cat === state.dictCat;
+        const qOk = !q || t(d.term).toLowerCase().includes(q) || t(d.explain).toLowerCase().includes(q) || t(d.example).toLowerCase().includes(q) || d.orig.toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+
+      document.getElementById("dict-grid").innerHTML = items.map(d => `
+        <article class="dict-card ${state.highlightDictId === d.id ? "highlighted" : ""}" id="dict-${d.id}">
+          <div class="dict-term-row">
+            <h3 class="dict-term">${t(d.term)}</h3>
+            <span class="dict-cat">${cats.find(c => c.id === d.cat)?.label || d.cat}</span>
+          </div>
+          <div class="dict-orig">${d.orig}</div>
+          <p style="margin:0;font-size:0.9rem;">${t(d.explain)}</p>
+          <div class="dict-example">
+            <strong>${ui.dictExampleLabel}</strong> ${t(d.example)}
+          </div>
+          <div>
+            <button type="button" class="ref-btn" data-dict-area="${d.areaId}">${ui.dictGoToArea} →</button>
+          </div>
+        </article>
+      `).join("");
+
+      document.querySelectorAll("[data-dict-cat]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.dictCat = btn.dataset.dictCat;
+          state.highlightDictId = null;
+          renderDictionary();
+        });
+      });
+
+      document.querySelectorAll("[data-dict-area]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.areaId = btn.dataset.dictArea;
+          setTab("explorer");
+        });
+      });
+    }
+
+    function renderLibrary() {
+      const ui = UI[state.lang];
+      document.getElementById("lib-intro-title").textContent = ui.libIntroTitle;
+      document.getElementById("lib-intro-desc").textContent = ui.libIntroDesc;
+
+      const q = state.search.trim().toLowerCase();
+      const filtered = PASSAGES.filter(p => {
+        if (!q) return true;
+        return t(p.work).toLowerCase().includes(q) || t(p.title).toLowerCase().includes(q) || t(p.translation).toLowerCase().includes(q) || p.arabicOriginal.toLowerCase().includes(q);
+      });
+
+      document.getElementById("library-sidebar").innerHTML = filtered.map((p, i) => `
+        <button type="button" class="topic-item ${state.highlightPassageId === p.id ? "active" : ""}" data-lib-jump="${p.id}">
+          <span class="topic-num">${i + 1}</span>
+          <span class="topic-title-wrap">
+            <span class="topic-title">${t(p.title)}</span>
+            <span class="topic-tag">${p.author === "dawani" ? ui.dawaniLabel : ui.craigLabel}</span>
+          </span>
+        </button>
+      `).join("");
+
+      document.getElementById("library-content").innerHTML = filtered.map(p => `
+        <article class="passage-card ${state.highlightPassageId === p.id ? "highlighted" : ""}" id="passage-${p.id}">
+          <div class="passage-meta">
+            <span class="author-pill ${p.author}">${p.author === "dawani" ? ui.dawaniLabel : ui.craigLabel}</span>
+            <span style="font-size:0.85rem;color:var(--muted);font-weight:600;">${t(p.work)}</span>
+          </div>
+          <h3 style="margin:4px 0 8px 0;color:var(--primary);">${t(p.title)}</h3>
+          <div class="arabic-original">${p.arabicOriginal}</div>
+          <p class="passage-body">${t(p.translation)}</p>
+          <div class="chapter-outline">
+            <strong>${state.lang === "ar" ? "فصول ومحاور المصدر:" : state.lang === "de" ? "Kapitelübersicht:" : "Chapter & Section Breakdown:"}</strong>
+            <ul>${t(p.outline).map(x => `<li>${x}</li>`).join("")}</ul>
+          </div>
+        </article>
+      `).join("");
+
+      document.querySelectorAll("[data-lib-jump]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.highlightPassageId = btn.dataset.libJump;
+          renderLibrary();
+          const el = document.getElementById(`passage-${btn.dataset.libJump}`);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      });
+    }
+
+    function renderAll() {
+      renderHeaderAndTrilemma();
+      renderExplorer();
+      renderMatrix();
+      renderDictionary();
+      renderLibrary();
+    }
+
+    // Global Listeners
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+    });
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => setTab(btn.dataset.tab));
+    });
+    document.getElementById("global-search").addEventListener("input", e => {
+      state.search = e.target.value;
+      renderAll();
+    });
+    document.getElementById("modal-close-btn").addEventListener("click", closeSourceModal);
+    document.getElementById("source-modal").addEventListener("click", e => {
+      if (e.target.id === "source-modal") closeSourceModal();
+    });
+    document.getElementById("modal-open-library-btn").addEventListener("click", () => {
+      if (state.highlightPassageId) jumpToLibrary(state.highlightPassageId);
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      renderAll();
+    });
+  </script>
+</body>
+</html>
