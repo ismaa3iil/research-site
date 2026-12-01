@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="تصفّح تجميعات الشعر العربي المبكر، واقرأ الشواهد العروضية وساهم في مراجعة التشكيل.">
+  <title>المدوّنة · مستكشف الشعر العربي</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+  <header class="site-top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#collections"><span class="brand-icon" aria-hidden="true">ض</span><span>المدوّنة<small>مستكشف الشعر العربي</small></span></a>
+      <nav aria-label="أقسام المستكشف">
+        <a data-nav="collections" href="#collections">التجميعات</a>
+        <a data-nav="review" href="#review">مراجعة التشكيل</a>
+        <a data-nav="method" href="#method">عن البيانات</a>
+      </nav>
+      <div class="top-state"><span class="live-dot"></span><span id="connection">جارٍ قراءة الإصدار</span><button id="refresh" class="quiet icon-button" type="button" aria-label="تحديث البيانات" title="تحديث البيانات">↻</button></div>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="intro" aria-labelledby="main-title">
+      <div class="intro-main">
+        <span class="eyebrow"><span class="tiny-rule"></span> الشعر العربي المبكر</span>
+        <h1 id="main-title">مستكشف المدوّنة</h1>
+        <p>تتبّع التجميعات العروضية من العصر الجاهلي إلى نهاية العصر الأموي، وتصفّح القصائد والأشكال المقطعية.</p>
+        <div class="edition"><span class="live-dot"></span><span id="edition">جارٍ تحميل بيانات الإصدار…</span></div>
+      </div>
+      <aside class="invitation">
+        <div class="invite-symbol" aria-hidden="true">ش<span>َ</span></div>
+        <div><h2>ساهم في ضبط الشعر</h2><p>قابِل الشطر مع قرينه واقترح تشكيلًا للمراجعة.</p><a class="button primary" href="#review">افتح طابور المراجعة <span aria-hidden="true">←</span></a></div>
+      </aside>
+    </section>
+    <div id="status-message" class="notice" role="status" hidden></div>
+    <div id="stats" class="stats" aria-label="موجز الإصدار">
+      <div class="stat"><span class="stat-icon" aria-hidden="true">▦</span><div><span>التجميعات</span><strong id="stat-groups">…</strong></div></div>
+      <div class="stat"><span class="stat-icon" aria-hidden="true">▤</span><div><span>أبيات مكتملة التحليل</span><strong id="stat-verses">…</strong></div></div>
+      <div class="stat"><span class="stat-icon" aria-hidden="true">≡</span><div><span>قصائد في التجميعات</span><strong id="stat-poems">…</strong></div></div>
+      <div class="stat status-card"><span class="stat-icon" aria-hidden="true">◔</span><div><span>مواضع في طابور التشكيل</span><strong id="stat-review">…</strong></div></div>
+    </div>
+    <section id="collections" class="view" aria-labelledby="collections-title">
+      <div class="view-title"><div><h2 id="collections-title">التجميعات العروضية</h2><p>افتح أي تجميع لرؤية القصائد والأشكال وتكرارها.</p></div><span id="group-count" class="counter"></span></div>
+      <div class="panel">
+        <div class="toolbar">
+          <label class="search"><span class="search-icon" aria-hidden="true"></span><input id="group-search" type="search" autocomplete="off" placeholder="ابحث برقم التجميع أو اسم البحر…" aria-label="ابحث في التجميعات"></label>
+          <label><span class="sr-only">وحدة البيت</span><select id="arity-filter"><option value="">كل وحدات البيت</option><option value="2">بيت ذو شطرين</option><option value="1">بيت مشطور</option></select></label>
+          <label><span class="sr-only">ترتيب التجميعات</span><select id="group-sort"><option value="complete">الأكثر أبياتًا</option><option value="id">رقم التجميع</option><option value="poems">الأكثر قصائد</option><option value="patterns">الأكثر أشكالًا</option></select></label>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="جدول التجميعات"><table>
+          <thead><tr><th scope="col">التجميع</th><th scope="col">وسم المصدر الغالب</th><th scope="col">وحدة البيت</th><th scope="col">القصائد</th><th scope="col">الأشكال</th><th scope="col">التحليل المكتمل</th><th scope="col"><span class="sr-only">عرض التفاصيل</span></th></tr></thead>
+          <tbody id="group-rows"></tbody>
+        </table></div>
+        <p id="group-empty" class="empty" hidden>لا يوجد تجميع يطابق هذا البحث.</p>
+        <div id="group-pages" class="pagination"></div>
+      </div>
+    </section>
+    <section id="review" class="view" aria-labelledby="review-title" hidden>
+      <div class="view-title"><div><h2 id="review-title">طابور مراجعة التشكيل</h2><p id="review-description">مواضع بقي فيها شطر يحتاج إلى مقابلة أو ضبط.</p></div><span id="review-count" class="counter"></span></div>
+      <div class="panel queue-panel">
+        <div class="toolbar">
+          <label class="search"><span class="search-icon" aria-hidden="true"></span><input id="review-search" type="search" autocomplete="off" placeholder="ابحث باسم شاعر أو بكلمات من البيت…" aria-label="ابحث في طابور التشكيل"></label>
+          <label><span class="sr-only">التجميع</span><select id="review-group"><option value="">كل التجميعات</option></select></label>
+          <label id="route-field"><span class="sr-only">جهة المراجعة</span><select id="route"><option value="">كل مسارات المراجعة</option><option value="coordinator_source_or_linguistic_review_pending">حصة المنسق</option><option value="assigned_team_B">الفريق B</option><option value="assigned_team_C">الفريق C</option><option value="unknown">بلا مسار ظاهر</option></select></label>
+          <button id="untouched" class="quiet" type="button" aria-pressed="false">أخفِ اقتراحاتي</button>
+        </div>
+        <div id="review-items" class="review-items"></div>
+        <div id="review-pages" class="pagination"></div>
+      </div>
+    </section>
+    <section id="method" class="view" hidden aria-labelledby="method-title">
+      <div class="view-title"><div><h2 id="method-title">عن البيانات</h2></div></div>
+      <div class="method panel">
+        <h3>كيف حُسبت التجميعات؟</h3>
+        <p>يدخل الحساب كل ما استوفى شروط الإصدار المعتمد. تُمثّل المقاطع القصيرة بـ <bdi>S</bdi> والطويلة بـ <bdi>L</bdi> بعد مساواة <bdi>CVV</bdi> بـ <bdi>CVC</bdi>، ويُسقط المقطع الأخير من شكل الشطر. للأشكال المتكررة وزن في اختبار الإلحاق. يراعي الحساب تلاقي نطاقات طول البيت ونوع وحدته، ويطبّق استثناءً عند الاشتمال الكامل للأشكال.</p>
+        <h3>ماذا تعني الأعداد والأوسمة؟</h3>
+        <p>الأعداد ورودٌ في الإصدار العروضي. وسم البحر مأخوذ من بيانات المقارنة حين تتوافر. يمكن أن يقابل البحر الواحد أكثر من تجميع.</p>
+        <h3>كيف تُراجع القراءات؟</h3>
+        <p id="review-policy">تظل اقتراحات التشكيل معلّقة حتى يراجعها المحقّق ويقابلها بالشواهد.</p>
+        <div id="source-policy"></div>
+        <a id="export-suggestions" class="button secondary" href="api/suggestions.jsonl" hidden>تنزيل الاقتراحات المحلية</a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap site-footer"><span>المدوّنة · دراسة عروضية تجريبية</span><a href="#method">بيانات الإصدار والمصادر</a></footer>
+  <dialog id="drawer" aria-labelledby="drawer-title">
+    <div class="drawer-head"><button id="drawer-close" class="quiet icon-button" aria-label="إغلاق" type="button">×</button><span id="drawer-breadcrumb"></span></div>
+    <div id="drawer-content"></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
