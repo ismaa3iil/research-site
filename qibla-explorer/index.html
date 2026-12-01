@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Historical Qibla Explorer — 3D Globe &amp; 2D Projections</title>
+  <title>Historical Qibla Explorer — 3D Globe, Petra Debate &amp; L2 Optimal Point</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
@@ -11,51 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: #070d19;
-      color: #e2e8f0;
-    }
-    .font-mono-num {
-      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-      font-variant-numeric: tabular-nums;
-    }
-    #map-svg {
-      cursor: grab;
-      user-select: none;
-      touch-action: none;
-    }
-    #map-svg:active {
-      cursor: grabbing;
-    }
-    .mosque-pin {
-      cursor: pointer;
-    }
-    .custom-scroll::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    .custom-scroll::-webkit-scrollbar-track {
-      background: rgba(15, 23, 42, 0.5);
-    }
-    .custom-scroll::-webkit-scrollbar-thumb {
-      background: rgba(71, 85, 105, 0.7);
-      border-radius: 9999px;
-    }
-    .custom-scroll::-webkit-scrollbar-thumb:hover {
-      background: rgba(100, 116, 139, 0.9);
-    }
-    @keyframes dashFlow {
-      to {
-        stroke-dashoffset: -28;
-      }
-    }
-    .qibla-flow {
-      stroke-dasharray: 8 6;
-      animation: dashFlow 1.8s linear infinite;
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="min-h-screen flex flex-col bg-[#070d19] text-slate-100 antialiased">
 
@@ -68,11 +24,11 @@
         </div>
         <div>
           <h1 class="text-sm sm:text-base font-semibold tracking-tight text-white leading-tight">Historical Qibla Explorer</h1>
-          <p class="text-[11px] text-slate-400 leading-tight">48 Historical Mosques · Dual Great Circles to Makka &amp; World Qibla Calculator</p>
+          <p class="text-[11px] text-slate-400 leading-tight">56 Mosques · Up to 45× Zoom · L2 Spherical Optimal Point &amp; Petra Debate</p>
         </div>
       </div>
 
-      <!-- Projection Selector -->
+      <!-- Projection Selector + Essay & References Buttons -->
       <div class="flex items-center gap-1 bg-slate-900/90 p-1 rounded-lg border border-slate-800 overflow-x-auto max-w-full" role="tablist" aria-label="Map projection selector">
         <button type="button" data-proj="orthographic" class="proj-btn px-2.5 py-1.5 rounded-md text-xs font-medium transition whitespace-nowrap bg-emerald-600 text-white shadow-sm">
           3D Globe
@@ -88,6 +44,14 @@
         </button>
         <button type="button" data-proj="azimuthal" class="proj-btn px-2.5 py-1.5 rounded-md text-xs font-medium transition whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800">
           Makka Azimuthal
+        </button>
+        <button type="button" id="btn-open-petra-essay" class="ml-1 px-2.5 py-1.5 rounded-md text-xs font-semibold transition whitespace-nowrap bg-rose-500/15 border border-rose-500/35 text-rose-300 hover:bg-rose-500/25 flex items-center gap-1">
+          <i data-lucide="scale" class="w-3.5 h-3.5"></i>
+          Petra Debate Essay
+        </button>
+        <button type="button" id="btn-open-refs" class="px-2.5 py-1.5 rounded-md text-xs font-semibold transition whitespace-nowrap bg-amber-500/15 border border-amber-500/35 text-amber-300 hover:bg-amber-500/25 flex items-center gap-1">
+          <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+          References
         </button>
       </div>
     </div>
@@ -105,7 +69,7 @@
         <div id="map-loading" class="absolute inset-0 flex items-center justify-center bg-[#091224]/90 z-20 transition-opacity duration-300">
           <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-300">
             <span class="w-3.5 h-3.5 rounded-full border-2 border-emerald-400 border-t-transparent animate-spin"></span>
-            Loading world geometry...
+            Loading 50m world coastlines...
           </div>
         </div>
 
@@ -115,7 +79,7 @@
             <div class="flex items-center gap-2">
               <span id="overlay-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
               <span id="overlay-title" class="text-xs sm:text-sm font-semibold text-white truncate">Prophet's Mosque (Al-Masjid an-Nabawi)</span>
-              <span id="overlay-multi-badge" class="hidden px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-500/40 text-[10px] font-semibold text-amber-300 shrink-0">2 active</span>
+              <span id="overlay-multi-badge" class="hidden px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-500/40 text-[10px] font-semibold text-amber-300 shrink-0">2 plotted</span>
             </div>
             <div id="overlay-subtitle" class="text-[11px] text-slate-400 mt-0.5 font-mono-num">
               24.4676° N, 39.6114° E · True Qibla 176.24° · Error +3.76°
@@ -126,9 +90,10 @@
         <!-- Top-Right Map Toolbar -->
         <div class="absolute top-3 right-3 z-10 flex flex-col gap-1.5">
           <div class="flex flex-col bg-slate-950/85 backdrop-blur-md border border-slate-800 rounded-lg overflow-hidden shadow-lg">
-            <button id="btn-zoom-in" type="button" title="Zoom In" class="p-2 text-slate-300 hover:text-white hover:bg-slate-800 transition border-b border-slate-800/80">
+            <button id="btn-zoom-in" type="button" title="Zoom In (up to 45×)" class="p-2 text-slate-300 hover:text-white hover:bg-slate-800 transition border-b border-slate-800/80">
               <i data-lucide="plus" class="w-4 h-4"></i>
             </button>
+            <div id="zoom-readout" class="py-1 text-center font-mono-num text-[10px] text-slate-400 border-b border-slate-800/80 bg-slate-900/60">1.3×</div>
             <button id="btn-zoom-out" type="button" title="Zoom Out" class="p-2 text-slate-300 hover:text-white hover:bg-slate-800 transition border-b border-slate-800/80">
               <i data-lucide="minus" class="w-4 h-4"></i>
             </button>
@@ -152,24 +117,34 @@
         <!-- Hover Tooltip -->
         <div id="map-tooltip" class="hidden absolute z-20 pointer-events-none bg-slate-950/95 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-100 shadow-xl max-w-[260px]"></div>
 
-        <!-- Bottom Legend Bar -->
+        <!-- Bottom Legend & Optional Layer Toggles Bar -->
         <div class="absolute bottom-3 left-3 right-3 z-10 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
-          <div class="pointer-events-auto flex flex-wrap items-center gap-3 bg-slate-950/85 backdrop-blur-md border border-slate-800 rounded-lg px-3 py-1.5 text-[11px] text-slate-300 shadow-lg">
+          <div class="pointer-events-auto flex flex-wrap items-center gap-3 bg-slate-950/90 backdrop-blur-md border border-slate-800 rounded-lg px-3 py-1.5 text-[11px] text-slate-300 shadow-lg">
+            <label class="flex items-center gap-1.5 cursor-pointer select-none" title="Toggle green True Qibla great-circle paths to Makka">
+              <input id="toggle-green-gc" type="checkbox" checked class="w-3.5 h-3.5 accent-emerald-500 rounded" />
+              <span class="w-3.5 h-1 bg-emerald-400 inline-block rounded"></span>
+              <span>True Qibla GC <span class="text-slate-500">(optional)</span></span>
+            </label>
             <span class="flex items-center gap-1.5">
-              <span class="w-4 h-1 bg-emerald-400 inline-block rounded"></span>
-              <span>True Qibla GC <span class="text-slate-500">(thick → Makka, light → rest)</span></span>
+              <span class="w-3.5 h-1 bg-amber-400 inline-block rounded"></span>
+              <span>Mosque Bearing GC</span>
             </span>
-            <span class="flex items-center gap-1.5">
-              <span class="w-4 h-1 bg-amber-400 inline-block rounded"></span>
-              <span>Mosque Bearing GC <span class="text-slate-500">(thick → nearest pt, light → rest)</span></span>
-            </span>
+            <label class="flex items-center gap-1.5 cursor-pointer select-none" title="Toggle least-squares L2 optimal point">
+              <input id="toggle-opt-point" type="checkbox" checked class="w-3.5 h-3.5 accent-purple-500 rounded" />
+              <span class="w-2.5 h-2.5 rounded-full bg-purple-400 border border-purple-200 inline-block"></span>
+              <span class="text-purple-200">L2 Optimal Pt</span>
+            </label>
             <span class="flex items-center gap-1.5">
               <span class="w-2.5 h-2.5 rotate-45 bg-amber-300 border border-amber-600 inline-block"></span>
               Kaaba
             </span>
+            <span id="legend-petra" class="hidden flex items-center gap-1.5 text-rose-300">
+              <span class="w-2.5 h-2.5 rotate-45 bg-rose-500 border border-rose-200 inline-block"></span>
+              Petra
+            </span>
           </div>
           <div class="pointer-events-auto bg-slate-950/80 backdrop-blur-md border border-slate-800 rounded-lg px-2.5 py-1.5 text-[11px] text-slate-400 shadow-lg">
-            Drag to rotate/pan · Click Earth for custom Qibla
+            Scroll to zoom up to 45× · Drag to pan/rotate
           </div>
         </div>
       </div>
@@ -183,9 +158,10 @@
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
             <span class="text-[10px] text-slate-500 uppercase tracking-wider mr-0.5">Quick Groups:</span>
+            <button type="button" data-group="morocco_compare" class="group-btn px-2 py-0.5 rounded bg-sky-500/20 border border-sky-500/40 hover:bg-sky-500/30 text-[11px] text-sky-200 transition">Morocco: 1195 vs 1993</button>
             <button type="button" data-group="bosnia" class="group-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-200 transition">Bosnia (2)</button>
             <button type="button" data-group="cairo" class="group-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-200 transition">Cairo (4)</button>
-            <button type="button" data-group="maghreb" class="group-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-200 transition">Spain &amp; Maghreb (3)</button>
+            <button type="button" data-group="maghreb" class="group-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-200 transition">Spain &amp; Maghreb (4)</button>
             <button type="button" data-group="iran" class="group-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-200 transition">Iran (5)</button>
             <button type="button" data-group="global" class="group-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-200 transition">Global Span (5)</button>
             <button type="button" id="btn-clear-multi" class="px-2 py-0.5 rounded bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-[11px] text-rose-300 transition">Keep 1</button>
@@ -195,36 +171,70 @@
       </div>
     </section>
 
-    <!-- Right Telemetry, Mosque Selector & World Location Panel -->
+    <!-- Right Telemetry, Mosque Selector, Petra Debate & World Location Panel -->
     <aside class="lg:col-span-4 flex flex-col gap-3">
 
       <!-- Mode Switch Tabs -->
-      <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-900 border border-slate-800">
-        <button id="tab-mosques" type="button" class="py-2 px-3 rounded-lg text-xs font-semibold transition bg-slate-800 text-white shadow-sm flex items-center justify-center gap-1.5">
-          <i data-lucide="landmark" class="w-3.5 h-3.5 text-amber-400"></i>
-          Historical Mosques (48)
+      <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-slate-900 border border-slate-800">
+        <button id="tab-mosques" type="button" class="py-2 px-2 rounded-lg text-[11px] font-semibold transition bg-slate-800 text-white shadow-sm flex items-center justify-center gap-1">
+          <i data-lucide="landmark" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i>
+          <span class="truncate">Mosques (56)</span>
         </button>
-        <button id="tab-world" type="button" class="py-2 px-3 rounded-lg text-xs font-semibold transition text-slate-400 hover:text-white flex items-center justify-center gap-1.5">
-          <i data-lucide="search" class="w-3.5 h-3.5 text-sky-400"></i>
-          Any City / Location
+        <button id="tab-petra" type="button" class="py-2 px-2 rounded-lg text-[11px] font-semibold transition text-slate-400 hover:text-white flex items-center justify-center gap-1">
+          <i data-lucide="scale" class="w-3.5 h-3.5 text-rose-400 shrink-0"></i>
+          <span class="truncate">Petra Debate</span>
+        </button>
+        <button id="tab-world" type="button" class="py-2 px-2 rounded-lg text-[11px] font-semibold transition text-slate-400 hover:text-white flex items-center justify-center gap-1">
+          <i data-lucide="search" class="w-3.5 h-3.5 text-sky-400 shrink-0"></i>
+          <span class="truncate">Any City</span>
         </button>
       </div>
 
-      <!-- Panel A: Historical Mosques Selector (Multi-Select + Region Filter) -->
+      <!-- Least-Squares Optimal Point Telemetry Card (shown whenever >= 2 measured mosques are selected) -->
+      <div id="optimal-point-card" class="hidden rounded-xl border border-purple-500/40 bg-purple-950/25 p-3">
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-purple-400 border border-purple-200 inline-block"></span>
+            <h3 class="text-xs font-bold text-purple-200">Least-Squares Optimal Point (min Σd²)</h3>
+          </div>
+          <button id="btn-focus-opt" type="button" class="px-2 py-0.5 rounded bg-purple-500/20 hover:bg-purple-500/35 border border-purple-400/40 text-[10px] font-semibold text-purple-200 transition">
+            Focus
+          </button>
+        </div>
+        <div class="grid grid-cols-2 gap-1.5 text-[11px]">
+          <div class="rounded-lg bg-slate-950/80 border border-purple-500/25 px-2.5 py-1.5">
+            <div class="text-[10px] text-slate-400">Optimal Coordinates</div>
+            <div id="opt-coords" class="font-mono-num font-bold text-purple-200">—</div>
+            <div id="opt-rms" class="font-mono-num text-[10px] text-slate-400">—</div>
+          </div>
+          <div class="rounded-lg bg-slate-950/80 border border-purple-500/25 px-2.5 py-1.5 flex flex-col justify-center gap-0.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] text-emerald-300">To Makka:</span>
+              <span id="opt-dist-makka" class="font-mono-num font-bold text-emerald-300">—</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] text-rose-300">To Petra:</span>
+              <span id="opt-dist-petra" class="font-mono-num font-bold text-rose-300">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel A: Historical Mosques Selector -->
       <div id="panel-mosques" class="rounded-xl border border-slate-800 bg-slate-900/70 p-3 flex flex-col gap-2">
         <div class="grid grid-cols-12 gap-1.5">
           <select id="region-filter" aria-label="Filter mosques by region" class="col-span-7 rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-emerald-500">
-            <option value="all">All Regions (48)</option>
+            <option value="all">All Regions (56)</option>
           </select>
           <input id="mosque-filter-input" type="text" placeholder="Filter name/city..." class="col-span-5 rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
         </div>
         <div class="flex items-center justify-between text-[11px] text-slate-400">
-          <span>Check boxes to plot multiple great circles</span>
-          <span id="filtered-count" class="font-mono-num text-slate-500">48 shown</span>
+          <span>Check ≥2 boxes to compute L2 Optimal Point</span>
+          <span id="filtered-count" class="font-mono-num text-slate-500">56 shown</span>
         </div>
-        <div id="mosque-list" class="flex flex-col gap-1.5 max-h-[245px] overflow-y-auto custom-scroll pr-1"></div>
+        <div id="mosque-list" class="flex flex-col gap-1.5 max-h-[235px] overflow-y-auto custom-scroll pr-1"></div>
 
-        <!-- Neyriz Dual-Reading Toggle (only shown when Neyriz is focused) -->
+        <!-- Neyriz Dual-Reading Toggle -->
         <div id="neyriz-toggle-box" class="hidden mt-1 p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/30">
           <div class="text-[11px] font-semibold text-amber-300 mb-1.5">Godard (1936) 31° SW Magnetic Notation</div>
           <div class="grid grid-cols-2 gap-1.5">
@@ -235,6 +245,47 @@
               Reading B: S 31° W (214.0°)
             </button>
           </div>
+        </div>
+      </div>
+
+      <!-- Panel C: Petra Debate (Gibson vs. David A. King) -->
+      <div id="panel-petra" class="hidden rounded-xl border border-rose-500/35 bg-slate-900/80 p-3 flex flex-col gap-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-bold text-rose-300">Petra Qibla Debate (Gibson vs. King)</div>
+            <div class="text-[10px] text-slate-400">Petra (30.3286° N, 35.4419° E) · Green GC off by default</div>
+          </div>
+          <label class="flex items-center gap-1.5 text-[11px] text-rose-200 cursor-pointer select-none shrink-0">
+            <input id="toggle-petra-line" type="checkbox" class="w-3.5 h-3.5 accent-rose-500 rounded" />
+            Petra arc
+          </label>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" id="btn-zoom-levant" class="px-2 py-1 rounded bg-sky-500/20 border border-sky-500/40 hover:bg-sky-500/30 text-[11px] text-sky-200 font-medium transition">
+            Zoom Levant (11×)
+          </button>
+          <button type="button" id="btn-petra-gibson" class="px-2 py-1 rounded bg-rose-500/20 border border-rose-500/40 hover:bg-rose-500/30 text-[11px] text-rose-200 font-medium transition">
+            Key Gibson (5)
+          </button>
+          <button type="button" id="btn-petra-add-contemp" class="px-2 py-1 rounded bg-emerald-500/15 border border-emerald-500/35 hover:bg-emerald-500/25 text-[11px] text-emerald-200 font-medium transition">
+            + Same-Era Makka (4)
+          </button>
+          <button type="button" id="btn-petra-essay-inline" class="px-2 py-1 rounded bg-amber-500/15 border border-amber-500/35 hover:bg-amber-500/25 text-[11px] text-amber-200 font-medium transition">
+            Full Debate Essay
+          </button>
+        </div>
+
+        <!-- Sub-list 1: Mosques Cited by Dan Gibson -->
+        <div>
+          <div class="text-[10px] font-bold uppercase tracking-wider text-rose-300 mb-1">1. Early Mosques Cited by Gibson (Check to Update L2 Pt)</div>
+          <div id="petra-gibson-list" class="flex flex-col gap-1 max-h-[150px] overflow-y-auto custom-scroll pr-1"></div>
+        </div>
+
+        <!-- Sub-list 2: Other Same-Era Mosques (622-850 CE) -->
+        <div class="pt-1 border-t border-slate-800">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-300 mb-1">2. Add Other Same-Era Mosques (622–850 CE)</div>
+          <div id="petra-contemp-list" class="flex flex-col gap-1 max-h-[130px] overflow-y-auto custom-scroll pr-1"></div>
         </div>
       </div>
 
@@ -275,12 +326,9 @@
         </div>
 
         <div class="grid grid-cols-12 gap-3 items-center">
-          <!-- Interactive SVG Compass Rose -->
           <div class="col-span-5 flex flex-col items-center justify-center">
             <svg id="compass-svg" viewBox="0 0 150 150" class="w-32 h-32 sm:w-36 sm:h-36"></svg>
           </div>
-
-          <!-- Key Telemetry Readouts -->
           <div class="col-span-7 grid grid-cols-1 gap-2">
             <div class="rounded-lg bg-slate-950/80 border border-slate-800 px-2.5 py-1.5">
               <div class="text-[10px] uppercase tracking-wider text-slate-400">Correct Qibla Bearing</div>
@@ -290,7 +338,12 @@
             <div class="rounded-lg bg-slate-950/80 border border-slate-800 px-2.5 py-1.5">
               <div class="text-[10px] uppercase tracking-wider text-slate-400">Mosque Bearing &amp; Error</div>
               <div id="metric-mosque-err" class="text-sm font-bold text-amber-400 font-mono-num">180.00° (+3.76° CW)</div>
-              <div id="metric-lateral-miss" class="text-[10px] text-slate-400 font-mono-num">Closest approach to Makka: 22.3 km</div>
+              <div id="metric-lateral-miss" class="text-[10px] text-slate-400 font-mono-num">Closest GC approach to Makka: 22.3 km</div>
+            </div>
+            <div id="metric-petra-card" class="hidden rounded-lg bg-rose-950/35 border border-rose-500/35 px-2.5 py-1.5">
+              <div class="text-[10px] uppercase tracking-wider text-rose-300">Petra Bearing &amp; Diff</div>
+              <div id="metric-petra-val" class="text-xs font-bold text-rose-300 font-mono-num">—</div>
+              <div id="metric-petra-sub" class="text-[10px] text-rose-200/70 font-mono-num">—</div>
             </div>
             <div class="rounded-lg bg-slate-950/80 border border-slate-800 px-2.5 py-1.5">
               <div class="text-[10px] uppercase tracking-wider text-slate-400">Distance to Makka</div>
@@ -314,2213 +367,103 @@
     </aside>
   </main>
 
-  <script>
-    (function () {
-      'use strict';
-
-      // =========================================================================
-      // 1. GROUNDED DATASETS (48 Historical Mosques Across the Islamic World)
-      // =========================================================================
-      const KAABA = {
-        name: 'Kaaba, Makka',
-        lat: 21.422487,
-        lon: 39.826206
-      };
-
-      const EARTH_RADIUS_KM = 6371.0088;
-
-      const MOSQUES = [
-        // --- ARABIAN PENINSULA & HORN OF AFRICA ---
-        {
-          id: 'madina',
-          region: 'Arabian Peninsula & Horn',
-          shortName: "Prophet's Mosque",
-          name: "Prophet's Mosque (Al-Masjid an-Nabawi)",
-          location: 'Madina, Saudi Arabia',
-          lat: 24.467561,
-          lon: 39.611439,
-          phase: '622–624 CE',
-          status: 'Measured',
-          measuredBearing: 180.0,
-          history:
-            'Built in 622 CE along the cardinal North–South axis facing Jerusalem and reversed 180° to due South in 2 AH (624 CE) when the Qibla shifted to Makka. Expansions under Uthman, al-Walid I, Qaitbay, and Abdulmajid I preserved this due-south alignment.',
-          auditNote:
-            'Source: David A. King (2017); Samimi et al. (2025). Established the due-south "qibla of the Prophet" precedent imitated across Syria, Iraq, Egypt, and Iran.'
-        },
-        {
-          id: 'jibla',
-          region: 'Arabian Peninsula & Horn',
-          shortName: 'Queen Arwa',
-          name: "Mosque of Queen Arwa (Al-Jami' al-Kabir)",
-          location: 'Jibla, Yemen',
-          lat: 13.922083,
-          lon: 44.145944,
-          phase: '1088–1089 CE (Sulayhid)',
-          status: 'Satellite estimate',
-          measuredBearing: 327.0,
-          history:
-            'Converted in 480 AH from the Sulayhid Dar al-Izz palace on a basalt spur. The surviving elevated prayer hall faces northwest.',
-          auditNote:
-            'Provisional bearing of the surviving prayer hall: 327° (roughly ±4° for reading the image). Two hall edges in Esri World Imagery give northwest-facing normals of 326.6° and 327.4°. Al-Nehmi et al. (2026), fig. 3, identifies the mihrab side. The imagery does not date the alignment.'
-        },
-        {
-          id: 'sanaa',
-          region: 'Arabian Peninsula & Horn',
-          shortName: 'Sanaa Great',
-          name: 'Great Mosque of Sanaa',
-          location: 'Sanaa, Yemen',
-          lat: 15.35310,
-          lon: 44.21490,
-          phase: '630 / 705–715 CE',
-          status: 'Measured',
-          measuredBearing: 333.6,
-          history:
-            'One of the oldest mosques in the Islamic world, expanded under Umayyad Caliph al-Walid I (705–715 CE) using spolia from the Himyarite Ghumdan Palace. Its Qibla wall faces NNW toward Makka.',
-          auditNote:
-            'Source: Schumm (2020, Religions 11(3):102, Table 2) measured azimuth 333.60° (True Qibla 326.2°).'
-        },
-        {
-          id: 'albalid',
-          region: 'Arabian Peninsula & Horn',
-          shortName: 'Al-Balid',
-          name: 'Al-Balid Grand Mosque (Old Zafar)',
-          location: 'Salalah, Oman',
-          lat: 17.00892,
-          lon: 54.13456,
-          phase: 'c. 850 CE',
-          status: 'Measured',
-          measuredBearing: 285.05,
-          history:
-            'Medieval coastal congregational mosque of the UNESCO-listed frankincense port of Al-Balid in Dhofar, Oman, featuring a hypostyle prayer hall oriented WNW across southern Arabia toward Makka.',
-          auditNote:
-            'Source: Schumm (2020, Table 2) measured azimuth 285.05° (within ~5° of the true 289.9° Qibla).'
-        },
-        {
-          id: 'ibra',
-          region: 'Arabian Peninsula & Horn',
-          shortName: 'Ibra Qiblatain',
-          name: 'Al-Qanatir / Qiblatain Mosque of Ibra',
-          location: 'Ibra, Oman',
-          lat: 22.68300,
-          lon: 58.55000,
-          phase: 'c. 750 CE',
-          status: 'Measured',
-          measuredBearing: 294.0,
-          history:
-            'Historic early Omani mosque in Ash Sharqiyah preserving a WNW orientation typical of early Arabian Gulf and Omani sanctuaries.',
-          auditNote:
-            'Source: Schumm (2020, Table 2) measured azimuth 294.00°.'
-        },
-        {
-          id: 'zeila',
-          region: 'Arabian Peninsula & Horn',
-          shortName: 'Zeila Qiblatain',
-          name: 'Masjid al-Qiblatayn of Zeila',
-          location: 'Zeila, Somalia',
-          lat: 11.353723,
-          lon: 43.471351,
-          phase: '7th c. CE (trad.)',
-          status: 'Measured',
-          measuredBearing: 339.1,
-          history:
-            'Ruined two-mihrab coastal mosque in historic Zeila on the Gulf of Aden, traditionally linked to early Muslim migrants to the Horn of Africa.',
-          auditNote:
-            'Source: Schumm (2020, Table 2) measured azimuth 339.10° (within ~2.5° of Makka\'s true 341.4° bearing).'
-        },
-
-        // --- BOSNIA & ANATOLIA (OTTOMAN EUROPE & TURKEY) ---
-        {
-          id: 'ferhadija_sarajevo',
-          region: 'Bosnia & Anatolia',
-          shortName: 'Ferhadija (Sarajevo)',
-          name: 'Ferhadija (Ferhad-begova) Mosque',
-          location: 'Sarajevo, Bosnia & Herzegovina',
-          lat: 43.85900,
-          lon: 18.42710,
-          phase: '1561 CE (Ottoman)',
-          status: 'Measured',
-          measuredBearing: 134.5,
-          labelDx: -9,
-          labelDy: -8,
-          labelAnchor: 'end',
-          history:
-            'Built in 1561 by Bosnian Sanjak-bey Ferhad-beg Vuković in Sarajevo\'s Baščaršija quarter, exemplifying classical single-dome Ottoman Bosnian architecture with a three-domed portico.',
-          auditNote:
-            'Source: Tadić & Kovačić (2016, J. Geogr. Inst. Cvijic 66(1):1–17); Ottoman Bosnian Qibla surveys noting alignment within 0.2° of Sarajevo\'s true 134.7° Qibla.'
-        },
-        {
-          id: 'gazi_husrev',
-          region: 'Bosnia & Anatolia',
-          shortName: 'Gazi Husrev-beg',
-          name: 'Gazi Husrev-beg Mosque',
-          location: 'Sarajevo, Bosnia & Herzegovina',
-          lat: 43.85917,
-          lon: 18.429028,
-          phase: '1531 CE (Ottoman)',
-          status: 'Measured',
-          measuredBearing: 124.5,
-          labelDx: 9,
-          labelDy: 10,
-          history:
-            'The largest historical mosque in Bosnia and Herzegovina, designed by Acem Esir Ali in 1530–1531 in Sarajevo. Represents the 15th–16th century Bosnian Ottoman group analyzed via orthophotography by Tadić & Kovačić (2016).',
-          auditNote:
-            'Source: Tadić & Kovačić (2016, doi:10.2298/IJGI1601001T), who documented a systematic −10° 15′ mean counterclockwise deviation across 60 15th–16th c. Bosnian & Yugoslav Ottoman mosques.'
-        },
-        {
-          id: 'harran',
-          region: 'Bosnia & Anatolia',
-          shortName: 'Harran Great',
-          name: 'Great Mosque of Harran',
-          location: 'Harran, Şanlıurfa, Turkey',
-          lat: 36.87083,
-          lon: 39.02500,
-          phase: '744 CE (Umayyad)',
-          status: 'Measured',
-          measuredBearing: 191.74,
-          history:
-            'Built under the last Umayyad caliph Marwan II (744–750 CE) in Upper Mesopotamia (modern southeastern Turkey) alongside the famous Harran scholarly center.',
-          auditNote:
-            'Source: Schumm (2020, Table 2) measured azimuth 191.74° (True Qibla 177.2°).'
-        },
-
-        // --- MAGHREB & AL-ANDALUS (SPAIN & NORTH AFRICA) ---
-        {
-          id: 'cordoba',
-          region: 'Maghreb & Al-Andalus',
-          shortName: 'Córdoba Great',
-          name: 'Great Mosque of Córdoba (Mezquita)',
-          location: 'Córdoba, Spain',
-          lat: 37.87917,
-          lon: -4.77972,
-          phase: '785–786 CE (Umayyad)',
-          status: 'Measured',
-          measuredBearing: 157.1,
-          history:
-            'Founded by Umayyad Emir Abd al-Rahman I in 785–786 CE and expanded in three campaigns through the 10th century. Its famous double-tiered horseshoe arcades follow a SSE orientation parallel to the Roman street grid and the Kaaba\'s major axis.',
-          auditNote:
-            'Source: David A. King (2016/2024); Mónica Rius; measured azimuth 157.12° vs. true great-circle Qibla 100.3° (+56.8° CW).'
-        },
-        {
-          id: 'kairouan',
-          region: 'Maghreb & Al-Andalus',
-          shortName: 'Kairouan Great',
-          name: 'Great Mosque of Kairouan (Mosque of Uqba)',
-          location: 'Kairouan, Tunisia',
-          lat: 35.68139,
-          lon: 10.10389,
-          phase: '670 / 836 CE (Aghlabid)',
-          status: 'Measured',
-          measuredBearing: 147.0,
-          history:
-            'Founded by Uqba ibn Nafi in 670 CE and rebuilt in its present monumental form by the Aghlabids in 836 CE. Its ~147° orientation became the canonical benchmark for Tunisian mosques across subsequent centuries.',
-          auditNote:
-            'Source: Michael E. Bonine (2008, African Cultural Astronomy); David A. King. Aligned to ~147° vs. true Qibla 110.9°.'
-        },
-        {
-          id: 'hassan_rabat',
-          region: 'Maghreb & Al-Andalus',
-          shortName: 'Hassan Mosque',
-          name: 'Hassan Mosque (Hassan Tower)',
-          location: 'Rabat, Morocco',
-          lat: 34.024161,
-          lon: -6.822825,
-          phase: '1191–1199 CE (Almohad)',
-          status: 'Measured',
-          measuredBearing: 155.0,
-          history:
-            'Commissioned by Almohad Caliph Abu Yusuf Yaqub al-Mansur to be the largest mosque in the western Islamic world. Like other Almohad mosques in Morocco (Kutubiyya, Tinmal), its longitudinal axis is rotated 25° east of due South.',
-          auditNote:
-            'Source: Michael E. Bonine (1990, Muqarnas 7:50–72); ArchNet Site 2557 (25° CCW from N–S meridian = 155.0°).'
-        },
-
-        // --- EGYPT ---
-        {
-          id: 'amr_fustat',
-          region: 'Egypt',
-          shortName: 'Amr (Fustat)',
-          name: 'Mosque of Amr ibn al-As',
-          location: 'Fustat, Old Cairo, Egypt',
-          lat: 30.01000,
-          lon: 31.23306,
-          phase: '641–642 CE (Rashidun)',
-          status: 'Measured',
-          measuredBearing: 117.0,
-          labelDx: -9,
-          labelDy: 10,
-          labelAnchor: 'end',
-          history:
-            'The first mosque built in Egypt and Africa, founded by Amr ibn al-As at Fustat in 641–642 CE. Its winter-sunrise orientation (~117°) became known in medieval Egyptian jurisprudence as the "Qibla of the Companions" (qiblat al-sahaba).',
-          auditNote:
-            'Source: David A. King (2017/2024, Muslim Heritage); al-Maqrizi. Aligned to winter sunrise (~117°) vs. true Qibla 136.1°.'
-        },
-        {
-          id: 'ibn_tulun',
-          region: 'Egypt',
-          shortName: 'Ibn Tulun',
-          name: 'Mosque of Ahmad ibn Tulun',
-          location: 'Islamic Cairo, Egypt',
-          lat: 30.02889,
-          lon: 31.24944,
-          phase: '876–879 CE (Tulunid)',
-          status: 'Measured',
-          measuredBearing: 141.0,
-          labelDx: 9,
-          labelDy: 11,
-          history:
-            'Inspired by Abbasid Samarra and built by Ahmad ibn Tulun in brick and carved stucco. Notably rotated southward of both Fustat (117°) and later Fatimid mosques (127°), landing very close to the modern geodesic Qibla.',
-          auditNote:
-            'Source: David A. King (2017/2024: ~141°; Schumm 2020 notes 145.4°). Within ~4.9° of Cairo\'s true 136.1° Qibla.'
-        },
-        {
-          id: 'al_azhar',
-          region: 'Egypt',
-          shortName: 'Al-Azhar',
-          name: 'Al-Azhar Mosque',
-          location: 'Islamic Cairo, Egypt',
-          lat: 30.045709,
-          lon: 31.262683,
-          phase: '970–972 CE (Fatimid)',
-          status: 'Measured',
-          measuredBearing: 127.0,
-          labelDx: 9,
-          labelDy: -2,
-          history:
-            'Founded as the congregational mosque of Fatimid Cairo in 970 CE. Deliberately skewed ~10° from the Fatimid street grid to match the mathematical Qibla calculated by the 10th-century astronomer Ibn Yunus (127°).',
-          auditNote:
-            'Source: David A. King (2017/2024); African Cultural Astronomy. Uses the Fatimid astronomers\' Qibla of 127° (error −9.1°).'
-        },
-        {
-          id: 'al_hakim',
-          region: 'Egypt',
-          shortName: 'Al-Hakim',
-          name: 'Mosque of Al-Hakim bi-Amr Allah',
-          location: 'Islamic Cairo, Egypt',
-          lat: 30.05444,
-          lon: 31.26389,
-          phase: '990–1013 CE (Fatimid)',
-          status: 'Measured',
-          measuredBearing: 127.0,
-          labelDx: -9,
-          labelDy: -8,
-          labelAnchor: 'end',
-          history:
-            'Begun by Caliph al-Aziz in 990 CE and completed by al-Hakim in 1013 CE beside Bab al-Futuh. Like Al-Azhar, its prayer hall follows the 127° mathematical Qibla of Ibn Yunus.',
-          auditNote:
-            'Source: David A. King (2017/2024); MedCrave (2020). Matches Al-Azhar\'s 127° Fatimid astronomical alignment.'
-        },
-
-        // --- LEVANT (JERUSALEM, SYRIA, JORDAN, LEBANON) ---
-        {
-          id: 'al_aqsa',
-          region: 'Levant',
-          shortName: 'Al-Aqsa',
-          name: 'Al-Aqsa Mosque (Al-Qibli)',
-          location: 'Old City of Jerusalem',
-          lat: 31.77611,
-          lon: 35.23583,
-          phase: '709 CE (Umayyad)',
-          status: 'Measured',
-          measuredBearing: 169.61,
-          history:
-            'The congregational prayer hall on the southern wall of the Haram al-Sharif, built by Umayyad Caliphs Abd al-Malik and al-Walid I aligned with the southern retaining wall of the platform.',
-          auditNote:
-            'Source: Schumm (2020, Table 2: 169.61°); Samimi et al. (2025: 171°). True Qibla from Jerusalem is 157.3°.'
-        },
-        {
-          id: 'dome_chain',
-          region: 'Levant',
-          shortName: 'Dome of Chain',
-          name: 'Dome of the Chain (Qubbat al-Silsila)',
-          location: 'Old City of Jerusalem',
-          lat: 31.77806,
-          lon: 35.23583,
-          phase: '690 CE (Umayyad)',
-          status: 'Measured',
-          measuredBearing: 172.03,
-          history:
-            'Freestanding open-arcade Umayyad pavilion immediately east of the Dome of the Rock with a southern mihrab niche facing SSE.',
-          auditNote:
-            'Source: Schumm (2020, Table 2) measured azimuth 172.03°.'
-        },
-        {
-          id: 'damascus_umayyad',
-          region: 'Levant',
-          shortName: 'Damascus Umayyad',
-          name: 'Umayyad Mosque of Damascus',
-          location: 'Damascus, Syria',
-          lat: 33.51139,
-          lon: 36.30667,
-          phase: '709–715 CE (Umayyad)',
-          status: 'Measured',
-          measuredBearing: 177.21,
-          history:
-            'Built by Caliph al-Walid I inside the Roman temenos of the Temple of Jupiter / Basilica of St. John, inheriting the ancient near-cardinal South wall while modeling its plan on the Prophet\'s Mosque in Madina.',
-          auditNote:
-            'Source: Schumm (2020, Table 2: 177.21°); Samimi et al. (2025: 174°). True Qibla from Damascus is 164.7°.'
-        },
-        {
-          id: 'aleppo_great',
-          region: 'Levant',
-          shortName: 'Aleppo Great',
-          name: 'Great Mosque of Aleppo',
-          location: 'Aleppo, Syria',
-          lat: 36.199492,
-          lon: 37.156911,
-          phase: '715 CE (Umayyad)',
-          status: 'Measured',
-          measuredBearing: 178.7,
-          history:
-            'Built under Umayyad Caliph Sulayman ibn Abd al-Malik on the former agora of Hellenistic-Roman Beroea, inheriting a near-cardinal due-south alignment (~178.7°).',
-          auditNote:
-            'Source: Schumm (2020, Table 2) measured azimuth 178.70° vs. true Qibla 170.3°.'
-        },
-        {
-          id: 'hama_great',
-          region: 'Levant',
-          shortName: 'Hama Great',
-          name: 'Great Mosque of Hama',
-          location: 'Hama, Syria',
-          lat: 35.13417,
-          lon: 36.74528,
-          phase: '637 / 8th c. CE',
-          status: 'Measured',
-          measuredBearing: 193.87,
-          history:
-            'Converted from a Roman temple and Byzantine church west of the Hama citadel; rebuilt after 1982 along its historic footprint.',
-          auditNote:
-            'Source: Schumm (2020, Table 2) measured azimuth 193.87° vs. true Qibla 168.1°.'
-        },
-        {
-          id: 'bosra_omari',
-          region: 'Levant',
-          shortName: 'Bosra Omari',
-          name: 'Al-Omari Mosque (Mosque of Umar)',
-          location: 'Bosra, Syria',
-          lat: 32.52153,
-          lon: 36.48275,
-          phase: '720–721 CE (Umayyad)',
-          status: 'Measured',
-          measuredBearing: 183.63,
-          history:
-            'Early Umayyad basalt mosque in the Roman-Nabataean city of Bosra, attributed to Caliph Umar and completed under Caliph Yazid II in 720–721 CE.',
-          auditNote:
-            'Source: Schumm (2020, Table 2) measured azimuth 183.63° (near due South; true Qibla 164.2°).'
-        },
-        {
-          id: 'raqqa_great',
-          region: 'Levant',
-          shortName: 'Raqqa Great',
-          name: 'Great Mosque of Raqqa',
-          location: 'Raqqa, Syria',
-          lat: 35.95194,
-          lon: 39.02083,
-          phase: '772 CE (Abbasid)',
-          status: 'Measured',
-          measuredBearing: 193.9,
-          history:
-            'Built in 772 CE by Abbasid Caliph al-Mansur inside the horseshoe-shaped garrison city of al-Rafiqa, with a 108 × 92 m mudbrick courtyard plan.',
-          auditNote:
-            'Source: Schumm (2020, Table 2) measured azimuth 193.90° vs. true Qibla 177.0°.'
-        },
-        {
-          id: 'hayr_gharbi',
-          region: 'Levant',
-          shortName: 'Hayr al-Gharbi',
-          name: 'Qasr al-Hayr al-Gharbi Mosque',
-          location: 'Syrian Desert, Homs, Syria',
-          lat: 34.374444,
-          lon: 37.605833,
-          phase: '726–727 CE (Umayyad)',
-          status: 'Measured',
-          measuredBearing: 191.01,
-          history:
-            'Umayyad desert palace complex erected by Caliph Hisham ibn Abd al-Malik 80 km southwest of Palmyra, incorporating an integrated mosque.',
-          auditNote:
-            'Source: Schumm (2020, Table 2) measured azimuth 191.01°.'
-        },
-        {
-          id: 'hayr_sharqi',
-          region: 'Levant',
-          shortName: 'Hayr al-Sharqi',
-          name: 'Qasr al-Hayr al-Sharqi Mosque',
-          location: 'Syrian Desert, Homs, Syria',
-          lat: 35.073889,
-          lon: 39.071111,
-          phase: '728–729 CE (Umayyad)',
-          status: 'Measured',
-          measuredBearing: 192.61,
-          history:
-            'Twin Umayyad desert estate built by Caliph Hisham ibn Abd al-Malik in 728–729 CE featuring a well-preserved hypostyle congregational mosque inside the Large Enclosure.',
-          auditNote:
-            'Source: Schumm (2020, Table 2) measured azimuth 192.61°.'
-        },
-        {
-          id: 'amman_citadel',
-          region: 'Levant',
-          shortName: 'Amman Umayyad',
-          name: 'Amman Citadel Umayyad Palace Mosque',
-          location: 'Amman, Jordan',
-          lat: 31.94972,
-          lon: 35.93278,
-          phase: 'c. 730 CE (Umayyad)',
-          status: 'Measured',
-          measuredBearing: 159.46,
-          history:
-            'Part of the Umayyad gubernatorial palace complex crowning Jabal al-Qal\'a in Amman, Jordan, exhibiting a remarkably accurate SSE orientation toward Makka.',
-          auditNote:
-            'Source: Schumm (2020, Table 2) measured azimuth 159.46° (within 1.4° of Amman\'s true 160.8° Qibla).'
-        },
-        {
-          id: 'hallabat',
-          region: 'Levant',
-          shortName: 'Qasr al-Hallabat',
-          name: 'Qasr al-Hallabat Mosque',
-          location: 'Zarqa Governorate, Jordan',
-          lat: 32.08333,
-          lon: 36.36306,
-          phase: '8th–9th c. CE (Umayyad)',
-          status: 'Measured',
-          measuredBearing: 163.55,
-          history:
-            'Freestanding limestone mosque built 15 m southeast of the Umayyad desert palace of Qasr al-Hallabat, with three surviving walls and a southern mihrab.',
-          auditNote:
-            'Source: Schumm (2020, Table 2) measured azimuth 163.55° (within ~0.7° of the true 162.8° Qibla).'
-        },
-        {
-          id: 'kharana',
-          region: 'Levant',
-          shortName: 'Qasr Kharana',
-          name: 'Qasr al-Kharana',
-          location: 'Amman Governorate, Jordan',
-          lat: 31.72889,
-          lon: 36.46278,
-          phase: '710 CE (Umayyad)',
-          status: 'Measured',
-          measuredBearing: 175.01,
-          history:
-            'Early Umayyad desert fortress dated by an upper-wall Arabic inscription to before 710 CE, situated 60 km east of Amman.',
-          auditNote:
-            'Source: Schumm (2020, Table 2) measured azimuth 175.01°.'
-        },
-        {
-          id: 'mshatta',
-          region: 'Levant',
-          shortName: 'Qasr Mshatta',
-          name: 'Qasr Mshatta Palace Mosque',
-          location: 'South of Amman, Jordan',
-          lat: 31.73750,
-          lon: 36.01028,
-          phase: '743 CE (Umayyad)',
-          status: 'Measured',
-          measuredBearing: 195.13,
-          history:
-            'Unfinished Umayyad winter palace attributed to Caliph al-Walid II (743–744 CE), containing a mosque integrated into the southern entrance wing.',
-          auditNote:
-            'Source: Schumm (2020, Table 2) measured azimuth 195.13°.'
-        },
-        {
-          id: 'anjar',
-          region: 'Levant',
-          shortName: 'Anjar Mosque',
-          name: 'Anjar Umayyad Palace Mosque',
-          location: 'Anjar, Beqaa Valley, Lebanon',
-          lat: 33.72583,
-          lon: 35.92972,
-          phase: '714 CE (Umayyad)',
-          status: 'Measured',
-          measuredBearing: 190.76,
-          history:
-            'UNESCO-listed planned Umayyad walled city founded by Caliph al-Walid I, where the mosque aligns with the orthogonal cardo/decumanus street grid.',
-          auditNote:
-            'Source: Schumm (2020, Table 2) measured azimuth 190.76°.'
-        },
-        {
-          id: 'baalbek',
-          region: 'Levant',
-          shortName: 'Baalbek Great',
-          name: 'Umayyad Great Mosque of Baalbek',
-          location: 'Baalbek, Lebanon',
-          lat: 34.006336,
-          lon: 36.207322,
-          phase: '740 CE (Umayyad)',
-          status: 'Measured',
-          measuredBearing: 176.86,
-          history:
-            'Built directly adjacent to the Roman sanctuary of Heliopolis using monumental classical columns and masonry, oriented nearly due South.',
-          auditNote:
-            'Source: Schumm (2020, Table 2) measured azimuth 176.86° vs. true Qibla 164.8°.'
-        },
-
-        // --- IRAQ ---
-        {
-          id: 'kufa',
-          region: 'Iraq',
-          shortName: 'Kufa Great',
-          name: 'Great Mosque of Kufa',
-          location: 'Kufa, Iraq',
-          lat: 32.02861,
-          lon: 44.40083,
-          phase: '638 / 749 CE',
-          status: 'Measured',
-          measuredBearing: 195.0,
-          history:
-            'Founded in 638 CE as one of the earliest garrison-city (misr) congregational mosques in Islam, rebuilt in 670 and 749 CE with a monumental hypostyle prayer hall.',
-          auditNote:
-            'Source: Schumm (2020, Table 2: 195.0°); Samimi et al. (2025: 199°). True Qibla from Kufa is 201.0°.'
-        },
-        {
-          id: 'wasit',
-          region: 'Iraq',
-          shortName: 'Wasit (Hajjaj)',
-          name: 'Hajjaj Mosque of Wasit',
-          location: 'Wasit, Iraq',
-          lat: 32.50250,
-          lon: 45.82444,
-          phase: '706 CE (Umayyad)',
-          status: 'Measured',
-          measuredBearing: 234.98,
-          history:
-            'Constructed by Umayyad governor al-Hajjaj ibn Yusuf in the newly founded garrison city of Wasit on the Tigris. Famously exhibits a strong WSW winter-sunset orientation (~235°).',
-          auditNote:
-            'Source: Schumm (2020, Table 2) measured azimuth 234.98° vs. true Qibla 206.4°.'
-        },
-        {
-          id: 'ukhaidir',
-          region: 'Iraq',
-          shortName: 'Al-Ukhaidir',
-          name: 'Al-Ukhaidir Fortress Mosque',
-          location: 'Karbala Governorate, Iraq',
-          lat: 32.440556,
-          lon: 43.602222,
-          phase: '764–775 CE (Abbasid)',
-          status: 'Measured',
-          measuredBearing: 198.24,
-          history:
-            'Massive fortified Abbasid desert palace built by Isa ibn Musa 50 km south of Karbala, featuring an integrated courtyard mosque remarkably well-aligned toward Makka.',
-          auditNote:
-            'Source: Schumm (2020, Table 2) measured azimuth 198.24° (within ~0.6° of the true 197.7° Qibla).'
-        },
-        {
-          id: 'samarra',
-          region: 'Iraq',
-          shortName: 'Samarra Great',
-          name: 'Great Mosque of Samarra (Malwiya)',
-          location: 'Samarra, Iraq',
-          lat: 34.198961,
-          lon: 43.873544,
-          phase: '847 CE (Abbasid)',
-          status: 'Measured',
-          measuredBearing: 197.79,
-          history:
-            'Commissioned by Abbasid Caliph al-Mutawakkil (232 AH / 847 CE) and famous for its spiral Malwiya minaret. Once the largest mosque in the world, its baked-brick Qibla wall aligns closely with Makka.',
-          auditNote:
-            'Source: Schumm (2020, Table 2: 197.79°); Samimi et al. (2025: 198°). Within ~1.7° of Samarra\'s true 196.1° Qibla.'
-        },
-        {
-          id: 'abu_dalaf',
-          region: 'Iraq',
-          shortName: 'Abu Dalaf',
-          name: 'Abu Dalaf Mosque',
-          location: 'Samarra, Iraq',
-          lat: 34.36100,
-          lon: 43.80250,
-          phase: '859 CE (Abbasid)',
-          status: 'Measured',
-          measuredBearing: 191.57,
-          history:
-            'Second great spiral-minaret mosque built by Caliph al-Mutawakkil 15 km north of Samarra in his new imperial quarter of al-Mutawakkiliyya.',
-          auditNote:
-            'Source: Schumm (2020, Table 2) measured azimuth 191.57° (within ~4.2° of true 195.8° Qibla).'
-        },
-
-        // --- IRAN ---
-        {
-          id: 'neyriz',
-          region: 'Iran',
-          shortName: 'Neyriz',
-          name: 'Friday Mosque of Neyriz',
-          location: 'Neyriz, Fars, Iran',
-          lat: 29.191566,
-          lon: 54.318860,
-          phase: '951–973 CE (Buyid)',
-          status: 'Dual-Reading',
-          measuredBearing: 242.3,
-          readingA: 242.3,
-          readingB: 214.0,
-          history:
-            'One of the earliest surviving single-iwan (eyvan-e giri) mosques in Iran, with a carved stucco mihrab dated 363 AH (973–974 CE). Its double-height barrel-vaulted Qibla iwan set the coaxial spine for all later courtyard arcades.',
-          auditNote:
-            'Source: André Godard (1936, 31° SW magnetic + 3.3° E decl.): Reading A (W 31° S → 242.3° True, −0.30° error) vs. Reading B (S 31° W → 214.0° True, −28.60° error).'
-        },
-        {
-          id: 'zavareh',
-          region: 'Iran',
-          shortName: 'Zavareh',
-          name: 'Friday Mosque of Zavareh',
-          location: 'Zavareh, Isfahan Province, Iran',
-          lat: 33.449028,
-          lon: 52.491806,
-          phase: '1135–1156 CE (Seljuq)',
-          status: 'Satellite estimate',
-          measuredBearing: 226.8,
-          labelDx: 9,
-          labelDy: -6,
-          history:
-            'Twelfth-century four-iwan mosque in Iran with a domed sanctuary on the southwest side of the courtyard.',
-          auditNote:
-            'Provisional bearing of the surviving mosque: 226.8° (roughly ±3° for reading the image). Two exterior edges in Esri World Imagery give southwest axes of 225.6° and 227.9°. The plan reproduced by Takeo Kamiya identifies the sanctuary. The observed deviation from Makka is smaller than the reading allowance.'
-        },
-        {
-          id: 'tarikhaneh',
-          region: 'Iran',
-          shortName: 'Tarikhaneh',
-          name: 'Tarikhaneh Mosque of Damghan',
-          location: 'Damghan, Semnan Province, Iran',
-          lat: 36.16444,
-          lon: 54.35417,
-          phase: 'c. 767 CE (Abbasid)',
-          status: 'Measured',
-          measuredBearing: 244.82,
-          history:
-            'Often considered the oldest surviving mosque in Iran, combining an Arab hypostyle courtyard plan with massive Sasanian-style circular mudbrick piers and elliptical arches.',
-          auditNote:
-            'Source: Schumm (2020, Table 2) measured azimuth 244.82° vs. true Qibla 225.7° (+19.1° CW).'
-        },
-        {
-          id: 'gehi',
-          region: 'Iran',
-          shortName: 'Gehi (Qehi)',
-          name: 'Friday Mosque of Gehi (Qehi)',
-          location: 'Qehi, Harand County, Isfahan, Iran',
-          lat: 32.625000,
-          lon: 52.380000,
-          phase: '8th–9th c. CE (Converted čahārṭāq)',
-          status: 'Plan-Only',
-          measuredBearing: 180.0,
-          labelDx: 9,
-          labelDy: 10,
-          history:
-            'Jameh Mosque of Qehi (National Heritage No. 11552; "Gehi" in Siroux 1973). A Sasanian mud-brick čahārṭāq converted into a mosque by walling up its southern arch with a mihrab, later encased under Safavid/Qajar roofs.',
-          auditNote:
-            'Source: Maxime Siroux (1973, Arts Asiatiques 26, Fig. 9); O\'Kane (Iranica). Plan-reported cardinal South (~180°), error −47.99°.'
-        },
-        {
-          id: 'qumsar',
-          region: 'Iran',
-          shortName: 'Qumsar',
-          name: 'Friday Mosque of Qumsar (Qamsar)',
-          location: 'Qamsar, Kashan, Isfahan, Iran',
-          lat: 33.753210,
-          lon: 51.433292,
-          phase: 'Attr. late 8th c. (Unverified)',
-          status: 'Excluded',
-          measuredBearing: null,
-          labelDx: -9,
-          labelDy: -7,
-          labelAnchor: 'end',
-          history:
-            'Entry 13.6 in the 1994 Archnet bibliography based on Siroux (1971). Located on Saheli Sharghi St in Qamsar, its old thick-piered shabistans and suffehs were demolished in later renovations.',
-          auditNote:
-            'True Qibla is 222.70°, but excluded from orientation error stats until Siroux\'s 1971 plates and the 2025 ICHHTO dossier are verified.'
-        },
-
-        // --- CENTRAL ASIA & AFGHANISTAN ---
-        {
-          id: 'diggaron',
-          region: 'Central Asia & Afghanistan',
-          shortName: 'Diggaron',
-          name: 'Diggaron Mosque (Deggaron Masjidi)',
-          location: 'Hazara Village, Navoiy / Bukhara, Uzbekistan',
-          lat: 40.155111,
-          lon: 65.010889,
-          phase: '10th–11th c. CE (Qarakhanid)',
-          status: 'Measured',
-          measuredBearing: 270.0,
-          history:
-            'Compact 14 × 14 m internal nine-dome prayer hall built over 7th–9th c. Sogdian foundations on the Zarafshan River. Four 1.28 m baked-brick pillars and thick pakhsa walls preserve its strict cardinal alignment.',
-          auditNote:
-            'Source: Nilsen (1956); Nurulin (2021); UNESCO/IICAS (2020). Western Qibla wall faces due West (~270°), +33.69° CW from true 236.31°.'
-        },
-        {
-          id: 'bibi_khanym',
-          region: 'Central Asia & Afghanistan',
-          shortName: 'Bibi-Khanym',
-          name: 'Bibi-Khanym Mosque',
-          location: 'Samarkand, Uzbekistan',
-          lat: 39.66056,
-          lon: 66.97917,
-          phase: '1399–1404 CE (Timurid)',
-          status: 'Measured',
-          measuredBearing: 261.64,
-          history:
-            'Monumental congregational mosque built by Timur after his Indian campaign, one of the grandest monuments of the Timurid Renaissance in Central Asia.',
-          auditNote:
-            'Source: Schumm (2020, Table 2: 261.64°); David A. King (2024) notes Samarkand\'s Hanafi westward (270°) and winter-sunset (240°) traditions.'
-        },
-        {
-          id: 'haji_piyada',
-          region: 'Central Asia & Afghanistan',
-          shortName: 'Haji Piyada (Balkh)',
-          name: 'Haji Piyada (Noh Gonbad) Mosque',
-          location: 'Near Balkh, Afghanistan',
-          lat: 36.72972,
-          lon: 66.88528,
-          phase: '9th c. CE (Abbasid)',
-          status: 'Measured',
-          measuredBearing: 239.0,
-          history:
-            'Oldest surviving Islamic monument in Afghanistan—a 20 × 20 m nine-bay domed pavilion famous for its Samarra-style carved stucco columns and direct typological parallel to Diggaron.',
-          auditNote:
-            'Source: Samimi et al. (2025: 239°; Schumm 2020: 241.23°). Within ~1.7° of Balkh\'s true 240.7° Qibla.'
-        },
-        {
-          id: 'herat_great',
-          region: 'Central Asia & Afghanistan',
-          shortName: 'Herat Great',
-          name: 'Great Mosque of Herat (Old City)',
-          location: 'Herat, Afghanistan',
-          lat: 34.34306,
-          lon: 62.19583,
-          phase: '1200 CE (Ghurid / Timurid)',
-          status: 'Measured',
-          measuredBearing: 271.0,
-          history:
-            'Founded by Ghurid Sultan Ghiyath al-Din Muhammad in 1200 CE and expanded by Kartids and Timurids. Like nearly all 104 mosques inside Herat\'s Old City walls, it aligns due West with the ancient orthogonal city grid.',
-          auditNote:
-            'Source: Samimi et al. (2025, Herat Old City survey: ~271° westward grid vs. true 242.5° Qibla, +28.5° CW).'
-        },
-
-        // --- SOUTH ASIA & CHINA ---
-        {
-          id: 'banbhore',
-          region: 'South Asia & China',
-          shortName: 'Banbhore',
-          name: 'Grand Mosque of Banbhore',
-          location: 'Banbhore, Sindh, Pakistan',
-          lat: 24.75140,
-          lon: 67.52130,
-          phase: '727 CE (Umayyad)',
-          status: 'Measured',
-          measuredBearing: 265.78,
-          history:
-            'Earliest dated mosque excavated in South Asia (109 AH / 727 CE inscription), built in the ancient port city of Debal/Banbhore east of Karachi.',
-          auditNote:
-            'Source: Schumm (2020, Table 2) measured azimuth 265.78° (within ~1.7° of Banbhore\'s true 267.5° Qibla).'
-        },
-        {
-          id: 'cheraman',
-          region: 'South Asia & China',
-          shortName: 'Cheraman Juma',
-          name: 'Cheraman Juma Mosque',
-          location: 'Kodungallur, Kerala, India',
-          lat: 10.22000,
-          lon: 76.19400,
-          phase: '629 CE (trad.) / 15th c.',
-          status: 'Measured',
-          measuredBearing: 304.3,
-          history:
-            'Traditionally regarded as the oldest mosque on the Indian subcontinent, built in Kerala Vastu-shastra timber architecture along the Malabar spice coast.',
-          auditNote:
-            'Source: Schumm (2020, Table 2) measured azimuth 304.30° vs. true Qibla 291.7° (+12.6° CW).'
-        },
-        {
-          id: 'huaisheng',
-          region: 'South Asia & China',
-          shortName: 'Huaisheng (Guangzhou)',
-          name: 'Huaisheng Mosque (Lighthouse Mosque)',
-          location: 'Guangzhou, Guangdong, China',
-          lat: 23.12528,
-          lon: 113.25361,
-          phase: 'Tang–Song / 1350 CE',
-          status: 'Measured',
-          measuredBearing: 291.66,
-          history:
-            'Historic maritime Silk Road mosque in Guangzhou famous for its 36 m cylindrical Guangta minaret, rebuilt in 1350 and 1695 along its historic WNW orientation.',
-          auditNote:
-            'Source: Schumm (2020, Table 2) measured azimuth 291.66° vs. true Qibla 284.7° (+7.0° CW).'
-        }
-      ];
-
-      // Tool-verified world preset cities (Wikipedia / IANA TZ DB)
-      const PRESET_CITIES = [
-        { name: 'Amman, Jordan', lat: 31.94972, lon: 35.93278 },
-        { name: 'Jerusalem', lat: 31.78056, lon: 35.22389 },
-        { name: 'Cairo, Egypt', lat: 30.06144, lon: 31.24692 },
-        { name: 'Baghdad, Iraq', lat: 33.31528, lon: 44.36611 },
-        { name: 'Istanbul, Turkey', lat: 41.01361, lon: 28.95500 },
-        { name: 'Jakarta, Indonesia', lat: -6.18000, lon: 106.83000 },
-        { name: 'Tokyo, Japan', lat: 35.68972, lon: 139.69222 },
-        { name: 'New York City, USA', lat: 40.71278, lon: -74.00611 }
-      ];
-
-      // =========================================================================
-      // 2. SPHERICAL VECTOR GEOMETRY & DUAL GREAT-CIRCLE ENGINE
-      // =========================================================================
-      const DEG2RAD = Math.PI / 180;
-      const RAD2DEG = 180 / Math.PI;
-
-      function latLonToVec(latDeg, lonDeg) {
-        const phi = latDeg * DEG2RAD;
-        const lam = lonDeg * DEG2RAD;
-        return [
-          Math.cos(phi) * Math.cos(lam),
-          Math.cos(phi) * Math.sin(lam),
-          Math.sin(phi)
-        ];
-      }
-
-      function vecToLonLat(v) {
-        const len = Math.hypot(v[0], v[1], v[2]) || 1;
-        const x = v[0] / len, y = v[1] / len, z = v[2] / len;
-        const lat = Math.asin(Math.max(-1, Math.min(1, z))) * RAD2DEG;
-        const lon = Math.atan2(y, x) * RAD2DEG;
-        return [lon, lat];
-      }
-
-      function dot3(a, b) {
-        return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-      }
-
-      // Unit tangent vector at (latDeg, lonDeg) pointing along clockwise-from-North bearingDeg
-      function tangentVectorAt(latDeg, lonDeg, bearingDeg) {
-        const phi = latDeg * DEG2RAD;
-        const lam = lonDeg * DEG2RAD;
-        const b = bearingDeg * DEG2RAD;
-        // Local North & East unit vectors
-        const north = [-Math.sin(phi) * Math.cos(lam), -Math.sin(phi) * Math.sin(lam), Math.cos(phi)];
-        const east = [-Math.sin(lam), Math.cos(lam), 0];
-        const cb = Math.cos(b), sb = Math.sin(b);
-        return [
-          cb * north[0] + sb * east[0],
-          cb * north[1] + sb * east[1],
-          cb * north[2] + sb * east[2]
-        ];
-      }
-
-      // Sample an arc along the great circle defined by orthonormal basis (p, t) for s in [s0, s1]
-      function sampleGreatCircleArc(p, t, s0, s1, steps = 96) {
-        const coords = [];
-        for (let i = 0; i <= steps; i++) {
-          const s = s0 + ((s1 - s0) * i) / steps;
-          const cs = Math.cos(s), ss = Math.sin(s);
-          const v = [
-            cs * p[0] + ss * t[0],
-            cs * p[1] + ss * t[1],
-            cs * p[2] + ss * t[2]
-          ];
-          coords.push(vecToLonLat(v));
-        }
-        return { type: 'LineString', coordinates: coords };
-      }
-
-      // Build BOTH the thick segment (mosque -> nearest point to Makka) and the light remainder (rest of 360° GC)
-      function buildSplitGreatCircle(latDeg, lonDeg, bearingDeg) {
-        const p = latLonToVec(latDeg, lonDeg);
-        const t = tangentVectorAt(latDeg, lonDeg, bearingDeg);
-        const k = latLonToVec(KAABA.lat, KAABA.lon);
-
-        // Projection of Kaaba onto the great-circle plane spanned by (p, t)
-        const kp = dot3(k, p);
-        const kt = dot3(k, t);
-        // Angular parameter sNearest in (-pi, pi] minimizing distance to Kaaba
-        const sNearest = Math.atan2(kt, kp);
-
-        // Exact 3D point on the great circle closest to Kaaba
-        const cs = Math.cos(sNearest), ss = Math.sin(sNearest);
-        const nearestVec = [
-          cs * p[0] + ss * t[0],
-          cs * p[1] + ss * t[1],
-          cs * p[2] + ss * t[2]
-        ];
-        const nearestLonLat = vecToLonLat(nearestVec);
-        const minDistRad = Math.acos(Math.max(-1, Math.min(1, dot3(nearestVec, k))));
-        const minDistKm = minDistRad * EARTH_RADIUS_KM;
-
-        // Thick arc: shortest segment along the great circle from s = 0 to s = sNearest
-        const thickArc = sampleGreatCircleArc(p, t, 0, sNearest, 80);
-
-        // Light remainder: the rest of the 360° great circle
-        let lightArc;
-        if (sNearest >= 0) {
-          lightArc = sampleGreatCircleArc(p, t, sNearest, 2 * Math.PI, 160);
-        } else {
-          lightArc = sampleGreatCircleArc(p, t, sNearest, -2 * Math.PI, 160);
-        }
-
-        return {
-          thickArc,
-          lightArc,
-          nearestLonLat,
-          minDistKm,
-          sNearest
-        };
-      }
-
-      function sphericalQibla(lat1, lon1, lat2 = KAABA.lat, lon2 = KAABA.lon) {
-        const phi1 = lat1 * DEG2RAD;
-        const phi2 = lat2 * DEG2RAD;
-        const dLam = (lon2 - lon1) * DEG2RAD;
-        const y = Math.sin(dLam) * Math.cos(phi2);
-        const x = Math.cos(phi1) * Math.sin(phi2) - Math.sin(phi1) * Math.cos(phi2) * Math.cos(dLam);
-        const bearing = (Math.atan2(y, x) * RAD2DEG + 360) % 360;
-
-        const dPhi = (lat2 - lat1) * DEG2RAD;
-        const a = Math.sin(dPhi / 2) ** 2 + Math.cos(phi1) * Math.cos(phi2) * Math.sin(dLam / 2) ** 2;
-        const c = 2 * Math.asin(Math.min(1, Math.sqrt(a)));
-        const distKm = EARTH_RADIUS_KM * c;
-
-        return { bearing, distKm };
-      }
-
-      function vincentyQibla(lat1, lon1, lat2 = KAABA.lat, lon2 = KAABA.lon) {
-        const a = 6378137.0;
-        const f = 1 / 298.257223563;
-        const b = (1 - f) * a;
-        const phi1 = lat1 * DEG2RAD;
-        const phi2 = lat2 * DEG2RAD;
-        const L = (lon2 - lon1) * DEG2RAD;
-        const U1 = Math.atan((1 - f) * Math.tan(phi1));
-        const U2 = Math.atan((1 - f) * Math.tan(phi2));
-        const sinU1 = Math.sin(U1), cosU1 = Math.cos(U1);
-        const sinU2 = Math.sin(U2), cosU2 = Math.cos(U2);
-        let lam = L;
-        let sinLam, cosLam, sinSigma, cosSigma, sigma, sinAlpha, cosSqAlpha, cos2SigmaM, C;
-        for (let i = 0; i < 60; i++) {
-          sinLam = Math.sin(lam);
-          cosLam = Math.cos(lam);
-          sinSigma = Math.hypot(cosU2 * sinLam, cosU1 * sinU2 - sinU1 * cosU2 * cosLam);
-          if (sinSigma < 1e-12) return { bearing: 0, distKm: 0 };
-          cosSigma = sinU1 * sinU2 + cosU1 * cosU2 * cosLam;
-          sigma = Math.atan2(sinSigma, cosSigma);
-          sinAlpha = (cosU1 * cosU2 * sinLam) / sinSigma;
-          cosSqAlpha = 1 - sinAlpha * sinAlpha;
-          cos2SigmaM = cosSqAlpha !== 0 ? cosSigma - (2 * sinU1 * sinU2) / cosSqAlpha : 0;
-          C = (f / 16) * cosSqAlpha * (4 + f * (4 - 3 * cosSqAlpha));
-          const lamPrev = lam;
-          lam = L + (1 - C) * f * sinAlpha * (sigma + C * sinSigma * (cos2SigmaM + C * cosSigma * (-1 + 2 * cos2SigmaM * cos2SigmaM)));
-          if (Math.abs(lam - lamPrev) < 1e-11) break;
-        }
-        const bearing = (Math.atan2(cosU2 * Math.sin(lam), cosU1 * sinU2 - sinU1 * cosU2 * Math.cos(lam)) * RAD2DEG + 360) % 360;
-        const uSq = (cosSqAlpha * (a * a - b * b)) / (b * b);
-        const A = 1 + (uSq / 16384) * (4096 + uSq * (-768 + uSq * (320 - 175 * uSq)));
-        const B = (uSq / 1024) * (256 + uSq * (-128 + uSq * (74 - 47 * uSq)));
-        const deltaSigma = B * sinSigma * (cos2SigmaM + (B / 4) * (cosSigma * (-1 + 2 * cos2SigmaM * cos2SigmaM) - (B / 6) * cos2SigmaM * (-3 + 4 * sinSigma * sinSigma) * (-3 + 4 * cos2SigmaM * cos2SigmaM)));
-        const distKm = (b * A * (sigma - deltaSigma)) / 1000.0;
-        return { bearing, distKm };
-      }
-
-      function signedAngleError(measured, trueBearing) {
-        return ((measured - trueBearing + 540) % 360) - 180;
-      }
-
-      function formatQuadrant(deg) {
-        const d = ((deg % 360) + 360) % 360;
-        if (d <= 90) return `N ${d.toFixed(2)}° E`;
-        if (d <= 180) return `S ${(180 - d).toFixed(2)}° E`;
-        if (d <= 270) return `S ${(d - 180).toFixed(2)}° W`;
-        return `N ${(360 - d).toFixed(2)}° W`;
-      }
-
-      function formatCoords(lat, lon) {
-        const latStr = `${Math.abs(lat).toFixed(4)}° ${lat >= 0 ? 'N' : 'S'}`;
-        const lonStr = `${Math.abs(lon).toFixed(4)}° ${lon >= 0 ? 'E' : 'W'}`;
-        return `${latStr}, ${lonStr}`;
-      }
-
-      function getMosqueBearing(m) {
-        if (!m) return null;
-        if (m.id === 'neyriz') {
-          return state.neyrizReading === 'A' ? m.readingA : m.readingB;
-        }
-        return m.measuredBearing;
-      }
-
-      // =========================================================================
-      // 3. APPLICATION STATE (Multi-Select Mosques + World Mode)
-      // =========================================================================
-      const state = {
-        projectionType: 'orthographic',
-        mode: 'mosque', // mosque | world
-        selectedMosqueIds: ['madina'],
-        focusedMosqueId: 'madina',
-        neyrizReading: 'A',
-        regionFilter: 'all',
-        searchFilter: '',
-        customLocation: {
-          name: 'Amman, Jordan',
-          lat: 31.94972,
-          lon: 35.93278,
-          source: 'Verified preset city'
-        },
-        showGraticule: true,
-        showAllMosques: true,
-        globeRotation: [-46, -24, 0],
-        zoomFactor: 1.25,
-        panOffset: [0, 0],
-        worldFeatures: null
-      };
-
-      const PRESET_GROUPS = {
-        bosnia: ['ferhadija_sarajevo', 'gazi_husrev'],
-        cairo: ['amr_fustat', 'ibn_tulun', 'al_azhar', 'al_hakim'],
-        maghreb: ['cordoba', 'kairouan', 'hassan_rabat'],
-        iran: ['neyriz', 'zavareh', 'tarikhaneh', 'gehi', 'qumsar'],
-        global: ['cordoba', 'gazi_husrev', 'madina', 'diggaron', 'huaisheng']
-      };
-
-      function getFocusedEntity() {
-        if (state.mode === 'mosque') {
-          const m = MOSQUES.find(x => x.id === state.focusedMosqueId) || MOSQUES[0];
-          return {
-            isMosque: true,
-            ...m,
-            activeMeasuredBearing: getMosqueBearing(m)
-          };
-        }
-        return {
-          isMosque: false,
-          id: 'custom',
-          name: state.customLocation.name,
-          location: state.customLocation.source || 'Selected World Location',
-          lat: state.customLocation.lat,
-          lon: state.customLocation.lon,
-          phase: 'Custom Location',
-          status: 'World Point',
-          activeMeasuredBearing: null,
-          history:
-            'Full 360° great circle computed dynamically through this location and the Kaaba in Makka (21.4225° N, 39.8262° E). The thick emerald arc shows the shortest path to Makka; the light arc traces the remainder of the great circle.',
-          auditNote:
-            'Switch between the 3D Globe, Equirectangular, Mercator, Natural Earth, and Makka-Centered Azimuthal projections to compare how spherical great circles project onto flat maps.'
-        };
-      }
-
-      // =========================================================================
-      // 4. D3 MAP & 3D GLOBE RENDERING ENGINE
-      // =========================================================================
-      const svg = d3.select('#map-svg');
-      const containerEl = document.getElementById('map-container');
-      const tooltipEl = document.getElementById('map-tooltip');
-
-      let width = 800;
-      let height = 600;
-      let currentProjection = null;
-      let currentPath = null;
-      const graticule = d3.geoGraticule().step([15, 15]);
-
-      const defs = svg.append('defs');
-      const oceanGrad = defs
-        .append('radialGradient')
-        .attr('id', 'globe-ocean-grad')
-        .attr('cx', '40%')
-        .attr('cy', '35%')
-        .attr('r', '65%');
-      oceanGrad.append('stop').attr('offset', '0%').attr('stop-color', '#15294a');
-      oceanGrad.append('stop').attr('offset', '70%').attr('stop-color', '#0b172e');
-      oceanGrad.append('stop').attr('offset', '100%').attr('stop-color', '#060c1a');
-
-      const gBase = svg.append('g').attr('class', 'layer-base');
-      const gGraticule = svg.append('g').attr('class', 'layer-graticule');
-      const gLand = svg.append('g').attr('class', 'layer-land');
-      const gLightPaths = svg.append('g').attr('class', 'layer-light-paths');
-      const gThickPaths = svg.append('g').attr('class', 'layer-thick-paths');
-      const gMarkers = svg.append('g').attr('class', 'layer-markers');
-
-      function createProjection() {
-        const minDim = Math.min(width, height);
-        let proj;
-        if (state.projectionType === 'orthographic') {
-          proj = d3
-            .geoOrthographic()
-            .scale(minDim * 0.43 * state.zoomFactor)
-            .translate([width / 2, height / 2])
-            .rotate(state.globeRotation)
-            .clipAngle(90);
-        } else if (state.projectionType === 'equirectangular') {
-          proj = d3
-            .geoEquirectangular()
-            .scale((width / (2 * Math.PI)) * 0.96 * state.zoomFactor)
-            .translate([width / 2 + state.panOffset[0], height / 2 + state.panOffset[1]]);
-        } else if (state.projectionType === 'mercator') {
-          proj = d3
-            .geoMercator()
-            .scale((width / (2 * Math.PI)) * 0.92 * state.zoomFactor)
-            .translate([width / 2 + state.panOffset[0], height / 2 + 20 + state.panOffset[1]]);
-        } else if (state.projectionType === 'naturalEarth') {
-          proj = d3
-            .geoNaturalEarth1()
-            .scale((width / 5.4) * state.zoomFactor)
-            .translate([width / 2 + state.panOffset[0], height / 2 + state.panOffset[1]]);
-        } else {
-          proj = d3
-            .geoAzimuthalEquidistant()
-            .rotate([-KAABA.lon, -KAABA.lat, 0])
-            .scale(minDim * 0.145 * state.zoomFactor)
-            .translate([width / 2 + state.panOffset[0], height / 2 + state.panOffset[1]])
-            .clipAngle(179);
-        }
-        currentProjection = proj;
-        currentPath = d3.geoPath(proj);
-        return proj;
-      }
-
-      function isPointVisible(lon, lat) {
-        if (state.projectionType !== 'orthographic') {
-          const p = currentProjection([lon, lat]);
-          return p && Number.isFinite(p[0]) && Number.isFinite(p[1]);
-        }
-        const center = [-state.globeRotation[0], -state.globeRotation[1]];
-        const dist = d3.geoDistance([lon, lat], center);
-        return dist < Math.PI / 2 - 0.01;
-      }
-
-      function drawEntityGreatCircles(entity, isPrimary) {
-        const sph = sphericalQibla(entity.lat, entity.lon);
-
-        // 1. GREAT CIRCLE A: True Qibla Great Circle (Mosque <-> Makka)
-        const trueGC = buildSplitGreatCircle(entity.lat, entity.lon, sph.bearing);
-
-        // Light remainder of full 360° True Qibla great circle
-        gLightPaths
-          .append('path')
-          .datum(trueGC.lightArc)
-          .attr('d', currentPath)
-          .attr('fill', 'none')
-          .attr('stroke', isPrimary ? 'rgba(16, 185, 129, 0.28)' : 'rgba(16, 185, 129, 0.17)')
-          .attr('stroke-width', isPrimary ? 1.15 : 0.9);
-
-        // Thick active portion (Mosque -> Makka)
-        gThickPaths
-          .append('path')
-          .datum(trueGC.thickArc)
-          .attr('d', currentPath)
-          .attr('fill', 'none')
-          .attr('stroke', isPrimary ? 'rgba(16, 185, 129, 0.30)' : 'rgba(16, 185, 129, 0.18)')
-          .attr('stroke-width', isPrimary ? 6.5 : 4.5)
-          .attr('stroke-linecap', 'round');
-
-        gThickPaths
-          .append('path')
-          .datum(trueGC.thickArc)
-          .attr('d', currentPath)
-          .attr('fill', 'none')
-          .attr('stroke', '#10b981')
-          .attr('stroke-width', isPrimary ? 2.8 : 2.1)
-          .attr('stroke-linecap', 'round');
-
-        if (isPrimary) {
-          gThickPaths
-            .append('path')
-            .datum(trueGC.thickArc)
-            .attr('d', currentPath)
-            .attr('fill', 'none')
-            .attr('stroke', '#a7f3d0')
-            .attr('stroke-width', 1.3)
-            .attr('class', 'qibla-flow');
-        }
-
-        // 2. GREAT CIRCLE B: Historical Mosque Bearing Great Circle
-        if (entity.isMosque && entity.activeMeasuredBearing !== null) {
-          const mosqueGC = buildSplitGreatCircle(entity.lat, entity.lon, entity.activeMeasuredBearing);
-
-          // Light remainder of full 360° Mosque Bearing great circle
-          gLightPaths
-            .append('path')
-            .datum(mosqueGC.lightArc)
-            .attr('d', currentPath)
-            .attr('fill', 'none')
-            .attr('stroke', isPrimary ? 'rgba(245, 158, 11, 0.30)' : 'rgba(245, 158, 11, 0.18)')
-            .attr('stroke-width', isPrimary ? 1.15 : 0.9);
-
-          // Thick active portion (Mosque -> Nearest Point to Makka on this great circle)
-          gThickPaths
-            .append('path')
-            .datum(mosqueGC.thickArc)
-            .attr('d', currentPath)
-            .attr('fill', 'none')
-            .attr('stroke', isPrimary ? 'rgba(245, 158, 11, 0.28)' : 'rgba(245, 158, 11, 0.15)')
-            .attr('stroke-width', isPrimary ? 6.0 : 4.0)
-            .attr('stroke-linecap', 'round');
-
-          gThickPaths
-            .append('path')
-            .datum(mosqueGC.thickArc)
-            .attr('d', currentPath)
-            .attr('fill', 'none')
-            .attr('stroke', '#f59e0b')
-            .attr('stroke-width', isPrimary ? 2.7 : 2.0)
-            .attr('stroke-linecap', 'round');
-
-          // Nearest-point marker & subtle perpendicular cross-track link to Makka
-          const nPt = mosqueGC.nearestLonLat;
-          if (isPointVisible(nPt[0], nPt[1])) {
-            const pInterp = d3.geoInterpolate([KAABA.lon, KAABA.lat], nPt);
-            const crossCoords = [];
-            for (let i = 0; i <= 24; i++) crossCoords.push(pInterp(i / 24));
-            gThickPaths
-              .append('path')
-              .datum({ type: 'LineString', coordinates: crossCoords })
-              .attr('d', currentPath)
-              .attr('fill', 'none')
-              .attr('stroke', isPrimary ? 'rgba(244, 63, 94, 0.75)' : 'rgba(244, 63, 94, 0.45)')
-              .attr('stroke-width', isPrimary ? 1.3 : 1.0)
-              .attr('stroke-dasharray', '3 3');
-
-            const ptXY = currentProjection(nPt);
-            if (ptXY) {
-              gThickPaths
-                .append('circle')
-                .attr('cx', ptXY[0])
-                .attr('cy', ptXY[1])
-                .attr('r', isPrimary ? 3.8 : 2.8)
-                .attr('fill', '#f59e0b')
-                .attr('stroke', '#070d19')
-                .attr('stroke-width', 1.2);
-            }
-          }
-        }
-      }
-
-      function renderMap() {
-        const rect = containerEl.getBoundingClientRect();
-        width = Math.max(300, rect.width);
-        height = Math.max(320, rect.height);
-        svg.attr('viewBox', `0 0 ${width} ${height}`);
-
-        createProjection();
-
-        // 1. Sphere / Ocean Backdrop
-        gBase.selectAll('*').remove();
-        gBase
-          .append('path')
-          .datum({ type: 'Sphere' })
-          .attr('d', currentPath)
-          .attr('fill', state.projectionType === 'orthographic' ? 'url(#globe-ocean-grad)' : '#0b162c')
-          .attr('stroke', state.projectionType === 'orthographic' ? '#334155' : '#1e293b')
-          .attr('stroke-width', state.projectionType === 'orthographic' ? 1.5 : 1);
-
-        // 2. Graticule
-        gGraticule.selectAll('*').remove();
-        if (state.showGraticule) {
-          gGraticule
-            .append('path')
-            .datum(graticule())
-            .attr('d', currentPath)
-            .attr('fill', 'none')
-            .attr('stroke', 'rgba(148, 163, 184, 0.14)')
-            .attr('stroke-width', 0.7);
-        }
-
-        // 3. Land & Country Borders
-        gLand.selectAll('*').remove();
-        if (state.worldFeatures) {
-          gLand
-            .selectAll('path.country')
-            .data(state.worldFeatures.features)
-            .enter()
-            .append('path')
-            .attr('class', 'country')
-            .attr('d', currentPath)
-            .attr('fill', '#17253f')
-            .attr('stroke', '#293c5f')
-            .attr('stroke-width', 0.55);
-        }
-
-        // 4. Dual Full Great Circles for ALL Selected Mosques (or Custom World Location)
-        gLightPaths.selectAll('*').remove();
-        gThickPaths.selectAll('*').remove();
-
-        if (state.mode === 'mosque') {
-          // Draw non-focused selected mosques first, then focused mosque on top
-          const selectedList = state.selectedMosqueIds
-            .map(id => MOSQUES.find(m => m.id === id))
-            .filter(Boolean);
-
-          selectedList.forEach(m => {
-            if (m.id === state.focusedMosqueId) return;
-            drawEntityGreatCircles({ isMosque: true, ...m, activeMeasuredBearing: getMosqueBearing(m) }, false);
-          });
-
-          const focused = MOSQUES.find(m => m.id === state.focusedMosqueId) || selectedList[0];
-          if (focused) {
-            drawEntityGreatCircles({ isMosque: true, ...focused, activeMeasuredBearing: getMosqueBearing(focused) }, true);
-          }
-        } else {
-          drawEntityGreatCircles(getFocusedEntity(), true);
-        }
-
-        // 5. Markers (Kaaba, All Historical Mosques, Custom Point)
-        gMarkers.selectAll('*').remove();
-
-        // Kaaba Marker
-        if (isPointVisible(KAABA.lon, KAABA.lat)) {
-          const kXY = currentProjection([KAABA.lon, KAABA.lat]);
-          if (kXY) {
-            const gK = gMarkers.append('g').attr('transform', `translate(${kXY[0]}, ${kXY[1]})`);
-            gK.append('circle').attr('r', 11).attr('fill', 'rgba(251, 191, 36, 0.18)');
-            gK.append('rect')
-              .attr('x', -5)
-              .attr('y', -5)
-              .attr('width', 10)
-              .attr('height', 10)
-              .attr('transform', 'rotate(45)')
-              .attr('fill', '#fbbf24')
-              .attr('stroke', '#091224')
-              .attr('stroke-width', 1.6);
-            gK.append('text')
-              .attr('x', 10)
-              .attr('y', 4)
-              .attr('fill', '#fde68a')
-              .attr('font-size', '11px')
-              .attr('font-weight', '700')
-              .attr('paint-order', 'stroke')
-              .attr('stroke', '#070d19')
-              .attr('stroke-width', 3)
-              .text('Makka (Kaaba)');
-          }
-        }
-
-        // Historical Mosque Markers
-        const mosquesToDraw = state.showAllMosques
-          ? MOSQUES
-          : state.mode === 'mosque'
-          ? state.selectedMosqueIds.map(id => MOSQUES.find(m => m.id === id)).filter(Boolean)
-          : [];
-
-        mosquesToDraw.forEach(m => {
-          if (!m || !isPointVisible(m.lon, m.lat)) return;
-          const xy = currentProjection([m.lon, m.lat]);
-          if (!xy) return;
-
-          const isSelected = state.mode === 'mosque' && state.selectedMosqueIds.includes(m.id);
-          const isFocused = state.mode === 'mosque' && state.focusedMosqueId === m.id;
-          const mSph = sphericalQibla(m.lat, m.lon);
-          const mBearing = getMosqueBearing(m);
-          const mErr = mBearing !== null ? signedAngleError(mBearing, mSph.bearing) : null;
-
-          const gM = gMarkers
-            .append('g')
-            .attr('class', 'mosque-pin')
-            .attr('transform', `translate(${xy[0]}, ${xy[1]})`);
-
-          if (isFocused) {
-            gM.append('circle').attr('r', 12).attr('fill', 'rgba(16, 185, 129, 0.25)');
-          } else if (isSelected) {
-            gM.append('circle').attr('r', 9.5).attr('fill', 'rgba(245, 158, 11, 0.22)');
-          }
-
-          gM.append('circle')
-            .attr('r', isFocused ? 5.8 : isSelected ? 4.8 : 3.4)
-            .attr('fill', isFocused ? '#10b981' : isSelected ? '#34d399' : m.status === 'Excluded' ? '#64748b' : '#f59e0b')
-            .attr('stroke', '#070d19')
-            .attr('stroke-width', isSelected ? 1.6 : 1.1);
-
-          if (isSelected) {
-            gM.append('text')
-              .attr('x', m.labelDx !== undefined ? m.labelDx : 9)
-              .attr('y', m.labelDy !== undefined ? m.labelDy : -6)
-              .attr('text-anchor', m.labelAnchor || 'start')
-              .attr('fill', isFocused ? '#ffffff' : '#e2e8f0')
-              .attr('font-size', isFocused ? '11.5px' : '10.5px')
-              .attr('font-weight', isFocused ? '700' : '600')
-              .attr('paint-order', 'stroke')
-              .attr('stroke', '#070d19')
-              .attr('stroke-width', 3)
-              .text(m.shortName);
-          }
-
-          gM.on('mouseenter', function (event) {
-            const errTxt = mErr !== null ? `${mErr >= 0 ? '+' : ''}${mErr.toFixed(2)}°` : 'Unmeasurable';
-            tooltipEl.innerHTML = `
-              <div class="font-semibold text-white">${m.name}</div>
-              <div class="text-[11px] text-slate-400">${m.location} · ${m.phase}</div>
-              <div class="mt-1 font-mono-num text-[11px] text-emerald-400">True Qibla: ${mSph.bearing.toFixed(2)}°</div>
-              <div class="font-mono-num text-[11px] text-amber-400">Mosque Error: ${errTxt}</div>
-              <div class="text-[10px] text-slate-500 mt-0.5">Click to focus · Shift+Click to add/remove</div>
-            `;
-            tooltipEl.classList.remove('hidden');
-            positionTooltip(event);
-          })
-            .on('mousemove', positionTooltip)
-            .on('mouseleave', () => tooltipEl.classList.add('hidden'))
-            .on('click', function (event) {
-              event.stopPropagation();
-              if (event.shiftKey) {
-                toggleMosqueSelection(m.id);
-              } else {
-                selectSingleOrFocusMosque(m.id, true);
-              }
-            });
-        });
-
-        // Custom World Location Pin
-        if (state.mode === 'world') {
-          const active = getFocusedEntity();
-          if (isPointVisible(active.lon, active.lat)) {
-            const cXY = currentProjection([active.lon, active.lat]);
-            if (cXY) {
-              const gC = gMarkers.append('g').attr('transform', `translate(${cXY[0]}, ${cXY[1]})`);
-              gC.append('circle').attr('r', 12).attr('fill', 'rgba(56, 189, 248, 0.25)');
-              gC.append('circle')
-                .attr('r', 6)
-                .attr('fill', '#38bdf8')
-                .attr('stroke', '#070d19')
-                .attr('stroke-width', 1.8);
-              gC.append('text')
-                .attr('x', 10)
-                .attr('y', -6)
-                .attr('fill', '#e0f2fe')
-                .attr('font-size', '11.5px')
-                .attr('font-weight', '700')
-                .attr('paint-order', 'stroke')
-                .attr('stroke', '#070d19')
-                .attr('stroke-width', 3)
-                .text(active.name);
-            }
-          }
-        }
-      }
-
-      function positionTooltip(event) {
-        const rect = containerEl.getBoundingClientRect();
-        const x = event.clientX - rect.left + 12;
-        const y = event.clientY - rect.top - 12;
-        tooltipEl.style.left = `${Math.min(rect.width - 265, Math.max(8, x))}px`;
-        tooltipEl.style.top = `${Math.min(rect.height - 105, Math.max(8, y))}px`;
-      }
-
-      function focusActivePath(animate = true) {
-        const active = getFocusedEntity();
-        const mid = d3.geoInterpolate([active.lon, active.lat], [KAABA.lon, KAABA.lat])(0.45);
-        const sph = sphericalQibla(active.lat, active.lon);
-        const multiCount = state.mode === 'mosque' ? state.selectedMosqueIds.length : 1;
-
-        if (state.projectionType === 'orthographic') {
-          const targetRot = [-mid[0], -Math.max(-65, Math.min(65, mid[1])), 0];
-          const targetZoom =
-            multiCount > 2
-              ? 1.05
-              : sph.distKm < 1200
-              ? 1.38
-              : sph.distKm < 3500
-              ? 1.25
-              : sph.distKm < 7000
-              ? 1.08
-              : 0.96;
-
-          if (!animate) {
-            state.globeRotation = targetRot;
-            state.zoomFactor = targetZoom;
-            renderMap();
-            return;
-          }
-          const rotInterp = d3.interpolate(state.globeRotation, targetRot);
-          const zoomInterp = d3.interpolate(state.zoomFactor, targetZoom);
-          d3.transition()
-            .duration(650)
-            .ease(d3.easeCubicOut)
-            .tween('focusGlobe', () => t => {
-              state.globeRotation = rotInterp(t);
-              state.zoomFactor = zoomInterp(t);
-              renderMap();
-            });
-        } else if (state.projectionType === 'azimuthal') {
-          state.panOffset = [0, 0];
-          state.zoomFactor = multiCount > 2 ? 1.15 : sph.distKm < 1500 ? 2.2 : sph.distKm < 4500 ? 1.45 : 1.0;
-          renderMap();
-        } else {
-          state.zoomFactor = multiCount > 2 ? 1.1 : sph.distKm < 2500 ? 1.85 : sph.distKm < 6000 ? 1.35 : 1.0;
-          state.panOffset = [0, 0];
-          createProjection();
-          const pMid = currentProjection(mid);
-          if (pMid && Number.isFinite(pMid[0]) && Number.isFinite(pMid[1])) {
-            state.panOffset = [width / 2 - pMid[0], height / 2 - pMid[1]];
-          }
-          renderMap();
-        }
-      }
-
-      // =========================================================================
-      // 5. DRAG, WHEEL ZOOM & CLICK-ANYWHERE HANDLERS
-      // =========================================================================
-      let dragStart = null;
-      let dragMoved = false;
-
-      const dragBehavior = d3
-        .drag()
-        .on('start', function (event) {
-          dragStart = [event.x, event.y];
-          dragMoved = false;
-        })
-        .on('drag', function (event) {
-          const dx = event.dx;
-          const dy = event.dy;
-          if (Math.hypot(event.x - dragStart[0], event.y - dragStart[1]) > 4) {
-            dragMoved = true;
-          }
-          if (state.projectionType === 'orthographic') {
-            const sensitivity = 0.35 / Math.max(0.6, state.zoomFactor);
-            state.globeRotation = [
-              state.globeRotation[0] + dx * sensitivity,
-              Math.max(-85, Math.min(85, state.globeRotation[1] - dy * sensitivity)),
-              0
-            ];
-          } else {
-            state.panOffset = [state.panOffset[0] + dx, state.panOffset[1] + dy];
-          }
-          renderMap();
-        });
-
-      svg.call(dragBehavior);
-
-      svg.on('wheel', function (event) {
-        event.preventDefault();
-        const factor = event.deltaY < 0 ? 1.15 : 1 / 1.15;
-        state.zoomFactor = Math.max(0.65, Math.min(8.0, state.zoomFactor * factor));
-        renderMap();
-      });
-
-      svg.on('click', function (event) {
-        if (dragMoved || !currentProjection || !currentProjection.invert) return;
-        const [mx, my] = d3.pointer(event, this);
-        const coords = currentProjection.invert([mx, my]);
-        if (!coords || !Number.isFinite(coords[0]) || !Number.isFinite(coords[1])) return;
-        const [lon, lat] = coords;
-        if (Math.abs(lat) > 89.9 || Math.abs(lon) > 180) return;
-
-        if (state.projectionType === 'orthographic') {
-          const center = [width / 2, height / 2];
-          const r = currentProjection.scale();
-          if (Math.hypot(mx - center[0], my - center[1]) > r) return;
-        }
-
-        setCustomLocation(
-          `Custom Point (${lat.toFixed(2)}°, ${lon.toFixed(2)}°)`,
-          lat,
-          lon,
-          'Clicked on map / globe',
-          false
-        );
-      });
-
-      // =========================================================================
-      // 6. COMPASS ROSE SVG & INSPECTOR UI RENDERING
-      // =========================================================================
-      function renderCompassRose(trueQibla, measuredBearing) {
-        const cSvg = d3.select('#compass-svg');
-        cSvg.selectAll('*').remove();
-
-        const cx = 75, cy = 75, r = 56;
-
-        cSvg.append('circle').attr('cx', cx).attr('cy', cy).attr('r', r + 8).attr('fill', '#070d19').attr('stroke', '#1e293b').attr('stroke-width', 1.5);
-        cSvg.append('circle').attr('cx', cx).attr('cy', cy).attr('r', r).attr('fill', '#0b1426').attr('stroke', '#334155').attr('stroke-width', 1);
-        cSvg.append('circle').attr('cx', cx).attr('cy', cy).attr('r', r * 0.55).attr('fill', 'none').attr('stroke', '#1e293b').attr('stroke-dasharray', '2 2');
-
-        for (let deg = 0; deg < 360; deg += 15) {
-          const rad = (deg - 90) * DEG2RAD;
-          const isMajor = deg % 90 === 0;
-          const isMed = deg % 45 === 0;
-          const len = isMajor ? 7 : isMed ? 5 : 3;
-          cSvg
-            .append('line')
-            .attr('x1', cx + (r - len) * Math.cos(rad))
-            .attr('y1', cy + (r - len) * Math.sin(rad))
-            .attr('x2', cx + r * Math.cos(rad))
-            .attr('y2', cy + r * Math.sin(rad))
-            .attr('stroke', isMajor ? '#94a3b8' : '#475569')
-            .attr('stroke-width', isMajor ? 1.5 : 0.8);
-        }
-
-        [
-          { t: 'N', x: cx, y: cy - r - 11, fill: '#f8fafc' },
-          { t: 'E', x: cx + r + 12, y: cy + 3.5, fill: '#94a3b8' },
-          { t: 'S', x: cx, y: cy + r + 16, fill: '#94a3b8' },
-          { t: 'W', x: cx - r - 13, y: cy + 3.5, fill: '#94a3b8' }
-        ].forEach(c => {
-          cSvg
-            .append('text')
-            .attr('x', c.x)
-            .attr('y', c.y)
-            .attr('text-anchor', 'middle')
-            .attr('fill', c.fill)
-            .attr('font-size', '10px')
-            .attr('font-weight', '700')
-            .text(c.t);
-        });
-
-        if (measuredBearing !== null) {
-          const err = signedAngleError(measuredBearing, trueQibla);
-          const startAngle = trueQibla * DEG2RAD;
-          const endAngle = (trueQibla + err) * DEG2RAD;
-          const arcGen = d3
-            .arc()
-            .innerRadius(0)
-            .outerRadius(r - 4)
-            .startAngle(Math.min(startAngle, endAngle))
-            .endAngle(Math.max(startAngle, endAngle));
-
-          cSvg
-            .append('path')
-            .attr('d', arcGen())
-            .attr('transform', `translate(${cx}, ${cy})`)
-            .attr('fill', 'rgba(244, 63, 94, 0.24)')
-            .attr('stroke', 'rgba(244, 63, 94, 0.55)')
-            .attr('stroke-width', 0.8);
-        }
-
-        function drawVector(deg, color, dashed, radius) {
-          const rad = (deg - 90) * DEG2RAD;
-          const x2 = cx + radius * Math.cos(rad);
-          const y2 = cy + radius * Math.sin(rad);
-          cSvg
-            .append('line')
-            .attr('x1', cx)
-            .attr('y1', cy)
-            .attr('x2', x2)
-            .attr('y2', y2)
-            .attr('stroke', color)
-            .attr('stroke-width', 2.4)
-            .attr('stroke-linecap', 'round')
-            .attr('stroke-dasharray', dashed ? '4 3' : null);
-
-          cSvg.append('circle').attr('cx', x2).attr('cy', y2).attr('r', 3.5).attr('fill', color).attr('stroke', '#070d19').attr('stroke-width', 1);
-        }
-
-        if (measuredBearing !== null) {
-          drawVector(measuredBearing, '#f59e0b', true, r - 6);
-        }
-        drawVector(trueQibla, '#10b981', false, r - 4);
-        cSvg.append('circle').attr('cx', cx).attr('cy', cy).attr('r', 3.5).attr('fill', '#e2e8f0').attr('stroke', '#070d19').attr('stroke-width', 1.2);
-      }
-
-      function updateInspector() {
-        const active = getFocusedEntity();
-        const sph = sphericalQibla(active.lat, active.lon);
-        const wgs = vincentyQibla(active.lat, active.lon);
-
-        // Top-left map overlay
-        document.getElementById('overlay-title').textContent = active.name;
-        document.getElementById('overlay-dot').className = `w-2.5 h-2.5 rounded-full shrink-0 ${
-          active.isMosque ? 'bg-emerald-400' : 'bg-sky-400'
-        }`;
-
-        const multiBadge = document.getElementById('overlay-multi-badge');
-        if (state.mode === 'mosque' && state.selectedMosqueIds.length > 1) {
-          multiBadge.textContent = `${state.selectedMosqueIds.length} plotted`;
-          multiBadge.classList.remove('hidden');
-        } else {
-          multiBadge.classList.add('hidden');
-        }
-
-        let errSummary = '';
-        if (active.isMosque && active.activeMeasuredBearing !== null) {
-          const err = signedAngleError(active.activeMeasuredBearing, sph.bearing);
-          errSummary = ` · Error ${err >= 0 ? '+' : ''}${err.toFixed(2)}°`;
-        } else if (active.isMosque) {
-          errSummary = ' · Excluded (Unmeasurable)';
-        } else {
-          errSummary = ` · Dist ${sph.distKm.toFixed(0)} km`;
-        }
-        document.getElementById('overlay-subtitle').textContent = `${formatCoords(active.lat, active.lon)} · True Qibla ${sph.bearing.toFixed(2)}°${errSummary}`;
-
-        // Active count pill
-        const countPill = document.getElementById('active-count-pill');
-        if (state.mode === 'mosque') {
-          const n = state.selectedMosqueIds.length;
-          countPill.textContent = `${n} mosque${n === 1 ? '' : 's'} plotted (${n * 2} great circles)`;
-        } else {
-          countPill.textContent = 'Custom world location plotted';
-        }
-
-        // Inspector header & badge
-        document.getElementById('inspector-name').textContent = active.name;
-        const badgeEl = document.getElementById('inspector-badge');
-        badgeEl.textContent = active.status;
-        const badgeStyles = {
-          Measured: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
-          'Satellite estimate': 'bg-sky-500/15 text-sky-300 border-sky-500/30',
-          'Dual-Reading': 'bg-amber-500/15 text-amber-300 border-amber-500/30',
-          'Plan-Only': 'bg-violet-500/15 text-violet-300 border-violet-500/30',
-          Excluded: 'bg-slate-700/40 text-slate-300 border-slate-600',
-          'World Point': 'bg-sky-500/15 text-sky-300 border-sky-500/30'
-        };
-        badgeEl.className = `px-2 py-0.5 rounded-full text-[10px] font-semibold border shrink-0 ${badgeStyles[active.status] || badgeStyles['World Point']}`;
-
-        // Metrics
-        document.getElementById('metric-true-qibla').textContent = `${sph.bearing.toFixed(2)}°`;
-        document.getElementById('metric-quadrant').textContent = `${formatQuadrant(sph.bearing)} (WGS84: ${wgs.bearing.toFixed(2)}°)`;
-
-        const errEl = document.getElementById('metric-mosque-err');
-        const missEl = document.getElementById('metric-lateral-miss');
-        if (active.isMosque && active.activeMeasuredBearing !== null) {
-          const err = signedAngleError(active.activeMeasuredBearing, sph.bearing);
-          const dirLabel = err >= 0 ? 'CW' : 'CCW';
-          const mosqueGC = buildSplitGreatCircle(active.lat, active.lon, active.activeMeasuredBearing);
-          errEl.textContent = `${active.activeMeasuredBearing.toFixed(1)}° (${err >= 0 ? '+' : ''}${err.toFixed(2)}° ${dirLabel})`;
-          errEl.className = 'text-sm font-bold text-amber-400 font-mono-num';
-          missEl.textContent = `Closest GC approach to Makka: ${mosqueGC.minDistKm.toFixed(1)} km`;
-        } else if (active.isMosque) {
-          errEl.textContent = 'Unmeasurable';
-          errEl.className = 'text-sm font-bold text-slate-400 font-mono-num';
-          missEl.textContent = 'Historic prayer halls demolished';
-        } else {
-          errEl.textContent = 'N/A (World Location)';
-          errEl.className = 'text-sm font-bold text-slate-400 font-mono-num';
-          missEl.textContent = 'Compare with any historical mosque';
-        }
-
-        const miles = sph.distKm * 0.621371;
-        document.getElementById('metric-distance').textContent = `${sph.distKm.toFixed(1)} km (${miles.toFixed(0)} mi)`;
-        document.getElementById('metric-coords').textContent = formatCoords(active.lat, active.lon);
-
-        // Historical Notes
-        document.getElementById('inspector-phase').textContent = active.phase;
-        document.getElementById('inspector-history').textContent = active.history;
-        document.getElementById('inspector-audit').textContent = active.auditNote;
-
-        // Neyriz toggle visibility
-        const neyrizBox = document.getElementById('neyriz-toggle-box');
-        if (state.mode === 'mosque' && state.focusedMosqueId === 'neyriz') {
-          neyrizBox.classList.remove('hidden');
-          const btnA = document.getElementById('btn-neyriz-a');
-          const btnB = document.getElementById('btn-neyriz-b');
-          btnA.className =
-            state.neyrizReading === 'A'
-              ? 'px-2 py-1.5 rounded text-[11px] font-medium border transition bg-amber-500/20 border-amber-400 text-amber-200'
-              : 'px-2 py-1.5 rounded text-[11px] font-medium border transition bg-slate-900 border-slate-700 text-slate-300 hover:text-white';
-          btnB.className =
-            state.neyrizReading === 'B'
-              ? 'px-2 py-1.5 rounded text-[11px] font-medium border transition bg-amber-500/20 border-amber-400 text-amber-200'
-              : 'px-2 py-1.5 rounded text-[11px] font-medium border transition bg-slate-900 border-slate-700 text-slate-300 hover:text-white';
-        } else {
-          neyrizBox.classList.add('hidden');
-        }
-
-        renderCompassRose(sph.bearing, active.activeMeasuredBearing);
-        renderMosqueList();
-        renderComparisonStrip();
-      }
-
-      // =========================================================================
-      // 7. LISTS, MULTI-SELECT, COMPARISON STRIP & CITY SEARCH
-      // =========================================================================
-      function populateRegionFilter() {
-        const selectEl = document.getElementById('region-filter');
-        const counts = {};
-        MOSQUES.forEach(m => {
-          counts[m.region] = (counts[m.region] || 0) + 1;
-        });
-        selectEl.innerHTML = `<option value="all">All Regions (${MOSQUES.length})</option>`;
-        Object.keys(counts).forEach(r => {
-          const opt = document.createElement('option');
-          opt.value = r;
-          opt.textContent = `${r} (${counts[r]})`;
-          selectEl.appendChild(opt);
-        });
-      }
-
-      function renderMosqueList() {
-        const listEl = document.getElementById('mosque-list');
-        const q = state.searchFilter.trim().toLowerCase();
-        const filtered = MOSQUES.filter(m => {
-          if (state.regionFilter !== 'all' && m.region !== state.regionFilter) return false;
-          if (q && !(`${m.name} ${m.location} ${m.region} ${m.phase}`.toLowerCase().includes(q))) return false;
-          return true;
-        });
-
-        document.getElementById('filtered-count').textContent = `${filtered.length} shown`;
-        listEl.innerHTML = '';
-
-        filtered.forEach(m => {
-          const sph = sphericalQibla(m.lat, m.lon);
-          const measured = getMosqueBearing(m);
-          const err = measured !== null ? signedAngleError(measured, sph.bearing) : null;
-          const isChecked = state.mode === 'mosque' && state.selectedMosqueIds.includes(m.id);
-          const isFocused = state.mode === 'mosque' && state.focusedMosqueId === m.id;
-
-          const row = document.createElement('div');
-          row.className = `w-full px-2 py-1.5 rounded-lg border transition flex items-center gap-2 ${
-            isFocused
-              ? 'bg-emerald-500/15 border-emerald-500/55 text-white'
-              : isChecked
-              ? 'bg-amber-500/10 border-amber-500/40 text-slate-100'
-              : 'bg-slate-950/60 border-slate-800/90 text-slate-300 hover:bg-slate-800/70'
-          }`;
-
-          const cb = document.createElement('input');
-          cb.type = 'checkbox';
-          cb.checked = isChecked;
-          cb.title = 'Toggle this mosque on the map/globe';
-          cb.className = 'w-3.5 h-3.5 accent-emerald-500 rounded cursor-pointer shrink-0';
-          cb.addEventListener('change', e => {
-            e.stopPropagation();
-            toggleMosqueSelection(m.id);
-          });
-
-          const infoBtn = document.createElement('button');
-          infoBtn.type = 'button';
-          infoBtn.className = 'flex-1 min-w-0 text-left flex items-center justify-between gap-2';
-          infoBtn.innerHTML = `
-            <div class="min-w-0">
-              <div class="text-xs font-semibold truncate">${m.name}</div>
-              <div class="text-[10px] text-slate-400 truncate">${m.location} · ${m.phase}</div>
-            </div>
-            <div class="text-right shrink-0">
-              <div class="font-mono-num text-[11px] font-semibold ${
-                err === null ? 'text-slate-500' : Math.abs(err) < 5 ? 'text-emerald-400' : 'text-amber-400'
-              }">${err === null ? 'Excl.' : `${err >= 0 ? '+' : ''}${err.toFixed(1)}°`}</div>
-              <div class="text-[9px] text-slate-500">${m.status}</div>
-            </div>
-          `;
-          infoBtn.addEventListener('click', () => selectSingleOrFocusMosque(m.id, true));
-
-          row.appendChild(cb);
-          row.appendChild(infoBtn);
-          listEl.appendChild(row);
-        });
-      }
-
-      function renderComparisonStrip() {
-        const stripEl = document.getElementById('comparison-strip');
-        stripEl.innerHTML = '';
-
-        // Show selected mosques first, then fill with notable mosques so strip is always lively
-        const selectedSet = new Set(state.selectedMosqueIds);
-        const ordered = [
-          ...state.selectedMosqueIds.map(id => MOSQUES.find(m => m.id === id)).filter(Boolean),
-          ...MOSQUES.filter(m => !selectedSet.has(m.id))
-        ];
-
-        ordered.forEach(m => {
-          const sph = sphericalQibla(m.lat, m.lon);
-          const measured = getMosqueBearing(m);
-          const err = measured !== null ? signedAngleError(measured, sph.bearing) : null;
-          const isSelected = state.mode === 'mosque' && selectedSet.has(m.id);
-          const isFocused = state.mode === 'mosque' && state.focusedMosqueId === m.id;
-          const absPct = err !== null ? Math.min(100, (Math.abs(err) / 60) * 100) : 0;
-
-          const card = document.createElement('button');
-          card.type = 'button';
-          card.className = `shrink-0 w-[112px] text-left p-2 rounded-lg border transition flex flex-col justify-between ${
-            isFocused
-              ? 'bg-emerald-500/15 border-emerald-500/65'
-              : isSelected
-              ? 'bg-amber-500/10 border-amber-500/45'
-              : 'bg-slate-950/70 border-slate-800 hover:border-slate-600'
-          }`;
-          card.innerHTML = `
-            <div class="flex items-center justify-between gap-1">
-              <span class="text-[11px] font-semibold text-white truncate">${m.shortName}</span>
-              ${isSelected ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>' : ''}
-            </div>
-            <div class="font-mono-num text-xs font-bold mt-1 ${
-              err === null ? 'text-slate-500' : Math.abs(err) < 5 ? 'text-emerald-400' : Math.abs(err) < 20 ? 'text-amber-300' : 'text-rose-400'
-            }">${err === null ? 'N/A' : `${err >= 0 ? '+' : ''}${err.toFixed(1)}°`}</div>
-            <div class="w-full h-1.5 rounded-full bg-slate-800 mt-1.5 overflow-hidden">
-              <div class="h-full rounded-full ${
-                err === null ? 'bg-slate-600' : Math.abs(err) < 5 ? 'bg-emerald-400' : Math.abs(err) < 20 ? 'bg-amber-400' : 'bg-rose-400'
-              }" style="width: ${absPct}%"></div>
-            </div>
-          `;
-          card.addEventListener('click', () => selectSingleOrFocusMosque(m.id, true));
-          stripEl.appendChild(card);
-        });
-      }
-
-      function renderPresetCities() {
-        const container = document.getElementById('preset-cities');
-        container.innerHTML = '';
-        PRESET_CITIES.forEach(c => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'px-2 py-1 rounded-md bg-slate-950 border border-slate-700/90 text-[11px] text-slate-300 hover:text-white hover:border-sky-500 transition';
-          btn.textContent = c.name.split(',')[0];
-          btn.addEventListener('click', () => setCustomLocation(c.name, c.lat, c.lon, 'Verified world city', true));
-          container.appendChild(btn);
-        });
-      }
-
-      function toggleMosqueSelection(id) {
-        state.mode = 'mosque';
-        setActiveTab('mosques');
-        const idx = state.selectedMosqueIds.indexOf(id);
-        if (idx >= 0) {
-          if (state.selectedMosqueIds.length > 1) {
-            state.selectedMosqueIds.splice(idx, 1);
-            if (state.focusedMosqueId === id) {
-              state.focusedMosqueId = state.selectedMosqueIds[0];
-            }
-          }
-        } else {
-          state.selectedMosqueIds.push(id);
-          state.focusedMosqueId = id;
-        }
-        updateInspector();
-        renderMap();
-      }
-
-      function selectSingleOrFocusMosque(id, shouldFocus = true) {
-        state.mode = 'mosque';
-        setActiveTab('mosques');
-        if (!state.selectedMosqueIds.includes(id)) {
-          // If only 1 mosque was selected, replace it; if user is comparing multiple, add it to the active set
-          if (state.selectedMosqueIds.length <= 1) {
-            state.selectedMosqueIds = [id];
-          } else {
-            state.selectedMosqueIds.push(id);
-          }
-        }
-        state.focusedMosqueId = id;
-        updateInspector();
-        if (shouldFocus) {
-          focusActivePath(true);
-        } else {
-          renderMap();
-        }
-      }
-
-      function applyMosqueGroup(groupKey) {
-        const ids = PRESET_GROUPS[groupKey];
-        if (!ids || !ids.length) return;
-        state.mode = 'mosque';
-        state.selectedMosqueIds = [...ids];
-        state.focusedMosqueId = ids[0];
-        setActiveTab('mosques');
-        updateInspector();
-        focusActivePath(true);
-      }
-
-      function setCustomLocation(name, lat, lon, source, shouldFocus = true) {
-        state.mode = 'world';
-        state.customLocation = { name, lat, lon, source };
-        document.getElementById('input-lat').value = lat.toFixed(4);
-        document.getElementById('input-lon').value = lon.toFixed(4);
-        setActiveTab('world');
-        updateInspector();
-        if (shouldFocus) {
-          focusActivePath(true);
-        } else {
-          renderMap();
-        }
-      }
-
-      function setActiveTab(tab) {
-        const tabMosques = document.getElementById('tab-mosques');
-        const tabWorld = document.getElementById('tab-world');
-        const panelMosques = document.getElementById('panel-mosques');
-        const panelWorld = document.getElementById('panel-world');
-
-        if (tab === 'mosques') {
-          tabMosques.className = 'py-2 px-3 rounded-lg text-xs font-semibold transition bg-slate-800 text-white shadow-sm flex items-center justify-center gap-1.5';
-          tabWorld.className = 'py-2 px-3 rounded-lg text-xs font-semibold transition text-slate-400 hover:text-white flex items-center justify-center gap-1.5';
-          panelMosques.classList.remove('hidden');
-          panelWorld.classList.add('hidden');
-        } else {
-          tabWorld.className = 'py-2 px-3 rounded-lg text-xs font-semibold transition bg-slate-800 text-white shadow-sm flex items-center justify-center gap-1.5';
-          tabMosques.className = 'py-2 px-3 rounded-lg text-xs font-semibold transition text-slate-400 hover:text-white flex items-center justify-center gap-1.5';
-          panelWorld.classList.remove('hidden');
-          panelMosques.classList.add('hidden');
-        }
-      }
-
-      async function searchCity(query) {
-        const statusEl = document.getElementById('search-status');
-        const resultsEl = document.getElementById('search-results');
-        const q = query.trim();
-        if (!q) return;
-
-        statusEl.textContent = 'Searching worldwide...';
-        statusEl.classList.remove('hidden');
-        resultsEl.innerHTML = '';
-
-        try {
-          const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=en&format=json`;
-          const resp = await fetch(url);
-          if (!resp.ok) throw new Error('HTTP ' + resp.status);
-          const data = await resp.json();
-          if (data && Array.isArray(data.results) && data.results.length > 0) {
-            statusEl.classList.add('hidden');
-            data.results.forEach(item => {
-              const label = [item.name, item.admin1, item.country].filter(Boolean).join(', ');
-              const btn = document.createElement('button');
-              btn.type = 'button';
-              btn.className = 'w-full text-left px-2.5 py-1.5 rounded-md bg-slate-950 border border-slate-800 hover:border-sky-500 text-xs text-slate-200 flex items-center justify-between gap-2 transition';
-              btn.innerHTML = `
-                <span class="truncate">${label}</span>
-                <span class="font-mono-num text-[10px] text-slate-400 shrink-0">${item.latitude.toFixed(2)}°, ${item.longitude.toFixed(2)}°</span>
-              `;
-              btn.addEventListener('click', () => {
-                setCustomLocation(label, item.latitude, item.longitude, 'Geocoded world city', true);
-              });
-              resultsEl.appendChild(btn);
-            });
-            return;
-          }
-          statusEl.textContent = 'No matching city found. Try another spelling or click anywhere on the map.';
-        } catch (err) {
-          const matches = PRESET_CITIES.filter(c => c.name.toLowerCase().includes(q.toLowerCase()));
-          if (matches.length > 0) {
-            statusEl.textContent = 'Showing matching built-in cities:';
-            matches.forEach(c => {
-              const btn = document.createElement('button');
-              btn.type = 'button';
-              btn.className = 'w-full text-left px-2.5 py-1.5 rounded-md bg-slate-950 border border-slate-800 hover:border-sky-500 text-xs text-slate-200 flex items-center justify-between gap-2 transition';
-              btn.innerHTML = `<span>${c.name}</span><span class="font-mono-num text-[10px] text-slate-400">${c.lat.toFixed(2)}°, ${c.lon.toFixed(2)}°</span>`;
-              btn.addEventListener('click', () => setCustomLocation(c.name, c.lat, c.lon, 'Verified world city', true));
-              resultsEl.appendChild(btn);
-            });
-          } else {
-            statusEl.textContent = 'City lookup unavailable offline. Pick a preset city, enter coordinates, or click the map.';
-          }
-        }
-      }
-
-      // =========================================================================
-      // 8. EVENT WIRING & INITIALIZATION
-      // =========================================================================
-      document.querySelectorAll('.proj-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.projectionType = btn.dataset.proj;
-          state.panOffset = [0, 0];
-          state.zoomFactor = 1.0;
-
-          document.querySelectorAll('.proj-btn').forEach(b => {
-            b.className =
-              b.dataset.proj === state.projectionType
-                ? 'proj-btn px-2.5 py-1.5 rounded-md text-xs font-medium transition whitespace-nowrap bg-emerald-600 text-white shadow-sm'
-                : 'proj-btn px-2.5 py-1.5 rounded-md text-xs font-medium transition whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800';
-          });
-          focusActivePath(false);
-        });
-      });
-
-      document.querySelectorAll('.group-btn').forEach(btn => {
-        btn.addEventListener('click', () => applyMosqueGroup(btn.dataset.group));
-      });
-
-      document.getElementById('btn-clear-multi').addEventListener('click', () => {
-        state.mode = 'mosque';
-        state.selectedMosqueIds = [state.focusedMosqueId || 'madina'];
-        setActiveTab('mosques');
-        updateInspector();
-        focusActivePath(true);
-      });
-
-      document.getElementById('region-filter').addEventListener('change', e => {
-        state.regionFilter = e.target.value;
-        renderMosqueList();
-      });
-
-      document.getElementById('mosque-filter-input').addEventListener('input', e => {
-        state.searchFilter = e.target.value;
-        renderMosqueList();
-      });
-
-      document.getElementById('tab-mosques').addEventListener('click', () => {
-        setActiveTab('mosques');
-        if (state.mode !== 'mosque') {
-          state.mode = 'mosque';
-          updateInspector();
-          focusActivePath(true);
-        }
-      });
-
-      document.getElementById('tab-world').addEventListener('click', () => {
-        setActiveTab('world');
-        if (state.mode !== 'world') {
-          setCustomLocation(state.customLocation.name, state.customLocation.lat, state.customLocation.lon, state.customLocation.source, true);
-        }
-      });
-
-      document.getElementById('btn-neyriz-a').addEventListener('click', () => {
-        state.neyrizReading = 'A';
-        updateInspector();
-        renderMap();
-      });
-
-      document.getElementById('btn-neyriz-b').addEventListener('click', () => {
-        state.neyrizReading = 'B';
-        updateInspector();
-        renderMap();
-      });
-
-      document.getElementById('btn-zoom-in').addEventListener('click', () => {
-        state.zoomFactor = Math.min(8.0, state.zoomFactor * 1.3);
-        renderMap();
-      });
-
-      document.getElementById('btn-zoom-out').addEventListener('click', () => {
-        state.zoomFactor = Math.max(0.65, state.zoomFactor / 1.3);
-        renderMap();
-      });
-
-      document.getElementById('btn-focus').addEventListener('click', () => focusActivePath(true));
-
-      document.getElementById('btn-reset').addEventListener('click', () => {
-        state.zoomFactor = 1.0;
-        state.panOffset = [0, 0];
-        state.globeRotation = [-45, -22, 0];
-        renderMap();
-      });
-
-      document.getElementById('btn-toggle-graticule').addEventListener('click', function () {
-        state.showGraticule = !state.showGraticule;
-        this.classList.toggle('text-emerald-400', state.showGraticule);
-        this.classList.toggle('text-slate-500', !state.showGraticule);
-        renderMap();
-      });
-
-      document.getElementById('btn-toggle-mosques').addEventListener('click', function () {
-        state.showAllMosques = !state.showAllMosques;
-        this.classList.toggle('text-emerald-400', state.showAllMosques);
-        this.classList.toggle('text-slate-500', !state.showAllMosques);
-        renderMap();
-      });
-
-      document.getElementById('city-search-form').addEventListener('submit', e => {
-        e.preventDefault();
-        searchCity(document.getElementById('city-search-input').value);
-      });
-
-      document.getElementById('coord-form').addEventListener('submit', e => {
-        e.preventDefault();
-        const lat = parseFloat(document.getElementById('input-lat').value);
-        const lon = parseFloat(document.getElementById('input-lon').value);
-        if (!Number.isFinite(lat) || !Number.isFinite(lon) || lat < -90 || lat > 90 || lon < -180 || lon > 180) {
-          const st = document.getElementById('search-status');
-          st.textContent = 'Enter valid coordinates: Latitude (-90 to 90) and Longitude (-180 to 180).';
-          st.classList.remove('hidden');
-          return;
-        }
-        setCustomLocation(`Custom (${lat.toFixed(3)}°, ${lon.toFixed(3)}°)`, lat, lon, 'Manual coordinates', true);
-      });
-
-      window.addEventListener('resize', () => renderMap());
-
-      async function init() {
-        if (window.lucide) window.lucide.createIcons();
-        populateRegionFilter();
-        renderPresetCities();
-        document.getElementById('input-lat').value = state.customLocation.lat.toFixed(4);
-        document.getElementById('input-lon').value = state.customLocation.lon.toFixed(4);
-        updateInspector();
-
-        try {
-          const topo = await d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json');
-          state.worldFeatures = topojson.feature(topo, topo.objects.countries);
-        } catch (err) {
-          state.worldFeatures = { type: 'FeatureCollection', features: [] };
-        } finally {
-          const loadEl = document.getElementById('map-loading');
-          if (loadEl) {
-            loadEl.classList.add('opacity-0', 'pointer-events-none');
-            setTimeout(() => loadEl.remove(), 350);
-          }
-          focusActivePath(false);
-        }
-      }
-
-      init();
-    })();
-  </script>
+  <!-- Comprehensive Petra Debate Explanation Modal -->
+  <div id="petra-essay-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 backdrop-blur-sm p-3 sm:p-6">
+    <div class="w-full max-w-3xl max-h-[88vh] rounded-2xl border border-rose-500/40 bg-[#0b1324] shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <i data-lucide="scale" class="w-4 h-4 text-rose-400"></i>
+          <h2 class="text-sm sm:text-base font-bold text-white">The Petra Qibla Debate: Gibson, Schumm &amp; David A. King</h2>
+        </div>
+        <button id="btn-close-petra-essay" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition" title="Close">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto custom-scroll space-y-4 text-xs text-slate-300 leading-relaxed">
+        <section class="rounded-xl bg-rose-950/20 border border-rose-500/30 p-3.5">
+          <h3 class="text-xs font-bold text-rose-300 uppercase tracking-wider mb-1.5">1. Dan Gibson's Petra Hypothesis (2011, 2017)</h3>
+          <p>
+            In <em>Qur'anic Geography</em> (2011) and <em>Early Islamic Qiblas</em> (2017), independent researcher Dan Gibson measured satellite bearings of early Islamic mosques and palaces (622–876 CE) and argued that the earliest mosques did not face Makka, but instead converged on the ancient Nabataean city of <strong>Petra</strong> in southern Jordan (30.3286° N, 35.4419° E). Gibson divided early mosques into four categories: <strong>Petra-facing</strong> (predominantly pre-706 CE), <strong>Between</strong> (facing a point between Petra and Makka during the early 8th century), <strong>Mecca-facing</strong> (becoming standard in the Abbasid era, e.g., Banbhore 727 CE, Amman Citadel 730 CE, Samarra 847 CE), and <strong>Parallel</strong> (Maghreb/Al-Andalus mosques such as Córdoba and Kairouan).
+          </p>
+        </section>
+
+        <section class="rounded-xl bg-slate-900/90 border border-slate-800 p-3.5">
+          <h3 class="text-xs font-bold text-sky-300 uppercase tracking-wider mb-1.5">2. Statistical Re-Examination (Walter R. Schumm, 2020)</h3>
+          <p>
+            In <em>Religions</em> 11(3):102 (2020), statistician Walter R. Schumm tested 60 sites from Gibson's published dataset. Schumm noted a methodological split: under the assumption of a single constant Makka Qibla, early mosques show large dispersion (mean error 13.0°, SD 33.9°), whereas under Gibson's multi-target classification the apparent errors narrow sharply. However, Schumm explicitly cautioned that his analysis relied entirely on Gibson's own site selection, excluded dozens of early mosques (including Quba, Madina, Kairouan, Córdoba, and Fahraj), and did not resolve how 7th-century builders could have computed long-distance great-circle bearings without coordinates or spherical trigonometry.
+          </p>
+        </section>
+
+        <section class="rounded-xl bg-amber-950/20 border border-amber-500/30 p-3.5 space-y-2">
+          <h3 class="text-xs font-bold text-amber-300 uppercase tracking-wider">3. David A. King's Comprehensive Rebuttal (<em>The Petra Fallacy</em>, 2017–2024)</h3>
+          <p>
+            Historian of Islamic astronomy <strong>David A. King</strong> (Professor Emeritus, Goethe University Frankfurt; author of <em>In Synchrony with the Heavens</em> and <em>The Kaaba and the Sacred Geography of Islam</em>) demonstrated that Gibson's thesis rests on an anachronism—comparing 7th–8th century buildings against modern GPS great-circle lines rather than reconstructing how medieval Muslims actually determined the Qibla:
+          </p>
+          <ul class="list-disc list-inside space-y-1.5 text-slate-300">
+            <li><strong>Absence of Mathematical Qibla Before the 9th Century:</strong> Spherical trigonometry and geographical coordinate tables for computing exact great-circle bearings were developed in 9th-century Baghdad (e.g., al-Khwarizmi, Habash al-Hasib, al-Biruni). Seventh-century builders had no scientific instrument capable of sighting either Petra or Makka to within 1–2° across hundreds or thousands of kilometers.</li>
+            <li><strong>Folk Astronomy &amp; Cardinal Due South:</strong> Early Muslims relied on astronomical horizon phenomena—primarily <strong>due South (180°)</strong> in imitation of the Prophet's Mosque in Madina (explaining Khirbat al-Mafjar at 180.03°, Umm el-Jimal at 180.00°, Khirbat al-Minya at 182.67°, Damascus at 177.21°, and Aleppo at 178.70°), <strong>winter sunrise</strong> (Mosque of Amr in Fustat at 117°), <strong>winter sunset</strong> (Wasit at 235°, Samarkand at 240°), and aligning prayer walls parallel to the axes of the rectangular Kaaba itself (explaining Córdoba and Kairouan).</li>
+            <li><strong>Pre-Existing Roman, Byzantine &amp; Nabataean Foundations:</strong> Many early mosques were built inside earlier enclosures or street grids—Damascus inside the Roman Temple of Jupiter temenos, Jerash at the Roman cardo/decumanus intersection, Anjar on an orthogonal Roman-style plan, Ayla (Aqaba) inside its rectangular walled coastal port, and Humeima over Nabataean-Roman structures.</li>
+            <li><strong>Direct Geographic Counterexamples:</strong> Gideon Avni's (1994) archaeological survey of early open-air mosques in the <strong>Negev highlands</strong> (southwest of Petra) found Qibla azimuths between <strong>158° and 182°</strong> (mean 167.75°)—pointing southward toward Makka and away from Petra (which lies ENE of the Negev). Similarly, the 727 CE Banbhore Mosque in Pakistan (265.8°), the 730 CE Amman Citadel Palace Mosque (159.5°), and Kufa (195°–199°) face Makka well within the early period.</li>
+            <li><strong>Why "Between" Is an Artifact of Mixed Traditions:</strong> Grouping cardinal-south Levantine mosques (175°–183°) with Roman-grid sites creates an illusion of an intermediate target when averaged on modern maps, even though no historical Arabic, Syriac, Greek, or archaeological text ever mentions a Petra Qibla.</li>
+          </ul>
+        </section>
+
+        <section class="rounded-xl bg-purple-950/25 border border-purple-500/35 p-3.5">
+          <h3 class="text-xs font-bold text-purple-200 uppercase tracking-wider mb-1.5">4. Testing Sample Sensitivity with the Spherical L2 Optimal Point</h3>
+          <p>
+            In the <strong>Petra Debate</strong> tab, this app computes the exact point on the Earth sphere minimizing the sum of squared spherical distances &Sigma;<sub>i</sub> d(<strong>x</strong>, C<sub>i</sub>)<sup>2</sup> to the great circles of whichever mosques you check. Try starting with <strong>Key Gibson (5)</strong> (where the L2 point falls near southern Jordan/Petra), then check <strong>+ Same-Era Makka (4)</strong> or add Fustat, Córdoba, Wasit, and Banbhore: observe how dramatically the optimal intersection point shifts and how the RMS residual grows—illustrating why sample selection and architectural context are decisive.
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Literature & References Modal -->
+  <div id="refs-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-3 sm:p-6">
+    <div class="w-full max-w-3xl max-h-[86vh] rounded-2xl border border-slate-700 bg-[#0b1324] shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <i data-lucide="book-open" class="w-4 h-4 text-amber-400"></i>
+          <h2 class="text-sm sm:text-base font-bold text-white">Scholarly Literature &amp; Methodological Notes</h2>
+        </div>
+        <button id="btn-close-refs" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition" title="Close">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto custom-scroll flex flex-col gap-4 text-xs text-slate-300 leading-relaxed">
+        <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-3.5">
+          <h3 class="text-xs font-bold text-amber-300 uppercase tracking-wider mb-1.5">Why Historical Mosques Deviate from Modern Great-Circle Qiblas</h3>
+          <ul class="space-y-1.5 list-disc list-inside text-slate-300">
+            <li><strong>Sacred Geography &amp; Folk Astronomy (King 2017, 2024):</strong> Before spherical trigonometry spread after the 9th century, builders aligned mosques to cardinal directions (due South after the Prophet's Mosque in Madina), solstice sunrises/sunsets (e.g., Mosque of Amr in Fustat at 117° winter sunrise), or the major axis of the Kaaba itself.</li>
+            <li><strong>Maghrebi &amp; Andalusi Tradition (Bonine 1990, 2008):</strong> Medieval mosques in Morocco and Spain (Córdoba 157.1°, Kairouan 147°, Almohad Hassan Mosque in Rabat 155°) face SSE rather than East—unlike modern mosques such as the 1993 Hassan II Mosque in Casablanca (93.7°).</li>
+            <li><strong>Urban Grids &amp; Pre-Existing Foundations:</strong> Many mosques inherited Roman/Sogdian street grids or earlier sanctuaries—e.g., Damascus (Roman temenos), Zavareh (NE–SW qanat-fed <em>Rasteh Ron</em> grid), Herat Old City (271° westward grid), Queen Arwa in Jibla (Sulayhid palace walls), Diggaron (pre-Islamic cardinal foundation), and Gehi/Qehi (Sasanian <em>čahārṭāq</em>).</li>
+            <li><strong>Ottoman Balkans &amp; Bosnia (Tadić &amp; Kovačić 2016):</strong> Orthophotographic analysis of 60 15th–16th c. mosques in Bosnia and former Yugoslavia revealed a systematic −10° 15′ mean counterclockwise deviation, with later mosques (e.g., Ferhadija in Sarajevo, 1561) achieving much higher accuracy.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-xs font-bold text-emerald-300 uppercase tracking-wider mb-2">Primary Academic References &amp; Databases</h3>
+          <ol class="space-y-2 list-decimal list-inside text-slate-300">
+            <li><strong>David A. King (2017, 2018, 2024)</strong> — <em>From Petra back to Makka</em> &amp; <em>The Kaaba and the Sacred Geography of Islam</em> (<a href="https://muslimheritage.com/pibla-back-to-qibla/" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline">Muslim Heritage 2017</a> · <a href="https://muslimheritage.com/wp-content/uploads/2024/11/king-kaaba-061124.pdf" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline">2024 PDF</a>).</li>
+            <li><strong>Milutin Tadić &amp; Zlatko J. Kovačić (2016)</strong> — "Orientation of the Fifteenth and Sixteenth Century Mosques in the Former Yugoslavia," <em>Journal of the Geographical Institute "Jovan Cvijić" SASA</em> 66(1): 1–17 (<a href="https://ojs.gi.sanu.ac.rs/index.php/zbornik/article/view/240" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline">Journal Record</a>).</li>
+            <li><strong>Michael E. Bonine (1979, 1990, 2008)</strong> — Iranian city morphogenesis (<a href="https://medpopculture.voices.wooster.edu/wp-content/uploads/sites/140/2018/01/bonine_morphogensis-of-iranian-cities.pdf" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline">AAG 1979 PDF</a>), Moroccan sacred direction (<em>Muqarnas</em> 7, 1990), and Tunisian mosque orientation (<em>African Cultural Astronomy</em>, 2008).</li>
+            <li><strong>Sayed Samimi et al. (2025)</strong> — "Azimuths of Qibla of Mosques in the Old City of Herat, Afghanistan" (<a href="https://www.researchgate.net/publication/394210892_AZIMUTHS_OF_QIBLA_OF_MOSQUES_IN_THE_OLD_CITY_OF_HERAT_AFGHANISTANafuganisutanheratonojiushijienomosukunokiburanofangwei" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline">ResearchGate</a>).</li>
+            <li><strong>Walter R. Schumm (2020)</strong> — "How Accurately Could Early (622–900 C.E.) Muslims Determine the Direction of Prayers (Qibla)?" <em>Religions</em> 11(3): 102, Table 2 (<a href="https://www.mdpi.com/2077-1444/11/3/102" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline">MDPI Open Access</a>).</li>
+            <li><strong>Aref Azizpour Shoubi &amp; Azita Balali Oskoyi (2022)</strong> — "Orientation Towards Qibla in Iranian Mosques," <em>Iranian Journal of Archaeological Studies</em> 12(2): 115–129 (<a href="https://www.sid.ir/fileserver/je/1993-279084-en-1127684.pdf" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline">SID PDF</a>).</li>
+            <li><strong>André Godard (1936) &amp; ArchNet Site 3859</strong> — Friday Mosque of Neyriz architectural survey &amp; 31° SW magnetic bearing (<a href="https://www.archnet.org/sites/3859" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline">ArchNet 3859</a>).</li>
+            <li><strong>Al-Nehmi, Alabsi &amp; Juaim (2025/2026) &amp; ArchNet Site 3810</strong> — Great Mosque of Queen Arwa, Jibla, Yemen (<a href="https://dialnet.unirioja.es/descarga/articulo/10695154.pdf" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline">AREA PDF</a> · <a href="https://www.archnet.org/sites/3810" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline">ArchNet 3810</a>).</li>
+            <li><strong>Abdollah Nasrollahi (2013) &amp; Salehi Kakhki &amp; Azizpour (2013)</strong> — Friday Mosque of Zavareh phasing and inscriptions (<a href="https://journal.richt.ir/athar/article-1-48-fa.pdf" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline">Athar PDF</a> · <a href="https://www.archnet.org/sites/1694" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline">ArchNet 1694</a>).</li>
+            <li><strong>V. A. Nilsen (1956), IICAS (2020) &amp; Timur S. Nurulin (2021)</strong> — Diggaron Mosque, Hazara, Uzbekistan (<a href="https://www.archnet.org/sites/3944" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline">ArchNet 3944</a> · <a href="https://iicas.int/ru/press-office/News/The+mosque+of+Deggaron+%28IX-XI+centuries%29." target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline">IICAS</a> · <a href="http://civiltashkent.blogspot.com/2021/06/blog-post.html" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline">Nurulin 2021</a>).</li>
+            <li><strong>Maxime Siroux (1971, 1973) &amp; Bernard O'Kane (Iranica)</strong> — Rural mosques of Isfahan: Gehi (Qehi) &amp; Qumsar (Qamsar) (<a href="https://www.iranicaonline.org/articles/cahartaq/cahartaq-ii-in-the-islamic-period/" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline">Encyclopædia Iranica</a> · <a href="https://s3.us-east-1.amazonaws.com/media.archnet.org/system/publications/contents/2704/original/DPC0001.PDF?1384766939" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline">AKPIA 1994 List</a>).</li>
+            <li><strong>ArchNet Site 2557 &amp; Wikipedia</strong> — Almohad Hassan Mosque, Rabat (1191–1199 CE) vs. modern Hassan II Mosque, Casablanca (1993 CE) (<a href="https://www.archnet.org/sites/2557?media_content_id=5774" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline">ArchNet 2557</a> · <a href="https://en.wikipedia.org/wiki/Hassan_II_Mosque" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline">Hassan II Mosque</a>).</li>
+            <li><strong>T. Saksono et al. (2018)</strong> — Geodetic ellipsoidal Qibla calculation from the Prophet's Mosque in Madina to the Kaaba (<a href="https://www.researchgate.net/publication/322891706_Geodetic_analysis_of_disputed_accurate_qibla_direction" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline">ResearchGate</a>).</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/geodesy.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
