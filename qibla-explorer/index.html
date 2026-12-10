@@ -24,7 +24,7 @@
         </div>
         <div>
           <h1 class="text-sm sm:text-base font-semibold tracking-tight text-white leading-tight">Historical Qibla Explorer</h1>
-          <p class="text-[11px] text-slate-400 leading-tight">56 Mosques · Up to 45× Zoom · L2 Spherical Optimal Point &amp; Petra Debate</p>
+          <p id="library-count" class="text-[11px] text-slate-400 leading-tight">Historical and modern qibla observations</p>
         </div>
       </div>
 
@@ -47,7 +47,7 @@
         </button>
         <button type="button" id="btn-open-petra-essay" class="ml-1 px-2.5 py-1.5 rounded-md text-xs font-semibold transition whitespace-nowrap bg-rose-500/15 border border-rose-500/35 text-rose-300 hover:bg-rose-500/25 flex items-center gap-1">
           <i data-lucide="scale" class="w-3.5 h-3.5"></i>
-          Petra Debate Essay
+          Petra Debate
         </button>
         <button type="button" id="btn-open-refs" class="px-2.5 py-1.5 rounded-md text-xs font-semibold transition whitespace-nowrap bg-amber-500/15 border border-amber-500/35 text-amber-300 hover:bg-amber-500/25 flex items-center gap-1">
           <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
@@ -178,7 +178,7 @@
       <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-slate-900 border border-slate-800">
         <button id="tab-mosques" type="button" class="py-2 px-2 rounded-lg text-[11px] font-semibold transition bg-slate-800 text-white shadow-sm flex items-center justify-center gap-1">
           <i data-lucide="landmark" class="w-3.5 h-3.5 text-amber-400 shrink-0"></i>
-          <span class="truncate">Mosques (56)</span>
+          <span class="truncate">Mosque library</span>
         </button>
         <button id="tab-petra" type="button" class="py-2 px-2 rounded-lg text-[11px] font-semibold transition text-slate-400 hover:text-white flex items-center justify-center gap-1">
           <i data-lucide="scale" class="w-3.5 h-3.5 text-rose-400 shrink-0"></i>
@@ -224,13 +224,13 @@
       <div id="panel-mosques" class="rounded-xl border border-slate-800 bg-slate-900/70 p-3 flex flex-col gap-2">
         <div class="grid grid-cols-12 gap-1.5">
           <select id="region-filter" aria-label="Filter mosques by region" class="col-span-7 rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-emerald-500">
-            <option value="all">All Regions (56)</option>
+            <option value="all">All regions</option>
           </select>
           <input id="mosque-filter-input" type="text" placeholder="Filter name/city..." class="col-span-5 rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
         </div>
         <div class="flex items-center justify-between text-[11px] text-slate-400">
           <span>Check ≥2 boxes to compute L2 Optimal Point</span>
-          <span id="filtered-count" class="font-mono-num text-slate-500">56 shown</span>
+          <span id="filtered-count" class="font-mono-num text-slate-500"></span>
         </div>
         <div id="mosque-list" class="flex flex-col gap-1.5 max-h-[235px] overflow-y-auto custom-scroll pr-1"></div>
 
@@ -272,7 +272,7 @@
             + Same-Era Makka (4)
           </button>
           <button type="button" id="btn-petra-essay-inline" class="px-2 py-1 rounded bg-amber-500/15 border border-amber-500/35 hover:bg-amber-500/25 text-[11px] text-amber-200 font-medium transition">
-            Full Debate Essay
+            Open Debate Workspace
           </button>
         </div>
 
@@ -367,57 +367,6 @@
     </aside>
   </main>
 
-  <!-- Comprehensive Petra Debate Explanation Modal -->
-  <div id="petra-essay-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 backdrop-blur-sm p-3 sm:p-6">
-    <div class="w-full max-w-3xl max-h-[88vh] rounded-2xl border border-rose-500/40 bg-[#0b1324] shadow-2xl flex flex-col overflow-hidden">
-      <div class="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2">
-          <i data-lucide="scale" class="w-4 h-4 text-rose-400"></i>
-          <h2 class="text-sm sm:text-base font-bold text-white">The Petra Qibla Debate: Gibson, Schumm &amp; David A. King</h2>
-        </div>
-        <button id="btn-close-petra-essay" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition" title="Close">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-      <div class="p-5 overflow-y-auto custom-scroll space-y-4 text-xs text-slate-300 leading-relaxed">
-        <section class="rounded-xl bg-rose-950/20 border border-rose-500/30 p-3.5">
-          <h3 class="text-xs font-bold text-rose-300 uppercase tracking-wider mb-1.5">1. Dan Gibson's Petra Hypothesis (2011, 2017)</h3>
-          <p>
-            In <em>Qur'anic Geography</em> (2011) and <em>Early Islamic Qiblas</em> (2017), independent researcher Dan Gibson measured satellite bearings of early Islamic mosques and palaces (622–876 CE) and argued that the earliest mosques did not face Makka, but instead converged on the ancient Nabataean city of <strong>Petra</strong> in southern Jordan (30.3286° N, 35.4419° E). Gibson divided early mosques into four categories: <strong>Petra-facing</strong> (predominantly pre-706 CE), <strong>Between</strong> (facing a point between Petra and Makka during the early 8th century), <strong>Mecca-facing</strong> (becoming standard in the Abbasid era, e.g., Banbhore 727 CE, Amman Citadel 730 CE, Samarra 847 CE), and <strong>Parallel</strong> (Maghreb/Al-Andalus mosques such as Córdoba and Kairouan).
-          </p>
-        </section>
-
-        <section class="rounded-xl bg-slate-900/90 border border-slate-800 p-3.5">
-          <h3 class="text-xs font-bold text-sky-300 uppercase tracking-wider mb-1.5">2. Statistical Re-Examination (Walter R. Schumm, 2020)</h3>
-          <p>
-            In <em>Religions</em> 11(3):102 (2020), statistician Walter R. Schumm tested 60 sites from Gibson's published dataset. Schumm noted a methodological split: under the assumption of a single constant Makka Qibla, early mosques show large dispersion (mean error 13.0°, SD 33.9°), whereas under Gibson's multi-target classification the apparent errors narrow sharply. However, Schumm explicitly cautioned that his analysis relied entirely on Gibson's own site selection, excluded dozens of early mosques (including Quba, Madina, Kairouan, Córdoba, and Fahraj), and did not resolve how 7th-century builders could have computed long-distance great-circle bearings without coordinates or spherical trigonometry.
-          </p>
-        </section>
-
-        <section class="rounded-xl bg-amber-950/20 border border-amber-500/30 p-3.5 space-y-2">
-          <h3 class="text-xs font-bold text-amber-300 uppercase tracking-wider">3. David A. King's Comprehensive Rebuttal (<em>The Petra Fallacy</em>, 2017–2024)</h3>
-          <p>
-            Historian of Islamic astronomy <strong>David A. King</strong> (Professor Emeritus, Goethe University Frankfurt; author of <em>In Synchrony with the Heavens</em> and <em>The Kaaba and the Sacred Geography of Islam</em>) demonstrated that Gibson's thesis rests on an anachronism—comparing 7th–8th century buildings against modern GPS great-circle lines rather than reconstructing how medieval Muslims actually determined the Qibla:
-          </p>
-          <ul class="list-disc list-inside space-y-1.5 text-slate-300">
-            <li><strong>Absence of Mathematical Qibla Before the 9th Century:</strong> Spherical trigonometry and geographical coordinate tables for computing exact great-circle bearings were developed in 9th-century Baghdad (e.g., al-Khwarizmi, Habash al-Hasib, al-Biruni). Seventh-century builders had no scientific instrument capable of sighting either Petra or Makka to within 1–2° across hundreds or thousands of kilometers.</li>
-            <li><strong>Folk Astronomy &amp; Cardinal Due South:</strong> Early Muslims relied on astronomical horizon phenomena—primarily <strong>due South (180°)</strong> in imitation of the Prophet's Mosque in Madina (explaining Khirbat al-Mafjar at 180.03°, Umm el-Jimal at 180.00°, Khirbat al-Minya at 182.67°, Damascus at 177.21°, and Aleppo at 178.70°), <strong>winter sunrise</strong> (Mosque of Amr in Fustat at 117°), <strong>winter sunset</strong> (Wasit at 235°, Samarkand at 240°), and aligning prayer walls parallel to the axes of the rectangular Kaaba itself (explaining Córdoba and Kairouan).</li>
-            <li><strong>Pre-Existing Roman, Byzantine &amp; Nabataean Foundations:</strong> Many early mosques were built inside earlier enclosures or street grids—Damascus inside the Roman Temple of Jupiter temenos, Jerash at the Roman cardo/decumanus intersection, Anjar on an orthogonal Roman-style plan, Ayla (Aqaba) inside its rectangular walled coastal port, and Humeima over Nabataean-Roman structures.</li>
-            <li><strong>Direct Geographic Counterexamples:</strong> Gideon Avni's (1994) archaeological survey of early open-air mosques in the <strong>Negev highlands</strong> (southwest of Petra) found Qibla azimuths between <strong>158° and 182°</strong> (mean 167.75°)—pointing southward toward Makka and away from Petra (which lies ENE of the Negev). Similarly, the 727 CE Banbhore Mosque in Pakistan (265.8°), the 730 CE Amman Citadel Palace Mosque (159.5°), and Kufa (195°–199°) face Makka well within the early period.</li>
-            <li><strong>Why "Between" Is an Artifact of Mixed Traditions:</strong> Grouping cardinal-south Levantine mosques (175°–183°) with Roman-grid sites creates an illusion of an intermediate target when averaged on modern maps, even though no historical Arabic, Syriac, Greek, or archaeological text ever mentions a Petra Qibla.</li>
-          </ul>
-        </section>
-
-        <section class="rounded-xl bg-purple-950/25 border border-purple-500/35 p-3.5">
-          <h3 class="text-xs font-bold text-purple-200 uppercase tracking-wider mb-1.5">4. Testing Sample Sensitivity with the Spherical L2 Optimal Point</h3>
-          <p>
-            In the <strong>Petra Debate</strong> tab, this app computes the exact point on the Earth sphere minimizing the sum of squared spherical distances &Sigma;<sub>i</sub> d(<strong>x</strong>, C<sub>i</sub>)<sup>2</sup> to the great circles of whichever mosques you check. Try starting with <strong>Key Gibson (5)</strong> (where the L2 point falls near southern Jordan/Petra), then check <strong>+ Same-Era Makka (4)</strong> or add Fustat, Córdoba, Wasit, and Banbhore: observe how dramatically the optimal intersection point shifts and how the RMS residual grows—illustrating why sample selection and architectural context are decisive.
-          </p>
-        </section>
-      </div>
-    </div>
-  </div>
-
   <!-- Literature & References Modal -->
   <div id="refs-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-3 sm:p-6">
     <div class="w-full max-w-3xl max-h-[86vh] rounded-2xl border border-slate-700 bg-[#0b1324] shadow-2xl flex flex-col overflow-hidden">
@@ -462,8 +411,135 @@
     </div>
   </div>
 
+  <dialog id="petra-workspace" aria-labelledby="petra-workspace-title">
+    <header class="petra-heading">
+      <div>
+        <h2 id="petra-workspace-title">Petra Debate</h2>
+        <p>Test how chronology, sample selection, and bearing geometry affect the result.</p>
+      </div>
+      <form method="dialog"><button class="petra-secondary" aria-label="Close Petra Debate">Close</button></form>
+    </header>
+    <nav class="petra-tabs" aria-label="Debate sections">
+      <button type="button" data-petra-tab="fit" aria-pressed="true">Experiments</button>
+      <button type="button" data-petra-tab="dates" aria-pressed="false">Chronology</button>
+      <button type="button" data-petra-tab="later" aria-pressed="false">Later mosques</button>
+      <button type="button" data-petra-tab="tables" aria-pressed="false">Research tables</button>
+      <button type="button" data-petra-tab="methods" aria-pressed="false">Discussion &amp; methods</button>
+    </nav>
+    <div class="petra-body">
+      <section data-petra-panel="fit" aria-label="Experiments">
+        <div class="petra-layout">
+          <div class="petra-settings">
+            <label>Scenario <select id="petra-scenario"></select></label>
+            <p id="petra-scenario-guide"></p>
+            <div class="petra-inline">
+              <label>Weighting <select id="petra-weight"><option value="mosque">Equal per mosque</option><option value="region">Equal per region</option><option value="rms">Regional RMS</option><option value="floor">Regional RMS, minimum 10°</option></select></label>
+              <label>Angular exclusion (km) <input id="petra-cap" type="number" min="1" max="500" value="10" required></label>
+            </div>
+            <label id="petra-omit-label" hidden>Omit regional reference <select id="petra-omit"><option value="">Keep all seven</option></select></label>
+            <div id="petra-custom" hidden>
+              <label>Search bearing library <input id="petra-search" type="search" placeholder="Name, region, or phase"></label>
+              <div id="petra-picker" class="petra-picker"></div>
+            </div>
+            <div class="petra-inline petra-actions">
+              <button id="petra-run" type="button">Run comparison</button>
+              <button id="petra-plot" type="button" class="petra-secondary" disabled>Show on map</button>
+            </div>
+            <details class="petra-details">
+              <summary>Saved scenarios</summary>
+              <label>Name <input id="petra-snapshot-name" maxlength="80" placeholder="Name this comparison"></label>
+              <div class="petra-inline petra-actions">
+                <button id="petra-save" type="button" class="petra-secondary">Save in this browser</button>
+                <button id="petra-json" type="button" class="petra-secondary">Download snapshot</button>
+              </div>
+              <label>Restore a saved scenario <select id="petra-snapshots"><option value="">Choose a snapshot</option></select></label>
+              <label>Import a snapshot <input id="petra-import" type="file" accept=".json,application/json"></label>
+            </details>
+          </div>
+          <div class="petra-output">
+            <p id="petra-fit-status" role="status"></p>
+            <div id="petra-fit-results"></div>
+            <details class="petra-details"><summary>Input bearings and signed errors</summary><div id="petra-fit-inputs"></div></details>
+            <button id="petra-fit-csv" type="button" class="petra-secondary" disabled>Download fit CSV</button>
+          </div>
+        </div>
+        <details class="petra-details">
+          <summary>Run a stability experiment on the 19 catalogue observations</summary>
+          <p>Measure the distance from each fitted point to Petra across repetitions. Use Research tables for the archived trial summaries.</p>
+          <div class="petra-inline petra-actions">
+            <label>Experiment <select id="petra-trial-method"><option value="noise">Random bearing perturbations</option><option value="omit">Omit each observation once</option><option value="add">Add contemporary observations</option></select></label>
+            <label id="petra-theta-label">Maximum noise <select id="petra-theta"><option>0.5</option><option>1</option><option>2</option><option>3.5</option><option>5</option><option>7</option><option>10</option></select></label>
+            <label id="petra-add-label" hidden>Observations to add <select id="petra-add"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+            <button id="petra-trial-run" type="button" class="petra-secondary">Run stability experiment</button>
+          </div>
+          <p id="petra-trial-status" role="status"></p>
+          <div id="petra-trial-results"></div>
+        </details>
+      </section>
+      <section data-petra-panel="dates" hidden aria-label="Chronology">
+        <h3>Proposed transfer and adoption dates</h3>
+        <div class="petra-table-wrap">
+          <table><thead><tr><th>Date</th><th>Gibson’s account</th></tr></thead><tbody>
+            <tr><td>680s</td><td>Gibson conjectures that Ibn al-Zubayr moved the Black Stone from Petra to Makka. His later account discusses 70 AH (689–690) as a clue.</td></tr>
+            <tr><td>707</td><td>His later account identifies al-Walīd’s manor at Jabal Says as an early Makka-facing structure.</td></tr>
+            <tr><td>c. 720–727</td><td>Resafa heads his later mosque list under 720, although his entry also attributes it to Hishām, whose reign began in 724. In 2017 he gave Banbhore, 727, as his first Makka-facing mosque.</td></tr>
+            <tr><td>743</td><td>Last firmly dated Petra-facing construction in Gibson’s 2017 account.</td></tr>
+            <tr><td>822</td><td>His earlier chart ends the transition in 822. The 2017 book lists a “parallel” tradition through about 866.</td></tr>
+          </tbody></table>
+        </div>
+        <p>The 19-site stability sample was selected from Petra-labelled catalogue entries through 720. Seven have broad 600–699 labels. Only three have individual dates before 684. The excavation at Jerash places the mosque around 725–735, and at Humeima the excavators identify a separate mosque outside the manor. Catalogue dates alone cannot place those bearings before the proposed transfer.</p>
+        <h3>Test for an orientation change</h3>
+        <p>The comparisons give no robust evidence of an orientation break in the 680s. At 684, the Petra–Makka error contrast is statistically inconclusive in both datasets. At 690, the full catalogue gives a nominal p of .012 from six matched early entries. This rises to .156 when broad dates and flagged entries are excluded, and the working sample gives .214. Nominal results at 727 and 822 also depend on the sample. The tests are exploratory and weight shared regions equally.</p>
+        <div class="petra-inline">
+          <label>Cutoff year <select id="petra-cutoff"></select></label>
+          <label>Measure <select id="petra-date-metric"><option value="contrast_deg">Petra error minus Makka error</option><option value="makka_abs_deg">Absolute Makka error</option></select></label>
+        </div>
+        <div id="petra-date-results"></div>
+        <p class="petra-links"><a href="https://nabataea.net/explore/founding_of_islam/book-let-the-stones-speak/" target="_blank" rel="noopener">Gibson’s later account</a> <a href="https://nabataea.net/media/04shop/PDFS/Mecca%20Question.pdf#page=10" target="_blank" rel="noopener">Earlier chart</a> <a href="https://www.cambridge.org/core/journals/antiquity/article/abs/umayyad-congregational-mosque-of-jarash-in-jordan-and-its-relationship-to-early-mosques/9D853DAD1D85C9C7BA7B43DDDF9BDD22" target="_blank" rel="noopener">Jerash excavation</a></p>
+      </section>
+      <section data-petra-panel="later" hidden aria-label="Later mosques">
+        <h3>Later buildings closer to Petra by bearing</h3>
+        <p>The default window covers full calendar years from 1827. Each row compares an observed building axis with the two modern target bearings. The bearing margin can be small or the absolute errors large. Aksaray uses published imagery-based bearings and a city-centre coordinate proxy. At Mülkoğlu, a later interior correction of 41° brought the line of prayer to about 3° from Makka while the building axis stayed fixed.</p>
+        <div class="petra-inline petra-actions">
+          <label>From year <input id="petra-later-year" type="number" min="600" max="2100" value="1827"></label>
+          <label>Show <select id="petra-later-outcome"><option value="petra">Closer to Petra</option><option value="all">All observations</option></select></label>
+          <button id="petra-later-csv" type="button" class="petra-secondary">Download visible rows</button>
+        </div>
+        <div id="petra-later-results"></div>
+      </section>
+      <section data-petra-panel="tables" hidden aria-label="Research tables">
+        <h3>Archived analysis from this study</h3>
+        <p>These tables preserve the earlier runs and their inputs. Experiment results use a browser solver and can differ slightly, particularly near an antipode or exclusion boundary.</p>
+        <div class="petra-inline petra-actions">
+          <label>Table <select id="petra-table-select"></select></label>
+          <button id="petra-table-csv" type="button" class="petra-secondary">Download full table</button>
+        </div>
+        <div id="petra-archive"></div>
+      </section>
+      <section data-petra-panel="methods" hidden aria-label="Discussion and methods">
+        <h3>Historical evidence</h3>
+        <p>There is no direct historical or archaeological evidence for Gibson’s proposed transfer from Petra. He infers it from a reinterpretation of the civil-war accounts and from his reading of building orientations. The inherited daily practice of Muslims and transmitted accounts identify Makka’s Kaaba as the qibla. The Qur’an directs worshippers to al-Masjid al-Ḥarām, and the transmitted report of al-Barāʾ describes the change from Jerusalem to the Kaaba during the Prophet’s lifetime.</p>
+        <p>Petra and its hinterland have documented Islamic-period settlement and archaeology, including mosques at Baydha. That regional history gives no evidence that Petra was Islam’s original sanctuary, pilgrimage centre, or qibla. David A. King documented historical ways of orienting toward the Kaaba, including astronomical horizon cues and regional conventions that can differ substantially from a modern great-circle calculation.</p>
+        <p>Schumm and Goldstein reported stronger agreement with Petra in some early Gibson-derived samples. Those tests assess how well the recorded directions fit proposed targets. The choice of sites, architectural phases, and comparison directions affects that result.</p>
+        <p class="petra-links"><a href="https://repositorio.uca.edu.ar/handle/123456789/21791" target="_blank" rel="noopener">David A. King</a> <a href="https://nabataea.net/media/01explore/08FoundingIslam/SchummJuly2021.pdf" target="_blank" rel="noopener">Schumm &amp; Goldstein</a> <a href="https://quran.com/al-baqarah/144" target="_blank" rel="noopener">Qur’an 2:144</a> <a href="https://sunnah.com/bukhari:399" target="_blank" rel="noopener">Ṣaḥīḥ al-Bukhārī 399</a> <a href="https://www.cbrl.ac.uk/research-blog/the-islamic-baydha-project-archaeology-training-and-community-engagement-in-the-petra-region/" target="_blank" rel="noopener">Islamic Baydha excavations</a></p>
+        <h3>Al-Masjid an-Nabawi and directional fits</h3>
+        <p>The due-south observation at Madina differs from Makka’s modern bearing by about 3.8° and from Petra’s by about 148.7°. Select <strong>Add Madina to the 19</strong> to inspect that contrast alongside the four fit movements. P and P′ use a full great circle and therefore ignore forward versus backward. P″ and P‴ use the signed, wrapped bearing difference and retain the direction of prayer. The working due-south observation and the independent dating of the earliest wall are distinct questions.</p>
+        <h3>Loss functions, weights, and instability</h3>
+        <dl class="petra-definitions">
+          <dt>P and P′</dt><dd>Minimize the sum of absolute or squared spherical distances to the full great circles. The two antipodal solutions have equal loss. The browser reports the end with more forward votes, so a large movement can be an antipodal switch. The axis movement column reports the smaller of the two possibilities.</dd>
+          <dt>P″ and P‴</dt><dd>Minimize the sum of absolute or squared angular errors to the candidate point. By default the fit excludes a 10 km radius around each observation and its antipode, where the bearing is undefined. The numerical solver searches multiple starts. Treat boundary fits and near-ties as sensitive to the input.</dd>
+          <dt>Regional comparisons</dt><dd>Equal-region weighting divides the contribution by each region’s observation count. The seven-reference scenario replaces each region with a fitted direction at a reference point. Raw RMS and a 10° minimum divide distance or angular residuals by the regional RMS in degrees before taking the relevant power. Reference longitudes, directions, RMS errors, and leave-one-region-out results are in Research tables.</dd>
+          <dt>Experiments to try</dt><dd>Compare the 19 with all seven additions, then change one bearing set at a time. For the Mamluk sample, compare equal weights to equal region weights and remove Tripoli. Cairo’s tightly clustered directions can push a global angular fit near the cluster’s antipode. Compare that behavior with the region and dynasty tables before interpreting an inferred point as a sanctuary.</dd>
+        </dl>
+      </section>
+    </div>
+  </dialog>
+
+  <script src="js/research-data.js"></script>
   <script src="js/data.js"></script>
   <script src="js/geodesy.js"></script>
+  <script src="js/petra-fits.js"></script>
+  <script src="js/petra-workspace.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

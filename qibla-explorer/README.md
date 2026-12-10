@@ -1,27 +1,61 @@
 # Historical Qibla Explorer
 
-An interactive geospatial web application for exploring the Qibla orientations of **56 mosques** across the Islamic world (55 historical mosques + 1 modern geodetic reference in Casablanca), comparing great-circle paths on a **3D orthographic globe** and **4 2D map projections** (Equirectangular, Mercator, Natural Earth, and Makka-Centered Azimuthal Equidistant).
+The library combines the original 56 records with the research observations
+from the accompanying study. One building can have several observations
+when the sources report alternate bearings, different phases, or different
+prayer spaces. Catalogue dates, site coordinates used as proxies, and
+inferred axes have notes in the library and research tables.
 
-## Package Structure
+## Open the Explorer
 
-- `index.html` — Application shell, layout, and scholarly modals (`Petra Debate Essay` & `References`).
-- `styles.css` — Visual styling and responsive layout rules.
-- `js/data.js` — Grounded coordinates, measured historical Qibla bearings, architectural phasing notes, and scholarly citations for all 56 mosques and preset world cities.
-- `js/geodesy.js` — Pure-JavaScript spherical trigonometry, WGS84 Vincenty ellipsoidal geodesics, split 360° great circles, and the **exact spherical least-squares ($L_2$) optimal intersection solver**.
-- `js/app.js` — D3-geo 3D globe & 2D projection renderer (up to `45×` zoom using `world-atlas@2.0.2/countries-50m.json`), interactive controls, multi-mosque comparison, Petra Debate mode, and Open-Meteo world city search.
+Serve this directory with a static HTTP server and open `index.html`.
+The data and numerical analysis are bundled. The basemap and its rendering
+libraries use external CDNs, and world-city search uses Open-Meteo.
 
-## Mathematical Model: Least-Squares Optimal Point on the Sphere
+## Use the Petra Debate workspace
 
-Each selected mosque $i$ at unit 3D vector $\mathbf{p}_i \in S^2$ with measured bearing $\beta_i$ defines a great circle $C_i$ whose plane has unit normal vector $\mathbf{n}_i = \mathbf{p}_i \times \mathbf{t}_i$, where $\mathbf{t}_i$ is the local unit tangent vector along $\beta_i$.
+1. Select **Petra Debate**, choose a scenario, select a weighting and
+   angular exclusion, then choose **Run comparison**. Open the input
+   details to inspect the signed errors. Use **Show on map** to place the
+   four points on the globe.
+2. Use **Add Madina to the 19** to compare a directional observation with
+   the 19 Petra-classified entries. Use **Mamluk without Tripoli** for a
+   matched leave-one-site-out comparison. Use **Seven fitted regional
+   directions** for raw or floored RMS weighting and region removal.
+3. Expand the stability experiment to perturb bearings reproducibly,
+   omit each of the 19, or enumerate additions from the seven-site pool.
+4. The **Chronology**, **Later mosques**, and **Research tables** sections
+   provide archived measurements and tests. Research tables and numerical
+   fits are exportable as CSV. A snapshot stores input settings and the
+   current fit in local browser storage or in a portable JSON file.
 
-For any candidate point $\mathbf{x} \in S^2$, the exact spherical distance to $C_i$ is:
+## Numerical model
 
-$$d_i(\mathbf{x}) = R \cdot \arcsin\bigl(|\mathbf{x} \cdot \mathbf{n}_i|\bigr)$$
+For a candidate point x and a great-circle unit pole n, the distance is
+R asin(|x · n|). P minimizes the sum of absolute distances and P′
+minimizes their squared sum. P″ and P‴ minimize the sum of absolute
+and squared angular residuals. The residual is the wrapped difference
+between the observed azimuth and the initial bearing to x.
 
-The solver in `js/geodesy.js` (`computeLeastSquaresOptimalPoint`) finds the global minimizer of $\sum_{i=1}^m d_i(\mathbf{x})^2$ on $S^2$ in two stages:
-1. **Analytical Eigenvalue Initialization**: Forms the $3 \times 3$ symmetric matrix $M = \sum_{i=1}^m \mathbf{n}_i \mathbf{n}_i^T$ and computes the unit eigenvector $\mathbf{x}_0$ of its smallest eigenvalue via Jacobi rotations (disambiguating antipodes using the forward bearings of the mosques).
-2. **Exact Riemannian Polish**: Runs Armijo-backtracking Riemannian gradient descent directly on $F(\mathbf{x}) = \sum_{i=1}^m [\arcsin(\mathbf{x} \cdot \mathbf{n}_i)]^2$ over $S^2$ to machine precision (`< 1e-11`), reporting the exact coordinates, RMS spherical distance to the selected great circles, distance to Makka, and distance to Petra.
+P and P′ have equal antipodal solutions. The reported endpoint maximizes
+the number of forward directions, with their summed projections breaking
+a tie. Comparisons also report the smaller axis movement. The directional
+fits exclude a circle of configurable radius around each site and its
+antipode. The default is 10 km. Inspect the nearest-site column for
+boundary solutions. The L1 great-circle search uses pairwise intersections.
+The remaining searches use multiple spherical starts and tangent-plane
+refinement. These numerical fits provide approximate minima. The archived
+tables used the original Python analysis with different numerical methods.
 
-## Running Locally
+Equal-region weighting divides each contribution by the number of
+observations in its region. For the seven regional references, RMS weighting
+scales each residual by its regional RMS before applying the power. The 10°
+option gives low-RMS references a denominator of at least 10°.
 
-Open `index.html` via any local HTTP server (for example `python3 -m http.server 8000`) or open the single-file Canvas bundle directly in a browser.
+## Rebuild the bundled study data
+
+From the research workspace, run
+`python qibla-publication/new-version/build-research-data.py`.
+The generator reads the primary CSVs in `petra-stability` and writes
+`js/research-data.js`. The app can be deployed without the Python sources
+or original CSVs.

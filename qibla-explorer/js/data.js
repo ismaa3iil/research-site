@@ -1004,7 +1004,7 @@ window.QIBLA_DATA = (function () {
     KAABA,
     PETRA,
     EARTH_RADIUS_KM,
-    MOSQUES,
+    MOSQUES: MOSQUES.concat(window.QIBLA_RESEARCH?.additions ?? []),
     PRESET_CITIES,
     GIBSON_PETRA_IDS,
     CONTEMP_SAME_ERA_IDS,

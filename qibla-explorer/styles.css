@@ -52,3 +52,67 @@ body {
   stroke-dasharray: 8 6;
   animation: dashFlow 1.8s linear infinite;
 }
+
+#petra-workspace {
+  color: #e2e8f0;
+  background: #101a2c;
+  border: 1px solid #43516b;
+  border-radius: 16px;
+  padding: 0;
+  width: min(1080px, calc(100vw - 28px));
+  max-width: none;
+  max-height: min(88vh, 900px);
+  box-shadow: 0 26px 90px #0009;
+}
+
+#petra-workspace[open] { display: flex; flex-direction: column; }
+#petra-workspace::backdrop { background: #020617bf; backdrop-filter: blur(3px); }
+#petra-workspace [hidden] { display: none !important; }
+
+.petra-heading { display: flex; justify-content: space-between; gap: 12px; padding: 18px 20px 12px; }
+.petra-heading h2 { color: #fff; font-size: 22px; font-weight: 700; }
+.petra-heading p, #petra-workspace section p { color: #b8c6db; font-size: 13px; line-height: 1.55; margin: 6px 0 12px; }
+.petra-tabs { display: flex; gap: 6px; padding: 0 20px 10px; border-bottom: 1px solid #334155; flex-wrap: wrap; }
+.petra-tabs button { background: transparent; color: #cbd5e1; border-color: transparent; }
+.petra-tabs button[aria-pressed="true"] { background: #3a2636; border-color: #a45a72; color: #ffe4e6; }
+.petra-body { padding: 16px 20px 22px; overflow: auto; min-height: 0; }
+.petra-body h3 { color: #fff; font-size: 15px; font-weight: 700; margin: 12px 0 4px; }
+.petra-body h3:first-child { margin-top: 0; }
+.petra-layout { display: grid; grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.8fr); gap: 16px; }
+.petra-settings, .petra-output { min-width: 0; border: 1px solid #334155; border-radius: 10px; padding: 12px; background: #0b1425; }
+.petra-inline { display: flex; flex-wrap: wrap; align-items: end; gap: 9px; }
+.petra-actions { margin: 10px 0; }
+#petra-workspace label { display: grid; gap: 4px; font-size: 12px; color: #cbd5e1; }
+#petra-workspace input:not([type="checkbox"]), #petra-workspace select {
+  width: 100%; min-width: 0; padding: 7px 8px; background: #111d31; color: #f1f5f9;
+  border: 1px solid #495872; border-radius: 6px; font-size: 13px;
+}
+#petra-workspace input[type="number"] { max-width: 10rem; }
+#petra-workspace button {
+  border-radius: 6px; padding: 6px 10px; border: 1px solid #a45a72; font-size: 13px; font-weight: 600;
+}
+#petra-workspace button:not(.petra-secondary, .petra-text-button, [data-petra-tab]) { background: #4a273a; color: #ffe4e6; }
+#petra-workspace button.petra-secondary { border-color: #495872; background: #1b2a40; color: #e2e8f0; }
+#petra-workspace button:disabled { opacity: .5; cursor: default; }
+#petra-workspace :focus-visible { outline: 2px solid #fda4af; outline-offset: 2px; }
+#petra-workspace a, #petra-workspace button.petra-text-button { color: #a5d8ff; text-decoration: underline; text-underline-offset: 2px; }
+#petra-workspace button.petra-text-button { border: 0; padding: 0; text-align: left; }
+.petra-links { display: flex; gap: 14px; flex-wrap: wrap; }
+.petra-picker { max-height: 210px; overflow: auto; margin-top: 6px; }
+#petra-workspace .petra-picker label { display: flex; align-items: baseline; gap: 8px; padding: 5px 4px; }
+.petra-details { border-top: 1px solid #334155; margin-top: 12px; padding: 9px 0; font-size: 13px; }
+.petra-details summary { cursor: pointer; font-weight: 600; color: #f1f5f9; }
+.petra-details label { margin-top: 7px; }
+.petra-table-wrap { overflow: auto; max-height: 54vh; margin: 8px 0 12px; border: 1px solid #334155; border-radius: 7px; }
+#petra-workspace table { width: 100%; font-size: 12px; font-variant-numeric: tabular-nums; border-collapse: separate; border-spacing: 0; }
+#petra-workspace th, #petra-workspace td { text-align: left; padding: 7px 9px; border-bottom: 1px solid #28364c; min-width: 75px; vertical-align: top; }
+#petra-workspace th { position: sticky; top: 0; background: #1c2b42; color: #f8fafc; z-index: 1; }
+#petra-workspace tr:nth-child(even) td { background: #142037; }
+.petra-definitions dt { font-weight: 700; margin-top: 12px; }
+.petra-definitions dd { color: #b8c6db; font-size: 13px; line-height: 1.55; margin: 3px 0 0; }
+
+@media (max-width: 720px) {
+  .petra-layout { grid-template-columns: minmax(0, 1fr); }
+  .petra-heading, .petra-body { padding-left: 12px; padding-right: 12px; }
+  .petra-tabs { padding-left: 12px; padding-right: 12px; }
+}

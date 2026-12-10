@@ -52,7 +52,9 @@
     zoomFactor: 1.25,
     panOffset: [0, 0],
     worldFeatures: null,
-    lastOptimalPoint: null
+    lastOptimalPoint: null,
+    researchPoints: [],
+    researchReferences: []
   };
 
   function getMosqueBearing(m) {
@@ -64,6 +66,15 @@
   }
 
   function getFocusedEntity() {
+    if (state.mode === 'petra' && state.researchPoints.length && state.researchReferences.length) {
+      const reference = state.researchReferences[0];
+      return {
+        ...reference, isMosque: true, name: reference.region + ' regional direction', location: reference.name,
+        status: 'Fitted reference', activeMeasuredBearing: reference.bearing,
+        history: 'A direction fitted from the region’s working observations at the stated reference location.',
+        auditNote: 'Angular RMS ' + reference.rms.toFixed(1) + '°. See the regional circles and input tables in Petra Debate.'
+      };
+    }
     if (state.mode === 'mosque' || state.mode === 'petra') {
       const m = MOSQUES.find(x => x.id === state.focusedMosqueId) || MOSQUES[0];
       return {
@@ -90,6 +101,7 @@
   }
 
   function computeActiveOptimalPoint() {
+    if (state.researchPoints.length) return null;
     if (state.mode !== 'mosque' && state.mode !== 'petra') return null;
     const validItems = state.selectedMosqueIds
       .map(id => MOSQUES.find(m => m.id === id))
@@ -370,6 +382,16 @@
       if (focused) {
         drawEntityGreatCircles({ isMosque: true, ...focused, activeMeasuredBearing: getMosqueBearing(focused) }, true);
       }
+      if (state.researchPoints.length) {
+        for (const row of state.researchReferences) {
+          const circle = buildSplitGreatCircle(row.lat, row.lon, row.bearing, KAABA.lat, KAABA.lon);
+          for (const coordinates of [circle.thickArc, circle.lightArc]) {
+            gLightPaths.append('path').datum({ type: 'LineString', coordinates }).attr('d', currentPath)
+              .attr('fill', 'none').attr('stroke', '#fbbf24').attr('stroke-width', 1.2).attr('opacity', 0.65)
+              .append('title').text(row.region + ' fitted great circle');
+          }
+        }
+      }
     } else {
       drawEntityGreatCircles(getFocusedEntity(), true);
     }
@@ -436,7 +458,7 @@
 
     // Least-Squares Optimal Point Marker (Violet Star/Target)
     const optPt = state.lastOptimalPoint;
-    if (optPt && state.showOptimalPoint && (state.mode === 'mosque' || state.mode === 'petra') && isPointVisible(optPt.lon, optPt.lat)) {
+    if (!state.researchPoints.length && optPt && state.showOptimalPoint && (state.mode === 'mosque' || state.mode === 'petra') && isPointVisible(optPt.lon, optPt.lat)) {
       const oXY = currentProjection([optPt.lon, optPt.lat]);
       if (oXY) {
         const gO = gMarkers.append('g').attr('transform', `translate(${oXY[0]}, ${oXY[1]})`);
@@ -495,7 +517,7 @@
         .attr('stroke', '#070d19')
         .attr('stroke-width', isSelected ? 1.5 : 1.0);
 
-      if (isSelected || showAllLabelsAtHighZoom) {
+      if (isSelected || (showAllLabelsAtHighZoom && !m.alternateOf)) {
         gM.append('text')
           .attr('x', m.labelDx !== undefined ? m.labelDx : 8)
           .attr('y', m.labelDy !== undefined ? m.labelDy : -5)
@@ -532,6 +554,25 @@
           }
         });
     });
+
+    if (state.mode === 'petra' && state.showOptimalPoint) {
+      const colors = ['#5eead4', '#c4b5fd', '#fda4af', '#fde68a'];
+      const plotted = [];
+      state.researchPoints.forEach((point, index) => {
+        if (!isPointVisible(point.lon, point.lat)) return;
+        const xy = currentProjection([point.lon, point.lat]);
+        if (!xy) return;
+        const nearby = plotted.filter(other => Math.hypot(other[0] - xy[0], other[1] - xy[1]) < 28).length;
+        plotted.push(xy);
+        const g = gMarkers.append('g').attr('transform', `translate(${xy[0]}, ${xy[1]})`)
+          .attr('class', 'research-fit-marker');
+        g.append('title').text(`${point.name} · ${formatCoords(point.lat, point.lon)} · ${point.petra.toFixed(1)} km to Petra`);
+        g.append('circle').attr('r', 5).attr('fill', colors[index]).attr('stroke', '#070d19').attr('stroke-width', 1.5);
+        g.append('text').attr('x', 9).attr('y', -7 - 13 * nearby)
+          .attr('fill', colors[index]).attr('font-size', '12px').attr('font-weight', '700')
+          .attr('paint-order', 'stroke').attr('stroke', '#070d19').attr('stroke-width', 3).text(point.name);
+      });
+    }
 
     // Custom World Location Pin
     if (state.mode === 'world') {
@@ -812,7 +853,9 @@
     const countPill = document.getElementById('active-count-pill');
     if (state.mode === 'mosque' || state.mode === 'petra') {
       const n = state.selectedMosqueIds.length;
-      countPill.textContent = `${n} mosque${n === 1 ? '' : 's'} plotted`;
+      countPill.textContent = state.researchPoints.length && state.researchReferences.length
+        ? `${state.researchReferences.length} regional directions plotted`
+        : `${n} mosque${n === 1 ? '' : 's'} plotted`;
     } else {
       countPill.textContent = 'Custom world location plotted';
     }
@@ -1129,6 +1172,7 @@
   }
 
   function toggleMosqueSelection(id, keepPetra = false) {
+    state.researchPoints = [];
     if (!keepPetra && state.mode !== 'petra') {
       state.mode = 'mosque';
       setActiveTab('mosques');
@@ -1153,6 +1197,7 @@
   }
 
   function selectSingleOrFocusMosque(id, shouldFocus = true) {
+    if (!state.selectedMosqueIds.includes(id)) state.researchPoints = [];
     if (state.mode !== 'petra') {
       state.mode = 'mosque';
       setActiveTab('mosques');
@@ -1176,6 +1221,7 @@
   function applyMosqueGroup(groupKey) {
     const ids = PRESET_GROUPS[groupKey];
     if (!ids || !ids.length) return;
+    state.researchPoints = [];
     state.mode = 'mosque';
     state.selectedMosqueIds = [...ids];
     state.focusedMosqueId = ids[0];
@@ -1185,6 +1231,7 @@
   }
 
   function setCustomLocation(name, lat, lon, source, shouldFocus = true) {
+    state.researchPoints = [];
     state.mode = 'world';
     state.customLocation = { name, lat, lon, source };
     document.getElementById('input-lat').value = lat.toFixed(4);
@@ -1289,6 +1336,7 @@
   });
 
   document.getElementById('btn-clear-multi').addEventListener('click', () => {
+    state.researchPoints = [];
     state.selectedMosqueIds = [state.focusedMosqueId || 'madina'];
     updateInspector();
     focusActivePath(true);
@@ -1305,6 +1353,7 @@
   });
 
   document.getElementById('tab-mosques').addEventListener('click', () => {
+    state.researchPoints = [];
     state.mode = 'mosque';
     setActiveTab('mosques');
     updateInspector();
@@ -1312,6 +1361,7 @@
   });
 
   document.getElementById('tab-petra').addEventListener('click', () => {
+    state.researchPoints = [];
     state.mode = 'petra';
     // Turn off distracting green True Qibla segments by default in Petra Debate (user can still re-enable!)
     state.showTrueQiblaGC = false;
@@ -1323,6 +1373,7 @@
     }
     updateInspector();
     centerMapOn(36.0, 31.6, 8.5, true);
+    window.QIBLA_WORKSPACE.open();
   });
 
   document.getElementById('tab-world').addEventListener('click', () => {
@@ -1359,6 +1410,7 @@
   });
 
   document.getElementById('btn-petra-gibson').addEventListener('click', () => {
+    state.researchPoints = [];
     state.mode = 'petra';
     state.selectedMosqueIds = ['aqaba_ayla', 'jerash_umayyad', 'khirbat_mafjar', 'al_aqsa', 'damascus_umayyad'];
     state.focusedMosqueId = 'aqaba_ayla';
@@ -1367,6 +1419,7 @@
   });
 
   document.getElementById('btn-petra-add-contemp').addEventListener('click', () => {
+    state.researchPoints = [];
     state.mode = 'petra';
     ['amman_citadel', 'hallabat', 'banbhore', 'kufa'].forEach(id => {
       if (!state.selectedMosqueIds.includes(id)) state.selectedMosqueIds.push(id);
@@ -1445,11 +1498,30 @@
   document.getElementById('btn-close-refs').addEventListener('click', () => refsModal.classList.add('hidden'));
   refsModal.addEventListener('click', e => { if (e.target === refsModal) refsModal.classList.add('hidden'); });
 
-  const petraEssayModal = document.getElementById('petra-essay-modal');
-  document.getElementById('btn-open-petra-essay').addEventListener('click', () => petraEssayModal.classList.remove('hidden'));
-  document.getElementById('btn-petra-essay-inline').addEventListener('click', () => petraEssayModal.classList.remove('hidden'));
-  document.getElementById('btn-close-petra-essay').addEventListener('click', () => petraEssayModal.classList.add('hidden'));
-  petraEssayModal.addEventListener('click', e => { if (e.target === petraEssayModal) petraEssayModal.classList.add('hidden'); });
+  const workspace = window.QIBLA_WORKSPACE;
+  workspace.connect(({ ids, points, references = [] }) => {
+    state.mode = 'petra';
+    state.researchPoints = points;
+    state.researchReferences = references;
+    state.showOptimalPoint = true;
+    state.selectedMosqueIds = ids;
+    state.focusedMosqueId = state.selectedMosqueIds[0];
+    setActiveTab('petra');
+    updateInspector();
+    if (points.length) {
+      const center = points[0];
+      if (points.some(point => sphericalQibla(center.lat, center.lon, point.lat, point.lon).distKm > 8000)) {
+        document.querySelector('[data-proj="naturalEarth"]').click();
+        state.panOffset = [0, 0];
+        state.zoomFactor = 1;
+        renderMap();
+        return;
+      }
+      centerMapOn(center.lon, center.lat, 1.2, false);
+    } else {
+      focusActivePath(false);
+    }
+  });
 
   window.addEventListener('resize', () => renderMap());
 
