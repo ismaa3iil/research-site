@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qibla bearing laboratory · Historical Qibla Explorer</title>
+<link rel="stylesheet" href="centroid-lab.css">
+</head><body>
+<header><nav><a href="index.html#petra-centroid">← Petra Debate</a><a href="centroid-theorem.html">Read the theorem ↗</a></nav>
+<h1>Qibla bearing laboratory</h1><p>Place sites on the globe to see where their noisy qibla lines are predicted to meet.</p></header>
+<main>
+<section class="bar" aria-label="Scenarios"><label>Article scenario<select id="preset"><option value="">Custom points</option></select></label>
+<label id="draw-field" hidden>Article site draw (1–400)<select id="design-draw" aria-label="Article site draw"></select></label>
+<label>Saved in this browser<select id="saved"><option value="">Choose a saved scenario</option></select></label>
+<label>Scenario name<input id="save-name" maxlength="100" placeholder="Name this selection"></label><button id="save">Save scenario</button></section>
+<p id="preset-note" class="note"></p>
+<div class="layout">
+<section class="panel stage"><div class="stagehead"><h2>Globe</h2><button id="add-mode" aria-pressed="false">Tap to add</button><button id="center">Center selection</button></div>
+<canvas id="globe" tabindex="0" aria-label="Interactive globe. Right-click to add a point, drag a point to move it, or use the coordinate controls below."></canvas>
+<div class="map-controls"><label>Magnification<select id="zoom"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option><option value="16">16×</option><option value="32">32×</option></select></label><label>Show fitted points<select id="visible-fit"><option value="">All fits</option></select></label><button id="focus-fit" disabled>Center on fit</button></div>
+<div id="legend" class="legend"></div>
+<p class="hint">Right-click to add a site. Drag a site to move it or drag the background to rotate. On touch screens, enable “Tap to add”.</p></section>
+<section class="panel theorem"><h2>Theoretical P′</h2><p class="hint">Planar expected squared-distance fit for independent Gaussian errors about Makka, before compass rounding.</p>
+<output id="target" aria-live="polite">Add sites to calculate a prediction.</output><div id="checks"></div><dl id="stats"></dl></section>
+</div>
+<div class="layout lower">
+<section class="panel"><h2>Selected sites <span id="count">0</span></h2>
+<label>Explorer database<select id="catalogue"></select></label><button id="add-mosque">Add mosque</button>
+<details id="coordinates"><summary>Add or edit coordinates</summary><div class="fields"><label>Name<input id="point-name" maxlength="140"></label>
+<label>Latitude (°)<input id="lat" type="number" min="-90" max="90" step="any"></label><label>Longitude (°)<input id="lon" type="number" min="-180" max="180" step="any"></label>
+<label>Facing bearing (°, optional)<input id="bearing" type="number" min="0" max="360" step="any"></label></div><button id="create">Add new point</button> <button id="edit" disabled>Update selected point</button></details>
+<div class="scroll sites"><table><thead><tr><th>Site</th><th>Lat °</th><th>Lon °</th><th>Facing °</th><th></th></tr></thead><tbody id="site-list"></tbody></table></div></section>
+<section class="panel"><h2>Bearing experiment</h2><div class="fields">
+<label>Fit geometry<select id="geometry"><option value="sphere">Spherical great circles</option><option value="flat">Makka-centered plane</option></select></label>
+<label>Gaussian σ (°)<input type="number" id="sigma" min="0" max="180" step="any" value="15"></label>
+<label>Compass step δ (°)<select id="delta"><option value="0">0 · unrounded</option><option selected>5</option><option>15</option><option>45</option></select></label>
+<label>Simulations<input type="number" id="trials" min="1" max="400" step="1" value="20"></label>
+<label>Random seed<input type="number" id="seed" min="0" max="4294967295" step="1" value="19"></label></div>
+<p class="hint">Each trial perturbs the Makka bearings in the selected geometry and rounds them to the nearest compass step. P and P′ minimize absolute and squared distances to the lines. P″ and P‴ minimize absolute and squared differences in facing angle. In planar mode the sites are projected by their distance and bearing from Makka. Recorded bearings retain their measured angular offset from the local Makka direction.</p>
+<div class="actions"><button id="run" class="primary">Run simulation</button><button id="observed">Compare recorded bearings</button><button id="cancel" hidden>Cancel</button></div>
+<p id="work-status" role="status"></p></section>
+</div>
+<section class="panel" id="results"><div class="stagehead"><h2>Calculations</h2><button id="export">Download spreadsheet (.xlsx)</button></div>
+<p class="hint" id="result-note">The spreadsheet includes the current sites, model settings and theorem calculation.</p><div id="results-body"></div></section>
+<p id="status" role="status" aria-live="polite"></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="js/research-data.js"></script><script src="js/data.js"></script><script src="js/geodesy.js"></script><script src="js/petra-fits.js"></script>
+<script src="js/centroid-scenarios.js"></script><script src="js/centroid-designs.js"></script><script src="js/centroid-lab-math.js"></script><script src="js/centroid-lab-globe.js"></script><script src="js/centroid-lab-xlsx.js"></script><script src="js/centroid-lab.js"></script>
+</body></html>

@@ -380,6 +380,12 @@ window.QIBLA_WORKSPACE = (() => {
     if (!dialog.open) dialog.showModal();
   }
 
+  function openFromHash() {
+    if (window.location.hash !== '#petra-centroid') return;
+    open();
+    showSection('methods');
+  }
+
   function connect(callback) {
     mapCallback = callback;
   }
@@ -392,6 +398,8 @@ window.QIBLA_WORKSPACE = (() => {
   optionList($('petra-table-select'), Object.entries(archive));
   optionList($('petra-cutoff'), [...new Set(tables.gibson_date_tests.map(row => row.cutoff))].sort().map(year => [year, year + ' CE']));
   updateScenario();
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
   dateTable();
   snapshotOptions();
   for (const button of dialog.querySelectorAll('[data-petra-tab]')) button.addEventListener('click', () => {
