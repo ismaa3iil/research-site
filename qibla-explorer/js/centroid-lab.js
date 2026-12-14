@@ -109,7 +109,7 @@
     if(!points.length || !finite(o.sigma) || o.sigma<0 || o.sigma>180){$('target').textContent=points.length?'Enter a valid σ.':'Add sites to calculate a prediction.';return;}
     analysis=math.theorem(points,o);
     const t=analysis.target,d=analysis.diagnostics;
-    $('target').textContent=t?'P′  '+pos(t):'No unique benchmark available';
+    $('target').textContent=t?'P′  '+pos(t):'Outside the positive-noise theorem’s domain';
     const explain={'too-few-points':'Add more sites.','invalid-site':'A site has invalid coordinates.',
       'undefined-makka-bearing':'The Makka bearing is undefined at Makka or its antipode.',
       'zero-sigma':'The positive-noise theorem requires σ > 0.','rounding-enabled':'The simulation rounds bearings.',
@@ -118,8 +118,14 @@
     $('checks').append(elem('p',scope),elem('p',`Geometry: ${d.distinct} distinct sites · ${d.nonCollinear?'non-collinear':'collinear or fewer than three'} · Makka ${d.makkaOutsideHull?'outside':'inside or on'} their planar convex hull. Hull position and non-collinearity are diagnostics; the positive-noise theorem allows either.`));
     const stats=[['Centroid (east, north km)',(analysis.centroid||[]).map(v=>fmt(v,1)).join(', ')||'—'],
       ['Eigenvalues',(analysis.eigenvalues||[]).map(v=>fmt(v,4)).join(', ')||'—'],['Eigenvalue gap',fmt(analysis.gap,4)],
+      ['Centroid to least-constrained axis (°)',fmt(d.principalAxisAngleDeg)],['Theorem angle bound (°)',fmt(angleBound(analysis,o))],
       ['Angle from centroid (°)',fmt(t?.centroidAngleDeg??d.centroidAngleDeg)],['North of Makka (km)',fmt(t?.northKm,1)],['Distance to Makka (km)',fmt(t?.makka,1)],['Distance to Petra (km)',fmt(t?.petra,1)]];
     for(const [key,val] of stats)$('stats').append(elem('dt',key),elem('dd',val));
+  }
+  function angleBound(a,o){
+    if(!a?.target || !finite(a.target.centroidAngleDeg))return null;
+    const radians=Math.PI/180, q=Math.exp(-2*(o.sigma*radians)**2);
+    return Math.asin(Math.min(1,q*a.gap))/radians;
   }
   function plot() {
     const markers=[];
@@ -226,7 +232,7 @@
       ['Theorem model','Expected planar squared perpendicular distance, independent unrounded Gaussian errors about Makka']]},
       {name:'Sites',rows:recordRows(points)},{name:'Theorem',rows:[['Field','Value'],['Applies to selected model',!!analysis?.applicable],
         ['Issues',(analysis?.issues||[]).join(', ')],['V east-east',analysis?.matrix?.[0]?.[0]],['V east-north',analysis?.matrix?.[0]?.[1]],['V north-north',analysis?.matrix?.[1]?.[1]],
-        ['Eigenvalue gap',analysis?.gap],['Centroid east km',analysis?.centroid?.[0]],['Centroid north km',analysis?.centroid?.[1]],...Object.entries(d),...Object.entries(t)]}];
+        ['Eigenvalue gap',analysis?.gap],['Theorem angle bound (degrees)',angleBound(analysis,o)],['Centroid east km',analysis?.centroid?.[0]],['Centroid north km',analysis?.centroid?.[1]],...Object.entries(d),...Object.entries(t)]}];
     if(result){sheets.push({name:'Summary',rows:recordRows(result.summary)},{name:'Simulation trials',rows:recordRows(result.simulations)},
       {name:'Simulated bearings',rows:recordRows(result.bearings)},{name:'Recorded fits',rows:recordRows(result.recorded?.fits)},{name:'Bearing errors',rows:recordRows(result.recorded?.errors)});}
     window.CentroidLabXlsx.download('qibla-centroid-experiment.xlsx',sheets);say('Spreadsheet ready.');
