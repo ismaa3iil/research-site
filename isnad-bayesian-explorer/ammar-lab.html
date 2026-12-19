@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>ʿAmmār at Ṣiffīn • Interactive testimony network</title>
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>ʿAmmār at Ṣiffīn · Transmission and historical evidence</title>
 <style>
 *{box-sizing:border-box}body{background:#102e34;color:#fffbef;font:16px/1.38 'Segoe UI',Arial;margin:0}
 main{max-width:1820px;margin:auto;padding:1vw 2vw}h1,h2,h3,p{margin:0}h1{font-size:clamp(21px,2.4vw,44px);font-weight:600;letter-spacing:-.025em}
@@ -26,25 +26,140 @@ h2{font-size:clamp(19px,1.55vw,29px)}.divider{border-top:1px solid #55787a;paddi
 #detail{margin-top:8px;color:#ccf1e6}details{padding:8px 0 22px;font-size:16px;line-height:1.55;max-width:100ch}summary{font-size:17px;cursor:pointer}
 details p{margin:.6em 0}a{color:#ffdb98}
 @media (max-width:900px){.grid{grid-template-columns:100%}#side{grid-template-columns:1fr 1fr;gap:24px}#selection select{max-width:90vw}}@media(max-width:560px){#side{grid-template-columns:1fr}main{padding:12px}}
-@media(max-width:760px){#draw{overflow-x:auto}#draw svg{min-width:780px}.extra label{font-size:14px}#selection select{width:100%;max-width:100%}#map{min-width:0}#side{min-width:0}}@media(prefers-reduced-motion:reduce){.node,.route{transition:none}}</style></head><body><main>
+@media(max-width:760px){#draw{overflow-x:auto}#draw svg{min-width:780px}.extra label{font-size:14px}#selection select{width:100%;max-width:100%}#map{min-width:0}#side{min-width:0}}@media(prefers-reduced-motion:reduce){.node,.route{transition:none}}#history{--mut:#395862;background:#f8f7ee;color:#132f37;margin:10px 0 22px;border-radius:14px;padding:clamp(15px,2vw,32px);font-size:16px;line-height:1.5}
+#history a{color:#01665d}#history button{background:white;color:#18434b;border-color:#73908b;padding:8px 12px;font-size:15px}#history button:hover,#history button.chosen{background:#0d5954;color:white}#history small,#history summary{color:#15685d}#history small{font-weight:700;letter-spacing:.06em;font-size:12px}#history input{accent-color:#006a61}
+.histHead,.histBar,.rangeRow,.titleRow,.obsTop,.rates{display:flex;flex-wrap:wrap;align-items:center;gap:9px}.histHead,.rangeRow,.obsTop,.titleRow{justify-content:space-between}.histHead h2{font-size:clamp(22px,2vw,34px);line-height:1.21;margin-top:5px}
+#history .deck{font-size:17px;max-width:96ch;margin:12px 0 16px}#history p{margin:.55em 0}#history .muted,#history .assump{font-size:14px;color:var(--mut)}#stateNote{font-size:15px;color:#4c4735}
+.histGrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(15px,2.6vw,38px);margin:20px 0}.histGrid.lower{border-top:1px solid #adc1ba;padding-top:18px}.histCol{min-width:0}
+#history h3{font-size:clamp(19px,1.45vw,24px);margin:4px 0 10px;font-weight:650;letter-spacing:-.01em}#history h3:not(:first-child){margin-top:1em}
+#history details{padding:10px 0;border-top:1px solid #c5d2cb;max-width:100%}#history summary{font-size:16px;font-weight:650}#history .tweak[open] summary{margin-bottom:10px}#history .tweak p{max-width:98ch}#history .equations{max-width:93ch}
+#history .tableScroll{overflow:auto}#history table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}#history td,#history th{border-bottom:1px solid #cbd8d4;padding:10px 7px;text-align:right;white-space:nowrap}#history td:first-child,#history th:first-child{text-align:left;white-space:normal}#history td:last-child{font-weight:700}#history th{font-size:13px;color:#34585a}#history tr.current{background:#dcefe8;color:#044f49}
+#history .reaction{background:#10373b;color:white;margin:20px 0 12px;display:flex;align-items:center;gap:24px;padding:14px 19px;border-radius:9px}#history .reaction small{color:#a6e5d5;display:block;line-height:1.25}#extraBF{display:block;font-size:28px;color:#ffda92;white-space:nowrap}#history .reaction p{font-size:15px;max-width:60%}
+#history .checkline{display:flex;align-items:center;gap:6px;font-weight:650;cursor:pointer}#history input[type=checkbox]{width:18px;height:18px;flex-shrink:0}
+.rangeRow{font-weight:650;gap:0;margin-top:14px}.rangeRow b{color:#00665f}#structural{margin-bottom:14px}.rangeRow input{flex-basis:100%;margin:3px 1px}
+#rateGrid .rates{display:grid;grid-template-columns:minmax(92px,1fr) repeat(3,minmax(66px,100px));font-size:14px;padding:5px 0;font-weight:600}
+.rates input{max-width:100%;min-width:0;width:100%;font:inherit;padding:6px 5px;border:1px solid #99b4ae;border-radius:5px;background:white;color:#0e393b}
+#history .obs{padding:11px 0;border-bottom:1px solid #cedbd3}#history .obs:first-of-type{border-top:1px solid #cedbd3}#history .obs details{padding:3px 0;border:0}#history .obs summary{font-size:14px}#history .obsTop label{flex:1}#history .obsTop button{font-size:14px;padding:5px 9px}#history .obs .pathLabels{color:#405659;font-size:14px}
+#history .obs .omit{font-size:14px;color:#8c431d}#history .obs .enabled{color:#1a615b}
+#history .formula{font:19px/1.6 Georgia,serif;background:#e8efe9;padding:9px 14px}
+#observations{margin-bottom:10px}#curve{background:white;border-radius:8px;padding:8px 4px}#history button:focus-visible,#history a:focus-visible,summary:focus-visible{outline:3px solid #e0962b}
+#traceNote{display:flex;align-items:center;gap:12px;color:#ffdb98;padding-bottom:7px}#traceNote[hidden]{display:none}.traceOff{opacity:.13}.traceOn{stroke:#b57c0a!important;stroke-width:4!important}
+#side .entry{display:inline-block;color:#ffe3a7;text-underline-offset:4px;font-weight:650;margin:6px 0}#side .bfMark{color:#ffdb98;font-size:19px;font-weight:650}#side .hint{font-size:14px;color:#c4d9d3}#history [hidden]{display:none!important}
+@media(max-width:1070px){.histGrid{grid-template-columns:minmax(0,1fr)}#history .histHead{display:block}.histHead a{display:inline-block;margin-top:8px}}
+@media(max-width:580px){#history{margin:12px -4px;padding:14px;font-size:15px}#history .reaction{display:block}#history .reaction p{max-width:none}#history .histBar button{font-size:14px}#history td,#history th{font-size:13px;padding:6px 3px}#history .rates{gap:5px}#history .formula{font-size:16px}#history summary{font-size:15px}#history .checkline{align-items:flex-start}#history #rateGrid .rates{grid-template-columns:minmax(72px,1fr) repeat(3, minmax(50px,1fr))}}
+
+#lateExact{padding:7px;border-radius:6px;border:1px solid #73908b;max-width:125px;font:inherit}
+#history .tweak p#lateNote{color:#08594e;font-weight:650}#badRates{color:#9e2917}
+@media(max-width:580px){#history #rateGrid .rates{font-size:12px}#rateGrid input{font-size:15px}#history .rates:first-child span{overflow-wrap:anywhere}#history .histCol{overflow-wrap:anywhere}}
+#history .condition{border-left:3px solid #1e8170;background:#eaf1ec;padding:13px 16px;margin-top:10px;font-size:15px}#history .condition small{font-size:13px;font-weight:400;letter-spacing:0;color:#365d60}#conditional{font-weight:650;color:#086256}
+#history input:invalid{border:2px solid #ad3a22}
+#history .histBar button{font-weight:600}#history #stateNote{max-width:104ch}#history #badRates{color:#81271d}
+
+</style></head><body><main>
 <header><div><small><a href="./#guide">← Transmission Explorer</a> &nbsp; / &nbsp; ISMAIL HAMMOUDEH   /   GRAPH 1   /   ṢIFFĪN, 657 CE</small><h1>Who would kill ʿAmmār?</h1></div><div class=row><button id="motion">Pause motion</button><button id="fs">Full screen</button></div></header>
 <nav id="presets"></nav>
-<div class="grid"><div id="map"><div id="draw"></div><div class=legend id="legend"></div></div>
+<div id="traceNote" hidden><span id="traceLabel"></span><button id="closeTrace">Show all paths</button></div><div class="grid"><div id="map"><div id="draw"></div><div class=legend id="legend"></div></div>
 <div id="side"><div><small id="mode"></small>
 <h2>Route survival</h2><div id="surv" aria-live="polite"></div>
 <p>Chance that a route reaches a collection if the Prophet said it.</p><p id="tag" style="color:#b1dfd2;margin:8px 0"></p></div>
-<div class="divider"><h2>Did he say it before battle?</h2><div id="post"></div>
-<p>Illustrative historical probability given that a report survives.</p>
-<label style="margin-top:10px">Prior probability <b id="pv"></b><input id="prior" type=range min=1 max=99 value=50></label>
-<label>False attribution rate <b id="fv"></b><input id="falsepos" type=range min=1 max=100 value=10></label>
-<small>These are your assumptions. Neither rate comes from the chains.</small></div></div></div>
+<div class="divider">
+<h2>Did he say it before battle?</h2><div id="post" aria-live="polite"></div>
+<div class="bfMark" id="bfMark"></div><p id="scopeNow"></p>
+<label style="margin-top:8px">Prior probability <b id="pv"></b><input id="prior" type=range min=1 max=99 value=50></label>
+<label>Common origin if untrue <b id="qv"></b><input id="q" type=range min=0 max=100 value=20></label>
+<p class="hint">Illustrative assumptions. A shared origin can produce many reports.</p>
+<a href="#history" class="entry">Test adversaries and fabrication ↓</a></div></div></div>
+
+
 <div id="selection"><div class="row"><select aria-label="Choose a transmitter" id="person"></select><span id="sw">Weight</span><input id="personal" aria-label="Individual credibility" type="range" min=0 max=1 step=.005><button id="off">Exclude</button><button id="restore">Restore</button><button id="reset">Reset all</button></div><p id="detail"></p></div>
 <div class="extra"><strong>Combine exclusions</strong><label><input id="sham" type="checkbox">Shām</label><label><input id="iraq" type="checkbox">Iraq</label><label><input id="kufa" type="checkbox">Kufa</label><label><input id="core" type="checkbox">Nine entries only</label><label><input id="mu" type="checkbox">Omit Muʿāwiya</label><label><input id="middle" type="checkbox">Regions apply only to intermediaries</label><button id="export">Save assumptions</button></div>
+<section id="history" aria-label="Historical inference">
+<div class="histHead"><div><small>HISTORICAL INFERENCE &nbsp; / &nbsp; SELECTED REPORTS</small>
+<h2>How much does agreement across the battle lines matter?</h2></div><a href="#presets">Back to the graph ↑</a></div>
+<p class="deck">Khuzayma reportedly acted on the saying. In Muʿāwiya’s camp, one account has ʿAbd Allāh cite it and another has Muʿāwiya dispute responsibility for the killing. Would a common story explain this pattern just as well?</p>
+<div class="histBar" role="group" aria-label="Historical scenarios" id="histPresets"></div>
+<p id="stateNote"></p>
+<div class="histGrid">
+<div class="histCol">
+<h3>How the evidence changes the odds</h3>
+<div class="tableScroll"><table id="stages"><thead><tr><th>What counts</th><th>Bayes factor</th><th>Posterior</th></tr></thead><tbody></tbody></table></div>
+<p class="muted">Step 1 uses the selected reports outside Muʿāwiya’s camp. Step 2 adds the saying in the selected camp accounts. Step 3 also scores how those accounts describe the reactions. Each row recalculates from the same prior.</p>
+<div class="reaction"><div><small>EXTRA FACTOR FROM THE REACTIONS</small><strong id="extraBF"></strong></div><p id="reactionNote"></p></div>
+<label class="checkline"><input type="checkbox" id="detailsOn" checked> Include the reported reactions in the main result</label>
+<p id="adverseNote"></p>
+<details class="tweak" open><summary>Which response matters more?</summary>
+<p class="muted">One account has Muʿāwiya ask why ʿAbd Allāh was with them. In the other, he reportedly shifts blame to those who brought ʿAmmār. Try a higher fabrication rate for either detail.</p>
+<div class="tableScroll"><table id="breakdown"><thead><tr><th>Detail added</th><th>Extra factor</th><th>Posterior</th></tr></thead><tbody></tbody></table></div>
+<p id="breakdownNote" class="muted"></p>
+<div class="condition"><b>Already convinced the saying circulated?</b><p>Use this separate calculator if you selected the reports because they contain the saying. Enter your probability of an actual pre-battle utterance <em>after</em> considering the core reports, but before using either reaction.</p>
+<label class="rangeRow">Starting belief after the core reports <b id="afterVal"></b><input id="afterCore" type="range" min="1" max="99" value="50"></label>
+<p id="conditional"></p><small>Only the extra factor is applied. This leaves the main prior unchanged and retains the model’s relative mix of alternatives after the core reports.</small></div></details>
+<h3>Could one story explain the agreement?</h3>
+<div id="curve"></div>
+<p id="curveText" class="muted"></p>
+<p id="threshold"></p>
+</div>
+<div class="histCol">
+<h3>Challenge the assumptions</h3>
+<p class="muted">These are hypothetical rates, not measured frequencies. Adjust the historical assumptions here, or change the transmission weights in the network above.</p>
+<div id="structural"></div><details class="tweak"><summary>How much scripting would change the verdict?</summary>
+<p>Even a small weight on wholesale invention can dominate the result. The scripted explanation needs one positive decision to supply the entire pattern, while the other explanations must account for each report. This asymmetry is deliberate and severe.</p>
+<label>Exact scripted share among common origins (%) <input id="lateExact" type="number" step="any" min="0" max="100" value="0"></label><p id="lateNote"></p>
+<p class="muted">Use a number between 0 and 100, including fractions of a percent. The slider above moves in whole percentage points.</p></details>
+<details class="tweak" open><summary>How likely is each kind of evidence?</summary>
+<p class="muted">“Saying” is the chance of a matching core report in a specified line. “Question” and “Blame” are the chances of each reported reaction <em>given</em> a matching saying. A later polemicist might find one reaction much easier to invent than the other.</p>
+<div id="rateGrid"></div>
+<p class="muted">For a broken line, the background row replaces the source rates. A fully scripted dossier uses the common-story row once for the whole pattern. Inputs range from 0.1% to 100%.</p></details>
+<details class="tweak"><summary>What each control means</summary>
+<p><b>Prior.</b> Your probability of a pre-battle utterance before using any of the five reports. Avoid putting these same reports into the prior.</p>
+<p><b>Common origin.</b> Given no utterance, how plausible is a shared post-battle origin before seeing these reports? It could involve an invention or an honest mistake. The remaining probability goes to separate attributions, still allowing the two camp stories to share a source.</p>
+<p><b>Whole dossier.</b> Within the common-origin alternative, set the fraction assigned to later construction of both texts and chains. At 100%, a single editorial act can supply the selected accounts without passing through the named routes. At 0%, the common story must spread down the modeled lines.</p>
+<p><b>Shared camp narrative.</b> When both opposing-camp channels function, one narrative may supply both positive accounts. At 100%, hearing a second version then adds no new independent source draw. This affects all three transmission models. It is separate from the known overlap in books and narrators.</p>
+<p>All these controls concern reports and their preservation. A historical utterance could reflect revelation, human anticipation or coincidence. This test cannot choose between them.</p></details>
+</div></div>
+<div class="histGrid lower">
+<div class="histCol">
+<h3 id="obsTitle">Which reports count?</h3>
+<p class="muted">Select the reports to score. Open a source to see its path and the result if you omit it. “Trace” highlights its nodes on Graph 1, even when the route is broken.</p>
+<div id="observations"></div>
+<button id="untrace" type="button">Clear trace</button> <button id="allEvidence" type="button">Select all five</button>
+</div>
+<div class="histCol">
+<h3>Which explanation fits?</h3>
+<p class="muted">Likelihood is the probability of the selected evidence under each explanation. The last column combines it with the starting weight. Each row is a competing scenario.</p>
+<div class="tableScroll"><table id="accountsTable"><thead><tr><th>Explanation</th><th>Before</th><th>Likelihood</th><th>After</th></tr></thead><tbody></tbody></table></div>
+<p id="compareText"></p>
+<p id="explanation"></p>
+<p id="sharedNote" class="muted"></p>
+<details class="tweak"><summary>Test another prior</summary><div id="priors"></div></details>
+<details class="tweak"><summary>Compare with the earlier one-report model</summary>
+<p>For the earlier presentation, E meant only that <em>some</em> report survives. This separate calculation uses all of Graph 1 and the prior above. It ignores the identities and content of the five reports.</p>
+<label class="rangeRow">False attribution rate <b id="fv"></b><input id="falsepos" type="range" min="1" max="100" value="10"></label>
+<p id="oldCalc"></p><p>With route survival s and false attribution rate f, the likelihood is s + (1 − s)f if the Prophet spoke and f otherwise. This slider affects only the earlier calculation.</p></details>
+</div></div>
+<details id="math" class="tweak"><summary>Calculation, sources and limits</summary>
+<div class="equations">
+<h3>The question</h3>
+<p>H means the Prophet said before Ṣiffīn that the rebellious faction would kill ʿAmmār. E is the pattern of positive reports you have selected. H concerns the historical utterance. It does not require a particular explanation of foreknowledge, verbatim agreement in all reports or the authenticity of every dialogue.</p>
+<h3>What the sources establish</h3>
+<p>These texts give us reports <em>about</em> opposing parties. They do not by themselves establish independent admissions by those parties. The narrated reply can count against interest if the exchange is early and accurately reported. It could also be a later author’s effective way to dramatize a polemic. Raise the common-story reaction rate to test that objection. Neither Muʿāwiya nor ʿAmr b. al-ʿĀṣ earns an extra witness merely for appearing in a scene. Excluding Muʿāwiya as a transmitting node therefore need not remove the account of his reply. To disregard the reply, switch the reactions off or omit that account.</p>
+<p>The five examples use representative paths through the existing Graph 1. Some nodes compress multiple people. The paths are a model of the named sources, not critical editions. The two Muslim paths share Shuʿba and a book. The three Aḥmad paths share a book. Ḥanẓala’s overlapping versions count once. Region tags filter the graph and never determine political affiliation. An excluded node removes any affected sample path from the comparison. A path removed from consideration contributes no negative testimony. The posterior depends on these five paths only. Changing a weight elsewhere may change route survival alone.</p>
+<h3>Computing joint probabilities</h3>
+<p>Graph 1 still calculates the chance of at least one surviving route across the entire network. The historical model separately uses the subset with named texts. A node’s current weight is its probability of faithfully relaying the item. Distinct nodes are assumed independent. A shared node receives just one outcome. Start with all five paths intact. For each node split the probability mass into success (unchanged) and failure (clear every affected path). This sums exactly over at most 32 surviving-path patterns. For a model X, average its conditional likelihood over these patterns.</p>
+<p class="formula">L<sub>X</sub> = Σ<sub>m</sub> P(m | weights) P(E | X, m)</p>
+<p>An intact ordinary path contributes the saying rate a<sub>X</sub>. For camp path j, uⱼ is the saying rate times its own reaction rate if the detail counts, or just the saying rate otherwise. With both camp paths intact the joint factor is (1 − d)u₁u₂ + d min(u₁,u₂). The shared-narrative setting d mixes independent draws with maximal positive dependence, modeled by comparing one uniform draw with both thresholds. This preserves both marginal probabilities. A broken channel instead uses its own independent background draw. All other source draws are independent conditional on explanation and mask.</p>
+<p>With no historical utterance, I denotes separate attributions, C a common account that spreads, and F a jointly scripted dossier. The latter bypasses transmission gates and supplies all positive sayings with one draw at a<sub>C</sub>. If any camp reaction is scored it also supplies the script with a single shared draw using the smaller of the requested common-story reaction rates (or the sole rate if only one is scored). This intentionally severe stress test allows invented isnāds. If no evidence is selected, every likelihood equals one.</p>
+<p class="formula">L<sub>0</sub> = (1 − q)L<sub>I</sub> + q[(1 − k)L<sub>C</sub> + kL<sub>F</sub>]<br>BF = L<sub>H</sub> / L<sub>0</sub><br>P(H | E) = p BF / (1 − p + p BF)</p>
+<p>Here p is the prior, q the chance of common origin under no utterance, and k the chance of the whole dossier given a common origin. The extra factor for reactions equals the full Bayes factor divided by the core-only factor. Never multiply the three cumulative rows. If the core reports already informed your prior, use only the extra factor for the new detail. The conditional calculator multiplies those starting odds by BF(full)/BF(core).</p>
+<h3>How far can the result travel?</h3>
+<p>These positive examples were selected after reading the sources. The model conditions on the proposed paths as opportunities for reporting. It does not estimate how the corpus was selected, model missing or contrary reports, date the traditions, or infer the rates from observed frequencies. The sensitivity analysis illustrates the consequences of assumptions. No percentage by itself establishes tawātur. For the wider case see <a href="./#papers-1" target="_blank" rel="noopener">Working Paper 1</a> and <a href="./#papers-2" target="_blank" rel="noopener">Working Paper 2</a>.</p>
+</div></details></section>
+
 <details><summary>How to read and challenge the calculation</summary>
-<p>Press 1–9 for a preset, F for full screen, or Space to pause the animation. A preset replaces personal edits and regional filters. The historical assumptions stay in place until you reset. Select any dot to inspect its city and edit its weight. An exclusion takes precedence over personal edits. A black dot has zero weight. Pale lines cannot lead from the source to a collection. The moving marks illustrate direction, not random trials.</p>
+<p>Press 1–9 for a preset, F for full screen, or Space to pause the animation. A preset replaces personal edits and regional filters. The historical settings stay in place when you switch transmission presets. Reset all restores the initial settings. Select any dot to inspect its city and edit its weight. A regional exclusion takes precedence over personal edits. A black dot has zero weight. Pale lines cannot lead from the source to a collection. The moving marks show the direction of transmission.</p>
 <p>Each of the 95 nodes represents the stipulated origin, a transmitter or grouped entry, or a collection. Graph 1 includes 168 directed links. Some collections and some transmitters represent groups. The regional tests use the graph’s Arabic place tags, including shared tags. Iraq covers Kufa, Basra, Wasit, Baghdad and al-Madāʾin. Shām uses the Shām tag. Both include the Companion layer unless you restrict them to intermediaries. The Kufa preset removes intermediaries alone, as in Table 4. Nine entries also omits the two supplementary aggregate links. Neither the source nor a collection is removed by a regional filter.</p>
 <p>The uniform preset assigns 0.50 to each person and 0.975 to each collection. The two graded presets reproduce the scales in Working Paper 1. The harsh test assigns 0.20 to intermediaries with three or more incoming links and leaves the other weights uniform. These are tests of assumptions, not ratings of anyone’s honesty. The full-network calculation uses the same exact binary decision diagram as the published Explorer. Each node succeeds independently. A shared transmitter receives one outcome for all paths.</p>
-<p>For the additional historical illustration let H mean that the Prophet said the words before Ṣiffīn and E mean only that some report exists. Set s equal to route survival, p to the prior probability of H, and f to the probability of a false attribution when no authentic route survives. Assume the same f if H is false. Then P(E given H) = s + (1 − s)f and P(E given no H) = f. Bayes’ rule gives p[s + (1 − s)f] / {p[s + (1 − s)f] + (1 − p)f}. The slider defaults are examples, not estimates. This simple illustration goes beyond Table 4. It does not model the precise corpus, borrowing, the reported agreement of adversaries or divine foreknowledge. At s = 0 the posterior returns to the prior.</p>
+<p>The main historical estimate uses the selected accounts above. The first version of the lab is available under “Compare with the earlier one-report model”.</p>
 <p>Sources include the <a href="https://ismaa3iil.fyi/isnad-bayesian-explorer/#guide" target="_blank" rel="noopener">original Explorer</a> and <a href="https://ismaa3iil.fyi/isnad-bayesian-explorer/#papers-1" target="_blank" rel="noopener">Working Paper 1</a>. All calculations run locally.</p></details></main><script>
 const G={"narrators": [{"id": "PROPHET", "en": "Prophet Muḥammad ﷺ (Root Origin)", "ar": "النبي محمد ﷺ (أصل النبوءة والحدث)", "city": "المدينة", "layer": 0, "tier": "T0_BOOK"}, {"id": "S_ABU_SAID", "en": "Abū Saʿīd al-Khudrī", "ar": "أبو سعيد الخدري", "city": "المدينة", "layer": 1, "tier": "T0_SAHABI"}, {"id": "S_ABU_QATADA", "en": "Abū Qatāda al-Anṣārī", "ar": "أبو قتادة الأنصاري", "city": "المدينة/الكوفة", "layer": 1, "tier": "T0_SAHABI"}, {"id": "S_UMM_SALAMA", "en": "Umm Salama", "ar": "أم سلمة (أم المؤمنين)", "city": "المدينة", "layer": 1, "tier": "T0_SAHABI"}, {"id": "S_ABDULLAH_AMR", "en": "ʿAbdullāh b. ʿAmr", "ar": "عبد الله بن عمرو بن العاص", "city": "مكة/الشام/مصر", "layer": 1, "tier": "T0_SAHABI"}, {"id": "S_AMR_AS", "en": "ʿAmr b. al-ʿĀṣ", "ar": "عمرو بن العاص السهمي", "city": "الشام/مصر", "layer": 1, "tier": "T0_SAHABI"}, {"id": "S_MUAWIYA", "en": "Muʿāwiya b. Abī Sufyān", "ar": "معاوية بن أبي سفيان", "city": "الشام", "layer": 1, "tier": "T0_SAHABI"}, {"id": "S_ABU_HURAYRA", "en": "Abū Hurayra", "ar": "أبو هريرة الدوسي", "city": "المدينة", "layer": 1, "tier": "T0_SAHABI"}, {"id": "S_AMR_HAZM", "en": "ʿAmr b. Ḥazm", "ar": "عمرو بن حزم الأنصاري", "city": "المدينة", "layer": 1, "tier": "T0_SAHABI"}, {"id": "S_KHUZAYMA", "en": "Khuzayma b. Thābit", "ar": "خزيمة بن ثابت (ذو الشهادتين)", "city": "المدينة/الكوفة", "layer": 1, "tier": "T0_SAHABI"}, {"id": "S_ALI", "en": "ʿAlī b. Abī Ṭālib", "ar": "علي بن أبي طالب", "city": "المدينة/الكوفة", "layer": 1, "tier": "T0_SAHABI"}, {"id": "S_AMMAR", "en": "ʿAmmār b. Yāsir", "ar": "عمار بن ياسر (صاحب الواقعة)", "city": "المدينة/الكوفة", "layer": 1, "tier": "T0_SAHABI"}, {"id": "S_HUDHAYFA", "en": "Ḥudhayfa b. al-Yamān", "ar": "حذيفة بن اليمان", "city": "المدائن/الكوفة", "layer": 1, "tier": "T0_SAHABI"}, {"id": "S_IBN_MASUD", "en": "Ibn Masʿūd", "ar": "عبد الله بن مسعود", "city": "الكوفة/المدينة", "layer": 1, "tier": "T0_SAHABI"}, {"id": "S_QAYS_SAD", "en": "Qays b. Saʿd", "ar": "قيس بن سعد بن عبادة", "city": "المدينة/الكوفة", "layer": 1, "tier": "T0_SAHABI"}, {"id": "S_IBN_ABBAS", "en": "Ibn ʿAbbās", "ar": "عبد الله بن عباس", "city": "مكة/البصرة", "layer": 1, "tier": "T0_SAHABI"}, {"id": "S_ABU_AYYUB", "en": "Abū Ayyūb al-Anṣārī", "ar": "أبو أيوب الأنصاري", "city": "المدينة/الكوفة", "layer": 1, "tier": "T0_SAHABI"}, {"id": "S_ABU_RAFI", "en": "Abū Rāfiʿ", "ar": "أبو رافع القبطي", "city": "المدينة/الكوفة", "layer": 1, "tier": "T0_SAHABI"}, {"id": "S_ABU_YASAR", "en": "Abū al-Yasar", "ar": "أبو اليسر كعب بن عمرو", "city": "المدينة", "layer": 1, "tier": "T0_SAHABI"}, {"id": "S_JABIR_SAMURA", "en": "Jābir b. Samura", "ar": "جابر بن سمرة السوائي", "city": "الكوفة", "layer": 1, "tier": "T0_SAHABI"}, {"id": "S_JABIR_ABD", "en": "Jābir b. ʿAbdillāh", "ar": "جابر بن عبد الله الأنصاري", "city": "المدينة", "layer": 1, "tier": "T0_SAHABI"}, {"id": "S_ANAS", "en": "Anas b. Mālik", "ar": "أنس بن مالك الأنصاري", "city": "البصرة", "layer": 1, "tier": "T0_SAHABI"}, {"id": "S_UTHMAN", "en": "ʿUthmān b. ʿAffān", "ar": "عثمان بن عفان الأموي", "city": "المدينة", "layer": 1, "tier": "T0_SAHABI"}, {"id": "S_AISHA", "en": "ʿĀ'isha bt. Abī Bakr", "ar": "عائشة بنت أبي بكر", "city": "المدينة", "layer": 1, "tier": "T0_SAHABI"}, {"id": "S_MUGHIRA", "en": "al-Mughīra b. Shuʿba", "ar": "المغيرة بن شعبة الثقفي", "city": "الكوفة", "layer": 1, "tier": "T0_SAHABI"}, {"id": "S_ZAYD_AWFA", "en": "Zayd b. Abī Awfā", "ar": "زيد بن أبي أوفى الأسلمي", "city": "المدينة/البصرة", "layer": 1, "tier": "T0_SAHABI"}, {"id": "S_ABU_MASUD", "en": "Abū Masʿūd al-Badrī", "ar": "أبو مسعود البدري", "city": "الكوفة", "layer": 1, "tier": "T0_SAHABI"}, {"id": "S_KAB_MALIK", "en": "Kaʿb b. ʿUjra / Mālik", "ar": "كعب بن عجرة / كعب بن مالك", "city": "المدينة/الكوفة", "layer": 1, "tier": "T0_SAHABI"}, {"id": "S_ABU_UMAMA", "en": "Abū Umāma al-Bāhilī", "ar": "أبو أمامة الباهلي", "city": "الشام (حمص)", "layer": 1, "tier": "T0_SAHABI"}, {"id": "S_USAMA_SHARIK", "en": "Usāma b. Sharīk", "ar": "أسامة بن شريك الثعلبي", "city": "الكوفة", "layer": 1, "tier": "T0_SAHABI"}, {"id": "S_ZIYAD_HARITH", "en": "Ziyād b. al-Ḥārith", "ar": "زياد بن الحارث الصدائي", "city": "مصر/الشام", "layer": 1, "tier": "T0_SAHABI"}, {"id": "S_ADI_HATIM", "en": "ʿAdī b. Ḥātim", "ar": "عدي بن حاتم الطائي", "city": "الكوفة", "layer": 1, "tier": "T0_SAHABI"}, {"id": "T_ABU_NADRA", "en": "Abū Naḍra al-ʿAbdī", "ar": "أبو نضرة العبدي", "city": "البصرة", "layer": 2, "tier": "T4_SADUQ"}, {"id": "T_IKRIMA", "en": "ʿIkrima (Mawlā)", "ar": "عكرمة مولى ابن عباس", "city": "مكة/البصرة", "layer": 2, "tier": "T3_THIQA_MUDALLIS"}, {"id": "T_ABU_HISHAM", "en": "Abū Hishām", "ar": "أبو هشام", "city": "مكة/البصرة", "layer": 2, "tier": "T6_MAQBUL"}, {"id": "T_KHAYRA", "en": "Khayra (Mother of Ḥasan)", "ar": "خيرة أم الحسن البصري", "city": "المدينة/البصرة", "layer": 2, "tier": "T6_MAQBUL"}, {"id": "T_HASAN_BASRI", "en": "al-Ḥasan al-Baṣrī", "ar": "الحسن البصري", "city": "البصرة", "layer": 2, "tier": "T3_THIQA_MUDALLIS"}, {"id": "T_SAID_ABI_HASAN", "en": "Saʿīd b. Abī al-Ḥasan", "ar": "سعيد بن أبي الحسن البصري", "city": "البصرة", "layer": 2, "tier": "T2_THIQA"}, {"id": "T_HANZALA_KH", "en": "Ḥanẓala b. Khuwaylid", "ar": "حنظلة بن خويلد العنبري", "city": "الكوفة/الشام", "layer": 2, "tier": "T4_SADUQ"}, {"id": "T_ABDULLAH_HARITH", "en": "ʿAbdullāh b. al-Ḥārith", "ar": "عبد الله بن الحارث الهاشمي", "city": "المدينة/البصرة", "layer": 2, "tier": "T2_THIQA"}, {"id": "T_ABD_RAHMAN_ZIYAD", "en": "ʿAbd al-Raḥmān b. Ziyād", "ar": "عبد الرحمن بن زياد الكوفي", "city": "الكوفة", "layer": 2, "tier": "T5_SADUQ_YAHIM"}, {"id": "T_ABD_RAHMAN_YAQUB", "en": "ʿAbd al-Raḥmān b. Yaʿqūb", "ar": "عبد الرحمن بن يعقوب الحرقي", "city": "المدينة", "layer": 2, "tier": "T2_THIQA"}, {"id": "T_MUH_AMR_HAZM", "en": "Muḥammad b. ʿAmr b. Ḥazm", "ar": "محمد بن عمرو بن حزم", "city": "المدينة", "layer": 2, "tier": "T2_THIQA"}, {"id": "T_MUH_UMARA", "en": "Muḥammad b. ʿUmāra", "ar": "محمد بن عمارة بن خزيمة", "city": "المدينة", "layer": 2, "tier": "T6_MAQBUL"}, {"id": "T_ALKAMA", "en": "ʿAlqama al-Nakhaʿī & Ziyād", "ar": "علقمة النخعي وزياد بن حرد", "city": "الكوفة", "layer": 2, "tier": "T1_THIQA_THABT"}, {"id": "T_SAID_MUSAYYIB", "en": "Ibn al-Musayyib & ʿUrwa", "ar": "سعيد بن المسيب وعروة بن الزبير", "city": "المدينة", "layer": 2, "tier": "T1_THIQA_THABT"}, {"id": "T_ABU_BAKHTARI", "en": "Abū al-Bakhtarī & ʿAmr", "ar": "أبو البختري وعمرو بن ميمون", "city": "الكوفة", "layer": 2, "tier": "T2_THIQA"}, {"id": "T_MUJAHID", "en": "Mujāhid b. Jabr", "ar": "مجاهد بن جبر المكي", "city": "مكة", "layer": 2, "tier": "T1_THIQA_THABT"}, {"id": "T_ABU_TAYYAH", "en": "Abū al-Tayyāḥ", "ar": "أبو التياح الضبعي", "city": "البصرة", "layer": 2, "tier": "T2_THIQA"}, {"id": "T_KULTHUM_JABR", "en": "Kulthūm b. Jabr", "ar": "كلثوم بن جبر المرادي", "city": "البصرة/واسط", "layer": 2, "tier": "T4_SADUQ"}, {"id": "T_TABARANI_KUFA", "en": "Ṭabarānī Kufan Chains (T48)", "ar": "أسانيد الطبراني الكوفية الإضافية (T48)", "city": "الكوفة", "layer": 2, "tier": "T7_DAIF"}, {"id": "T_TABARANI_MEDINA", "en": "Ṭabarānī Medinan Chains (T49)", "ar": "أسانيد الطبراني المدنية الإضافية (T49)", "city": "المدينة", "layer": 2, "tier": "T7_DAIF"}, {"id": "M_KHALID_HADHA", "en": "Khālid al-Ḥadhdhā'", "ar": "خالد الحذاء البصري", "city": "البصرة", "layer": 3, "tier": "T2_THIQA"}, {"id": "M_ABU_MASLAMA", "en": "Abū Maslama Saʿīd", "ar": "أبو مسلمة سعيد بن يزيد", "city": "البصرة", "layer": 3, "tier": "T2_THIQA"}, {"id": "M_DAWUD_ABI_HIND", "en": "Dāwūd b. Abī Hind", "ar": "داود بن أبي هند البصري", "city": "البصرة", "layer": 3, "tier": "T4_SADUQ"}, {"id": "M_AMR_DINAR", "en": "ʿAmr b. Dīnār", "ar": "عمرو بن دينار المكي", "city": "مكة", "layer": 3, "tier": "T1_THIQA_THABT"}, {"id": "M_ALA_ABD_RAHMAN", "en": "al-ʿAlā' b. ʿAbd al-Raḥmān", "ar": "العلاء بن عبد الرحمن", "city": "المدينة", "layer": 3, "tier": "T4_SADUQ"}, {"id": "M_ABU_BAKR_HAZM", "en": "Abū Bakr b. Ḥazm", "ar": "أبو بكر بن محمد بن حزم", "city": "المدينة", "layer": 3, "tier": "T1_THIQA_THABT"}, {"id": "M_AMASH", "en": "al-Aʿmash Sulaymān", "ar": "سليمان بن مهران الأعمش", "city": "الكوفة", "layer": 3, "tier": "T3_THIQA_MUDALLIS"}, {"id": "M_USAYD_MASUD", "en": "Usayd b. Masʿūd", "ar": "أسيد بن مسعود الكوفي", "city": "الكوفة", "layer": 3, "tier": "T6_MAQBUL"}, {"id": "M_ABU_AWN", "en": "Ibn ʿAwn al-Baṣrī", "ar": "عبد الله بن عون البصري", "city": "البصرة", "layer": 3, "tier": "T1_THIQA_THABT"}, {"id": "M_AYYUB", "en": "Ayyūb al-Sakhtiyānī", "ar": "أيوب السختياني", "city": "البصرة", "layer": 3, "tier": "T1_THIQA_THABT"}, {"id": "M_ABU_MASHAR", "en": "Abū Maʿshar al-Sindī", "ar": "أبو معشر نجيح السندي", "city": "المدينة/بغداد", "layer": 3, "tier": "T7_DAIF"}, {"id": "M_AJLAH", "en": "al-Ajlaḥ al-Kindī", "ar": "الأجلح بن عبد الله الكندي", "city": "الكوفة", "layer": 3, "tier": "T7_DAIF"}, {"id": "A_SHUBA", "en": "Shuʿba b. al-Ḥajjāj", "ar": "شعبة بن الحجاج", "city": "البصرة", "layer": 4, "tier": "T1_THIQA_THABT"}, {"id": "A_THAWRI", "en": "Sufyān al-Thawrī", "ar": "سفيان الثوري الكوفي", "city": "الكوفة", "layer": 4, "tier": "T1_THIQA_THABT"}, {"id": "A_ABD_AZIZ_MUKHTAR", "en": "ʿAbd al-ʿAzīz al-Dabbāgh", "ar": "عبد العزيز بن المختار", "city": "البصرة", "layer": 4, "tier": "T2_THIQA"}, {"id": "A_ABD_WAHHAB_TH", "en": "ʿAbd al-Wahhāb al-Thaqafī", "ar": "عبد الوهاب الثقفي", "city": "البصرة", "layer": 4, "tier": "T2_THIQA"}, {"id": "A_WUHEIB", "en": "Wuhayb & Yazīd b. Zurayʿ", "ar": "وهيب بن خالد ويزيد بن زريع", "city": "البصرة", "layer": 4, "tier": "T1_THIQA_THABT"}, {"id": "A_IBN_TAWUS", "en": "Ibn Ṭāwūs & Maʿmar", "ar": "ابن طاوس ومعمر بن راشد", "city": "اليمن/البصرة", "layer": 4, "tier": "T1_THIQA_THABT"}, {"id": "A_DARAWARDI", "en": "al-Darāwardī", "ar": "عبد العزيز الدراوردي", "city": "المدينة", "layer": 4, "tier": "T5_SADUQ_YAHIM"}, {"id": "A_AWWAM_HAWSHAB", "en": "al-ʿAwwām b. Ḥawshab", "ar": "العوام بن حوشب الواسطي", "city": "واسط", "layer": 4, "tier": "T2_THIQA"}, {"id": "A_ABU_MUAWIYA", "en": "Abū Muʿāwiya & Jarīr", "ar": "أبو معاوية الضرير وجرير", "city": "الكوفة/الري", "layer": 4, "tier": "T2_THIQA"}, {"id": "A_HAMMAD_SALAMA", "en": "Ḥammād b. Salama", "ar": "حماد بن سلمة البصري", "city": "البصرة", "layer": 4, "tier": "T2_THIQA"}, {"id": "A_SHARIK", "en": "Sharīk al-Qāḍī", "ar": "شريك بن عبد الله القاضي", "city": "الكوفة", "layer": 4, "tier": "T5_SADUQ_YAHIM"}, {"id": "K_MUSADDAD", "en": "Musaddad b. Musarhad", "ar": "مسدد بن مسرهد البصري", "city": "البصرة", "layer": 5, "tier": "T1_THIQA_THABT"}, {"id": "K_IBRAHIM_MUSA", "en": "Ibrāhīm b. Mūsā al-Rāzī", "ar": "إبراهيم بن موسى الرازي", "city": "الري", "layer": 5, "tier": "T1_THIQA_THABT"}, {"id": "K_GHUNDAR", "en": "Muḥammad b. Jaʿfar Ghundar", "ar": "محمد بن جعفر غندر", "city": "البصرة", "layer": 5, "tier": "T1_THIQA_THABT"}, {"id": "K_NADR_SHUMAIL", "en": "al-Naḍr b. Shumayl", "ar": "النضر بن شميل وخالد الحارث", "city": "البصرة/مرو", "layer": 5, "tier": "T1_THIQA_THABT"}, {"id": "K_IBN_ABI_ADI", "en": "Ibn Abī ʿAdī & ʿAffān", "ar": "ابن أبي عدي وعفان", "city": "البصرة", "layer": 5, "tier": "T1_THIQA_THABT"}, {"id": "K_ABD_SAMAD", "en": "ʿAbd al-Ṣamad & Ṭayālisī", "ar": "عبد الصمد والطيالسي وابن علية", "city": "البصرة", "layer": 5, "tier": "T1_THIQA_THABT"}, {"id": "K_YAZID_HARUN", "en": "Yazīd b. Hārūn & Abū Nuʿaym", "ar": "يزيد بن هارون وأبو نعيم", "city": "واسط/الكوفة", "layer": 5, "tier": "T1_THIQA_THABT"}, {"id": "K_ABD_RAZZAQ", "en": "ʿAbd al-Razzāq al-Ṣanʿānī", "ar": "عبد الرزاق الصنعاني", "city": "اليمن", "layer": 5, "tier": "T1_THIQA_THABT"}, {"id": "K_ABU_MUSAB", "en": "Abū Muṣʿab al-Zuhrī", "ar": "أبو مصعب الزهري المدني", "city": "المدينة", "layer": 5, "tier": "T2_THIQA"}, {"id": "K_KHALAF_YUNUS", "en": "Khalaf & Yūnus al-Mu'addib", "ar": "خلف بن الوليد ويونس المؤدب", "city": "بغداد", "layer": 5, "tier": "T4_SADUQ"}, {"id": "K_NASR_SHUYUKH", "en": "Informants of Naṣr & Ṭabarī", "ar": "شيوخ نصر بن مزاحم والطبري", "city": "الكوفة/بغداد", "layer": 5, "tier": "T7_DAIF"}, {"id": "B_BUKHARI_FULL", "en": "Ṣaḥīḥ al-Bukhārī (Full)", "ar": "صحيح البخاري (النسخة الكاملة)", "city": "بخارى/المشرق", "layer": 6, "tier": "T0_BOOK"}, {"id": "B_MUSLIM", "en": "Ṣaḥīḥ Muslim", "ar": "صحيح مسلم (2915 و2916)", "city": "نيسابور", "layer": 6, "tier": "T0_BOOK"}, {"id": "B_AHMAD", "en": "Musnad Aḥmad b. Ḥanbal", "ar": "مسند الإمام أحمد بن حنبل", "city": "بغداد", "layer": 6, "tier": "T0_BOOK"}, {"id": "B_NASAI", "en": "al-Nasā'ī (Sunan/Khaṣā'iṣ)", "ar": "السنن الكبرى والخصائص للنسائي", "city": "مصر/الشام", "layer": 6, "tier": "T0_BOOK"}, {"id": "B_TIRMIDHI", "en": "Tirmidhī, Ibn Ḥibbān & Ḥākim", "ar": "الترمذي وابن حبان والحاكم", "city": "خراسان", "layer": 6, "tier": "T0_BOOK"}, {"id": "B_TABARANI_BAZZAR", "en": "al-Ṭabarānī & al-Bazzār", "ar": "المعجم الكبير للطبراني والبزار", "city": "أصفهان/البصرة/بغداد", "layer": 6, "tier": "T0_BOOK"}, {"id": "B_IBN_SAD_BALADHURI", "en": "Ibn Saʿd & al-Balādhurī", "ar": "الطبقات لابن سعد وأنساب البلاذري", "city": "بغداد", "layer": 6, "tier": "T0_BOOK"}, {"id": "B_TABARI_NASR", "en": "al-Ṭabarī & Naṣr (Ṣiffīn)", "ar": "وقعة صفين لنصر وتاريخ الطبري", "city": "الكوفة/بغداد", "layer": 6, "tier": "T0_BOOK"}, {"id": "B_SHIA_ZAYDI_IBADI", "en": "Shi'i, Zaydi & Ibāḍī Sources", "ar": "مصادر الشيعة والزيدية والإباضية", "city": "الكوفة/قم/اليمن/المغرب", "layer": 6, "tier": "T0_BOOK"}], "edges": [{"from": "PROPHET", "to": "S_ABU_SAID"}, {"from": "PROPHET", "to": "S_ABU_QATADA"}, {"from": "PROPHET", "to": "S_UMM_SALAMA"}, {"from": "PROPHET", "to": "S_ABDULLAH_AMR"}, {"from": "PROPHET", "to": "S_AMR_AS"}, {"from": "PROPHET", "to": "S_MUAWIYA"}, {"from": "PROPHET", "to": "S_ABU_HURAYRA"}, {"from": "PROPHET", "to": "S_AMR_HAZM"}, {"from": "PROPHET", "to": "S_KHUZAYMA"}, {"from": "PROPHET", "to": "S_ALI"}, {"from": "PROPHET", "to": "S_AMMAR"}, {"from": "PROPHET", "to": "S_HUDHAYFA"}, {"from": "PROPHET", "to": "S_IBN_MASUD"}, {"from": "PROPHET", "to": "S_QAYS_SAD"}, {"from": "PROPHET", "to": "S_IBN_ABBAS"}, {"from": "PROPHET", "to": "S_ABU_AYYUB"}, {"from": "PROPHET", "to": "S_ABU_RAFI"}, {"from": "PROPHET", "to": "S_ABU_YASAR"}, {"from": "PROPHET", "to": "S_JABIR_SAMURA"}, {"from": "PROPHET", "to": "S_JABIR_ABD"}, {"from": "PROPHET", "to": "S_ANAS"}, {"from": "PROPHET", "to": "S_UTHMAN"}, {"from": "PROPHET", "to": "S_AISHA"}, {"from": "PROPHET", "to": "S_MUGHIRA"}, {"from": "PROPHET", "to": "S_ZAYD_AWFA"}, {"from": "PROPHET", "to": "S_ABU_MASUD"}, {"from": "PROPHET", "to": "S_KAB_MALIK"}, {"from": "PROPHET", "to": "S_ABU_UMAMA"}, {"from": "PROPHET", "to": "S_USAMA_SHARIK"}, {"from": "PROPHET", "to": "S_ZIYAD_HARITH"}, {"from": "PROPHET", "to": "S_ADI_HATIM"}, {"from": "S_ABU_QATADA", "to": "S_ABU_SAID"}, {"from": "S_ABU_SAID", "to": "T_ABU_NADRA"}, {"from": "T_ABU_NADRA", "to": "M_ABU_MASLAMA"}, {"from": "M_ABU_MASLAMA", "to": "A_SHUBA"}, {"from": "A_SHUBA", "to": "K_GHUNDAR"}, {"from": "A_SHUBA", "to": "K_NADR_SHUMAIL"}, {"from": "K_GHUNDAR", "to": "B_MUSLIM"}, {"from": "K_GHUNDAR", "to": "B_AHMAD"}, {"from": "K_NADR_SHUMAIL", "to": "B_MUSLIM"}, {"from": "K_NADR_SHUMAIL", "to": "B_AHMAD"}, {"from": "K_NADR_SHUMAIL", "to": "B_NASAI"}, {"from": "T_ABU_NADRA", "to": "M_DAWUD_ABI_HIND"}, {"from": "M_DAWUD_ABI_HIND", "to": "K_IBN_ABI_ADI"}, {"from": "K_IBN_ABI_ADI", "to": "B_AHMAD"}, {"from": "K_IBN_ABI_ADI", "to": "B_TABARANI_BAZZAR"}, {"from": "S_ABU_SAID", "to": "T_IKRIMA"}, {"from": "S_IBN_ABBAS", "to": "T_IKRIMA"}, {"from": "T_IKRIMA", "to": "M_KHALID_HADHA"}, {"from": "M_KHALID_HADHA", "to": "A_ABD_AZIZ_MUKHTAR"}, {"from": "M_KHALID_HADHA", "to": "A_ABD_WAHHAB_TH"}, {"from": "M_KHALID_HADHA", "to": "A_SHUBA"}, {"from": "M_KHALID_HADHA", "to": "A_WUHEIB"}, {"from": "A_ABD_AZIZ_MUKHTAR", "to": "K_MUSADDAD"}, {"from": "A_ABD_WAHHAB_TH", "to": "K_IBRAHIM_MUSA"}, {"from": "K_MUSADDAD", "to": "B_BUKHARI_FULL"}, {"from": "K_IBRAHIM_MUSA", "to": "B_BUKHARI_FULL"}, {"from": "A_WUHEIB", "to": "K_IBN_ABI_ADI"}, {"from": "A_WUHEIB", "to": "B_TIRMIDHI"}, {"from": "K_GHUNDAR", "to": "B_NASAI"}, {"from": "S_ABU_SAID", "to": "T_ABU_HISHAM"}, {"from": "T_ABU_HISHAM", "to": "M_AMR_DINAR"}, {"from": "M_AMR_DINAR", "to": "A_SHUBA"}, {"from": "A_SHUBA", "to": "K_IBN_ABI_ADI"}, {"from": "S_ABDULLAH_AMR", "to": "T_MUJAHID"}, {"from": "A_THAWRI", "to": "K_YAZID_HARUN"}, {"from": "K_YAZID_HARUN", "to": "B_AHMAD"}, {"from": "S_UMM_SALAMA", "to": "T_KHAYRA"}, {"from": "T_KHAYRA", "to": "T_HASAN_BASRI"}, {"from": "T_KHAYRA", "to": "T_SAID_ABI_HASAN"}, {"from": "T_HASAN_BASRI", "to": "M_KHALID_HADHA"}, {"from": "T_SAID_ABI_HASAN", "to": "M_KHALID_HADHA"}, {"from": "T_HASAN_BASRI", "to": "M_ABU_AWN"}, {"from": "T_HASAN_BASRI", "to": "M_AYYUB"}, {"from": "M_KHALID_HADHA", "to": "K_ABD_SAMAD"}, {"from": "M_AYYUB", "to": "K_ABD_SAMAD"}, {"from": "M_ABU_AWN", "to": "K_ABD_SAMAD"}, {"from": "A_SHUBA", "to": "K_ABD_SAMAD"}, {"from": "K_ABD_SAMAD", "to": "B_MUSLIM"}, {"from": "K_ABD_SAMAD", "to": "B_AHMAD"}, {"from": "K_ABD_SAMAD", "to": "B_NASAI"}, {"from": "S_ABDULLAH_AMR", "to": "T_HANZALA_KH"}, {"from": "S_AMR_AS", "to": "T_HANZALA_KH"}, {"from": "S_MUAWIYA", "to": "T_HANZALA_KH"}, {"from": "T_HANZALA_KH", "to": "M_USAYD_MASUD"}, {"from": "M_USAYD_MASUD", "to": "A_AWWAM_HAWSHAB"}, {"from": "M_USAYD_MASUD", "to": "A_SHUBA"}, {"from": "A_AWWAM_HAWSHAB", "to": "K_YAZID_HARUN"}, {"from": "K_YAZID_HARUN", "to": "B_NASAI"}, {"from": "S_ABDULLAH_AMR", "to": "T_ABDULLAH_HARITH"}, {"from": "S_AMR_AS", "to": "T_ABDULLAH_HARITH"}, {"from": "T_ABDULLAH_HARITH", "to": "T_ABD_RAHMAN_ZIYAD"}, {"from": "S_ABDULLAH_AMR", "to": "T_ABD_RAHMAN_ZIYAD"}, {"from": "T_ABD_RAHMAN_ZIYAD", "to": "M_AMASH"}, {"from": "M_AMASH", "to": "A_THAWRI"}, {"from": "M_AMASH", "to": "A_ABU_MUAWIYA"}, {"from": "A_ABU_MUAWIYA", "to": "B_AHMAD"}, {"from": "A_ABU_MUAWIYA", "to": "B_NASAI"}, {"from": "A_ABU_MUAWIYA", "to": "B_TIRMIDHI"}, {"from": "A_ABU_MUAWIYA", "to": "B_TABARANI_BAZZAR"}, {"from": "S_ABU_HURAYRA", "to": "T_ABD_RAHMAN_YAQUB"}, {"from": "T_ABD_RAHMAN_YAQUB", "to": "M_ALA_ABD_RAHMAN"}, {"from": "M_ALA_ABD_RAHMAN", "to": "A_DARAWARDI"}, {"from": "A_DARAWARDI", "to": "K_ABU_MUSAB"}, {"from": "K_ABU_MUSAB", "to": "B_TIRMIDHI"}, {"from": "K_ABU_MUSAB", "to": "B_TABARANI_BAZZAR"}, {"from": "S_AMR_HAZM", "to": "T_MUH_AMR_HAZM"}, {"from": "T_MUH_AMR_HAZM", "to": "M_ALA_ABD_RAHMAN"}, {"from": "T_MUH_AMR_HAZM", "to": "M_ABU_BAKR_HAZM"}, {"from": "M_ALA_ABD_RAHMAN", "to": "M_ABU_BAKR_HAZM"}, {"from": "M_ABU_BAKR_HAZM", "to": "A_IBN_TAWUS"}, {"from": "A_IBN_TAWUS", "to": "K_ABD_RAZZAQ"}, {"from": "K_ABD_RAZZAQ", "to": "B_AHMAD"}, {"from": "K_ABD_RAZZAQ", "to": "B_TIRMIDHI"}, {"from": "K_ABD_RAZZAQ", "to": "B_IBN_SAD_BALADHURI"}, {"from": "S_KHUZAYMA", "to": "T_MUH_UMARA"}, {"from": "T_MUH_UMARA", "to": "M_ABU_MASHAR"}, {"from": "M_ABU_MASHAR", "to": "K_KHALAF_YUNUS"}, {"from": "K_KHALAF_YUNUS", "to": "B_AHMAD"}, {"from": "K_KHALAF_YUNUS", "to": "B_IBN_SAD_BALADHURI"}, {"from": "K_KHALAF_YUNUS", "to": "B_TABARANI_BAZZAR"}, {"from": "S_HUDHAYFA", "to": "T_ALKAMA"}, {"from": "S_IBN_MASUD", "to": "T_ALKAMA"}, {"from": "S_ALI", "to": "T_SAID_MUSAYYIB"}, {"from": "S_ALI", "to": "T_ABU_BAKHTARI"}, {"from": "S_AMMAR", "to": "T_ABU_BAKHTARI"}, {"from": "S_AMMAR", "to": "T_SAID_MUSAYYIB"}, {"from": "S_UMM_SALAMA", "to": "T_SAID_MUSAYYIB"}, {"from": "S_UMM_SALAMA", "to": "T_HASAN_BASRI"}, {"from": "T_HASAN_BASRI", "to": "A_HAMMAD_SALAMA"}, {"from": "T_ABU_BAKHTARI", "to": "M_AJLAH"}, {"from": "T_ABU_BAKHTARI", "to": "A_THAWRI"}, {"from": "S_ABU_RAFI", "to": "T_TABARANI_MEDINA"}, {"from": "S_ABU_YASAR", "to": "T_TABARANI_MEDINA"}, {"from": "S_JABIR_SAMURA", "to": "T_TABARANI_KUFA"}, {"from": "S_JABIR_ABD", "to": "T_TABARANI_MEDINA"}, {"from": "S_UTHMAN", "to": "T_TABARANI_MEDINA"}, {"from": "S_AISHA", "to": "T_TABARANI_MEDINA"}, {"from": "S_ABU_MASUD", "to": "T_TABARANI_KUFA"}, {"from": "S_KAB_MALIK", "to": "T_TABARANI_KUFA"}, {"from": "S_USAMA_SHARIK", "to": "T_TABARANI_KUFA"}, {"from": "T_TABARANI_KUFA", "to": "B_TABARANI_BAZZAR"}, {"from": "T_TABARANI_MEDINA", "to": "B_TABARANI_BAZZAR"}, {"from": "S_QAYS_SAD", "to": "T_KULTHUM_JABR"}, {"from": "S_MUGHIRA", "to": "T_KULTHUM_JABR"}, {"from": "S_ANAS", "to": "T_ABU_TAYYAH"}, {"from": "S_ABU_AYYUB", "to": "T_ALKAMA"}, {"from": "S_ZAYD_AWFA", "to": "T_ABU_TAYYAH"}, {"from": "S_ABU_UMAMA", "to": "T_HANZALA_KH"}, {"from": "S_ZIYAD_HARITH", "to": "T_HANZALA_KH"}, {"from": "S_ADI_HATIM", "to": "T_ALKAMA"}, {"from": "T_ALKAMA", "to": "M_AMASH"}, {"from": "T_SAID_MUSAYYIB", "to": "M_AJLAH"}, {"from": "T_SAID_MUSAYYIB", "to": "A_IBN_TAWUS"}, {"from": "T_ABU_TAYYAH", "to": "A_HAMMAD_SALAMA"}, {"from": "T_KULTHUM_JABR", "to": "M_ABU_AWN"}, {"from": "M_AJLAH", "to": "A_SHARIK"}, {"from": "A_SHARIK", "to": "K_YAZID_HARUN"}, {"from": "A_SHARIK", "to": "B_TABARANI_BAZZAR"}, {"from": "A_HAMMAD_SALAMA", "to": "B_AHMAD"}, {"from": "A_HAMMAD_SALAMA", "to": "B_TIRMIDHI"}, {"from": "M_AJLAH", "to": "K_NASR_SHUYUKH"}, {"from": "T_ALKAMA", "to": "K_NASR_SHUYUKH"}, {"from": "A_HAMMAD_SALAMA", "to": "K_YAZID_HARUN"}, {"from": "A_HAMMAD_SALAMA", "to": "B_TABARANI_BAZZAR"}, {"from": "A_HAMMAD_SALAMA", "to": "B_IBN_SAD_BALADHURI"}, {"from": "K_NASR_SHUYUKH", "to": "B_TABARI_NASR"}, {"from": "K_NASR_SHUYUKH", "to": "B_SHIA_ZAYDI_IBADI"}], "tiers": [{"id": "T0_BOOK", "w_old": 0.95, "w_new": 0.975, "en": "T0: Canonical Compilation (Book)", "ar": "T0: مصنف متواتر النسبة لمؤلفه (كتاب مصدر)", "de": "T0: Kanonische Sammlung (Werk)"}, {"id": "T0_SAHABI", "w_old": 0.85, "w_new": 0.925, "en": "T1: Companion Eyewitness (Ṣaḥābī)", "ar": "T1: صحابي شهد الوقعة أو سمع النبي ﷺ", "de": "T1: Gefährten-Augenzeuge (Ṣaḥābī)"}, {"id": "T1_THIQA_THABT", "w_old": 0.72, "w_new": 0.86, "en": "T2: Master Critic / Ḥāfiẓ (Thiqa Thabt)", "ar": "T2: ثقة ثبت / إمام حافظ حجة", "de": "T2: Meisterkritiker / Ḥāfiẓ (Thiqa Thabt)"}, {"id": "T2_THIQA", "w_old": 0.58, "w_new": 0.79, "en": "T3: Reliable & Accurate (Thiqa)", "ar": "T3: ثقة متقن", "de": "T3: Zuverlässiger Überlieferer (Thiqa)"}, {"id": "T3_THIQA_MUDALLIS", "w_old": 0.45, "w_new": 0.725, "en": "T4: Reliable with Tadlīs/Irsāl or Bias", "ar": "T4: ثقة يدلس أو يرسل / رمي ببدعة", "de": "T4: Zuverlässig mit Tadlīs/Irsāl oder Tendenz"}, {"id": "T4_SADUQ", "w_old": 0.35, "w_new": 0.675, "en": "T5: Truthful / Fair (Ṣadūq)", "ar": "T5: صدوق / لا بأس به", "de": "T5: Wahrhaftig / Gut (Ṣadūq)"}, {"id": "T5_SADUQ_YAHIM", "w_old": 0.26, "w_new": 0.63, "en": "T6a: Truthful with Memory Slips", "ar": "T6-أ: صدوق يهم / تغير حفظه", "de": "T6a: Wahrhaftig mit Gedächtnisfehlern"}, {"id": "T6_MAQBUL", "w_old": 0.22, "w_new": 0.61, "en": "T6b: Acceptable When Corroborated (Maqbūl)", "ar": "T6-ب: مقبول / مستور", "de": "T6b: Akzeptabel bei Bestätigung (Maqbūl)"}, {"id": "T7_DAIF", "w_old": 0.12, "w_new": 0.56, "en": "T7: Weak in Precision (Ḍaʿīf)", "ar": "T7: ضعيف يعتبر به / لين الحديث", "de": "T7: Schwach in der Präzision (Ḍaʿīf)"}, {"id": "T8_MATRUK_HIST", "w_old": 0.05, "w_new": 0.525, "en": "T8: Severely Weak / Chronicler (Matrūk/Akhbārī)", "ar": "T8: ضعيف جداً / إخباري مضعف حديثياً", "de": "T8: Sehr schwach / Chronist (Akhbārī)"}, {"id": "T9_KADHDHAB", "w_old": 0.005, "w_new": 0.005, "en": "T9: Accused Fabricator (Kadhdhāb)", "ar": "T9: كذاب / وضاع (مستثنى من النصف)", "de": "T9: Fälscher (Kadhdhāb — ausgenommen)"}], "core": ["S_ABU_SAID", "S_ABU_QATADA", "S_UMM_SALAMA", "S_ABDULLAH_AMR", "S_AMR_AS", "S_MUAWIYA", "S_ABU_HURAYRA", "S_AMR_HAZM", "S_KHUZAYMA"]};
 // One decision per distinct node. Reuse the compiled circuit for every assignment of weights.
@@ -115,6 +230,83 @@ keys.forEach(k=>{parents[k]=[];children[k]=[]});E.forEach(({from,to})=>{parents[
 let order=[],pending=keys.slice();
 while(pending.length){let k=pending.find(k=>parents[k].every(j=>order.includes(j)));if(!k)throw Error('cycle');order.push(k);pending.splice(pending.indexOf(k),1)}
 const calculate=compileCircuit(order,parents,children,layers[6]);
+// A likelihood for selected positive observations on documented paths.
+// The input mask records intact paths. Intersect it with a failed node's complement.
+// Thus an intermediary or book shared across paths has one outcome.
+const accounts=[
+ {key:'qatada',title:'Abū Qatāda via Abū Saʿīd',label:'Muslim 2915a–b',href:'https://sunnah.com/muslim:2915b',
+  path:'S_ABU_QATADA S_ABU_SAID T_ABU_NADRA M_ABU_MASLAMA A_SHUBA K_NADR_SHUMAIL B_MUSLIM',
+  note:'Abū Saʿīd names an earlier informant. The al-Naḍr version identifies Abū Qatāda. This counts as one line. <a href="https://sunnah.com/muslim:2915a" target="_blank" rel="noopener">See the wording in 2915a.</a>'},
+ {key:'salama',title:'Umm Salama',label:'Muslim 2916a',href:'https://sunnah.com/muslim:2916a',
+  path:'S_UMM_SALAMA T_KHAYRA T_SAID_ABI_HASAN M_KHALID_HADHA A_SHUBA K_GHUNDAR B_MUSLIM',
+  note:'The route through Khayra and Saʿīd reaches Shuʿba separately. It shares Shuʿba and the Muslim collection node with the first line.'},
+ {key:'khuzayma',title:'Khuzayma’s response',label:'Aḥmad 21873',href:'https://ablibrary.net/book_content/b/13317/198?lang=ar',
+  path:'S_KHUZAYMA T_MUH_UMARA M_ABU_MASHAR K_KHALAF_YUNUS B_AHMAD',
+  note:'A family report links his decision to fight on ʿAlī’s side to ʿAmmār’s death. I count the saying once, without a bonus for drawing his sword. The chain through Abū Maʿshar is disputed. Try removing it.'},
+ {key:'hanzala',title:'ʿAbd Allāh b. ʿAmr in Muʿāwiya’s camp',label:'Aḥmad 6538',href:'https://dorar.net/h/vBNsWgtx/osoul',opponent:true,
+  path:'S_ABDULLAH_AMR T_HANZALA_KH M_USAYD_MASUD A_AWWAM_HAWSHAB K_YAZID_HARUN B_AHMAD',
+  note:'ʿAbd Allāh cites the prediction when two men claim the killing. Muʿāwiya reportedly asks why he is with them. He distinguishes accompanying his father from fighting. <a href="https://dorar.net/h/dHpeDGvH/osoul" target="_blank" rel="noopener">Aḥmad 6929</a> shares this line and adds no second vote. The cited text names Aswad b. Masʿūd. The original graph labels that position Usayd. This mapping is provisional. Untick to omit it.'},
+ {key:'hazm',title:'ʿAmr b. al-ʿĀṣ and Muʿāwiya’s reply',label:'Aḥmad 17778',href:'https://dorar.net/h/UO13jRbR/osoul',opponent:true,
+  path:'S_AMR_HAZM T_MUH_AMR_HAZM M_ABU_BAKR_HAZM A_IBN_TAWUS K_ABD_RAZZAQ B_AHMAD',
+  note:'In the Ibn Ḥazm account, ʿAmr b. al-ʿĀṣ reports hearing the prediction. Muʿāwiya reportedly blames those who brought ʿAmmār into battle. This is a response within a narrated scene. The graph starts with ʿAmr b. Ḥazm, whose son reports the scene. The label is a proxy for that family account. Muṣannaf 20427 and Aḥmad 17778 share ʿAbd al-Razzāq.'}
+];
+accounts.forEach((a,i)=>{a.ids=a.path.split(' ');a.bit=1<<i;for(let j=0;j<a.ids.length;j++)if(!by[a.ids[j]]||!parents[a.ids[j]].includes(j?a.ids[j-1]:'PROPHET'))throw Error('Unmapped path in '+a.key)});
+const oppMask=24,allMask=31
+const incidence={};accounts.forEach(a=>a.ids.forEach(id=>incidence[id]=(incidence[id]||0)|a.bit))
+const bits=x=>{let n=0;while(x){n++;x&=x-1}return n}
+function intactLaw(weights){
+ let law=new Float64Array(32);law[allMask]=1
+ for(const [id,paths] of Object.entries(incidence)){
+  let p=weights[id]
+  if(!Number.isFinite(p)||p<0||p>1)throw Error('Bad weight '+id)
+  if(p===1)continue
+  const next=new Float64Array(32)
+  for(let m=0;m<32;m++)if(law[m]){
+    next[m]+=p*law[m];next[m&~paths]+=(1-p)*law[m]
+  }
+  law=next
+ }
+ return law
+}
+// Probability of the selected reports conditional on intact-path state m.
+// For intact opposing accounts the copy component draws the whole bundle once.
+function integrated(law,mask,features,core,reply,blame,z){
+ let total=0
+ for(let m=0;m<32;m++){
+  if(!law[m])continue
+  const ok=m&mask, bad=mask&~m, opp=bits(ok&oppMask)
+  const r1=(features&8)?reply:1,r2=(features&16)?blame:1
+  const v1=(ok&8)?core*r1:1,v2=(ok&16)?core*r2:1
+  const joint=opp===2?(1-z.link)*v1*v2+z.link*Math.min(v1,v2):v1*v2
+  const fallback=((bad&features&8)?z.noiseReply:1)*((bad&features&16)?z.noiseBlame:1)
+  total+=law[m]*joint*core**bits(ok&~oppMask)*z.noise**bits(bad)*fallback
+ }
+ return total
+}
+function compare(law,mask,detail,z,featureMask=oppMask){
+ const features=detail?(mask&featureMask&oppMask):0
+ const genuine=integrated(law,mask,features,z.h,z.hr,z.hb,z)
+ const independent=integrated(law,mask,features,z.i,z.ir,z.ib,z)
+ const spread=integrated(law,mask,features,z.c,z.cr,z.cb,z)
+ // One editorial decision supplies the selected dossier across all paths.
+ const scripted=mask?z.c*Math.min((features&8)?z.cr:1,(features&16)?z.cb:1):1
+ const common=(1-z.late)*spread+z.late*scripted
+ const alt=(1-z.q)*independent+z.q*common
+ const W=[z.p*genuine,(1-z.p)*(1-z.q)*independent,(1-z.p)*z.q*(1-z.late)*spread,(1-z.p)*z.q*z.late*scripted]
+ const total=W.reduce((a,b)=>a+b,0)
+ return {mask,detail,features,genuine,independent,spread,scripted,common,alt,bf:genuine/alt,post:W[0]/total,shares:W.map(v=>v/total),qAfter:(z.q*common)/alt}
+}
+function infer(weights,mask,details,z){
+ const law=intactLaw(weights)
+ const requested=mask
+ const excluded=accounts.filter(a=>a.ids.some(id=>weights[id]===0)).reduce((m,a)=>m|a.bit,0)
+ mask=mask&~excluded
+ const ordinary=compare(law,mask,false,z),full=compare(law,mask,true,z),without=compare(law,mask&~oppMask,false,z)
+ const active=details?full:ordinary
+ return {requested,mask,excluded,ordinary,full,without,active,questionOnly:compare(law,mask,true,z,8),blameOnly:compare(law,mask,true,z,16),increment:full.bf/ordinary.bf,
+         omitted:accounts.map(a=>compare(law,mask&~a.bit,details,z).bf),law}
+}
+
 const palette=['#08090a','#c5323b','#dc7616','#097da1','#088455','#7451a8'];
 function color(p){return palette[p===0?0:p<.3?1:p<.5?2:p<.75?3:p<.95?4:5]}
 $('legend').innerHTML=['Excluded','Below 30%','30 to <50%','50 to <75%','75 to <95%','95 to 100%'].map((v,i)=>'<span><i class="dot" style="background:'+palette[i]+'"></i>'+v.replace('<','&lt;')+'</span>').join('');
@@ -155,15 +347,146 @@ function preset(i){
 }
 function select(){let k=$('person').value,n=by[k];if(!k)return;
  $('personal').value=base[k];$('sw').textContent='Weight '+(100*w[k]).toFixed(1)+'%';
- $('detail').textContent=n.en+'  /  '+n.ar+'  /  '+n.city+'    •    '+parents[k].length+' incoming, '+children[k].length+' outgoing links'+(w[k]===0&&base[k]>0?'    •    Filtered out':'');
+ $('detail').textContent=(k==='M_USAYD_MASUD'?'Graph label Usayd · Aḥmad 6538 reads Aswad':n.en)+'  /  '+n.ar+'  /  '+n.city+'    •    '+parents[k].length+' incoming, '+children[k].length+' outgoing links'+(w[k]===0&&base[k]>0?'    •    Filtered out':'');
  ring.setAttribute('cx',pos[k][0]);ring.setAttribute('cy',pos[k][1])}
 function animate(){flow.replaceChildren();if(!anim)return;
  E.forEach((e,i)=>{if(active[i]){let l=S('path',{d:path(e),class:'pulse',opacity:.88},flow);l.style.animationDelay=(-.1*by[e.from].layer)+'s'}})}
-function estimate(){
- let p=+$('prior').value/100,f=+$('falsepos').value/100,s=window.survival,a=p*(s+(1-s)*f);
- $('pv').textContent=$('prior').value+'%';$('fv').textContent=$('falsepos').value+'%';window.posterior=a/(a+(1-p)*f);
- $('post').textContent=(100*window.posterior).toFixed(2)+'%'
+const settings=[
+ ['Default','This model allows a shared origin. The starting numbers illustrate the model. They are not historical measurements.',{p:50,q:20,late:0,link:50,h:80,hr:60,i:10,ir:20,c:70,cr:45,noise:10,noiseReply:25,hb:60,ib:20,cb:45,noiseBlame:25}],
+ ['Separate accounts','Remove the common story and the shared camp narrative. The overlap in named transmitters and collections remains.',{q:0,link:0}],
+ ['One camp story','Treat both intact camp accounts as dependent versions of a single narrative. Compare the extra factor with the default.',{link:100}],
+ ['Common fabrication','Suppose the saying and both awkward scenes could circulate together after the battle. The high common-story rates deliberately favor this objection.',{q:80,c:90,cr:80,cb:85,link:80}],
+ ['Invented chains','Allow a later editor to supply both the reports and their chains. Even a small weight for this explanation can dominate rare combinations of observations.',{q:30,late:10,link:80,c:70,cr:70,cb:70}],
+ ['Indistinguishable origins','If an invented story spreads just like a genuine one, these observations cannot distinguish them. The posterior must equal the prior.',{q:100,late:0,c:80,cr:60,cb:60}],
+ ['Skeptical prior','Start with a 5% chance of the utterance. Leave the default likelihood assumptions unchanged.',{p:5}]
+]
+const dollarKeys=['p','q','late','link','h','hr','i','ir','c','cr','noise','noiseReply','hb','ib','cb','noiseBlame']
+const $param=k=>$(k==='p'?'prior':k)
+const pctHistory=(x,places=2)=>x===0?'0%':x===1?'100%':x<.0001?(100*x).toExponential(2)+'%':x>.999949?'>99.99%':(100*x).toFixed(places)+'%'
+function factor(x){
+ if(x===1||Math.abs(x-1)<1e-12)return '1×'
+ if(x>=10000||x<.001)return x.toExponential(2)+'×'
+ return (Math.abs(x-1)<.005?x.toPrecision(6):x.toLocaleString('en-US',{maximumSignificantDigits:4}))+'×'
 }
+const historyState={trace:-1,last:null}
+for(const [i,[title]] of settings.entries()){
+ const b=document.createElement('button');b.textContent=title;b.onclick=()=>useHistory(i);$('histPresets').append(b)
+}
+$('structural').innerHTML=[['p','Prior for the utterance','Before using the selected reports'],['q','Common origin if untrue','Chance of one shared origin under no utterance'],['late','Whole dossier given common origin','Chance the texts and isnāds were scripted together'],['link','Shared camp narrative','Chance both intact camp accounts reflect one source draw']].map(([id,title,desc])=>'<label class="rangeRow">'+title+' <b id="val_'+id+'"></b><input type="range" min="'+(id==='p'?1:0)+'" max="'+(id==='p'?99:100)+'" id="slide_'+id+'"></label><div class="assump">'+desc+'</div>').join('')
+const rateDefs=[['h','hr','hb','Genuine utterance'],['i','ir','ib','Separate attributions'],['c','cr','cb','Common story'],['noise','noiseReply','noiseBlame','Broken path']]
+$('rateGrid').innerHTML='<div class="rates"><span>Model</span><span>Saying %</span><span>Question %</span><span>Blame %</span></div>'+rateDefs.map(([k,r,b,label])=>'<div class="rates"><span>'+label+'</span>'+[k,r,b].map((id,j)=>'<input type="number" id="'+id+'" aria-label="'+label+([' saying',' question',' blame'][j])+' percent" step="any" min="0.1" max="100">').join('')+'</div>').join('')+'<p id="badRates" role="alert" hidden>Check the inputs. Use 0–100 for scripting and 0.1–100 for the table. The results retain the last valid values.</p>'
+const inputs=Object.fromEntries(dollarKeys.map(k=>[k,$param(k)||$('slide_'+k)]))
+const paramValues={}
+function readHistory(){
+ for(const k of dollarKeys)paramValues[k]=Number(inputs[k].value)/100
+ return {...paramValues}
+}
+function historyChange(){
+ if(dollarKeys.some(k=>!inputs[k].value||!inputs[k].validity.valid)){$('badRates').hidden=false;return}
+ $('badRates').hidden=true;readHistory()
+ Array.from($('histPresets').children).forEach(b=>{b.classList.remove('chosen');b.setAttribute('aria-pressed','false')})
+ $('stateNote').textContent='Custom assumptions. Network settings and selected evidence remain in effect.'
+ estimate()
+}
+inputs.late=$('lateExact')
+for(const k of dollarKeys)inputs[k].oninput=historyChange
+for(const k of ['q','p','late'])$('slide_'+k).oninput=()=>{inputs[k].value=$('slide_'+k).value;historyChange()}
+function useHistory(i){
+ const v={...settings[0][2],...settings[i][2]}
+ for(const k of dollarKeys)inputs[k].value=v[k]
+ readHistory();$('badRates').hidden=true
+ Array.from($('histPresets').children).forEach((b,j)=>{b.classList.toggle('chosen',i===j);b.setAttribute('aria-pressed',i===j?'true':'false')})
+ $('stateNote').textContent=settings[i][1]+' Presets change only the assumptions, leaving your evidence and graph choices in place.'
+ if(window.survival!==undefined)estimate()
+}
+function focusAccount(i,move){
+ historyState.trace=i
+ const at=accounts[i],which=at?['PROPHET',...at.ids]:[]
+ keys.forEach(id=>{dots[id].parentElement.classList.toggle('traceOff',!!at&&!which.includes(id))
+ dots[id].classList.toggle('traceOn',!!at&&which.includes(id))})
+ E.forEach((e,j)=>{const index=which.indexOf(e.from),hit=index>=0&&e.to===which[index+1]
+ lines[j].style.opacity=at?(hit?'1':'.04'):''
+ lines[j].style.strokeWidth=at&&hit?'4':''
+ })
+ flow.style.display=at?'none':''
+ $('traceNote').hidden=!at
+ $('traceLabel').textContent=at?at.title+' · '+at.label+' · highlighted path only. The calculations still use your selected evidence.':''
+ if(move)$('traceNote').scrollIntoView({block:'start'})
+}
+function displayName(k){return k==='M_USAYD_MASUD'?'Aswad b. Masʿūd [graph label Usayd]':by[k].en}
+$('observations').innerHTML=accounts.map((a,j)=>'<div class="obs"><div class="obsTop"><label class="checkline"><input id="ev'+j+'" type="checkbox" checked>'+a.title+'</label><button type="button" id="tr'+j+'">Trace</button></div><div class="omit" id="omit'+j+'"></div><details><summary>'+a.label+' · text and path</summary><p>'+a.note+'</p><p><a href="'+a.href+'" target="_blank" rel="noopener">Read the source ↗</a></p><p class="pathLabels">'+a.ids.map(displayName).join(' → ')+'</p><p id="intact'+j+'"></p></details></div>').join('')
+accounts.forEach((a,j)=>{$('tr'+j).onclick=()=>focusAccount(j,true);$('ev'+j).onchange=estimate})
+$('untrace').onclick=$('closeTrace').onclick=()=>focusAccount(-1,false)
+$('detailsOn').onchange=estimate;$('afterCore').oninput=estimate
+$('allEvidence').onclick=()=>{accounts.forEach((a,j)=>$('ev'+j).checked=true);estimate()}
+function historyCurve(R,z){
+ let p=z.p,x=R.active,f=q=>p*x.genuine/(p*x.genuine+(1-p)*((1-q)*x.independent+q*x.common))
+ let X=q=>59+q*480,Y=q=>197-q*158
+ let g='<svg viewBox="0 0 570 252" role="img" aria-label="Posterior as common origin under no utterance varies from zero to one">'
+ for(let j=0;j<=4;j++){
+  let v=j/4
+  g+='<path d="M59 '+Y(v)+'H539" stroke="#d9e2dd"/><text x="48" y="'+(Y(v)+5)+'" font-size="14" text-anchor="end" fill="#274854">'+j*25+'%</text><text x="'+X(v)+'" y="217" text-anchor="middle" font-size="14" fill="#274854">'+j*25+'%</text>'
+ }
+ g+='<text x="59" y="20" font-size="15" fill="#055b50">Posterior</text><text x="539" y="20" text-anchor="end" font-size="15" fill="#8c431d">Dashed line = prior</text><text x="300" y="242" text-anchor="middle" font-size="15" fill="#123848">Chance of a common origin if untrue</text>'
+ g+='<path d="M59 '+Y(p)+'H539" stroke="#a55824" stroke-width="2.5" stroke-dasharray="6 5"/><polyline fill="none" stroke="#02796a" stroke-width="3.5" points="'+Array.from({length:201},(_,j)=>X(j/200)+','+Y(f(j/200))).join(' ')+'"/>'
+ g+='<path d="M'+X(z.q)+' 197V'+Y(f(z.q))+'" stroke="#0e3035" stroke-dasharray="3 3"/><circle cx="'+X(z.q)+'" cy="'+Y(f(z.q))+'" r="6" fill="#e6903d" stroke="#103537" stroke-width="2"/></svg>'
+ $('curve').innerHTML=g
+ $('curveText').textContent='With all other settings fixed, the posterior moves from '+pctHistory(f(0))+' at 0% to '+pctHistory(f(1))+' at 100%. The dot shows your setting.'
+ let den=x.common-x.independent,cut=(x.genuine-x.independent)/den
+ $('threshold').textContent=Number.isFinite(cut)&&cut>=0&&cut<=1?'At '+pctHistory(cut)+' common origin, the evidence leaves your prior unchanged.':Math.abs(f(0)-f(1))<1e-12?'The common-origin setting has no effect here.':'For this range, the posterior stays '+(f(.5)>p?'above':'below')+' the prior.'
+}
+function updateHistory(){
+ const z={...paramValues}
+ for(const k of ['p','q','link','late']){$('slide_'+k).value=k==='late'?z[k]*100:Math.round(100*z[k]);$('val_'+k).textContent=Number((100*z[k]).toPrecision(6))+'%'}
+ $('pv').textContent=$('val_p').textContent;$('qv').textContent=$('val_q').textContent
+ const requested=accounts.reduce((m,a,j)=>m|($('ev'+j).checked?a.bit:0),0)
+ const R=infer(w,requested,$('detailsOn').checked,z),x=R.active
+ historyState.last=R
+ window.posterior=x.post
+ $('post').textContent=pctHistory(x.post)
+ $('bfMark').textContent='Bayes factor '+factor(x.bf)
+ $('scopeNow').textContent=bits(x.mask)+' of 5 reports scored'+(x.mask&oppMask&&x.detail?' with reactions.':'.')+(x.mask?'':' No update from the prior.')
+ $('stages').tBodies[0].innerHTML=[R.without,R.ordinary,R.full].map((r,i)=>'<tr class="'+(r===x?'current':'')+'"><td>'+['1 · Outside the camp','2 · All selected sayings','3 · With reactions'][i]+'</td><td>'+factor(r.bf)+'</td><td>'+pctHistory(r.post)+'</td></tr>').join('')
+ $('extraBF').textContent=factor(R.increment)
+ const start=+$('afterCore').value/100
+ R.conditional={start,post:start*R.increment/(1-start+start*R.increment)}
+ $('afterVal').textContent=pctHistory(start,0)
+ $('conditional').textContent='With reaction evidence alone, '+pctHistory(start,0)+' becomes '+pctHistory(R.conditional.post)+'.'
+ $('reactionNote').textContent=(x.mask&oppMask)?'Adding reactions '+(Math.abs(R.increment-1)<1e-9?'leaves the odds unchanged.':R.increment>1?'raises the odds for a pre-battle utterance.':'lowers the odds for a pre-battle utterance.')+' The posterior goes from '+pctHistory(R.ordinary.post)+' to '+pctHistory(R.full.post)+'.':'Neither camp account is active. There is no reaction evidence to add.'
+ $('adverseNote').textContent=(x.mask&oppMask)&&(x.mask&4)?'Both sides appear in the selected texts. A reported reply does not supply an extra eyewitness.':(x.mask&oppMask)?'A camp report remains, but the Khuzayma account is absent. This selection does not compare the two battlefield sides directly.':'The opposite camp is absent. Regional tags do not identify political allegiance.'
+ const extraRows=[['Only the question',R.questionOnly],['Only the blame reply',R.blameOnly],['Both details',R.full]]
+ $('breakdown').tBodies[0].innerHTML=extraRows.map(([label,v])=>'<tr><td>'+label+'</td><td>'+factor(v.bf/R.ordinary.bf)+'</td><td>'+pctHistory(v.post)+'</td></tr>').join('')
+ $('breakdownNote').textContent=bits(x.mask&oppMask)===2?'All three comparisons start with the same core reports. Do not multiply the first two factors. The reactions may depend on one another.':'A missing camp account adds no information. Its extra factor is one.'
+ const qCut=z.q*(x.scripted-x.spread)
+ const lateCut=(x.genuine-((1-z.q)*x.independent+z.q*x.spread))/qCut
+ $('lateNote').textContent=z.q===0?'Common origin is switched off, so scripting has no effect.':(Number.isFinite(lateCut)&&lateCut>0&&lateCut<1?'Break-even point for scripting among common origins: '+(lateCut*100).toPrecision(4)+'% ('+(1/lateCut>=1e6?'about 1 in '+(1/lateCut).toPrecision(3):'about 1 in '+(1/lateCut).toLocaleString('en-US',{maximumSignificantDigits:3}))+'). At that setting the posterior equals the prior.':'No interior break-even point at these settings.')
+
+
+ historyCurve(R,z)
+ const before=[z.p,(1-z.p)*(1-z.q),(1-z.p)*z.q*(1-z.late),(1-z.p)*z.q*z.late]
+ $('accountsTable').tBodies[0].innerHTML=[x.genuine,x.independent,x.spread,x.scripted].map((v,i)=>'<tr><td>'+['Pre-battle utterance','Separate attributions','Common story spreads','Scripted dossier'][i]+'</td><td>'+pctHistory(before[i])+'</td><td>'+v.toPrecision(4)+'</td><td>'+pctHistory(x.shares[i])+'</td></tr>').join('')
+ $('compareText').textContent='If there was no utterance, the common-origin share moves from '+pctHistory(z.q)+' to '+pctHistory(x.qAfter)+' after seeing the reports.'
+ $('explanation').textContent='Likelihood given an utterance '+x.genuine.toPrecision(5)+' · likelihood given no utterance '+x.alt.toPrecision(5)+'. Their ratio multiplies the prior odds.'
+ const shared=Object.keys(incidence).filter(id=>bits(incidence[id]&x.mask)>1).map(displayName)
+ $('sharedNote').textContent=shared.length?'Counted once wherever shared: '+shared.join(', ')+'.':'No node is shared across the active paths. A hidden common story may still link them.'
+ $('priors').innerHTML=[.01,.05,.10,.25,.5,.9].map(p=>'<p>'+pctHistory(p,0)+' prior → '+pctHistory(p*x.bf/(1-p+p*x.bf))+' posterior</p>').join('')
+ accounts.forEach((a,j)=>{
+  const failed=a.ids.filter(k=>!w[k]),active=x.mask&a.bit
+  $('omit'+j).classList.toggle('enabled',!!active)
+  $('omit'+j).textContent=!(R.requested&a.bit)?'Omitted by choice':failed.length?'Excluded via '+failed.map(displayName).join(', '):'Included · BF without this report '+factor(R.omitted[j])
+  $('intact'+j).textContent='Chance every node on this representative path works: '+pctHistory(a.ids.reduce((v,k)=>v*w[k],1))+'.'
+ })
+ let f=+$('falsepos').value/100,l=window.survival+(1-window.survival)*f
+ $('fv').textContent=$('falsepos').value+'%'
+ $('oldCalc').textContent='Earlier one-report posterior: '+pctHistory(z.p*l/(z.p*l+(1-z.p)*f))+'.'
+}
+function historicalExport(){
+ let r=historyState.last
+ return {version:'Ammar-positive-paths-1.0',parameters:{...paramValues},parameterKey:{p:'prior',q:'common origin given no utterance',late:'scripted given common origin',link:'camp dependence',h:'genuine saying',hr:'genuine question',hb:'genuine blame',i:'separate saying',ir:'separate question',ib:'separate blame',c:'common saying',cr:'common question',cb:'common blame',noise:'background saying',noiseReply:'background question',noiseBlame:'background blame'},reports:accounts.map((a,j)=>({name:a.title,source:a.label,url:a.href,ids:a.ids,selected:!!(a.bit&r.requested),active:!!(a.bit&r.mask),camp:!!a.opponent,bfOmitting:r.omitted[j]})),intactMaskProbabilities:Array.from(r.law),outsideCamp:r.without,core:r.ordinary,withReactions:r.full,questionOnly:r.questionOnly,blameOnly:r.blameOnly,additionalFactor:r.increment,conditional:r.conditional,active:r.active,shareOrder:['historical','separate','spread','scripted']}
+}
+useHistory(0)
+
+function estimate(){updateHistory()}
 function update(){
  let on=x=>$(x).checked;
  let black=0,harsh=0;
@@ -182,7 +505,7 @@ function update(){
  $('tag').textContent=black+' black nodes. '+(mode==4?harsh+' shared intermediaries start at 20%.':mode==5||mode==6?'Weights vary by grade.':'People start at 50%, collections at 97.5%.');
  lines.forEach((l,i)=>{let {from:a,to:b}=E[i],ok=active[i]=r.pOut[a]>0&&r.pEff[b]>0;l.setAttribute('stroke',ok?'#578188':'#c7c6be');l.setAttribute('opacity',ok?.84:.37)});
  Array.from($('presets').children).forEach((e,j)=>e.classList.toggle('active',!change&&j===mode));estimate();select();animate();
- window.caseInfo={black,harsh,w:{...w},mode,prior:$('prior').value,attribution:$('falsepos').value,filters:flags.filter(on)}
+ window.caseInfo={black,harsh,w:{...w},mode,filters:flags.filter(on)}
 }
 function custom(){change=true;update()}
 $('person').onchange=select;$('personal').oninput=()=>{override[$('person').value]=+$('personal').value;custom()};
@@ -192,10 +515,10 @@ $('fs').onclick=()=>(document.fullscreenElement?document.exitFullscreen():docume
 if(!document.fullscreenEnabled)$('fs').hidden=true;
 document.addEventListener('fullscreenchange',()=>{$('fs').textContent=document.fullscreenElement?'Exit full screen':'Full screen'});
 for(let x of flags)$(x).onchange=custom;
-$('reset').onclick=()=>{$('prior').value=50;$('falsepos').value=10;preset(0)};
-$('prior').oninput=$('falsepos').oninput=estimate;
-$('export').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({...window.caseInfo,priorPercent:+$('prior').value,falsePercent:+$('falsepos').value,survival:window.survival,posterior:window.posterior},null,2)],{type:'application/json'}));a.download='Ammar-scenario.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
-document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||['INPUT','SELECT'].includes(e.target.tagName))return;if(/^[1-9]$/.test(e.key))preset(+e.key-1);if(e.key.toLowerCase()=='f'&&document.fullscreenEnabled)$('fs').click();if(e.key==' '){e.preventDefault();$('motion').click()}});
+$('reset').onclick=()=>{focusAccount(-1,false);$('afterCore').value=50;$('falsepos').value=10;$('detailsOn').checked=true;accounts.forEach((a,i)=>$('ev'+i).checked=true);useHistory(0);preset(0)};
+$('falsepos').oninput=estimate;
+$('export').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({...window.caseInfo,prior:Math.round(paramValues.p*100),priorPercent:Math.round(paramValues.p*100),legacyFalseAttributionPercent:+$('falsepos').value,survival:window.survival,posterior:window.posterior,historical:historicalExport()},null,2)],{type:'application/json'}));a.download='Ammar-scenario.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||['INPUT','SELECT'].includes(e.target.tagName))return;if(/^[1-9]$/.test(e.key))preset(+e.key-1);if(e.key.toLowerCase()=='f'&&document.fullscreenEnabled)$('fs').click();if(e.key==' '&&!e.target.closest('button,summary,a,[role=button]')){e.preventDefault();$('motion').click()}});
 $('motion').textContent=anim?'Pause motion':'Play motion';
 preset(0)
 </script></body></html>
