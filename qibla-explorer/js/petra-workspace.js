@@ -381,6 +381,11 @@ window.QIBLA_WORKSPACE = (() => {
   }
 
   function openFromHash() {
+    if (window.location.hash === '#petra-damascus') {
+      open();
+      showSection('damascus');
+      return;
+    }
     if (window.location.hash !== '#petra-centroid') return;
     open();
     showSection('methods');
