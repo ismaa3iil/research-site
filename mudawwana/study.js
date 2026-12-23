@@ -136,6 +136,9 @@ document.addEventListener("DOMContentLoaded",()=>{
   });
 });
 function kharmStudy(){
+  const cases=study.data?.corrections||[];
+  const adopted=cases.filter(c=>c[4]==="five").length===5;
+  const buttons=kind=>cases.filter(c=>(c[4]||"kharm")===kind).map(([p,poet,n,g],ix)=>`<button class="quiet" data-poem="${html(p)}" data-parent="${g}" data-verse="${n}">${html(poet)} · البيت ${n} · السجل ${ix+1}</button>`).join("");
   return head("الخرم عند وصل بيتين","دراسة حالة من المتقارب · التجميع G0010")+
   `<div class="panel study-article">
     <h3>هل يكمل آخر العجز أول الصدر التالي؟</h3>
@@ -153,15 +156,16 @@ function kharmStudy(){
       ["الأعشى · الصدر",code("SLSLLLSLLS"),code("SLSSLLSLLSL")],
       ["الأعشى · العجز",code("LLLSLSSLLSL"),code("SLLSLSSLLSL")]
     ])}
-    ${(study.data?.corrections||[]).map(([p,poet,n,g],ix)=>`<button class="quiet" data-poem="${html(p)}" data-parent="${g}" data-verse="${n}">${html(poet)} · البيت ${n} · السجل ${ix+1}</button>`).join("")}
-    <h3>خمسة صدور وثلاث قراءات تحت المراجعة</h3>
+    ${buttons("kharm")}
+    <h3>${adopted?"تصحيح خمسة صدور في المتقارب":"خمسة صدور وثلاث قراءات تحت المراجعة"}</h3>
     <p>لم يظهر نمط العجز المفترض عند سعد والأعشى ${code("SLLSLSSLL")} في أعجاز المتقارب. ظهر خمس مرات في الصدور. تُظهر المقارنة التالية أثر تغيير آخر تفعيلة من مقطع واحد إلى مقطعين. في صدر الفرزدق تُشبَع ضمة الميم في الأداء.</p>
-    ${table(["الشاعر","السجلات","النهاية المسجلة","التقطيع المقترح"],[
+    ${table(["الشاعر","السجلات","النهاية السابقة",adopted?"التقطيع المعتمد":"التقطيع المقترح"],[
       ['<a href="https://www.aldiwan.net/poem5045.html">الفرزدق</a>',3,"هُمْ","رَ غَا رَغْ | وَ تَنْ بِ | مَ نَا يَا | هُ مُو"],
       ['<a href="https://ablibrary.net/book_content/b/11383/149?lang=ar">امرؤ القيس</a>',1,"كَمْ","لَ هَا مَتْ | نَ تَا نِ | خَ ظَا تَا | كَ مَا"],
-      ['<a href="https://ablibrary.net/book_content/b/14653/309?lang=ar">أبو ذؤيب</a>',1,"دَوْ","عَ رَفْ تُدْ | دِ يَا رَ | كَ رَقْ مِدْ | دَ وَا"]
+      ['<a href="https://www.aldiwan.net/poem24098.html">أبو ذؤيب</a>',1,"دَوْ","عَ رَفْ تُدْ | دِ يَا رَ | كَ رَقْ مِدْ | دَ وَا"]
     ])}
-    <p>تعطي المقترحات الثلاثة ${code("SLL | SLS | SLL | SL")}، أي فَعُولُنْ / فَعُولُ / فَعُولُنْ / فَعُو. عند أبي ذؤيب اعتمد الاختبار مفرد «الدَّواة»، وتبدأ التاء العجز. يورد ابن فارس رواية بالجمع أيضًا. تظل هذه الاقتراحات خارج الحساب المعتمد.</p>
+    <p>تعطي القراءات الثلاث ${code("SLL | SLS | SLL | SL")}، أي فَعُولُنْ / فَعُولُ / فَعُولُنْ / فَعُو. عند أبي ذؤيب اعتمد الاختبار مفرد «الدَّواة»، وتبدأ التاء العجز.</p>
+    ${adopted?`<p>أُقرّت القراءات الخمس في 23 ديسمبر 2026. اختفى النمط السابق من المتقارب وبقي حينئذٍ شاهد واحد في الهزج، في صدر البيت 18 للمهلهل. يُظهر <a href="https://www.aldiwan.net/poem23934.html">الديوان</a> كلمة «ليس» وتخلو منها <a href="https://qafiyah.com/poems/KfYH">رواية قافية</a>. حُفظت قراءة المدونة في هذا الإصدار.</p>${buttons("five")}`:""}
     ${study.data?.examples?.SLLSLSSLL?'<button class="button primary" data-shape="SLLSLSSLL">شواهد النمط في التجميعات</button>':""}
     <button class="button secondary" data-filter="G0010">تقاطعات المتقارب</button>
   </div>`;
