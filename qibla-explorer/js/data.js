@@ -1000,11 +1000,21 @@ window.QIBLA_DATA = (function () {
         global: ['cordoba', 'gazi_husrev', 'madina', 'diggaron', 'huaisheng']
       };
 
+  const catalogue = window.QIBLA_CATALOGUE;
+  const library = [...MOSQUES, ...(window.QIBLA_RESEARCH?.additions ?? []), ...(catalogue?.rows ?? [])];
+  for (const mosque of library) {
+    const sources = catalogue?.annotations[mosque.id] ?? [];
+    mosque.catalogueSources = sources;
+    mosque.gibsonCatalogue = sources.some(source => source.record) || mosque.sourceGroup === 'Gibson';
+    mosque.evidence = mosque.evidence || sources.find(source => source.flag)?.flag
+      || (mosque.status === 'Catalogue bearing' ? 'Phase unverified' : '');
+  }
+
   return {
     KAABA,
     PETRA,
     EARTH_RADIUS_KM,
-    MOSQUES: MOSQUES.concat(window.QIBLA_RESEARCH?.additions ?? []),
+    MOSQUES: library,
     PRESET_CITIES,
     GIBSON_PETRA_IDS,
     CONTEMP_SAME_ERA_IDS,

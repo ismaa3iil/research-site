@@ -244,7 +244,9 @@
     points[i]={...p,id:selected};
     if(p.lat===old.lat&&p.lon===old.lon&&p.bearing===old.bearing)points[i].catalogueId=old.catalogueId;
     markCustom();invalidate();refresh();say('Updated '+p.name+'.');};
-  $('catalogue').append(option('','Choose a mosque'),...[...library.values()].sort((a,b)=>a.name.localeCompare(b.name)).map(r=>option(r.id,r.name+' · '+r.location)));
+  $('catalogue').append(option('','Choose a mosque'),...[...library.values()]
+    .sort((a,b)=>a.name.localeCompare(b.name))
+    .map(r=>option(r.id,[r.name,r.location,r.evidence].filter(Boolean).join(' · '))));
   $('add-mosque').onclick=()=>{const r=library.get($('catalogue').value);if(!r){say('Choose a mosque first.');return;}
     if(points.some(p=>p.catalogueId===r.id)){say('That mosque is already in the selection.');return;}
     add({name:r.name,lat:r.lat,lon:r.lon,catalogueId:r.id,bearing:finite(r.measuredBearing)?r.measuredBearing:undefined});};

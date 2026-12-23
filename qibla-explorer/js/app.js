@@ -36,6 +36,8 @@
     focusedMosqueId: 'madina',
     neyrizReading: 'A',
     regionFilter: 'all',
+    sourceFilter: 'all',
+    evidenceFilter: 'all',
     searchFilter: '',
     customLocation: {
       name: 'Amman, Jordan',
@@ -63,6 +65,57 @@
       return state.neyrizReading === 'A' ? m.readingA : m.readingB;
     }
     return m.measuredBearing;
+  }
+
+  function escapeText(value) {
+    return String(value ?? '').replace(/[&<>]/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[character]);
+  }
+
+  function renderSourceNotes(active) {
+    const panel = document.getElementById('inspector-sources');
+    panel.replaceChildren();
+    const addLink = (parent, label, url) => {
+      if (!/^https?:\/\//i.test(url ?? '')) return;
+      const link = document.createElement('a');
+      link.className = 'text-sky-300 underline underline-offset-2 mr-2';
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = label;
+      parent.appendChild(link);
+    };
+    for (const entry of active.catalogueSources ?? []) {
+      const item = document.createElement('div');
+      if (entry.record) {
+        const description = document.createElement('div');
+        const fields = [entry.record, entry.date && `Catalogue date ${entry.date} CE`,
+          entry.bearing === null ? 'Bearing not reported' : `Reported axis ${entry.bearing}°`,
+          entry.rebuilt && entry.rebuilt.toLowerCase() !== 'never' && `Rebuild listed as ${entry.rebuilt}`,
+          entry.interpretation && `Gibson’s classification: ${entry.interpretation}`];
+        description.textContent = fields.filter(Boolean).join(' · ');
+        item.appendChild(description);
+        addLink(item, 'Site entry', entry.url);
+        addLink(item, entry.record.startsWith('L') ? 'Later Gibson catalogue' : 'January 2021 workbook', entry.edition);
+      }
+      if (entry.note) {
+        const note = document.createElement('p');
+        note.className = 'text-amber-300';
+        note.textContent = entry.note;
+        item.appendChild(note);
+        addLink(item, 'Phase or bearing reference', entry.auditSource);
+      }
+      panel.appendChild(item);
+    }
+    if (active.source && !(active.catalogueSources ?? []).some(entry => entry.url === active.source)) {
+      addLink(panel, 'Observation source', active.source);
+    }
+    if (active.alternateOf) {
+      const reference = MOSQUES.find(m => m.id === active.alternateOf);
+      if (!reference) return;
+      const note = document.createElement('p');
+      note.textContent = `Related observation: ${reference.name}. Check that both readings refer to different prayer spaces before using both in a fit.`;
+      panel.appendChild(note);
+    }
   }
 
   function getFocusedEntity() {
@@ -534,8 +587,8 @@
       gM.on('mouseenter', function (event) {
         const errTxt = mErr !== null ? `${mErr >= 0 ? '+' : ''}${mErr.toFixed(2)}°` : 'Unmeasurable';
         tooltipEl.innerHTML = `
-          <div class="font-semibold text-white">${m.name}</div>
-          <div class="text-[11px] text-slate-400">${m.location} · ${m.phase}</div>
+          <div class="font-semibold text-white">${escapeText(m.name)}</div>
+          <div class="text-[11px] text-slate-400">${escapeText(m.location)} · ${escapeText(m.phase)}</div>
           <div class="mt-1 font-mono-num text-[11px] text-emerald-400">True Qibla: ${mSph.bearing.toFixed(2)}°</div>
           <div class="font-mono-num text-[11px] text-amber-400">Mosque Error: ${errTxt}</div>
           <div class="text-[10px] text-slate-500 mt-0.5">Click to focus · Shift+Click to add/remove</div>
@@ -876,7 +929,7 @@
     // Inspector header & badge
     document.getElementById('inspector-name').textContent = active.name;
     const badgeEl = document.getElementById('inspector-badge');
-    badgeEl.textContent = active.status;
+    badgeEl.textContent = active.evidence || active.status;
     const badgeStyles = {
       Measured: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
       'Satellite estimate': 'bg-sky-500/15 text-sky-300 border-sky-500/30',
@@ -886,7 +939,7 @@
       'Modern Ref.': 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
       'World Point': 'bg-sky-500/15 text-sky-300 border-sky-500/30'
     };
-    badgeEl.className = `px-2 py-0.5 rounded-full text-[10px] font-semibold border shrink-0 ${badgeStyles[active.status] || badgeStyles['World Point']}`;
+    badgeEl.className = `px-2 py-0.5 rounded-full text-[10px] font-semibold border shrink-0 ${active.evidence ? badgeStyles['Dual-Reading'] : badgeStyles[active.status] || badgeStyles['World Point']}`;
 
     // Metrics
     document.getElementById('metric-true-qibla').textContent = `${sph.bearing.toFixed(2)}°`;
@@ -902,9 +955,9 @@
       errEl.className = 'text-sm font-bold text-amber-400 font-mono-num';
       missEl.textContent = `Closest GC approach to Makka: ${mosqueGC.minDistKm.toFixed(1)} km`;
     } else if (active.isMosque) {
-      errEl.textContent = 'Unmeasurable';
+      errEl.textContent = 'No usable bearing';
       errEl.className = 'text-sm font-bold text-slate-400 font-mono-num';
-      missEl.textContent = 'Historic prayer halls demolished';
+      missEl.textContent = active.status === 'Context record' ? 'Site or architectural context' : 'See the site’s evidence notes';
     } else {
       errEl.textContent = 'N/A (World Location)';
       errEl.className = 'text-sm font-bold text-slate-400 font-mono-num';
@@ -918,6 +971,7 @@
     document.getElementById('inspector-phase').textContent = active.phase;
     document.getElementById('inspector-history').textContent = active.history;
     document.getElementById('inspector-audit').textContent = active.auditNote;
+    renderSourceNotes(active);
 
     // Neyriz toggle
     const neyrizBox = document.getElementById('neyriz-toggle-box');
@@ -972,7 +1026,7 @@
       counts[m.region] = (counts[m.region] || 0) + 1;
     });
     selectEl.innerHTML = `<option value="all">All Regions (${MOSQUES.length})</option>`;
-    Object.keys(counts).forEach(r => {
+    Object.keys(counts).sort().forEach(r => {
       const opt = document.createElement('option');
       opt.value = r;
       opt.textContent = `${r} (${counts[r]})`;
@@ -983,9 +1037,16 @@
   function renderMosqueList() {
     const listEl = document.getElementById('mosque-list');
     const q = state.searchFilter.trim().toLowerCase();
+    const recordSearch = /^(?:l\d+\.\d+|g\d+)$/.test(q);
     const filtered = MOSQUES.filter(m => {
       if (state.regionFilter !== 'all' && m.region !== state.regionFilter) return false;
-      if (q && !`${m.name} ${m.location} ${m.region} ${m.phase}`.toLowerCase().includes(q)) return false;
+      if (state.sourceFilter === 'gibson' && !m.gibsonCatalogue) return false;
+      if (state.sourceFilter === 'other' && m.gibsonCatalogue) return false;
+      if (state.evidenceFilter === 'flagged' && !m.evidence) return false;
+      if (state.evidenceFilter === 'bearing' && getMosqueBearing(m) === null) return false;
+      if (state.evidenceFilter === 'unknown' && getMosqueBearing(m) !== null) return false;
+      if (recordSearch) return m.catalogueSources.some(source => source.record?.toLowerCase() === q) || m.id.toLowerCase() === q;
+      if (q && !`${m.name} ${m.location} ${m.region} ${m.phase} ${m.id} ${m.evidence}`.toLowerCase().includes(q)) return false;
       return true;
     });
 
@@ -1022,14 +1083,14 @@
       infoBtn.className = 'flex-1 min-w-0 text-left flex items-center justify-between gap-2';
       infoBtn.innerHTML = `
         <div class="min-w-0">
-          <div class="text-xs font-semibold truncate">${m.name}</div>
-          <div class="text-[10px] text-slate-400 truncate">${m.location} · ${m.phase}</div>
+          <div class="text-xs font-semibold truncate">${escapeText(m.name)}</div>
+          <div class="text-[10px] text-slate-400 truncate">${escapeText(m.location)} · ${escapeText(m.phase)}</div>
         </div>
         <div class="text-right shrink-0">
           <div class="font-mono-num text-[11px] font-semibold ${
             err === null ? 'text-slate-500' : Math.abs(err) < 5 ? 'text-emerald-400' : 'text-amber-400'
-          }">${err === null ? 'Excl.' : `${err >= 0 ? '+' : ''}${err.toFixed(1)}°`}</div>
-          <div class="text-[9px] text-slate-500">${m.status}</div>
+          }">${err === null ? '—' : `${err >= 0 ? '+' : ''}${err.toFixed(1)}°`}</div>
+          <div class="text-[9px] ${m.evidence ? 'text-amber-300' : 'text-slate-500'}">${escapeText(m.evidence || m.status)}</div>
         </div>
       `;
       infoBtn.addEventListener('click', () => selectSingleOrFocusMosque(m.id, true));
@@ -1141,7 +1202,7 @@
       }`;
       card.innerHTML = `
         <div class="flex items-center justify-between gap-1">
-          <span class="text-[11px] font-semibold text-white truncate">${m.shortName}</span>
+          <span class="text-[11px] font-semibold text-white truncate">${escapeText(m.shortName)}</span>
           ${isSelected ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>' : ''}
         </div>
         <div class="font-mono-num text-xs font-bold mt-1 ${
@@ -1344,6 +1405,16 @@
 
   document.getElementById('region-filter').addEventListener('change', e => {
     state.regionFilter = e.target.value;
+    renderMosqueList();
+  });
+
+  document.getElementById('mosque-source-filter').addEventListener('change', e => {
+    state.sourceFilter = e.target.value;
+    renderMosqueList();
+  });
+
+  document.getElementById('mosque-evidence-filter').addEventListener('change', e => {
+    state.evidenceFilter = e.target.value;
     renderMosqueList();
   });
 

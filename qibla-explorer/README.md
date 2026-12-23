@@ -1,10 +1,17 @@
 # Historical Qibla Explorer
 
-The library combines the original 56 records with the research observations
-from the accompanying study. One building can have several observations
-when the sources report alternate bearings, different phases, or different
-prayer spaces. Catalogue dates, site coordinates used as proxies, and
-inferred axes have notes in the library and research tables.
+The library combines the original records, the study’s observations,
+all 288 entries in [Gibson’s later catalogue](https://nabataea.net/media/01explore/08FoundingIslam/mosques.pdf),
+additional entries in his [January 2021 workbook](https://doi.org/10.6084/m9.figshare.13570655.v1),
+and individual records from excavation publications. Use the source and
+evidence filters under **Historical Mosques**. The inspector shows reported
+dates, bearings, links, and a phase or identification caveat when available.
+Gibson’s classification is shown as a source attribution. Sites without a
+recorded bearing are searchable. Clearly non-mosque context entries keep
+their recorded axis in the source notes and have no bearing for a mosque fit.
+One building can have several observations when the sources report alternate
+bearings, different phases, or different prayer spaces. For numerical fits,
+use one reading per prayer space and construction phase.
 
 ## Open the Explorer
 
@@ -59,3 +66,8 @@ From the research workspace, run
 The generator reads the primary CSVs in `petra-stability` and writes
 `js/research-data.js`. The app can be deployed without the Python sources
 or original CSVs.
+
+Run `python qibla-publication/new-version/build-mosque-catalogue.py` to
+refresh `js/mosque-catalogue.js` from the catalogue capture, workbook,
+and the audited source notes. Run it after the study data generator if
+both datasets changed.

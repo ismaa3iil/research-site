@@ -156,7 +156,8 @@ window.QIBLA_WORKSPACE = (() => {
         else selected.delete(row.id);
         markStale();
       });
-      label.append(input, element('span', row.name + ' · ' + row.phase + (row.alternateOf ? ' · alternate observation' : '')));
+      label.append(input, element('span', [row.name, row.phase, row.evidence,
+        row.alternateOf ? 'related observation' : ''].filter(Boolean).join(' · ')));
       return label;
     }));
   }
@@ -395,7 +396,8 @@ window.QIBLA_WORKSPACE = (() => {
     mapCallback = callback;
   }
 
-  $('library-count').textContent = MOSQUES.length + ' bearing and site records · Globe and projected maps';
+  const pdfCount = window.QIBLA_CATALOGUE?.pdfCount;
+  $('library-count').textContent = `${MOSQUES.length} library records${pdfCount ? ` · ${pdfCount} entries from Gibson’s later catalogue` : ''}`;
   $('btn-open-petra-essay').addEventListener('click', open);
   $('btn-petra-essay-inline').addEventListener('click', open);
   optionList($('petra-scenario'), Object.entries(scenarios).map(([key, value]) => [key, value.label]));

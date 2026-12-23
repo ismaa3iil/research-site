@@ -228,6 +228,19 @@
           </select>
           <input id="mosque-filter-input" type="text" placeholder="Filter name/city..." class="col-span-5 rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
         </div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <select id="mosque-source-filter" aria-label="Filter mosques by source" class="rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-xs text-slate-200">
+            <option value="all">All sources</option>
+            <option value="gibson">Gibson catalogue</option>
+            <option value="other">Other library records</option>
+          </select>
+          <select id="mosque-evidence-filter" aria-label="Filter mosques by evidence" class="rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-1.5 text-xs text-slate-200">
+            <option value="all">All bearings and sites</option>
+            <option value="bearing">With a bearing</option>
+            <option value="flagged">With an evidence note</option>
+            <option value="unknown">Without a bearing</option>
+          </select>
+        </div>
         <div class="flex items-center justify-between text-[11px] text-slate-400">
           <span>Check ≥2 boxes to compute L2 Optimal Point</span>
           <span id="filtered-count" class="font-mono-num text-slate-500"></span>
@@ -363,6 +376,7 @@
         </div>
         <p id="inspector-history" class="text-xs text-slate-300 leading-relaxed"></p>
         <div id="inspector-audit" class="mt-auto pt-2 border-t border-slate-800/80 text-[11px] text-slate-400 leading-relaxed"></div>
+        <div id="inspector-sources" class="flex flex-col gap-1 text-[11px] text-slate-300 leading-relaxed"></div>
       </div>
 
     </aside>
@@ -550,6 +564,7 @@
   </dialog>
 
   <script src="js/research-data.js"></script>
+  <script src="js/mosque-catalogue.js"></script>
   <script src="js/data.js"></script>
   <script src="js/geodesy.js"></script>
   <script src="js/centroid-scenarios.js"></script>
