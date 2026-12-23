@@ -9,7 +9,7 @@ const digits = new Intl.NumberFormat("en-US");
 const number = value => value == null ? "—" : digits.format(value);
 const plain = value => String(value ?? "").normalize("NFC").replace(/[\u064b-\u0652\u0670ـ]/g, "").replace(/\s+/g, " ").trim();
 const lookup = value => plain(value).toLowerCase().replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي");
-const label = group => Object.keys(group.labels)[0] || "غير موسوم";
+const label = group => study.byId[group.id]?.name || Object.keys(group.labels)[0] || "غير موسوم";
 const unit = n => n === 1 ? "مشطور" : "شطران";
 const routes = {
   coordinator_source_or_linguistic_review_pending: "حصة المنسّق", assigned_team_B: "الفريق B",
@@ -75,6 +75,7 @@ async function refresh(manual = false) {
     const previous = state.manifest;
     const changed = !previous || current.release !== previous.release ||
       current.review.positions !== previous.review.positions ||
+      current.review.revision !== previous.review.revision ||
       JSON.stringify(current.files) !== JSON.stringify(previous.files) ||
       current.review.ready !== previous.review.ready;
     state.manifest = current;
@@ -82,8 +83,11 @@ async function refresh(manual = false) {
       state.packs.clear();
       state.review = null;
     }
-    setOverview();
-    await renderView();
+    if(changed || manual || !study.data) {
+      await loadStudy(current);
+      setOverview();
+      await renderView();
+    }
     if (manual) showToast("تم تحديث بيانات الإصدار.");
   } catch (error) {
     $("connection").textContent = "تعذّر التحديث";
@@ -153,7 +157,7 @@ function renderGroups() {
   $("group-rows").innerHTML = groups.slice(offset, offset + size).map(g => `<tr>
     <td><button type="button" class="group-key" data-group="${html(g.id)}"><bdi>${html(g.id)}</bdi></button></td>
     <td>${html(label(g))}</td><td><span class="pill ${g.arity === 1 ? "warm" : ""}">${unit(g.arity)}</span></td>
-    <td>${number(g.poems)}</td><td>${number(g.patterns)}</td>
+    <td>${number(g.poems)}</td><td>${number(g.patterns)}</td><td>${commonLink(g.id)}</td>
     <td class="progress-cell"><div class="progress-label"><bdi>${number(g.complete)}</bdi><small> / <bdi>${number(g.source)}</bdi></small></div>
     <progress value="${g.complete}" max="${g.source}" aria-label="${number(g.complete)} بيتًا مكتملًا من ${number(g.source)}"></progress></td>
     <td><button type="button" class="table-open" data-group="${html(g.id)}" aria-label="تفاصيل ${html(g.id)}">←</button></td></tr>`).join("");
@@ -207,18 +211,20 @@ async function renderView() {
     try { await renderReview(); } catch (error) { $("review-items").innerHTML = `<p class="empty">${html(error.message)}</p>`; }
   }
   if (state.view === "collections") renderGroups();
+  renderStudy(state.view);
 }
 
 function navigate() {
   const hash = location.hash.slice(1);
-  state.view = ["review", "method"].includes(hash) ? hash : "collections";
-  for (const name of ["collections", "review", "method"]) $(name).hidden = state.view !== name;
+  const views = ["collections", "review", "method", "shared", "matrix", "khalil", "kharm"];
+  state.view = views.includes(hash) ? hash : "collections";
+  for (const name of views) $(name).hidden = state.view !== name;
   for (const a of all("[data-nav]")) {
     if (a.dataset.nav === state.view) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   }
   renderView();
-  if (hash === state.view) requestAnimationFrame(() => $(state.view).scrollIntoView());
+  if (hash === state.view) requestAnimationFrame(() => $("research-nav").scrollIntoView());
 }
 
 function showToast(text) {
@@ -263,6 +269,7 @@ async function openGroup(id) {
       ${eg ? `<div class="example"><span class="mute">${html(eg.poet)}</span>${verseText(eg.verse.text)}${sourceLink(eg.verse.witness)}</div>` : ""}
       <div class="drawer-tabs"><button class="quiet" id="show-poems" type="button" aria-pressed="true">القصائد</button>
       <button class="quiet" id="show-patterns" type="button" aria-pressed="false">الأشكال وتكرارها</button></div>
+      ${study.byId[id]?.common ? '<button class="button secondary" data-filter="'+id+'">تصفّح الأنماط المشتركة لهذا التجميع</button>' : ""}
       <div id="group-detail"></div>`);
     function tab(which) {
       $("show-poems").setAttribute("aria-pressed", which === "poems");
@@ -292,7 +299,7 @@ async function openGroup(id) {
   }
 }
 
-async function openPoem(id, group) {
+async function openPoem(id, group, focus) {
   const ticket = ++state.drawerVersion;
   drawer(group, '<h2 id="drawer-title">جارٍ تحميل القصيدة…</h2>');
   try {
@@ -303,8 +310,9 @@ async function openPoem(id, group) {
       <h2 id="drawer-title">${html(p.poet)}</h2>
       ${metrics([number(p.complete) + " بيتًا مكتملًا", number(p.source) + " في المصدر", unit(p.arity), intervalLabel(p.interval)].filter(Boolean))}
       ${visible.length < p.verses.length ? `<p class="notice">النص المنشور متاح لـ${number(visible.length)} من الأبيات المكتملة. الأشكال المقطعية متاحة للجميع.</p>` : ""}
-      <ol class="drawer-list">${p.verses.map(v => `<li class="list-item"><div class="pattern-line"><bdi>#${v.number}</bdi>${v.patterns.map(x => `<code>${html(x)}</code>`).join("")}${sourceLink(v.witness)}</div>
+      <ol class="drawer-list">${p.verses.map(v => `<li class="list-item ${v.number===focus?"focused-verse":""}"><div class="pattern-line"><bdi>#${v.number}</bdi>${v.patterns.map(x => `<code>${html(x)}</code>`).join("")}${sourceLink(v.witness)}</div>
       ${v.text ? verseText(v.text) : ""}</li>`).join("")}</ol>`);
+    $("drawer-content").querySelector(".focused-verse")?.scrollIntoView({block:"center"});
   } catch (error) {
     if (ticket === state.drawerVersion && $("drawer").open) drawer(group, `<h2 id="drawer-title">${html(error.message)}</h2>`);
   }
@@ -406,7 +414,7 @@ document.addEventListener("click", e => {
   if (!button) return;
   const {group, poem, parent, review, page: scope, to, mark} = button.dataset;
   if (group) openGroup(group);
-  else if (poem) openPoem(poem, parent);
+  else if (poem) openPoem(poem, parent, Number(button.dataset.verse));
   else if (review) openReview(review);
   else if (scope === "group") { state.groupPage = Number(to); renderGroups(); }
   else if (scope === "review") { state.reviewPage = Number(to); renderView(); }

@@ -6,7 +6,9 @@
   <meta name="description" content="تصفّح تجميعات الشعر العربي المبكر، واقرأ الشواهد العروضية وساهم في مراجعة التشكيل.">
   <title>المدوّنة · مستكشف الشعر العربي</title>
   <link rel="stylesheet" href="style.css">
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="study.css?v=23">
+  <script defer src="study.js?v=23"></script>
+  <script defer src="app.js?v=23"></script>
 </head>
 <body>
   <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
@@ -15,6 +17,8 @@
       <a class="brand" href="#collections"><span class="brand-icon" aria-hidden="true">ض</span><span>المدوّنة<small>مستكشف الشعر العربي</small></span></a>
       <nav aria-label="أقسام المستكشف">
         <a data-nav="collections" href="#collections">التجميعات</a>
+        <a data-nav="shared" href="#shared">الأنماط المشتركة</a>
+        <a data-nav="khalil" href="#khalil">بحور الخليل</a>
         <a data-nav="review" href="#review">مراجعة التشكيل</a>
         <a data-nav="method" href="#method">عن البيانات</a>
       </nav>
@@ -41,6 +45,34 @@
       <div class="stat"><span class="stat-icon" aria-hidden="true">≡</span><div><span>قصائد في التجميعات</span><strong id="stat-poems">…</strong></div></div>
       <div class="stat status-card"><span class="stat-icon" aria-hidden="true">◔</span><div><span>مواضع في طابور التشكيل</span><strong id="stat-review">…</strong></div></div>
     </div>
+    <div id="research-nav" aria-label="أدوات البحث">
+      <a href="#collections" data-nav="collections">التجميعات</a>
+      <a href="#shared" data-nav="shared">الأنماط المشتركة <bdi id="shared-n"></bdi></a>
+      <a href="#matrix" data-nav="matrix">مصفوفة التقاطعات</a>
+      <a href="#khalil" data-nav="khalil">المقارنة بالخليل</a>
+      <a href="#kharm" data-nav="kharm">الخرم والوصل</a>
+    </div>
+    <section id="shared" class="view research" hidden aria-label="الأنماط المشتركة">
+      <div class="view-title"><div><h2>الأنماط المشتركة</h2><p id="shared-intro"></p></div><button class="button secondary" id="csv" type="button">تنزيل الجدول CSV</button></div>
+      <div class="panel">
+      <div class="toolbar">
+        <label class="search"><span class="search-icon" aria-hidden="true"></span><input id="shape-search" autocomplete="off" type="search" placeholder="نمط S/L أو اسم بحر أو شاعر" aria-label="ابحث في الأنماط"></label>
+        <select id="kind" aria-label="نوع الاشتراك">
+          <option value="all">بين التجميعات</option>
+          <option value="meters">بين بحور مختلفة حسب الوسم</option>
+          <option value="inside">بحران في تجميع واحد فقط</option>
+          <option value="verified">قراءتان موزونتان بوسمين مختلفين</option>
+          <option value="complete">مشتركة في الأبيات المكتملة</option>
+        </select>
+        <select id="one" aria-label="التجميع الأول"></select><select id="two" aria-label="التجميع الثاني"></select>
+        <button class="quiet" id="clear-shapes" type="button">مسح المرشّحات</button>
+      </div>
+      <div id="shared-rows"></div><div class="pagination" id="shared-pages"></div></div>
+      <p class="study-note">انقر على النمط لرؤية التفعيلات وشواهدها. تُهمل خانة المقطع الأخير في المقارنة، وتعود عند تقطيع الشاهد كاملًا. قد تقع التقاطعات بين بحرين داخل التجميع الواحد.</p>
+    </section>
+    <section id="matrix" class="view research" hidden aria-label="مصفوفة التقاطعات"></section>
+    <section id="khalil" class="view research" hidden aria-label="جدول المقارنة ببحور الخليل"></section>
+    <section id="kharm" class="view research" hidden aria-label="الخرم والوصل"></section>
     <section id="collections" class="view" aria-labelledby="collections-title">
       <div class="view-title"><div><h2 id="collections-title">التجميعات العروضية</h2><p>افتح أي تجميع لرؤية القصائد والأشكال وتكرارها.</p></div><span id="group-count" class="counter"></span></div>
       <div class="panel">
@@ -50,7 +82,7 @@
           <label><span class="sr-only">ترتيب التجميعات</span><select id="group-sort"><option value="complete">الأكثر أبياتًا</option><option value="id">رقم التجميع</option><option value="poems">الأكثر قصائد</option><option value="patterns">الأكثر أشكالًا</option></select></label>
         </div>
         <div class="table-scroll" tabindex="0" role="region" aria-label="جدول التجميعات"><table>
-          <thead><tr><th scope="col">التجميع</th><th scope="col">وسم المصدر الغالب</th><th scope="col">وحدة البيت</th><th scope="col">القصائد</th><th scope="col">الأشكال</th><th scope="col">التحليل المكتمل</th><th scope="col"><span class="sr-only">عرض التفاصيل</span></th></tr></thead>
+          <thead><tr><th scope="col">التجميع</th><th scope="col">المقابل العروضي</th><th scope="col">وحدة البيت</th><th scope="col">القصائد</th><th scope="col">الأشكال</th><th scope="col">المشتركة</th><th scope="col">التحليل المكتمل</th><th scope="col"><span class="sr-only">عرض التفاصيل</span></th></tr></thead>
           <tbody id="group-rows"></tbody>
         </table></div>
         <p id="group-empty" class="empty" hidden>لا يوجد تجميع يطابق هذا البحث.</p>
@@ -74,7 +106,9 @@
       <div class="view-title"><div><h2 id="method-title">عن البيانات</h2></div></div>
       <div class="method panel">
         <h3>كيف حُسبت التجميعات؟</h3>
-        <p>يدخل الحساب كل ما استوفى شروط الإصدار المعتمد. تُمثّل المقاطع القصيرة بـ <bdi>S</bdi> والطويلة بـ <bdi>L</bdi> بعد مساواة <bdi>CVV</bdi> بـ <bdi>CVC</bdi>، ويُسقط المقطع الأخير من شكل الشطر. للأشكال المتكررة وزن في اختبار الإلحاق. يراعي الحساب تلاقي نطاقات طول البيت ونوع وحدته، ويطبّق استثناءً عند الاشتمال الكامل للأشكال.</p>
+        <p>تُمثّل المقاطع القصيرة بـ <bdi>S</bdi> والطويلة بـ <bdi>L</bdi> بعد مساواة <bdi>CVV</bdi> بـ <bdi>CVC</bdi>، ويُسقط المقطع الأخير من شكل الشطر. تدخل التكرارات في اختبار الإلحاق عند عتبة 70٪. يراعي الحساب نوع البيت وتلاقي نطاق الطول <bdi dir="ltr">μ ± 1.35 × max(1, σ)</bdi>، ويطبّق استثناءً عند الاشتمال الكامل للأشكال. يُفحص المشطور بوصفه وحدة واحدة.</p>
+        <details><summary>هاء الضمير وألف «أنا»</summary><p>قد تختلف كمية المقطع باختلاف أداء هاء الضمير بعد متحرّك، أو نطق ألف «أنا» في الوصل. نحتفظ بالقراءة الإملائية ونثبت خيار الأداء في طبقة التحليل. في <a href="#kharm">دراسة الخرم والوصل</a> مثال من شعر الأعشى قُصرت فيه ألف «أنا» وتغيّر موضع تقسيم كلمة بين الشطرين.</p></details>
+        <details><summary>ما الفرق بين اشتراك الأنماط وتكافؤ التفعيلات؟</summary><p>يكفي لاشتراك النمط ورود تسلسل المقاطع نفسه في تجميعين بعد إغفال الأخير. وفي <a href="#shared">جدول المقارنة</a> يمكن اختيار الأنماط التي تحمل شواهدها وسمين مختلفين، ثم قصر النتائج على ما يقبل تقطيعًا موافقًا للبحرين، مباشرة أو بإشباع المقطع الأخير. تُعرض احتمالات الوزن منفصلة عن الأوسمة المسندة إلى المصادر.</p></details>
         <h3>ماذا تعني الأعداد والأوسمة؟</h3>
         <p>الأعداد ورودٌ في الإصدار العروضي. وسم البحر مأخوذ من بيانات المقارنة حين تتوافر. يمكن أن يقابل البحر الواحد أكثر من تجميع.</p>
         <h3>كيف تُراجع القراءات؟</h3>

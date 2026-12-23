@@ -1,0 +1,49 @@
+#research-nav{scroll-margin-top:90px;display:flex;gap:8px;flex-wrap:wrap;margin:0 0 24px}
+#research-nav a{padding:7px 16px;border:1px solid var(--line);background:var(--paper);color:var(--green);border-radius:10px;text-decoration:none;font-size:14px}
+#research-nav a:hover,.shape-link:hover{background:var(--wash)}
+#research-nav a[aria-current]{color:#fff;background:var(--green);border-color:var(--green)}
+.two-readings{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:9px}
+.two-readings article,.focused-verse{border:1px solid #cec2a7;background:var(--warm);padding:10px;border-radius:12px;font-size:13px}
+.two-readings .feet div{background:var(--paper);min-width:60px}
+.two-readings .quiet{font-size:12px}
+dialog:has(.two-readings){width:min(930px,96vw)}
+#shared-n:not(:empty){padding:2px 7px;background:var(--warm);border-radius:9px;color:#814d1d;margin-inline-start:4px;font-size:12px}
+.study-banner{display:flex;gap:10px;margin:12px 0;flex-wrap:wrap}
+.study-banner>*{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;flex:auto;border:1px solid var(--line);background:var(--paper);font-size:13px}
+.study-banner button{color:var(--green);background:var(--wash);text-decoration:underline;text-underline-offset:4px}
+.study-banner b{font:700 20px/1.4 var(--sans);font-variant-numeric:tabular-nums}
+.study-note{font-size:13px;line-height:1.95;color:var(--muted);max-width:95ch}
+.research .toolbar select{max-width:220px}
+.research .toolbar .search{min-width:195px}
+.research .view-title{flex-wrap:wrap;gap:10px}
+.research td,.research th{padding:12px;text-align:right}
+.research .metre{white-space:normal;min-width:128px;max-width:210px}
+.gset{display:flex;flex-wrap:wrap;gap:6px;min-width:192px;max-width:340px;direction:ltr;justify-content:flex-end}
+.gset span{font:12px/1.6 var(--sans);padding:2px 7px;background:var(--wash);border-radius:6px;color:var(--green)}
+.gset b{padding-left:4px}
+.shape-link{padding:6px 10px;border:1px solid var(--line);background:transparent;color:var(--green);border-radius:8px}
+.shape-link code,.research code,.feet code{font-size:14px;font-weight:bold}
+#drawer-title code{font-size:20px;color:var(--green)}
+.shape-case article{border-top:1px solid var(--line);padding:12px 0;font-size:13px}
+.shape-case details{margin-top:8px;color:var(--muted)}
+.shape-case summary{cursor:pointer;color:var(--green)}
+.feet{display:flex;gap:4px;margin:12px 0;flex-wrap:wrap}
+.feet div{text-align:center;display:grid;flex:1;min-width:76px;gap:2px;padding:5px 4px;background:var(--wash);border-radius:8px}
+.feet strong{font:700 21px/1.65 var(--serif)}
+.feet small{color:var(--muted)}
+.cross-grid{max-height:68vh;overscroll-behavior:contain}
+.cross-grid th,.cross-grid td{padding:2px;text-align:center;border:0;font-size:12px}
+.cross-grid th{position:sticky;top:0;background:var(--wash);z-index:1;padding:8px 4px}
+.cross-grid td:first-child,.cross-grid th:first-child{position:sticky;right:0;background:var(--paper);z-index:2;padding:5px}
+.cross-grid th:first-child{z-index:3}
+.cross-grid td button[data-filter]{width:100%;min-width:46px;border:none;min-height:36px;border-radius:4px;font-weight:bold}
+.cross-grid td button:hover{outline:2px solid var(--green)}
+.cross-grid td>b{color:var(--gold)}
+.study-article{padding:clamp(14px,3vw,32px);line-height:1.95}
+.study-article h3{color:var(--green);margin:22px 0 6px}
+.study-article h3:first-child{margin-top:0}
+.study-article p{max-width:90ch}
+.study-article td{font-size:17px}
+.study-article .button{margin:4px}
+@media(max-width:1100px){.top-inner{gap:16px}nav{gap:15px;overflow-x:auto}nav a{font-size:12px}.top-state>span:not(.live-dot){display:none}}
+@media(max-width:760px){#research-nav{scroll-margin-top:130px;gap:6px}#research-nav a{padding:6px 9px;font-size:12px}.research .toolbar>*{flex:1 1 130px;min-width:0}.research .toolbar select{max-width:100%}.research .view-title{align-items:start}.research .view-title p{font-size:13px}.study-banner>*{padding:8px 10px}.top-inner nav{scrollbar-width:thin}.study-article td{font-size:15px}.study-article{padding:14px}.feet strong{font-size:18px}}
