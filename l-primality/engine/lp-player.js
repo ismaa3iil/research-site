@@ -186,8 +186,32 @@ function setupPlayer() {
   const loadCh = i => { if (curCh === i) return; curCh = i; audio.pause(); const ver = (LP.timing && LP.timing.chapters && LP.timing.chapters[W.chapters[i].id]) || ''; if (ver && ver !== W.chapters[i].layout) console.warn(`audio of ${W.chapters[i].id} is older than the chapter script; run the speech stage again`); audio.defaultPlaybackRate = speed; audio.src = audioSrc(i); audioOk[i] = undefined; audio.onerror = () => { audioOk[i] = false; }; audio.oncanplay = () => { audioOk[i] = true; }; };
   const useAudio = () => !presenter && audioOk[curCh] !== false && audio.src;
 
-  const seek = (t, keep) => { T = clamp(t, 0, D - 1e-3); const i = chapterAt(T); loadCh(i); if (useAudio()) { try { audio.currentTime = T - W.chapters[i].offset; } catch (e) { } } dirty = true; lastT = T; if (!keep) presTarget = null; if (playing && useAudio() && audio.paused) play(); };
-  const play = () => { if (act) return; if (T >= D - .05) seek(0); playing = true; bPlay.textContent = '\u275a\u275a'; lastWall = performance.now(); if (useAudio()) { audio.playbackRate = speed; audio.muted = muted; const p = audio.play(); if (p) p.catch(() => { if (p && audio.error) audioOk[curCh] = false; }); } flash('\u25b6'); };
+  // A few chapters have a silent visual hold after their narration ends.
+  const inHold = () => Number.isFinite(audio.duration) && T - W.chapters[curCh].offset >= audio.duration;
+  const startAudio = () => {
+    if (!useAudio() || inHold()) return;
+    const i = curCh;
+    audio.playbackRate = speed;
+    audio.muted = muted;
+    audio.play()?.catch(error => {
+      if (i !== curCh || error.name === 'AbortError') return;
+      if (error.name === 'NotAllowedError') { pause(); flash('Play'); }
+      else audioOk[i] = false;
+    });
+  };
+  const seek = (t, keep) => {
+    T = clamp(t, 0, D - 1e-3);
+    loadCh(chapterAt(T));
+    if (useAudio()) {
+      audio.currentTime = T - W.chapters[curCh].offset;
+      if (playing && audio.paused) startAudio();
+    }
+    dirty = true;
+    lastT = T;
+    lastWall = performance.now();
+    if (!keep) presTarget = null;
+  };
+  const play = () => { if (act) return; if (T >= D - .05) seek(0); playing = true; bPlay.textContent = '\u275a\u275a'; lastWall = performance.now(); startAudio(); flash('\u25b6'); };
   const pause = () => { playing = false; bPlay.textContent = '\u25b6'; audio.pause(); };
   const flash = s => { big.textContent = s; big.style.opacity = .8; setTimeout(() => big.style.opacity = 0, 350); };
   const toggle = () => playing ? (pause(), flash('\u275a\u275a')) : play();
@@ -228,7 +252,7 @@ function setupPlayer() {
   const curBlock = () => { let k = 0; for (let i = 0; i < blockList.length; i++) if (blockList[i].T0 <= T + 1e-3) k = i; return k; };
   const presNext = () => { if (act) { closeActivity(); return; } const k = curBlock(); const B = blockList[k]; if (presTarget !== null && playing) { seek(presTarget); playing = false; presTarget = null; return; } if (T < B.T1 - .05) { presTarget = B.T1; } else if (blockList[k + 1]) { seek(blockList[k + 1].T0 + .001, true); presTarget = blockList[k + 1].T1; } else return; playing = true; lastWall = performance.now(); };
   const presPrev = () => { const k = curBlock(); playing = false; presTarget = null; const B = blockList[k]; seek(T - B.T0 > 1 ? B.T0 + .001 : (blockList[k - 1] || B).T0 + .001); };
-  const setPresenter = on => { presenter = on; pause(); presTarget = null; bPres.className = on ? 'on' : ''; notes.style.display = on ? 'block' : 'none'; updateSettings(); dirty = true; };
+  const setPresenter = on => { presenter = on; pause(); presTarget = null; if (!on) seek(T); bPres.className = on ? 'on' : ''; notes.style.display = on ? 'block' : 'none'; updateSettings(); dirty = true; };
   const updateNotes = () => { if (!presenter) return; const k = curBlock(), B = blockList[k], N = blockList[k + 1]; const key = k + ':' + (B && B.s.id); if (notes._k === key) return; notes._k = key; notes.innerHTML = ''; notes.append($('div', { class: 'hd' }, `${B.s.title.toUpperCase()} \u2014 BEAT ${B.b.i + 1} / ${B.s.blocks.length}   (\u2192 next, \u2190 back)`), $('div', { class: 'now' }, B.b.text), N ? $('div', { class: 'next' }, 'Next: ' + N.b.text) : null); };
 
   /* main loop */
@@ -268,14 +292,17 @@ function setupPlayer() {
     requestAnimationFrame(frame);
     if (playing && !act) {
       const s = W.chapters[curCh];
-      if (useAudio() && audio.ended) T = s.offset + s.dur;
-      else if (useAudio() && !audio.paused) { const t = s.offset + audio.currentTime; T = Math.max(T, Math.min(t, s.offset + s.dur)); if (audio.ended || audio.currentTime >= s.dur - .02) T = s.offset + s.dur; }
-      else T += (now - lastWall) / 1000 * (presenter ? 1 : speed);
+      if (useAudio() && !audio.ended && !inHold()) {
+        T = Math.max(T, Math.min(s.offset + audio.currentTime, s.offset + s.dur));
+      } else {
+        const elapsed = Math.max(0, now - lastWall) / 1000 * (presenter ? 1 : speed);
+        T = Math.min(s.offset + s.dur, T + elapsed);
+      }
       lastWall = now;
       if (presTarget !== null && T >= presTarget) { T = presTarget; playing = false; presTarget = null; }
       if (!watching || presenter) for (const a of allActs) if (a.T > lastT + 1e-4 && a.T <= T + 1e-4) { T = a.T; openActivity(a); break; }
       if (T >= D - 1e-3) { T = D - 1e-3; pause(); }
-      const i = chapterAt(T); if (i !== curCh) { loadCh(i); if (playing && useAudio()) { audio.currentTime = T - W.chapters[i].offset; audio.playbackRate = speed; audio.muted = muted; audio.play().catch(() => { audioOk[i] = false; }); } }
+      if (chapterAt(T) !== curCh) seek(T, true);
       lastT = T; dirty = true;
     }
     if (dirty) {
