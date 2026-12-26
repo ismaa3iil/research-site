@@ -1,0 +1,1430 @@
+1
+00:00:00,500 --> 00:00:06,214
+Every odd composite number has an address:
+one row in a table, numbered by an index.
+
+2
+00:00:06,234 --> 00:00:09,453
+The rows up to sixty-four
+have been mapped completely.
+
+3
+00:00:09,473 --> 00:00:12,926
+Two hundred thirty-four numbers,
+and not one is missing.
+
+4
+00:00:12,946 --> 00:00:15,144
+Today we cross the edge of that map.
+
+5
+00:00:16,151 --> 00:00:20,112
+Beyond row sixty-four a number can
+have up to seven different prime
+
+6
+00:00:20,132 --> 00:00:22,804
+factors, and the search space explodes.
+
+7
+00:00:22,824 --> 00:00:27,156
+This is the story of that expedition:
+what it took, what was found,
+
+8
+00:00:27,176 --> 00:00:30,590
+and where exactly the
+unexplored territory begins.
+
+9
+00:00:35,167 --> 00:00:39,452
+Divide one by seven, and the
+digits repeat every six places.
+
+10
+00:00:39,472 --> 00:00:41,820
+That repeat length is the period, L:
+
+11
+00:00:41,840 --> 00:00:46,423
+the smallest power of the base that
+is congruent to one, modulo n.
+
+12
+00:00:46,443 --> 00:00:50,327
+For a prime p, the period
+always divides p minus one.
+
+13
+00:00:50,727 --> 00:00:53,476
+So we measure how far the period falls short.
+
+14
+00:00:53,496 --> 00:00:56,949
+The index d is n minus one, divided by L.
+
+15
+00:00:56,969 --> 00:01:01,382
+Seven has index one in base ten:
+the longest possible period.
+
+16
+00:01:01,402 --> 00:01:05,008
+A composite number never
+reaches index one, in any base.
+
+17
+00:01:05,408 --> 00:01:09,864
+For a composite n, the best any
+base can do is set by Carmichael's
+
+18
+00:01:09,884 --> 00:01:13,298
+lambda, the longest period possible modulo n.
+
+19
+00:01:13,318 --> 00:01:17,507
+The least index over all bases
+is d lambda: n minus one,
+
+20
+00:01:17,527 --> 00:01:22,919
+divided by the greatest common divisor
+of n minus one and lambda of n.
+
+21
+00:01:23,319 --> 00:01:27,690
+Take five hundred sixty-one, three
+times eleven times seventeen.
+
+22
+00:01:27,710 --> 00:01:32,208
+In base ten its period is sixteen,
+so its index is thirty-five.
+
+23
+00:01:32,228 --> 00:01:35,873
+But lambda is eighty, which
+divides five hundred sixty.
+
+24
+00:01:35,893 --> 00:01:39,798
+So some base reaches period eighty,
+and the least index is seven.
+
+25
+00:01:40,198 --> 00:01:44,803
+Collect the odd composites with
+least index d into a row, G of d.
+
+26
+00:01:44,823 --> 00:01:47,725
+Every odd composite lives in exactly one row,
+
+27
+00:01:47,745 --> 00:01:50,708
+and Somer proved that each row is finite.
+
+28
+00:01:50,728 --> 00:01:54,786
+The rows through sixty-four hold
+two hundred thirty-four numbers,
+
+29
+00:01:54,806 --> 00:01:57,427
+none with more than four prime factors.
+
+30
+00:01:57,827 --> 00:02:00,491
+That finiteness is a primality test.
+
+31
+00:02:00,511 --> 00:02:03,719
+If n has a period with
+index at most sixty-four,
+
+32
+00:02:03,739 --> 00:02:09,041
+and n is not one of those two hundred
+thirty-four numbers, then n is prime.
+
+33
+00:02:09,061 --> 00:02:13,350
+Pushing the map to row one hundred
+twenty-eight doubles the reach of that test.
+
+34
+00:02:19,333 --> 00:02:21,549
+Why did the map stop at sixty-four?
+
+35
+00:02:21,569 --> 00:02:26,180
+A member of row d has at most one
+plus the floor of log base two of
+
+36
+00:02:26,200 --> 00:02:28,948
+d minus one distinct prime factors.
+
+37
+00:02:28,968 --> 00:02:32,787
+For d from sixty-five to one hundred
+twenty-eight, that is seven.
+
+38
+00:02:33,187 --> 00:02:36,226
+And the size bound that makes
+each row finite has two
+
+39
+00:02:36,246 --> 00:02:38,389
+hundred thirty-one digits here.
+
+40
+00:02:38,409 --> 00:02:41,798
+No computer can test numbers
+one at a time up to that.
+
+41
+00:02:41,818 --> 00:02:45,744
+So we search through prime factors
+instead, never through n itself.
+
+42
+00:02:46,144 --> 00:02:48,701
+Three ratios organize everything.
+
+43
+00:02:48,721 --> 00:02:54,052
+L is n minus one over d. Kappa says
+how many times L fits into lambda.
+
+44
+00:02:54,072 --> 00:02:58,570
+H says how many times lambda fits
+into phi, Euler's count of units.
+
+45
+00:02:58,590 --> 00:03:01,514
+Their product, kappa times H, we call j.
+
+46
+00:03:01,914 --> 00:03:07,927
+Multiply the ratios together, and everything
+collapses into a single equation:
+
+47
+00:03:07,947 --> 00:03:11,724
+d times phi of n equals j times n minus one.
+
+48
+00:03:11,744 --> 00:03:16,117
+This is the Euler equation. Every
+member of row d satisfies it,
+
+49
+00:03:16,137 --> 00:03:18,827
+for a whole number j smaller than d.
+
+50
+00:03:19,227 --> 00:03:22,425
+A class is four letters: d, j, K and s.
+
+51
+00:03:22,445 --> 00:03:25,023
+The letter s counts the distinct primes.
+
+52
+00:03:25,043 --> 00:03:30,181
+K is n divided by its radical, the
+part that comes from repeated primes.
+
+53
+00:03:30,201 --> 00:03:34,206
+Two hundred sixty-one is three
+squared times twenty-nine:
+
+54
+00:03:34,226 --> 00:03:37,498
+row sixty-five, j forty-two, K three, s two.
+
+55
+00:03:37,898 --> 00:03:41,784
+Six hundred fifty-one, three
+times seven times thirty-one,
+
+56
+00:03:41,804 --> 00:03:45,938
+sits in the same row, with j
+thirty-six, K one, s three.
+
+57
+00:03:45,958 --> 00:03:50,081
+And fifty-two million, eighteen
+thousand, three hundred forty-one,
+
+58
+00:03:50,101 --> 00:03:54,641
+with five primes, lives in class
+seventy-nine, forty-eight, one, five.
+
+59
+00:03:55,041 --> 00:04:00,437
+Now the key constraint. Every odd prime
+contributes an even number, p minus one,
+
+60
+00:04:00,457 --> 00:04:03,934
+and H measures how much these numbers overlap.
+
+61
+00:04:03,954 --> 00:04:08,517
+Two to the power s minus one
+always divides H, and therefore j.
+
+62
+00:04:08,537 --> 00:04:11,545
+More primes force j to be
+a bigger power of two.
+
+63
+00:04:11,945 --> 00:04:16,043
+Pause and predict. In rows sixty-five
+to one hundred twenty-eight,
+
+64
+00:04:16,063 --> 00:04:18,854
+take a member with seven prime factors.
+
+65
+00:04:18,874 --> 00:04:22,335
+Which values can j take?
+Remember: j is less than d,
+
+66
+00:04:22,355 --> 00:04:27,366
+so at most one hundred twenty-seven,
+and two to the sixth must divide it.
+
+67
+00:04:33,266 --> 00:04:39,087
+Only sixty-four. With seven primes, j
+must be sixty-four, and K must be one.
+
+68
+00:04:39,107 --> 00:04:43,456
+With six primes, j is thirty-two,
+sixty-four, or ninety-six.
+
+69
+00:04:43,476 --> 00:04:46,888
+Counting every admissible quadruple
+gives twelve thousand four
+
+70
+00:04:46,908 --> 00:04:49,237
+hundred thirty-eight classes to search.
+
+71
+00:04:55,200 --> 00:04:58,013
+How do you search a class with no bound on n?
+
+72
+00:04:58,033 --> 00:05:02,702
+Choose the primes one at a time,
+smallest first; each choice is a branch.
+
+73
+00:05:02,722 --> 00:05:05,469
+After r primes, keep two numbers: a,
+
+74
+00:05:05,489 --> 00:05:11,683
+d times the product of the p minus ones,
+and b, j times the product of the primes.
+
+75
+00:05:12,083 --> 00:05:15,161
+Rule one: the gap, Delta, must stay positive,
+
+76
+00:05:15,181 --> 00:05:19,056
+and the next prime must
+exceed a divided by Delta.
+
+77
+00:05:19,076 --> 00:05:22,657
+When the gap is tiny, the next
+prime is forced to be huge.
+
+78
+00:05:22,677 --> 00:05:24,747
+Small gaps are where the search hurts.
+
+79
+00:05:25,147 --> 00:05:30,397
+Rule two is a ceiling. With t primes
+still to come, p to the t, times b,
+
+80
+00:05:30,417 --> 00:05:33,933
+must exceed p minus one to the t, times a.
+
+81
+00:05:33,953 --> 00:05:37,090
+A prime that is too large
+leaves too little room for the
+
+82
+00:05:37,110 --> 00:05:39,031
+others to balance the equation.
+
+83
+00:05:39,431 --> 00:05:41,861
+Two more rules come from divisibility.
+
+84
+00:05:41,881 --> 00:05:47,936
+No prime may divide d. The overlaps among
+the p minus ones must still fit inside j.
+
+85
+00:05:47,956 --> 00:05:52,352
+And a prime may divide only so
+many of the other p minus ones.
+
+86
+00:05:52,752 --> 00:05:56,119
+When only two primes remain,
+there is no more guessing.
+
+87
+00:05:56,139 --> 00:06:00,478
+The Euler equation turns into
+a product: Delta x minus a,
+
+88
+00:06:00,498 --> 00:06:04,414
+times Delta y minus a,
+equals a known number T.
+
+89
+00:06:04,434 --> 00:06:07,101
+Every completion is a factor pair of T.
+
+90
+00:06:08,647 --> 00:06:10,457
+Let us search a whole class.
+
+91
+00:06:10,477 --> 00:06:13,248
+Class sixty-five, thirty-six, one, three.
+
+92
+00:06:13,268 --> 00:06:16,830
+The first prime must exceed
+sixty-five over twenty-nine,
+
+93
+00:06:16,850 --> 00:06:20,458
+so it is at least three; and
+rule two caps it at five.
+
+94
+00:06:21,585 --> 00:06:25,038
+Five divides sixty-five, so rule five cuts it.
+
+95
+00:06:25,058 --> 00:06:29,419
+Only three survives. With the prefix
+three, a is one hundred thirty,
+
+96
+00:06:29,439 --> 00:06:34,677
+b is one hundred eight, Delta is twenty-two,
+and T is thirteen thousand two hundred
+
+97
+00:06:34,697 --> 00:06:35,661
+forty-eight.
+
+98
+00:06:36,061 --> 00:06:38,277
+T has twenty-one factor pairs.
+
+99
+00:06:38,297 --> 00:06:42,083
+For both factors, adding one
+hundred thirty must give a multiple
+
+100
+00:06:42,103 --> 00:06:44,331
+of twenty-two; three pairs pass.
+
+101
+00:06:44,351 --> 00:06:47,655
+Only one gives two primes:
+seven and thirty-one.
+
+102
+00:06:47,675 --> 00:06:51,686
+So the class contains exactly one
+number, six hundred fifty-one.
+
+103
+00:06:54,686 --> 00:06:57,649
+A five-prime class is bigger, but still tame.
+
+104
+00:06:57,669 --> 00:07:03,189
+Class seventy-six, sixty-four, one, five:
+one root, six branches, then twenty-six,
+
+105
+00:07:03,209 --> 00:07:07,262
+then three hundred twenty-two
+prefixes, and a single member:
+
+106
+00:07:07,282 --> 00:07:12,535
+eleven times seventeen times one hundred
+seven times one hundred seventy-three
+
+107
+00:07:12,555 --> 00:07:15,909
+times one thousand three
+hundred seventy-three.
+
+108
+00:07:16,309 --> 00:07:20,851
+Now a seven-prime class:
+sixty-five, sixty-four, one, seven.
+
+109
+00:07:20,871 --> 00:07:24,978
+Here the first gap is one. There are
+sixty-nine choices for the first
+
+110
+00:07:24,998 --> 00:07:28,575
+prime, two thousand nine hundred
+one prefixes of two primes,
+
+111
+00:07:28,595 --> 00:07:31,662
+and four hundred thirty-six thousand of three.
+
+112
+00:07:31,682 --> 00:07:33,475
+And four more levels to go.
+
+113
+00:07:33,875 --> 00:07:36,624
+The culprit is the first prime sixty-seven.
+
+114
+00:07:36,644 --> 00:07:41,294
+Its gap is only two, so the second prime
+may lie anywhere from two thousand one
+
+115
+00:07:41,314 --> 00:07:45,345
+hundred forty-six to twelve
+thousand eight hundred sixty-seven.
+
+116
+00:07:45,365 --> 00:07:48,310
+The tree is finite, but far too large to walk.
+
+117
+00:07:54,267 --> 00:07:58,204
+Sometimes we can declare a class
+empty without searching at all,
+
+118
+00:07:58,224 --> 00:08:01,240
+just by looking at remainders modulo three.
+
+119
+00:08:01,260 --> 00:08:04,712
+Take the class sixty-seven,
+sixty-four, one, six:
+
+120
+00:08:04,732 --> 00:08:07,660
+six primes, with j equal to sixty-four.
+
+121
+00:08:08,060 --> 00:08:11,021
+The first prime must exceed
+sixty-seven over three,
+
+122
+00:08:11,041 --> 00:08:15,311
+so every prime is at least twenty-three,
+and none of them is three.
+
+123
+00:08:15,331 --> 00:08:18,699
+Three divides neither
+sixty-seven nor sixty-four.
+
+124
+00:08:18,719 --> 00:08:21,770
+So every prime sits at one
+or at two on the clock.
+
+125
+00:08:22,170 --> 00:08:26,391
+Fact one. H divides j, and
+j has no factor three.
+
+126
+00:08:26,411 --> 00:08:28,638
+If two primes were one modulo three,
+
+127
+00:08:28,658 --> 00:08:31,310
+three would divide two of the p minus ones,
+
+128
+00:08:31,330 --> 00:08:34,237
+and that overlap would put a three into H.
+
+129
+00:08:34,257 --> 00:08:36,452
+So at most one prime sits at one.
+
+130
+00:08:36,472 --> 00:08:38,115
+All the others sit at two.
+
+131
+00:08:38,515 --> 00:08:40,987
+Fact two comes from the Euler equation.
+
+132
+00:08:41,007 --> 00:08:46,822
+Since d and j carry no factor three, three
+divides n minus one exactly when three
+
+133
+00:08:46,842 --> 00:08:51,546
+divides some p minus one: that
+is, when some prime sits at one.
+
+134
+00:08:51,946 --> 00:08:56,818
+Now multiply. If no prime sits at one,
+n is two to the sixth, which is one,
+
+135
+00:08:56,838 --> 00:09:00,199
+modulo three; so some prime should sit at one.
+
+136
+00:09:00,219 --> 00:09:05,144
+Contradiction. If one prime sits at one,
+n is two to the fifth, which is two.
+
+137
+00:09:05,164 --> 00:09:06,573
+Contradiction again.
+
+138
+00:09:06,973 --> 00:09:11,535
+So the number of primes must be odd,
+and a six-prime member cannot exist.
+
+139
+00:09:11,555 --> 00:09:14,010
+The class is empty, proved in four lines,
+
+140
+00:09:14,030 --> 00:09:16,889
+although no computer search ever finished it.
+
+141
+00:09:17,289 --> 00:09:20,074
+Here is a real number that obeys the rule:
+
+142
+00:09:20,094 --> 00:09:24,415
+eleven times seventeen times one
+hundred seven times one hundred
+
+143
+00:09:24,435 --> 00:09:28,871
+seventy-three times one thousand
+three hundred seventy-three.
+
+144
+00:09:28,891 --> 00:09:33,773
+Five primes, all at two. Five is odd,
+the product is two modulo three,
+
+145
+00:09:33,793 --> 00:09:36,781
+and three does not divide n minus one.
+
+146
+00:09:36,801 --> 00:09:38,231
+No contradiction.
+
+147
+00:09:38,631 --> 00:09:42,105
+The same reasoning with the
+prime two gives a second rule.
+
+148
+00:09:42,125 --> 00:09:46,537
+If s is even, and j has exactly
+s minus one factors of two,
+
+149
+00:09:46,557 --> 00:09:51,210
+then every prime is three modulo
+four, and d must be even.
+
+150
+00:09:51,230 --> 00:09:56,074
+The class ninety-seven, ninety-six,
+one, six has odd d: it is empty.
+
+151
+00:09:56,474 --> 00:10:00,673
+These rules empty five classes that
+the searches could not finish.
+
+152
+00:10:00,693 --> 00:10:04,773
+Across all classes they apply to one
+thousand four hundred forty-eight,
+
+153
+00:10:04,793 --> 00:10:08,904
+and the searches had found every
+one of those empty, as they must.
+
+154
+00:10:08,924 --> 00:10:12,448
+A scan of remainders modulo
+small prime powers found no
+
+155
+00:10:12,468 --> 00:10:14,770
+further obstruction of this kind.
+
+156
+00:10:15,170 --> 00:10:18,474
+Where the rules cannot empty
+a class, they still prune it.
+
+157
+00:10:18,494 --> 00:10:21,634
+In the class seventy-five,
+sixty-four, one, six,
+
+158
+00:10:21,654 --> 00:10:24,400
+every prime must be two modulo three.
+
+159
+00:10:24,420 --> 00:10:27,929
+That removes the first prime
+seven, whose gap is just two,
+
+160
+00:10:27,949 --> 00:10:31,866
+and the search drops from more
+than an hour to about a second.
+
+161
+00:10:37,833 --> 00:10:40,838
+Even so, twenty-nine classes resisted.
+
+162
+00:10:40,858 --> 00:10:44,205
+If we cannot search them to
+the end, we can still ask:
+
+163
+00:10:44,225 --> 00:10:46,786
+is there any member below a bound X?
+
+164
+00:10:46,806 --> 00:10:50,957
+A prefix with product m can
+then take a prime p only if m
+
+165
+00:10:50,977 --> 00:10:53,356
+times p to the t is at most X.
+
+166
+00:10:53,756 --> 00:10:56,550
+That cut makes every class finite in practice,
+
+167
+00:10:56,570 --> 00:11:00,964
+but the cost still more than triples
+with each factor of ten in X.
+
+168
+00:11:00,984 --> 00:11:04,677
+The breakthrough was to read
+the Euler equation differently:
+
+169
+00:11:04,697 --> 00:11:09,411
+not as an equation for primes, but as
+a congruence for the whole cofactor.
+
+170
+00:11:09,811 --> 00:11:14,928
+Take the prefix eleven, seventeen, one
+hundred seven of our five-prime member.
+
+171
+00:11:14,948 --> 00:11:19,831
+Its product m is twenty thousand and
+nine; the cofactor R is unknown.
+
+172
+00:11:19,851 --> 00:11:22,714
+But the Euler equation forces n to be one,
+
+173
+00:11:22,734 --> 00:11:27,979
+modulo a number M we can compute: here,
+eighty thousand five hundred sixty.
+
+174
+00:11:28,379 --> 00:11:33,821
+So R must be the inverse of m, modulo M:
+seventy-six thousand four hundred nine,
+
+175
+00:11:33,841 --> 00:11:37,891
+plus a multiple of eighty
+thousand five hundred sixty.
+
+176
+00:11:37,911 --> 00:11:40,984
+Below ten to the tenth,
+that leaves six candidates,
+
+177
+00:11:41,004 --> 00:11:43,949
+instead of a quarter of a million odd numbers.
+
+178
+00:11:44,349 --> 00:11:47,930
+Better still, each candidate
+arrives with its own phi.
+
+179
+00:11:47,950 --> 00:11:51,853
+The third candidate is two hundred
+thirty-seven thousand five hundred
+
+180
+00:11:51,873 --> 00:11:54,859
+twenty-nine, and the
+equation hands us its phi.
+
+181
+00:11:54,879 --> 00:12:01,144
+If R is a product of two primes, x and
+y, then x plus y equals R minus phi plus
+
+182
+00:12:01,164 --> 00:12:01,707
+one.
+
+183
+00:12:02,107 --> 00:12:04,386
+That is fifteen hundred forty-six.
+
+184
+00:12:04,406 --> 00:12:09,136
+A quadratic with that sum and product R
+has discriminant twelve hundred squared,
+
+185
+00:12:09,156 --> 00:12:14,260
+and roots one hundred seventy-three and
+one thousand three hundred seventy-three.
+
+186
+00:12:14,280 --> 00:12:17,374
+The member reappears, without
+trying a single prime.
+
+187
+00:12:17,774 --> 00:12:20,053
+A size bound sharpens the cut.
+
+188
+00:12:20,073 --> 00:12:24,477
+By concavity, a cofactor of t
+primes must be roughly t to the t
+
+189
+00:12:24,497 --> 00:12:27,558
+times larger than the old rule allowed.
+
+190
+00:12:27,578 --> 00:12:31,013
+Here the square root of R must
+exceed three hundred seven,
+
+191
+00:12:31,033 --> 00:12:33,232
+instead of one hundred fifty-four.
+
+192
+00:12:33,632 --> 00:12:38,371
+With three primes still to come, the
+program loops over the smallest of them and
+
+193
+00:12:38,391 --> 00:12:42,077
+solves two linear congruences
+at once, in compiled code.
+
+194
+00:12:42,097 --> 00:12:47,303
+Each class is split into jobs by its smallest
+prime, and the jobs run in parallel.
+
+195
+00:12:47,703 --> 00:12:50,937
+Pause and predict. Below
+ten to the twenty-second,
+
+196
+00:12:50,957 --> 00:12:56,143
+the plain search with the size cut took
+six point six hours for the twenty-nine
+
+197
+00:12:56,163 --> 00:12:57,045
+classes.
+
+198
+00:12:57,065 --> 00:13:01,887
+How long did the cofactor method need,
+for the same classes and the same bound?
+
+199
+00:13:07,787 --> 00:13:10,621
+Four minutes: about a hundred times faster.
+
+200
+00:13:10,641 --> 00:13:13,876
+That speed carried the search
+to ten to the twenty-eighth,
+
+201
+00:13:13,896 --> 00:13:15,737
+in seven point seven hours.
+
+202
+00:13:15,757 --> 00:13:20,070
+No member was found. Still, the
+cost grows about five times for
+
+203
+00:13:20,090 --> 00:13:22,541
+every factor of one hundred in X.
+
+204
+00:13:22,941 --> 00:13:27,568
+Can we trust this? The exhaustive class
+searches were made by three programs.
+
+205
+00:13:27,588 --> 00:13:31,055
+The third was written from the
+statement of the recursion alone,
+
+206
+00:13:31,075 --> 00:13:33,302
+and shares no code with the others.
+
+207
+00:13:33,322 --> 00:13:37,974
+Wherever two programs completed a class,
+their lists of members are identical.
+
+208
+00:13:38,374 --> 00:13:41,037
+They differ in how they
+know a number is prime.
+
+209
+00:13:41,057 --> 00:13:45,005
+The second program is exact
+below two to the sixty-fourth,
+
+210
+00:13:45,025 --> 00:13:48,414
+and above that trusts the Baillie-PSW test.
+
+211
+00:13:48,434 --> 00:13:51,212
+The third proves every prime: by a table,
+
+212
+00:13:51,232 --> 00:13:55,646
+by the strong test to thirteen
+bases, or by Lucas certificates.
+
+213
+00:13:56,046 --> 00:13:59,669
+A Lucas certificate is a
+proof you can check by hand.
+
+214
+00:13:59,689 --> 00:14:03,343
+For q equal to one thousand
+three hundred seventy-three,
+
+215
+00:14:03,363 --> 00:14:06,172
+q minus one is four times seven cubed.
+
+216
+00:14:06,192 --> 00:14:10,712
+Two to the q minus one is one; its
+half and seventh powers are not.
+
+217
+00:14:10,732 --> 00:14:12,098
+So q is prime.
+
+218
+00:14:16,363 --> 00:14:19,977
+Here is the honest ledger.
+Below ten to the twenty-first,
+
+219
+00:14:19,997 --> 00:14:22,397
+three programs agree: no member.
+
+220
+00:14:22,417 --> 00:14:25,508
+Below ten to the twenty-second, two programs.
+
+221
+00:14:25,528 --> 00:14:29,083
+Up to ten to the twenty-eighth,
+one program, validated:
+
+222
+00:14:29,103 --> 00:14:34,384
+it finds every known member again, and
+misses one exactly when the bound sits just
+
+223
+00:14:34,404 --> 00:14:35,192
+below it.
+
+224
+00:14:39,167 --> 00:14:40,422
+Now the map.
+
+225
+00:14:40,442 --> 00:14:45,338
+The rows sixty-five to one hundred
+twenty-eight contain exactly five hundred
+
+226
+00:14:45,358 --> 00:14:49,742
+four members with at most five prime
+factors: fourteen prime powers,
+
+227
+00:14:49,762 --> 00:14:53,572
+eighty-four with two primes,
+three hundred four with three,
+
+228
+00:14:53,592 --> 00:14:56,934
+sixty-seven with four, and
+thirty-five with five.
+
+229
+00:14:57,334 --> 00:15:01,341
+Of the two hundred fifty-six
+classes with six or seven primes,
+
+230
+00:15:01,361 --> 00:15:06,018
+two hundred thirty-eight are empty:
+two hundred twenty-eight by search,
+
+231
+00:15:06,038 --> 00:15:10,622
+five by search under a congruence,
+and five by congruences alone.
+
+232
+00:15:10,642 --> 00:15:15,506
+Eighteen remain open, all with seven
+primes, j sixty-four, and K one.
+
+233
+00:15:15,906 --> 00:15:18,143
+So forty-six rows are complete.
+
+234
+00:15:18,163 --> 00:15:22,900
+The other eighteen, sixty-five to
+seventy-three, seventy-five, seventy-six,
+
+235
+00:15:22,920 --> 00:15:26,969
+eighty-one, eighty-two, eighty-four,
+ninety-seven, ninety-eight,
+
+236
+00:15:26,989 --> 00:15:31,412
+one hundred and one hundred six, are
+known completely below ten to the
+
+237
+00:15:31,432 --> 00:15:32,521
+twenty-eighth.
+
+238
+00:15:32,921 --> 00:15:37,446
+Below ten to the twenty-eighth there are
+exactly seven hundred thirty-two odd
+
+239
+00:15:37,466 --> 00:15:41,068
+composites with index at most
+one hundred twenty-eight.
+
+240
+00:15:41,088 --> 00:15:45,202
+Compare the primes: an estimated
+ten to the twenty-sixth of them.
+
+241
+00:15:45,222 --> 00:15:47,230
+And among primes below a million,
+
+242
+00:15:47,250 --> 00:15:51,815
+ninety-nine percent have base ten index
+at most one hundred twenty-eight.
+
+243
+00:15:52,215 --> 00:15:56,725
+Meet the smallest five-prime member:
+fifty-two million, eighteen thousand,
+
+244
+00:15:56,745 --> 00:16:01,194
+three hundred forty-one; three times
+twenty-three times thirty-one times
+
+245
+00:16:01,214 --> 00:16:04,265
+eighty-three times two hundred ninety-three.
+
+246
+00:16:04,285 --> 00:16:08,220
+Lambda is the least common multiple
+of two, twenty-two, thirty,
+
+247
+00:16:08,240 --> 00:16:11,433
+eighty-two and two hundred
+ninety-two: one million,
+
+248
+00:16:11,453 --> 00:16:15,187
+nine hundred seventy-five
+thousand, three hundred eighty.
+
+249
+00:16:15,587 --> 00:16:20,648
+Its greatest common divisor with n
+minus one is exactly a third of lambda:
+
+250
+00:16:20,668 --> 00:16:24,672
+six hundred fifty-eight
+thousand, four hundred sixty.
+
+251
+00:16:24,692 --> 00:16:28,257
+So kappa is three, the best
+possible period is a third of
+
+252
+00:16:28,277 --> 00:16:30,983
+lambda, and the index is seventy-nine.
+
+253
+00:16:31,003 --> 00:16:34,225
+Phi over lambda is sixteen,
+so j is forty-eight.
+
+254
+00:16:34,625 --> 00:16:39,869
+A second portrait, ten digits long: three
+times seventeen times twenty-nine times
+
+255
+00:16:39,889 --> 00:16:44,670
+three hundred seventeen times four
+thousand six hundred forty-three.
+
+256
+00:16:44,690 --> 00:16:49,719
+Every p minus one divides n minus
+one, so this is a Carmichael number,
+
+257
+00:16:49,739 --> 00:16:54,440
+and lambda fits into n minus one
+exactly one hundred six times.
+
+258
+00:16:54,840 --> 00:16:58,720
+It lives in row one hundred
+six, one of the open rows.
+
+259
+00:16:58,740 --> 00:17:02,299
+And its phi is exactly
+sixty-four times its lambda.
+
+260
+00:17:02,319 --> 00:17:05,085
+Remember that pattern: it
+is precisely what a missing
+
+261
+00:17:05,105 --> 00:17:06,907
+member would have to look like.
+
+262
+00:17:07,307 --> 00:17:11,744
+Thirty-five members have five prime
+factors, spread over twenty-one rows,
+
+263
+00:17:11,764 --> 00:17:14,685
+and twenty of them are Carmichael numbers.
+
+264
+00:17:14,705 --> 00:17:18,883
+Only seven lie below ten to the
+twelfth, within reach of a sieve.
+
+265
+00:17:18,903 --> 00:17:22,297
+The largest has thirty-eight
+digits, in row eighty-one,
+
+266
+00:17:22,317 --> 00:17:25,027
+and its largest prime has sixteen digits.
+
+267
+00:17:25,427 --> 00:17:30,587
+The fullest row is one hundred one, with
+twenty-nine members, completely determined.
+
+268
+00:17:30,607 --> 00:17:35,107
+The thinnest known row is seventy-two:
+its only known member is seventy-one
+
+269
+00:17:35,127 --> 00:17:35,812
+squared.
+
+270
+00:17:36,212 --> 00:17:38,407
+So what would a missing number look like?
+
+271
+00:17:38,427 --> 00:17:40,989
+Seven primes force j to be sixty-four,
+
+272
+00:17:41,009 --> 00:17:45,144
+and two to the sixth divides
+H, which divides sixty-four.
+
+273
+00:17:45,164 --> 00:17:48,977
+So H is sixty-four and kappa
+is one: a Carmichael number,
+
+274
+00:17:48,997 --> 00:17:54,103
+above ten to the twenty-eighth, with
+phi equal to sixty-four times lambda.
+
+275
+00:17:54,503 --> 00:17:58,106
+More: its index is one of
+the eighteen open rows.
+
+276
+00:17:58,126 --> 00:18:01,984
+The odd parts of the p minus
+ones are pairwise coprime.
+
+277
+00:18:02,004 --> 00:18:06,737
+At most one prime is one modulo
+four, exactly one if d is even.
+
+278
+00:18:06,757 --> 00:18:11,131
+And if three divides d, exactly
+one prime is one modulo three.
+
+279
+00:18:11,531 --> 00:18:14,695
+Because every missing number
+would be a Carmichael number,
+
+280
+00:18:14,715 --> 00:18:16,712
+there is an independent check.
+
+281
+00:18:16,732 --> 00:18:20,888
+Pinch tabulated all Carmichael numbers
+below ten to the twenty-first,
+
+282
+00:18:20,908 --> 00:18:25,361
+and Shallue and Webster went on to ten
+to the twenty-second and ten to the
+
+283
+00:18:25,381 --> 00:18:28,872
+twenty-fourth: more than three
+hundred million numbers.
+
+284
+00:18:29,272 --> 00:18:32,283
+Our rows contain thirty-four
+Carmichael numbers,
+
+285
+00:18:32,303 --> 00:18:36,641
+including all twenty-five from
+Pinch's list with index sixty-five to
+
+286
+00:18:36,661 --> 00:18:40,746
+ninety-nine, and nine more with
+index one hundred or above.
+
+287
+00:18:40,766 --> 00:18:43,994
+A comparison with the big
+tables has not been made yet;
+
+288
+00:18:44,014 --> 00:18:46,484
+it would test all our programs at once.
+
+289
+00:18:46,884 --> 00:18:51,067
+And the payoff. If some base has
+a period dividing n minus one,
+
+290
+00:18:51,087 --> 00:18:54,069
+with index at most one hundred twenty-eight,
+
+291
+00:18:54,089 --> 00:18:59,788
+n is below ten to the twenty-eighth, and
+n is not in the table, then n is prime.
+
+292
+00:18:59,808 --> 00:19:02,859
+In the complete rows, no size bound is needed.
+
+293
+00:19:08,833 --> 00:19:11,838
+What would close the gap?
+Three questions remain.
+
+294
+00:19:11,858 --> 00:19:15,712
+Is there a Carmichael number with
+seven prime factors and index
+
+295
+00:19:15,732 --> 00:19:18,085
+at most one hundred twenty-eight?
+
+296
+00:19:18,105 --> 00:19:21,963
+Is there a further congruence that
+kills some of the eighteen classes?
+
+297
+00:19:21,983 --> 00:19:24,224
+Or a smarter search that finishes them?
+
+298
+00:19:24,624 --> 00:19:28,335
+Remainders modulo three and four
+were enough for six primes,
+
+299
+00:19:28,355 --> 00:19:31,512
+because they forced a residue on every prime.
+
+300
+00:19:31,532 --> 00:19:36,094
+For seven primes, the recursion already
+knows everything those rules say.
+
+301
+00:19:36,114 --> 00:19:40,384
+A new idea is needed, perhaps one
+designed for Carmichael numbers
+
+302
+00:19:40,404 --> 00:19:43,219
+whose phi over lambda is a power of two.
+
+303
+00:19:43,619 --> 00:19:46,917
+The fog has shrunk to a narrow
+band: eighteen classes,
+
+304
+00:19:46,937 --> 00:19:49,568
+empty below ten to the twenty-eighth.
+
+305
+00:19:49,588 --> 00:19:51,654
+Next time we change the lens.
+
+306
+00:19:51,674 --> 00:19:57,245
+Instead of lambda we use Euler's phi, and
+meet a famous open problem of Lehmer:
+
+307
+00:19:57,265 --> 00:20:01,190
+can phi of n divide n minus
+one, when n is composite?

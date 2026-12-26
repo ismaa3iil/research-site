@@ -1,0 +1,1295 @@
+1
+00:00:00,000 --> 00:00:04,210
+Here is a strange census. Take
+every odd number that is not prime,
+
+2
+00:00:04,230 --> 00:00:07,991
+from nine up to infinity, and
+ask one question about each:
+
+3
+00:00:08,011 --> 00:00:13,311
+how long is the period of its reciprocal,
+compared with the longest period a prime
+
+4
+00:00:13,331 --> 00:00:15,083
+of that size could have?
+
+5
+00:00:16,350 --> 00:00:18,907
+Sort them by that ratio, the index.
+
+6
+00:00:18,927 --> 00:00:20,994
+Something remarkable happens.
+
+7
+00:00:21,014 --> 00:00:24,083
+Lines with a small index are almost empty.
+
+8
+00:00:24,103 --> 00:00:28,850
+Through index sixty-four, only two
+hundred and thirty-four composites exist,
+
+9
+00:00:28,870 --> 00:00:31,869
+in any number system, however far you search.
+
+10
+00:00:33,444 --> 00:00:36,599
+Primes, by contrast, flood those same lines.
+
+11
+00:00:36,619 --> 00:00:39,027
+Today’s question is quantitative.
+
+12
+00:00:39,047 --> 00:00:42,922
+How many composites have index at
+most D, how large can they be,
+
+13
+00:00:42,942 --> 00:00:47,047
+and what is the chance that a
+number with a small index is prime?
+
+14
+00:00:51,833 --> 00:00:57,282
+A thirty-second recap. One over seven
+in base ten repeats every six digits:
+
+15
+00:00:57,302 --> 00:01:01,025
+the period L is the order of ten modulo seven.
+
+16
+00:01:01,045 --> 00:01:04,946
+Divide n minus one by the
+period and you get the index.
+
+17
+00:01:04,966 --> 00:01:08,679
+For seven it is one; for
+thirteen, period six, it is two.
+
+18
+00:01:11,578 --> 00:01:15,415
+A composite can play this game
+too, if we let the base vary.
+
+19
+00:01:15,435 --> 00:01:20,623
+The smallest index any base can give
+an odd composite n is d lambda of n:
+
+20
+00:01:20,643 --> 00:01:26,635
+n minus one, divided by its greatest common
+divisor with Carmichael’s lambda of n.
+
+21
+00:01:28,776 --> 00:01:32,215
+Every odd composite gets
+exactly one least index,
+
+22
+00:01:32,235 --> 00:01:35,919
+so it sits on exactly one
+line, the row G of d.
+
+23
+00:01:35,939 --> 00:01:38,496
+Somer proved that every row is finite.
+
+24
+00:01:38,516 --> 00:01:42,852
+And the table through sixty-four,
+computed and checked by three independent
+
+25
+00:01:42,872 --> 00:01:46,346
+programs, holds just two hundred
+and thirty-four numbers.
+
+26
+00:01:46,546 --> 00:01:50,821
+One more convention. The row G
+of d holds the numbers whose
+
+27
+00:01:50,841 --> 00:01:53,029
+least index is exactly d.
+
+28
+00:01:53,049 --> 00:01:58,294
+The bigger set E of d holds every
+composite that has index d in some base.
+
+29
+00:01:58,314 --> 00:02:01,496
+Those are the numbers whose
+least index divides d,
+
+30
+00:02:01,516 --> 00:02:03,989
+and for which d divides n minus one.
+
+31
+00:02:07,667 --> 00:02:10,696
+We count by the number of
+distinct prime factors,
+
+32
+00:02:10,716 --> 00:02:14,000
+starting with the easiest:
+powers of one prime.
+
+33
+00:02:14,020 --> 00:02:18,902
+Nine is three squared, and its least
+index is four, which is three plus one.
+
+34
+00:02:18,922 --> 00:02:21,970
+Twenty-five gives six, forty-nine gives eight.
+
+35
+00:02:21,990 --> 00:02:23,377
+Do you see the rule?
+
+36
+00:02:25,499 --> 00:02:28,312
+For a square, the index is p plus one.
+
+37
+00:02:28,332 --> 00:02:32,660
+For higher powers it is one plus
+p plus p squared and so on.
+
+38
+00:02:32,680 --> 00:02:34,715
+Twenty-seven lands on thirteen,
+
+39
+00:02:34,735 --> 00:02:38,995
+one hundred and twenty-five on
+thirty-one, eighty-one on forty.
+
+40
+00:02:40,811 --> 00:02:45,907
+Why? Lambda of p to the a is p to
+the a minus one, times p minus one,
+
+41
+00:02:45,927 --> 00:02:50,301
+and n minus one factors as
+p minus one times that sum.
+
+42
+00:02:50,321 --> 00:02:55,541
+The sum is one more than a multiple of
+p, so the common part is exactly p minus
+
+43
+00:02:55,561 --> 00:02:56,039
+one.
+
+44
+00:02:56,239 --> 00:03:01,773
+So up to D, the prime powers are essentially
+the prime squares: pi of D minus one,
+
+45
+00:03:01,793 --> 00:03:07,777
+minus one, plus a sprinkle of higher powers,
+only of the order of square root of D.
+
+46
+00:03:07,797 --> 00:03:11,406
+Up to sixteen thousand three hundred
+and eighty-four there are one
+
+47
+00:03:11,426 --> 00:03:13,579
+thousand nine hundred and forty-six.
+
+48
+00:03:15,879 --> 00:03:18,138
+Can two prime powers share a row?
+
+49
+00:03:18,158 --> 00:03:22,837
+That would need one plus p plus and
+so on to equal the same kind of sum
+
+50
+00:03:22,857 --> 00:03:26,155
+for another prime, an old Diophantine puzzle.
+
+51
+00:03:26,175 --> 00:03:30,589
+A direct search shows no such coincidence
+for any index below ten to the
+
+52
+00:03:30,609 --> 00:03:31,488
+eighteenth.
+
+53
+00:03:35,167 --> 00:03:38,662
+Now products of two
+distinct primes, p times q.
+
+54
+00:03:38,682 --> 00:03:44,664
+The trick is to write p minus one and q
+minus one through their common part h:
+
+55
+00:03:44,684 --> 00:03:49,392
+p is h u plus one, q is h v
+plus one, with u and v coprime.
+
+56
+00:03:50,097 --> 00:03:55,256
+Then the index has a clean formula:
+d equals h u v plus u plus v,
+
+57
+00:03:55,276 --> 00:03:58,201
+and n equals h times d plus one.
+
+58
+00:03:58,221 --> 00:04:02,677
+For ninety-one, h is six, u is
+one, v is two, so d is fifteen,
+
+59
+00:04:02,697 --> 00:04:06,115
+and six times fifteen plus one is ninety-one.
+
+60
+00:04:08,568 --> 00:04:13,002
+Counting products of two primes in
+one row is now counting triples.
+
+61
+00:04:13,022 --> 00:04:16,909
+Here is a first theorem: a single
+row never holds more than three
+
+62
+00:04:16,929 --> 00:04:19,355
+times the square root of d of them.
+
+63
+00:04:19,375 --> 00:04:23,109
+And in fact the record up to a
+hundred million is only twelve.
+
+64
+00:04:25,482 --> 00:04:27,868
+The proof idea fits on one card.
+
+65
+00:04:27,888 --> 00:04:32,525
+Since d minus u equals p times v,
+the prime p divides d minus u,
+
+66
+00:04:32,545 --> 00:04:35,992
+and p is one more than a multiple of two u.
+
+67
+00:04:36,012 --> 00:04:39,231
+Also u is below the square root of d over two.
+
+68
+00:04:39,251 --> 00:04:41,683
+For each u, few primes qualify.
+
+69
+00:04:42,110 --> 00:04:46,507
+Now add up all rows. Let N two star
+of D be the number of products
+
+70
+00:04:46,527 --> 00:04:49,233
+of two primes with index at most D.
+
+71
+00:04:49,253 --> 00:04:51,769
+Paper B proves that it grows linearly:
+
+72
+00:04:51,789 --> 00:04:56,101
+between two constant multiples
+of D, for every D from seven on.
+
+73
+00:04:56,301 --> 00:04:58,922
+The upper bound splits the triples in two.
+
+74
+00:04:58,942 --> 00:05:04,242
+When u and v are small, h u plus one and
+h v plus one must be prime together,
+
+75
+00:05:04,262 --> 00:05:07,899
+like twin primes, and a
+sieve bounds such pairs.
+
+76
+00:05:07,919 --> 00:05:13,019
+When v is large, the Brun-Titchmarsh
+inequality bounds primes in progressions.
+
+77
+00:05:13,219 --> 00:05:16,468
+The lower bound looks only
+at small h and small u,
+
+78
+00:05:16,488 --> 00:05:21,698
+where the Bombieri-Vinogradov theorem
+says that primes are evenly spread across
+
+79
+00:05:21,718 --> 00:05:23,648
+progressions on average.
+
+80
+00:05:23,668 --> 00:05:27,892
+That corner alone already contributes
+a positive multiple of D.
+
+81
+00:05:31,567 --> 00:05:33,398
+Linear, but with which slope?
+
+82
+00:05:33,418 --> 00:05:37,818
+Paper B conjectures one exact
+constant: zeta of two squared,
+
+83
+00:05:37,838 --> 00:05:41,394
+times zeta of three, over twice zeta of six.
+
+84
+00:05:41,414 --> 00:05:44,890
+That equals one hundred and
+five times zeta of three,
+
+85
+00:05:44,910 --> 00:05:49,009
+over eight pi squared: about
+one point five nine eight five.
+
+86
+00:05:49,209 --> 00:05:51,212
+Where does each factor come from?
+
+87
+00:05:51,232 --> 00:05:53,748
+Think of a triple h, u, v as random,
+
+88
+00:05:53,768 --> 00:05:57,970
+and check divisibility by one
+small prime ell at a time.
+
+89
+00:05:57,990 --> 00:06:02,535
+For each ell we ask: how many of the
+ell cubed residue classes survive?
+
+90
+00:06:02,735 --> 00:06:07,553
+The survivors number ell minus one,
+times ell squared minus ell plus one.
+
+91
+00:06:07,573 --> 00:06:13,053
+Two random integers both escape ell with
+chance one minus one over ell, squared.
+
+92
+00:06:13,073 --> 00:06:18,386
+Divide, and each prime contributes one
+plus one over ell times ell minus one.
+
+93
+00:06:20,686 --> 00:06:25,648
+Multiply over all primes and you get
+zeta of two, times zeta of three,
+
+94
+00:06:25,668 --> 00:06:29,878
+over zeta of six, about one
+point nine four three six.
+
+95
+00:06:29,898 --> 00:06:33,562
+It is the constant of
+Titchmarsh’s divisor problem,
+
+96
+00:06:33,582 --> 00:06:39,541
+because small index means that p minus one
+and q minus one share a large divisor.
+
+97
+00:06:39,741 --> 00:06:42,383
+The second factor is pure geometry.
+
+98
+00:06:42,403 --> 00:06:45,309
+Each prime is worth one over its logarithm,
+
+99
+00:06:45,329 --> 00:06:50,080
+and the condition index at most D
+becomes a triangle of exponents.
+
+100
+00:06:50,100 --> 00:06:53,829
+Integrating over that triangle
+gives pi squared over twelve,
+
+101
+00:06:53,849 --> 00:06:55,904
+which is zeta of two over two.
+
+102
+00:06:56,104 --> 00:07:01,476
+Multiply the two factors: one point nine
+four three six times zero point eight
+
+103
+00:07:01,496 --> 00:07:05,317
+two two five gives one
+point five nine eight five.
+
+104
+00:07:05,337 --> 00:07:10,129
+It is a heuristic, not a proof: it
+needs twin-prime-type asymptotics and
+
+105
+00:07:10,149 --> 00:07:13,529
+primes in progressions
+far beyond present reach.
+
+106
+00:07:15,953 --> 00:07:21,027
+Pause and predict. The exact count has
+been pushed to an index of one billion.
+
+107
+00:07:21,047 --> 00:07:24,919
+At that height, how close is
+N two star of D over D to one
+
+108
+00:07:24,939 --> 00:07:27,081
+point five nine eight five?
+
+109
+00:07:27,101 --> 00:07:29,918
+Within one percent, five percent, or further?
+
+110
+00:07:34,618 --> 00:07:38,653
+Further. At one billion the ratio
+is only one point four zero
+
+111
+00:07:38,673 --> 00:07:41,229
+seven five, twelve percent short.
+
+112
+00:07:41,249 --> 00:07:46,494
+Watch it creep: one point one three at ten
+thousand, one point three at a million.
+
+113
+00:07:46,514 --> 00:07:49,608
+The gap shrinks like one
+over the logarithm of D.
+
+114
+00:07:49,808 --> 00:07:55,265
+Fitting the data with a one over log D
+correction gives a limit of about one point
+
+115
+00:07:55,285 --> 00:07:59,789
+six two; with two correction
+terms, about one point five nine.
+
+116
+00:07:59,809 --> 00:08:02,920
+The conjectured constant
+sits right between them.
+
+117
+00:08:02,940 --> 00:08:06,930
+Consistent, but the data cannot pin
+it down better than two percent.
+
+118
+00:08:07,130 --> 00:08:11,462
+About a quarter of all rows contain
+no product of two primes at all,
+
+119
+00:08:11,482 --> 00:08:16,646
+and odd rows are fuller than even ones,
+because an even index needs u and v both
+
+120
+00:08:16,666 --> 00:08:17,282
+odd.
+
+121
+00:08:17,302 --> 00:08:20,914
+The model predicts the even
+rows get a third in the limit;
+
+122
+00:08:20,934 --> 00:08:23,362
+so far, almost thirty-seven percent.
+
+123
+00:08:27,033 --> 00:08:30,337
+With three prime factors
+the rows fill up faster.
+
+124
+00:08:30,357 --> 00:08:34,271
+Every row up to sixteen thousand
+three hundred and eighty-four was
+
+125
+00:08:34,291 --> 00:08:36,818
+searched completely, by two programs.
+
+126
+00:08:36,838 --> 00:08:41,172
+Three-prime members soon dwarf the
+rest: two hundred and eighty thousand,
+
+127
+00:08:41,192 --> 00:08:44,284
+against nineteen thousand
+products of two primes.
+
+128
+00:08:44,484 --> 00:08:47,980
+How fast? Divide by D
+times the square of log D.
+
+129
+00:08:48,000 --> 00:08:52,062
+The ratio creeps from zero point
+one four six at one hundred and
+
+130
+00:08:52,082 --> 00:08:55,016
+twenty-eight to zero point one eight two.
+
+131
+00:08:55,036 --> 00:08:59,836
+Nobody knows the true order: proving
+even D squared is all we can do today.
+
+132
+00:09:00,036 --> 00:09:04,048
+The reason we can bound one
+row is the Euler equation:
+
+133
+00:09:04,068 --> 00:09:09,441
+d times phi of n equals j times n
+minus one, with j smaller than d.
+
+134
+00:09:09,461 --> 00:09:13,224
+Fix j and the small primes, and
+the last two primes come from
+
+135
+00:09:13,244 --> 00:09:15,713
+factoring one number into two pieces.
+
+136
+00:09:20,967 --> 00:09:25,549
+Size. A product of two primes
+in row d is at most d minus one
+
+137
+00:09:25,569 --> 00:09:28,430
+times d minus two, over two. Why?
+
+138
+00:09:28,450 --> 00:09:32,991
+Because d is at least two h plus
+three, and n is h d plus one.
+
+139
+00:09:33,011 --> 00:09:37,748
+Equality happens exactly when
+n is p times two p minus one.
+
+140
+00:09:37,948 --> 00:09:42,164
+How often is it touched? One hundred
+and fifty-six times below sixteen
+
+141
+00:09:42,184 --> 00:09:44,900
+thousand three hundred and eighty-four.
+
+142
+00:09:44,920 --> 00:09:49,426
+Typically the largest product of two
+primes in a row is a tiny fraction of
+
+143
+00:09:49,446 --> 00:09:53,770
+the ceiling; it reaches half the
+ceiling in only three percent of rows,
+
+144
+00:09:53,790 --> 00:09:55,630
+a share that keeps falling.
+
+145
+00:09:55,830 --> 00:09:57,918
+Yet the ceiling’s order is right.
+
+146
+00:09:57,938 --> 00:10:02,039
+Using the Maynard-Tao theorem
+on primes in bounded clusters,
+
+147
+00:10:02,059 --> 00:10:06,970
+paper B proves that infinitely many
+rows contain a product of two primes
+
+148
+00:10:06,990 --> 00:10:10,248
+larger than a fixed constant times d squared.
+
+149
+00:10:10,448 --> 00:10:15,138
+For three primes, the general bound
+says a member is below d to the eighth.
+
+150
+00:10:15,158 --> 00:10:18,184
+Can anything come close?
+Here is the construction.
+
+151
+00:10:18,204 --> 00:10:22,261
+Ask each prime to be as small
+as the Euler equation allows,
+
+152
+00:10:22,281 --> 00:10:25,693
+one after another, with
+j equal to d minus one.
+
+153
+00:10:26,290 --> 00:10:30,109
+Build it for d equals nine.
+Start a running number at nine;
+
+154
+00:10:30,129 --> 00:10:33,093
+the first link is nine plus two, eleven.
+
+155
+00:10:33,113 --> 00:10:35,883
+Multiply nine by ten: ninety.
+
+156
+00:10:35,903 --> 00:10:38,418
+Half of it plus two is forty-seven.
+
+157
+00:10:38,438 --> 00:10:42,961
+Multiply ninety by forty-six: four
+thousand one hundred and forty.
+
+158
+00:10:43,161 --> 00:10:48,183
+The last link closes the chain: four
+thousand one hundred and forty minus eight,
+
+159
+00:10:48,203 --> 00:10:51,713
+divided by four, is one
+thousand and thirty-three.
+
+160
+00:10:51,733 --> 00:10:55,920
+Eleven, forty-seven, one thousand
+and thirty-three are all prime,
+
+161
+00:10:55,940 --> 00:11:00,511
+and their product, five hundred and
+thirty-four thousand and sixty-one,
+
+162
+00:11:00,531 --> 00:11:02,912
+is the largest member of row nine.
+
+163
+00:11:03,112 --> 00:11:08,653
+In general the three links are d plus two,
+then d squared plus d plus four over two,
+
+164
+00:11:08,673 --> 00:11:14,331
+then d to the fourth plus two d cubed plus
+three d squared plus two, over eight.
+
+165
+00:11:14,351 --> 00:11:17,978
+For d one more than a multiple
+of four, they are whole numbers.
+
+166
+00:11:18,178 --> 00:11:24,225
+The identity that makes it work: d
+times p minus one, times q minus one,
+
+167
+00:11:24,245 --> 00:11:30,207
+times r minus one, equals d minus
+one, times p q r minus one, exactly,
+
+168
+00:11:30,227 --> 00:11:31,871
+as polynomials.
+
+169
+00:11:31,891 --> 00:11:35,451
+Phi over lambda is four, dividing d minus one.
+
+170
+00:11:35,471 --> 00:11:38,117
+So three primes put the product in row d.
+
+171
+00:11:38,317 --> 00:11:43,414
+And it is big. Sixteen times the product
+is larger than d to the seventh power,
+
+172
+00:11:43,434 --> 00:11:48,530
+so these members sit just one power of
+d below the general ceiling of d to the
+
+173
+00:11:48,550 --> 00:11:49,219
+eighth.
+
+174
+00:11:49,419 --> 00:11:53,852
+It works for d equals nine, sixty-nine,
+one hundred and twenty-nine,
+
+175
+00:11:53,872 --> 00:11:59,156
+six hundred and forty-five, and five
+hundred and forty-seven values of d below a
+
+176
+00:11:59,176 --> 00:12:00,061
+million.
+
+177
+00:12:00,081 --> 00:12:05,564
+Infinitely many? Schinzel’s hypothesis
+H predicts so, but nobody can prove it.
+
+178
+00:12:07,864 --> 00:12:10,315
+The same recipe works with four links.
+
+179
+00:12:10,335 --> 00:12:14,413
+The first success is the row two
+hundred and seventy thousand five
+
+180
+00:12:14,433 --> 00:12:18,327
+hundred and sixty-one, and the
+product has seventy-nine digits,
+
+181
+00:12:18,347 --> 00:12:21,066
+about d to the power fourteen point four.
+
+182
+00:12:27,733 --> 00:12:31,442
+All members of a line together,
+any number of prime factors.
+
+183
+00:12:31,462 --> 00:12:34,126
+The size bound alone gives a weak count.
+
+184
+00:12:34,146 --> 00:12:40,317
+Paper B and the toolbox do better: the
+logarithm of e of d is at most about d over
+
+185
+00:12:40,337 --> 00:12:44,216
+two, times log d plus log
+log d, plus a constant.
+
+186
+00:12:44,416 --> 00:12:48,253
+The idea: walk through the
+primes from smallest to largest.
+
+187
+00:12:48,273 --> 00:12:52,754
+Each new prime is bounded by roughly
+d times the product of those before,
+
+188
+00:12:52,774 --> 00:12:55,929
+so the possible prefixes square at every step.
+
+189
+00:12:55,949 --> 00:13:00,280
+The last two primes cost almost
+nothing: they come from a divisor pair.
+
+190
+00:13:00,480 --> 00:13:04,189
+Compare with the truth. Row
+sixty-one has twelve members.
+
+191
+00:13:04,209 --> 00:13:08,900
+The bound, ignoring its constant,
+allows about ten to the thirty-eighth.
+
+192
+00:13:08,920 --> 00:13:13,740
+Enormously generous, yet the bound has an
+exponent four times smaller than the size
+
+193
+00:13:13,760 --> 00:13:16,963
+bound, and that factor four
+will matter in a minute.
+
+194
+00:13:20,733 --> 00:13:26,128
+The author’s question: if a number has a
+small index d, how likely is it prime?
+
+195
+00:13:26,148 --> 00:13:29,857
+There is no probability until
+we say how numbers are drawn.
+
+196
+00:13:29,877 --> 00:13:33,354
+So here is the model: pick
+a number at random up to X,
+
+197
+00:13:33,374 --> 00:13:36,704
+among all numbers that
+have index d in some base.
+
+198
+00:13:36,904 --> 00:13:39,099
+Two kinds of marbles fill the bag.
+
+199
+00:13:39,119 --> 00:13:44,748
+The primes: any prime one more than a
+multiple of d has index d in a suitable base.
+
+200
+00:13:44,768 --> 00:13:49,867
+And the composites: exactly the members
+of E of d up to X, a finite set.
+
+201
+00:13:50,067 --> 00:13:54,539
+The prime count is unconditional:
+by the prime number theorem for
+
+202
+00:13:54,559 --> 00:13:58,725
+progressions, it is about X
+over phi of d, times log X.
+
+203
+00:13:58,745 --> 00:14:03,419
+So the composite share on a fixed
+line is e of d, times phi of d,
+
+204
+00:14:03,439 --> 00:14:07,429
+times log X over X, and the
+probability tends to one.
+
+205
+00:14:07,629 --> 00:14:12,495
+Pause and predict. Line sixty-one
+is the worst line below sixty-five:
+
+206
+00:14:12,515 --> 00:14:16,351
+twelve composites, and phi
+of sixty-one is sixty.
+
+207
+00:14:16,371 --> 00:14:19,818
+Among the numbers up to one
+million with index sixty-one in
+
+208
+00:14:19,838 --> 00:14:22,068
+some base, what share is composite?
+
+209
+00:14:26,768 --> 00:14:32,226
+Open the bag: one thousand two hundred and
+seventy-six primes and eight composites.
+
+210
+00:14:32,246 --> 00:14:35,358
+About one in a hundred and sixty is composite.
+
+211
+00:14:35,378 --> 00:14:39,954
+At one billion, ten composites hide
+among eight hundred and forty-seven
+
+212
+00:14:39,974 --> 00:14:43,443
+thousand primes: about one
+in eighty-five thousand.
+
+213
+00:14:43,643 --> 00:14:45,880
+Here is the meter for several lines.
+
+214
+00:14:45,900 --> 00:14:50,350
+At X equal to one thousand, line
+sixty-one is nearly a coin toss,
+
+215
+00:14:50,370 --> 00:14:53,171
+three primes against two composites.
+
+216
+00:14:53,191 --> 00:14:57,358
+By a million every line below sixty-five
+is above ninety-nine percent,
+
+217
+00:14:57,378 --> 00:15:01,832
+and the composites keep a fixed head
+count while the primes keep coming.
+
+218
+00:15:04,987 --> 00:15:10,232
+There is a second regime. Every line
+has a largest composite, n max of d.
+
+219
+00:15:10,252 --> 00:15:12,767
+Beyond it no composite exists at all,
+
+220
+00:15:12,787 --> 00:15:17,886
+so for n past n max the probability
+of being prime is not close to one.
+
+221
+00:15:17,906 --> 00:15:20,915
+It is exactly one: a theorem, not a limit.
+
+222
+00:15:23,523 --> 00:15:27,420
+Line forty-nine shows the same
+picture, only much further out:
+
+223
+00:15:27,440 --> 00:15:30,136
+its composites reach ten to the fifteenth,
+
+224
+00:15:30,156 --> 00:15:35,107
+and past one point two times ten to the
+fifteenth the meter locks for good.
+
+225
+00:15:35,257 --> 00:15:38,497
+Through sixty-four the
+maxima are known exactly.
+
+226
+00:15:38,517 --> 00:15:43,549
+Some rows stop very early: row four
+ends at nine, row ten at twenty-one.
+
+227
+00:15:43,569 --> 00:15:48,454
+Others reach far: row forty-nine ends
+near one point two times ten to the
+
+228
+00:15:48,474 --> 00:15:52,402
+fifteenth, a product of four
+primes, the largest of all.
+
+229
+00:15:52,602 --> 00:15:55,457
+Beyond sixty-four the picture is partial.
+
+230
+00:15:55,477 --> 00:16:00,488
+Forty-six of the rows sixty-five to one
+hundred and twenty-eight are complete.
+
+231
+00:16:00,508 --> 00:16:04,167
+In the other eighteen we know
+the largest member found so far,
+
+232
+00:16:04,187 --> 00:16:07,783
+and that nothing else lies
+below ten to the twenty-eighth.
+
+233
+00:16:07,983 --> 00:16:12,784
+Now the proved estimates. Paper A
+bounds every member of a row by M
+
+234
+00:16:12,804 --> 00:16:16,193
+plus one to the power two M, divided by M.
+
+235
+00:16:16,213 --> 00:16:20,628
+For rows thirty-three to sixty-four
+that is about ten to the ninety-six,
+
+236
+00:16:20,648 --> 00:16:24,747
+while the true maxima stay below
+two times ten to the fifteenth.
+
+237
+00:16:24,947 --> 00:16:27,867
+A better guide: the number of prime factors.
+
+238
+00:16:27,887 --> 00:16:30,550
+Two primes stay below d squared over two;
+
+239
+00:16:30,570 --> 00:16:35,341
+three primes below d to the eighth,
+and the chains reach d to the seventh;
+
+240
+00:16:35,361 --> 00:16:39,682
+four primes, as the giant showed,
+can reach d to the fourteen.
+
+241
+00:16:39,702 --> 00:16:41,836
+The true maxima live in that band.
+
+242
+00:16:42,208 --> 00:16:47,785
+Now let d grow with X. Paper B proves:
+for every d up to two minus epsilon,
+
+243
+00:16:47,805 --> 00:16:53,680
+times log X over log log X, almost every
+number up to X with index d is prime;
+
+244
+00:16:53,700 --> 00:16:58,998
+the composites number at most X to
+the one minus epsilon over three.
+
+245
+00:16:59,198 --> 00:17:01,286
+This explains the certain range.
+
+246
+00:17:01,306 --> 00:17:06,025
+The theorem “if d is below one
+half, times log n over log log n,
+
+247
+00:17:06,045 --> 00:17:11,735
+then n is prime” just says n is beyond
+the proved ceiling for n max of d.
+
+248
+00:17:11,755 --> 00:17:15,425
+Counting instead of size gives
+a range four times wider.
+
+249
+00:17:15,625 --> 00:17:20,223
+So far the base was free. Fix base
+ten, and ask Artin’s question:
+
+250
+00:17:20,243 --> 00:17:23,025
+which primes have index exactly d?
+
+251
+00:17:23,045 --> 00:17:27,501
+Under the generalized Riemann
+hypothesis the shares are explicit.
+
+252
+00:17:27,521 --> 00:17:32,629
+Below ten million, ninety-eight point four
+percent of primes have base-ten index at
+
+253
+00:17:32,649 --> 00:17:36,524
+most sixty-four, against
+twenty-four composites of any size.
+
+254
+00:17:37,948 --> 00:17:40,847
+What if we know the period
+in two or three bases?
+
+255
+00:17:40,867 --> 00:17:46,005
+Combine them: divide n minus one by the
+least common multiple of the periods.
+
+256
+00:17:46,025 --> 00:17:51,104
+For a composite this combined index is
+always a multiple of d lambda of n,
+
+257
+00:17:51,124 --> 00:17:54,538
+so the composites stay
+on the same finite rows.
+
+258
+00:17:54,738 --> 00:17:57,231
+The primes, though, slide down the ladder.
+
+259
+00:17:57,251 --> 00:18:01,810
+Combined index one: thirty-seven
+percent of primes with base ten alone,
+
+260
+00:18:01,830 --> 00:18:07,467
+seventy percent with bases two and ten,
+eighty-six percent with two, three and ten.
+
+261
+00:18:07,487 --> 00:18:11,148
+With three bases, ninety-nine
+point four percent of primes
+
+262
+00:18:11,168 --> 00:18:13,439
+have combined index at most four.
+
+263
+00:18:13,639 --> 00:18:16,623
+Composites with combined
+index at most sixteen?
+
+264
+00:18:16,643 --> 00:18:21,436
+With base ten, three below ten million;
+with two, three and ten, just one:
+
+265
+00:18:21,456 --> 00:18:24,832
+six thousand six hundred
+and one, on line five.
+
+266
+00:18:24,852 --> 00:18:29,329
+The meter for “index at most four”
+reads exactly one in every case.
+
+267
+00:18:29,349 --> 00:18:31,953
+The test itself is Lecture 2’s story.
+
+268
+00:18:37,133 --> 00:18:41,366
+Still open: prove that N two
+star of D is asymptotic to one
+
+269
+00:18:41,386 --> 00:18:44,277
+point five nine eight five times D.
+
+270
+00:18:44,297 --> 00:18:46,949
+Find the true order of the three-prime count,
+
+271
+00:18:46,969 --> 00:18:49,820
+and of all composites with index at most D.
+
+272
+00:18:49,840 --> 00:18:51,799
+Are the row counts unbounded?
+
+273
+00:18:51,819 --> 00:18:54,103
+Do chains of four primes keep coming?
+
+274
+00:18:56,403 --> 00:18:58,447
+Next time we climb past sixty-four,
+
+275
+00:18:58,467 --> 00:19:01,809
+to rows sixty-five through
+one hundred and twenty-eight,
+
+276
+00:19:01,829 --> 00:19:06,725
+where members can have up to seven prime
+factors and a search becomes a hunt.
+
+277
+00:19:06,745 --> 00:19:08,346
+See you on the frontier.

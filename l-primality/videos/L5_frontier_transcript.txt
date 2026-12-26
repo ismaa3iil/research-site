@@ -1,0 +1,158 @@
+Rows 65 to 128: the seven-prime frontier
+Lecture 5 — paper C: the search to 10²⁸ and the 18 classes that remain open
+
+== 1. The edge of the map  [0:00]
+
+[0:00] Every odd composite number has an address: one row in a table, numbered by an index. The rows up to sixty-four have been mapped completely. Two hundred thirty-four numbers, and not one is missing. Today we cross the edge of that map.
+
+[0:16] Beyond row sixty-four a number can have up to seven different prime factors, and the search space explodes. This is the story of that expedition: what it took, what was found, and where exactly the unexplored territory begins.
+
+== 2. What we already know  [0:31]
+
+[0:35] Divide one by seven, and the digits repeat every six places. That repeat length is the period, L: the smallest power of the base that is congruent to one, modulo n. For a prime p, the period always divides p minus one.
+
+[0:50] So we measure how far the period falls short. The index d is n minus one, divided by L. Seven has index one in base ten: the longest possible period. A composite number never reaches index one, in any base.
+
+[1:05] For a composite n, the best any base can do is set by Carmichael's lambda, the longest period possible modulo n. The least index over all bases is d lambda: n minus one, divided by the greatest common divisor of n minus one and lambda of n.
+
+[1:23] Take five hundred sixty-one, three times eleven times seventeen. In base ten its period is sixteen, so its index is thirty-five. But lambda is eighty, which divides five hundred sixty. So some base reaches period eighty, and the least index is seven.
+
+[1:40] Collect the odd composites with least index d into a row, G of d. Every odd composite lives in exactly one row, and Somer proved that each row is finite. The rows through sixty-four hold two hundred thirty-four numbers, none with more than four prime factors.
+
+[1:57] That finiteness is a primality test. If n has a period with index at most sixty-four, and n is not one of those two hundred thirty-four numbers, then n is prime. Pushing the map to row one hundred twenty-eight doubles the reach of that test.
+
+== 3. Why the far rows are harder  [2:16]
+
+[2:19] Why did the map stop at sixty-four? A member of row d has at most one plus the floor of log base two of d minus one distinct prime factors. For d from sixty-five to one hundred twenty-eight, that is seven.
+
+[2:33] And the size bound that makes each row finite has two hundred thirty-one digits here. No computer can test numbers one at a time up to that. So we search through prime factors instead, never through n itself.
+
+[2:46] Three ratios organize everything. L is n minus one over d. Kappa says how many times L fits into lambda. H says how many times lambda fits into phi, Euler's count of units. Their product, kappa times H, we call j.
+
+[3:01] Multiply the ratios together, and everything collapses into a single equation: d times phi of n equals j times n minus one. This is the Euler equation. Every member of row d satisfies it, for a whole number j smaller than d.
+
+[3:19] A class is four letters: d, j, K and s. The letter s counts the distinct primes. K is n divided by its radical, the part that comes from repeated primes. Two hundred sixty-one is three squared times twenty-nine: row sixty-five, j forty-two, K three, s two.
+
+[3:37] Six hundred fifty-one, three times seven times thirty-one, sits in the same row, with j thirty-six, K one, s three. And fifty-two million, eighteen thousand, three hundred forty-one, with five primes, lives in class seventy-nine, forty-eight, one, five.
+
+[3:55] Now the key constraint. Every odd prime contributes an even number, p minus one, and H measures how much these numbers overlap. Two to the power s minus one always divides H, and therefore j. More primes force j to be a bigger power of two.
+
+[4:11] Pause and predict. In rows sixty-five to one hundred twenty-eight, take a member with seven prime factors. Which values can j take? Remember: j is less than d, so at most one hundred twenty-seven, and two to the sixth must divide it.
+
+[4:33] Only sixty-four. With seven primes, j must be sixty-four, and K must be one. With six primes, j is thirty-two, sixty-four, or ninety-six. Counting every admissible quadruple gives twelve thousand four hundred thirty-eight classes to search.
+
+== 4. The search is a tree  [4:52]
+
+[4:55] How do you search a class with no bound on n? Choose the primes one at a time, smallest first; each choice is a branch. After r primes, keep two numbers: a, d times the product of the p minus ones, and b, j times the product of the primes.
+
+[5:12] Rule one: the gap, Delta, must stay positive, and the next prime must exceed a divided by Delta. When the gap is tiny, the next prime is forced to be huge. Small gaps are where the search hurts.
+
+[5:25] Rule two is a ceiling. With t primes still to come, p to the t, times b, must exceed p minus one to the t, times a. A prime that is too large leaves too little room for the others to balance the equation.
+
+[5:39] Two more rules come from divisibility. No prime may divide d. The overlaps among the p minus ones must still fit inside j. And a prime may divide only so many of the other p minus ones.
+
+[5:52] When only two primes remain, there is no more guessing. The Euler equation turns into a product: Delta x minus a, times Delta y minus a, equals a known number T. Every completion is a factor pair of T.
+
+[6:08] Let us search a whole class. Class sixty-five, thirty-six, one, three. The first prime must exceed sixty-five over twenty-nine, so it is at least three; and rule two caps it at five.
+
+[6:21] Five divides sixty-five, so rule five cuts it. Only three survives. With the prefix three, a is one hundred thirty, b is one hundred eight, Delta is twenty-two, and T is thirteen thousand two hundred forty-eight.
+
+[6:36] T has twenty-one factor pairs. For both factors, adding one hundred thirty must give a multiple of twenty-two; three pairs pass. Only one gives two primes: seven and thirty-one. So the class contains exactly one number, six hundred fifty-one.
+
+[6:54] A five-prime class is bigger, but still tame. Class seventy-six, sixty-four, one, five: one root, six branches, then twenty-six, then three hundred twenty-two prefixes, and a single member: eleven times seventeen times one hundred seven times one hundred seventy-three times one thousand three hundred seventy-three.
+
+[7:16] Now a seven-prime class: sixty-five, sixty-four, one, seven. Here the first gap is one. There are sixty-nine choices for the first prime, two thousand nine hundred one prefixes of two primes, and four hundred thirty-six thousand of three. And four more levels to go.
+
+[7:33] The culprit is the first prime sixty-seven. Its gap is only two, so the second prime may lie anywhere from two thousand one hundred forty-six to twelve thousand eight hundred sixty-seven. The tree is finite, but far too large to walk.
+
+== 5. Remainders that empty whole classes  [7:51]
+
+[7:54] Sometimes we can declare a class empty without searching at all, just by looking at remainders modulo three. Take the class sixty-seven, sixty-four, one, six: six primes, with j equal to sixty-four.
+
+[8:08] The first prime must exceed sixty-seven over three, so every prime is at least twenty-three, and none of them is three. Three divides neither sixty-seven nor sixty-four. So every prime sits at one or at two on the clock.
+
+[8:22] Fact one. H divides j, and j has no factor three. If two primes were one modulo three, three would divide two of the p minus ones, and that overlap would put a three into H. So at most one prime sits at one. All the others sit at two.
+
+[8:38] Fact two comes from the Euler equation. Since d and j carry no factor three, three divides n minus one exactly when three divides some p minus one: that is, when some prime sits at one.
+
+[8:51] Now multiply. If no prime sits at one, n is two to the sixth, which is one, modulo three; so some prime should sit at one. Contradiction. If one prime sits at one, n is two to the fifth, which is two. Contradiction again.
+
+[9:06] So the number of primes must be odd, and a six-prime member cannot exist. The class is empty, proved in four lines, although no computer search ever finished it.
+
+[9:17] Here is a real number that obeys the rule: eleven times seventeen times one hundred seven times one hundred seventy-three times one thousand three hundred seventy-three. Five primes, all at two. Five is odd, the product is two modulo three, and three does not divide n minus one. No contradiction.
+
+[9:38] The same reasoning with the prime two gives a second rule. If s is even, and j has exactly s minus one factors of two, then every prime is three modulo four, and d must be even. The class ninety-seven, ninety-six, one, six has odd d: it is empty.
+
+[9:56] These rules empty five classes that the searches could not finish. Across all classes they apply to one thousand four hundred forty-eight, and the searches had found every one of those empty, as they must. A scan of remainders modulo small prime powers found no further obstruction of this kind.
+
+[10:15] Where the rules cannot empty a class, they still prune it. In the class seventy-five, sixty-four, one, six, every prime must be two modulo three. That removes the first prime seven, whose gap is just two, and the search drops from more than an hour to about a second.
+
+== 6. Searching below a bound  [10:35]
+
+[10:37] Even so, twenty-nine classes resisted. If we cannot search them to the end, we can still ask: is there any member below a bound X? A prefix with product m can then take a prime p only if m times p to the t is at most X.
+
+[10:53] That cut makes every class finite in practice, but the cost still more than triples with each factor of ten in X. The breakthrough was to read the Euler equation differently: not as an equation for primes, but as a congruence for the whole cofactor.
+
+[11:09] Take the prefix eleven, seventeen, one hundred seven of our five-prime member. Its product m is twenty thousand and nine; the cofactor R is unknown. But the Euler equation forces n to be one, modulo a number M we can compute: here, eighty thousand five hundred sixty.
+
+[11:28] So R must be the inverse of m, modulo M: seventy-six thousand four hundred nine, plus a multiple of eighty thousand five hundred sixty. Below ten to the tenth, that leaves six candidates, instead of a quarter of a million odd numbers.
+
+[11:44] Better still, each candidate arrives with its own phi. The third candidate is two hundred thirty-seven thousand five hundred twenty-nine, and the equation hands us its phi. If R is a product of two primes, x and y, then x plus y equals R minus phi plus one.
+
+[12:02] That is fifteen hundred forty-six. A quadratic with that sum and product R has discriminant twelve hundred squared, and roots one hundred seventy-three and one thousand three hundred seventy-three. The member reappears, without trying a single prime.
+
+[12:17] A size bound sharpens the cut. By concavity, a cofactor of t primes must be roughly t to the t times larger than the old rule allowed. Here the square root of R must exceed three hundred seven, instead of one hundred fifty-four.
+
+[12:33] With three primes still to come, the program loops over the smallest of them and solves two linear congruences at once, in compiled code. Each class is split into jobs by its smallest prime, and the jobs run in parallel.
+
+[12:47] Pause and predict. Below ten to the twenty-second, the plain search with the size cut took six point six hours for the twenty-nine classes. How long did the cofactor method need, for the same classes and the same bound?
+
+[13:07] Four minutes: about a hundred times faster. That speed carried the search to ten to the twenty-eighth, in seven point seven hours. No member was found. Still, the cost grows about five times for every factor of one hundred in X.
+
+[13:22] Can we trust this? The exhaustive class searches were made by three programs. The third was written from the statement of the recursion alone, and shares no code with the others. Wherever two programs completed a class, their lists of members are identical.
+
+[13:38] They differ in how they know a number is prime. The second program is exact below two to the sixty-fourth, and above that trusts the Baillie-PSW test. The third proves every prime: by a table, by the strong test to thirteen bases, or by Lucas certificates.
+
+[13:56] A Lucas certificate is a proof you can check by hand. For q equal to one thousand three hundred seventy-three, q minus one is four times seven cubed. Two to the q minus one is one; its half and seventh powers are not. So q is prime.
+
+[14:16] Here is the honest ledger. Below ten to the twenty-first, three programs agree: no member. Below ten to the twenty-second, two programs. Up to ten to the twenty-eighth, one program, validated: it finds every known member again, and misses one exactly when the bound sits just below it.
+
+== 7. What was found  [14:36]
+
+[14:39] Now the map. The rows sixty-five to one hundred twenty-eight contain exactly five hundred four members with at most five prime factors: fourteen prime powers, eighty-four with two primes, three hundred four with three, sixty-seven with four, and thirty-five with five.
+
+[14:57] Of the two hundred fifty-six classes with six or seven primes, two hundred thirty-eight are empty: two hundred twenty-eight by search, five by search under a congruence, and five by congruences alone. Eighteen remain open, all with seven primes, j sixty-four, and K one.
+
+[15:15] So forty-six rows are complete. The other eighteen, sixty-five to seventy-three, seventy-five, seventy-six, eighty-one, eighty-two, eighty-four, ninety-seven, ninety-eight, one hundred and one hundred six, are known completely below ten to the twenty-eighth.
+
+[15:32] Below ten to the twenty-eighth there are exactly seven hundred thirty-two odd composites with index at most one hundred twenty-eight. Compare the primes: an estimated ten to the twenty-sixth of them. And among primes below a million, ninety-nine percent have base ten index at most one hundred twenty-eight.
+
+[15:52] Meet the smallest five-prime member: fifty-two million, eighteen thousand, three hundred forty-one; three times twenty-three times thirty-one times eighty-three times two hundred ninety-three. Lambda is the least common multiple of two, twenty-two, thirty, eighty-two and two hundred ninety-two: one million, nine hundred seventy-five thousand, three hundred eighty.
+
+[16:15] Its greatest common divisor with n minus one is exactly a third of lambda: six hundred fifty-eight thousand, four hundred sixty. So kappa is three, the best possible period is a third of lambda, and the index is seventy-nine. Phi over lambda is sixteen, so j is forty-eight.
+
+[16:34] A second portrait, ten digits long: three times seventeen times twenty-nine times three hundred seventeen times four thousand six hundred forty-three. Every p minus one divides n minus one, so this is a Carmichael number, and lambda fits into n minus one exactly one hundred six times.
+
+[16:54] It lives in row one hundred six, one of the open rows. And its phi is exactly sixty-four times its lambda. Remember that pattern: it is precisely what a missing member would have to look like.
+
+[17:07] Thirty-five members have five prime factors, spread over twenty-one rows, and twenty of them are Carmichael numbers. Only seven lie below ten to the twelfth, within reach of a sieve. The largest has thirty-eight digits, in row eighty-one, and its largest prime has sixteen digits.
+
+[17:25] The fullest row is one hundred one, with twenty-nine members, completely determined. The thinnest known row is seventy-two: its only known member is seventy-one squared.
+
+[17:36] So what would a missing number look like? Seven primes force j to be sixty-four, and two to the sixth divides H, which divides sixty-four. So H is sixty-four and kappa is one: a Carmichael number, above ten to the twenty-eighth, with phi equal to sixty-four times lambda.
+
+[17:54] More: its index is one of the eighteen open rows. The odd parts of the p minus ones are pairwise coprime. At most one prime is one modulo four, exactly one if d is even. And if three divides d, exactly one prime is one modulo three.
+
+[18:11] Because every missing number would be a Carmichael number, there is an independent check. Pinch tabulated all Carmichael numbers below ten to the twenty-first, and Shallue and Webster went on to ten to the twenty-second and ten to the twenty-fourth: more than three hundred million numbers.
+
+[18:29] Our rows contain thirty-four Carmichael numbers, including all twenty-five from Pinch's list with index sixty-five to ninety-nine, and nine more with index one hundred or above. A comparison with the big tables has not been made yet; it would test all our programs at once.
+
+[18:46] And the payoff. If some base has a period dividing n minus one, with index at most one hundred twenty-eight, n is below ten to the twenty-eighth, and n is not in the table, then n is prime. In the complete rows, no size bound is needed.
+
+== 8. Closing the gap  [19:06]
+
+[19:08] What would close the gap? Three questions remain. Is there a Carmichael number with seven prime factors and index at most one hundred twenty-eight? Is there a further congruence that kills some of the eighteen classes? Or a smarter search that finishes them?
+
+[19:24] Remainders modulo three and four were enough for six primes, because they forced a residue on every prime. For seven primes, the recursion already knows everything those rules say. A new idea is needed, perhaps one designed for Carmichael numbers whose phi over lambda is a power of two.
+
+[19:43] The fog has shrunk to a narrow band: eighteen classes, empty below ten to the twenty-eighth. Next time we change the lens. Instead of lambda we use Euler's phi, and meet a famous open problem of Lehmer: can phi of n divide n minus one, when n is composite?

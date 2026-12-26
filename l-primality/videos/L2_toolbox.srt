@@ -1,0 +1,1955 @@
+1
+00:00:00,000 --> 00:00:03,112
+A number walks into the
+room and says: I am prime.
+
+2
+00:00:03,132 --> 00:00:05,945
+You cannot factor it; it is far too large.
+
+3
+00:00:05,965 --> 00:00:08,117
+But you can watch its reciprocal.
+
+4
+00:00:08,137 --> 00:00:11,739
+One over the number, written
+in decimals, starts repeating.
+
+5
+00:00:11,759 --> 00:00:14,938
+The length of that repeating
+block is your only evidence.
+
+6
+00:00:15,546 --> 00:00:17,961
+Here is a famous honest witness.
+
+7
+00:00:17,981 --> 00:00:21,532
+One over seven is zero
+point 142, 857, repeating.
+
+8
+00:00:21,552 --> 00:00:25,147
+The period is six, which is seven minus one:
+
+9
+00:00:25,167 --> 00:00:28,849
+as long as a period modulo
+seven can possibly be.
+
+10
+00:00:28,869 --> 00:00:31,158
+Hold on to that coincidence.
+
+11
+00:00:31,178 --> 00:00:33,108
+It will become a proof.
+
+12
+00:00:33,308 --> 00:00:41,753
+Our suspect, 1 111 111, has period seven:
+tiny compared with the number itself.
+
+13
+00:00:41,773 --> 00:00:45,975
+Suspicious, or innocent? Today we
+find out what a period can prove,
+
+14
+00:00:45,995 --> 00:00:48,814
+what it cannot, and what it costs to find.
+
+15
+00:00:49,014 --> 00:00:53,918
+The plan. First the liars, which pass
+the obvious test without being prime.
+
+16
+00:00:53,938 --> 00:00:56,324
+Then certificates that cannot be fooled.
+
+17
+00:00:56,344 --> 00:01:01,374
+Then the hard questions: why a known period
+is weak evidence, what a period costs,
+
+18
+00:01:01,394 --> 00:01:04,708
+and how several number
+systems can rescue the test.
+
+19
+00:01:08,167 --> 00:01:10,190
+A quick recap of lecture one.
+
+20
+00:01:10,210 --> 00:01:13,085
+Long division of one by n is a machine:
+
+21
+00:01:13,105 --> 00:01:17,525
+the remainder is multiplied
+by ten and reduced modulo n.
+
+22
+00:01:17,545 --> 00:01:21,510
+The digits repeat exactly when
+the remainder comes back to one.
+
+23
+00:01:21,530 --> 00:01:25,712
+So the period is the multiplicative
+order of ten modulo n.
+
+24
+00:01:25,912 --> 00:01:29,285
+Fermat’s little theorem
+says that for a prime p,
+
+25
+00:01:29,305 --> 00:01:34,092
+every base not divisible by p
+satisfies b to the power p minus one,
+
+26
+00:01:34,112 --> 00:01:35,680
+congruent to one.
+
+27
+00:01:35,700 --> 00:01:38,214
+So the period divides p minus one.
+
+28
+00:01:38,234 --> 00:01:42,011
+The units modulo n form a
+group with phi of n elements.
+
+29
+00:01:42,211 --> 00:01:45,653
+Carmichael’s lambda of n is
+the exponent of that group:
+
+30
+00:01:45,673 --> 00:01:48,928
+the longest period any base can have modulo n.
+
+31
+00:01:48,948 --> 00:01:52,529
+Every period divides lambda,
+and lambda divides phi.
+
+32
+00:01:52,549 --> 00:01:57,457
+And by the Chinese remainder theorem,
+the order modulo n is the least common
+
+33
+00:01:57,477 --> 00:02:01,147
+multiple of the orders modulo
+its prime power factors.
+
+34
+00:02:01,347 --> 00:02:04,054
+One more piece: Midy’s theorem.
+
+35
+00:02:04,074 --> 00:02:09,301
+Split the period of one over seven
+in halves: 142 plus 857 is 999,
+
+36
+00:02:09,321 --> 00:02:12,824
+because ten cubed is minus one modulo seven.
+
+37
+00:02:12,844 --> 00:02:18,704
+And the index, n minus one over L,
+measures how far a period falls short.
+
+38
+00:02:22,167 --> 00:02:24,852
+Fermat’s theorem gives an obvious test.
+
+39
+00:02:24,872 --> 00:02:29,519
+Pick a base b and compute b to
+the power n minus one, modulo n.
+
+40
+00:02:29,539 --> 00:02:32,971
+If the answer is not one,
+n is certainly composite.
+
+41
+00:02:32,991 --> 00:02:37,259
+If it is one, n passes. The trouble
+is that some composites pass.
+
+42
+00:02:37,459 --> 00:02:42,280
+In base ten, the smallest liars are nine,
+thirty-three, ninety-one, ninety-nine,
+
+43
+00:02:42,300 --> 00:02:47,013
+two hundred fifty-nine, four hundred
+fifty-one, four hundred eighty-one.
+
+44
+00:02:47,033 --> 00:02:52,022
+In base two the first is three hundred
+forty-one, eleven times thirty-one.
+
+45
+00:02:52,042 --> 00:02:55,115
+Each one passes Fermat’s
+test without being prime.
+
+46
+00:02:55,315 --> 00:02:59,501
+In the language of periods, b to
+the n minus one is one exactly
+
+47
+00:02:59,521 --> 00:03:02,288
+when the period divides n minus one.
+
+48
+00:03:02,308 --> 00:03:06,956
+A composite with that property is
+a Fermat pseudoprime to base b.
+
+49
+00:03:06,976 --> 00:03:11,115
+Ninety-one has decimal period
+six, and six divides ninety.
+
+50
+00:03:11,315 --> 00:03:14,000
+Now let us look at all the bases at once.
+
+51
+00:03:14,020 --> 00:03:16,346
+Ninety-one has seventy-two units.
+
+52
+00:03:16,546 --> 00:03:18,878
+Before I show you, pause and predict:
+
+53
+00:03:18,898 --> 00:03:22,989
+how many of these seventy-two
+bases are liars for ninety-one?
+
+54
+00:03:27,689 --> 00:03:30,972
+Exactly half: thirty-six. Watch them light up.
+
+55
+00:03:30,992 --> 00:03:32,952
+They are not scattered at random.
+
+56
+00:03:32,972 --> 00:03:36,331
+They form a sub-pattern
+closed under multiplication:
+
+57
+00:03:36,351 --> 00:03:39,134
+multiply two liars and you get a liar.
+
+58
+00:03:39,154 --> 00:03:40,755
+The liars form a group.
+
+59
+00:03:40,955 --> 00:03:44,311
+Why thirty-six? By the
+Chinese remainder theorem,
+
+60
+00:03:44,331 --> 00:03:49,037
+a base is a pair of residues,
+modulo seven and modulo thirteen.
+
+61
+00:03:49,057 --> 00:03:53,572
+Modulo each prime p, the bases
+that pass form a cyclic group,
+
+62
+00:03:53,592 --> 00:03:59,447
+whose size is the greatest common divisor
+of ninety and p minus one: the gcd.
+
+63
+00:03:59,647 --> 00:04:02,033
+And the longest period among the liars?
+
+64
+00:04:02,053 --> 00:04:05,210
+It divides both n minus one and lambda of n,
+
+65
+00:04:05,230 --> 00:04:09,901
+and in this group every divisor
+of their gcd actually occurs.
+
+66
+00:04:09,921 --> 00:04:15,661
+For ninety-one, the gcd of ninety and twelve
+is six: the longest admissible period.
+
+67
+00:04:15,861 --> 00:04:18,012
+Now a surprising consequence.
+
+68
+00:04:18,032 --> 00:04:22,801
+For any odd composite n, the base
+n minus one, which is minus one,
+
+69
+00:04:22,821 --> 00:04:26,691
+always passes: minus one
+to an even power is one.
+
+70
+00:04:26,711 --> 00:04:31,166
+So every odd composite is a
+pseudoprime in some number system.
+
+71
+00:04:31,186 --> 00:04:33,150
+Only its best period varies.
+
+72
+00:04:33,749 --> 00:04:37,490
+So each odd composite has a
+least index: n minus one,
+
+73
+00:04:37,510 --> 00:04:40,786
+divided by its longest admissible period.
+
+74
+00:04:40,806 --> 00:04:44,456
+We call it d lambda of n.
+Ninety-one sits at fifteen,
+
+75
+00:04:44,476 --> 00:04:48,782
+fifteen and five hundred
+sixty-one at seven, nine at four.
+
+76
+00:04:48,802 --> 00:04:52,024
+Each odd composite gets exactly one position.
+
+77
+00:04:52,619 --> 00:04:55,781
+Notice that rows one, two
+and three stay empty:
+
+78
+00:04:55,801 --> 00:04:58,738
+no odd composite has index below four.
+
+79
+00:04:58,758 --> 00:05:02,894
+Lecture three sorts all odd
+numbers on this ladder of indices.
+
+80
+00:05:02,914 --> 00:05:05,709
+But first, the most notorious liars of all.
+
+81
+00:05:05,909 --> 00:05:10,258
+Five hundred sixty-one is three
+times eleven times seventeen.
+
+82
+00:05:10,278 --> 00:05:12,836
+Here, the liars are not half the units.
+
+83
+00:05:12,856 --> 00:05:15,711
+They are all of them, all
+three hundred twenty.
+
+84
+00:05:15,731 --> 00:05:18,646
+Numbers like this are
+called Carmichael numbers:
+
+85
+00:05:18,666 --> 00:05:22,111
+they pass Fermat’s test in
+every base coprime to them.
+
+86
+00:05:22,311 --> 00:05:25,995
+Korselt’s criterion explains
+why: n is squarefree,
+
+87
+00:05:26,015 --> 00:05:30,905
+and p minus one divides n minus
+one for every prime factor p.
+
+88
+00:05:30,925 --> 00:05:36,469
+For five hundred sixty-one, two, ten and
+sixteen all divide five hundred sixty.
+
+89
+00:05:36,489 --> 00:05:40,351
+So lambda divides n minus
+one, and every base passes.
+
+90
+00:05:45,833 --> 00:05:48,006
+Liars can pass Fermat’s test.
+
+91
+00:05:48,026 --> 00:05:52,034
+But there is one thing no
+composite can fake: a full period.
+
+92
+00:05:52,054 --> 00:05:56,339
+If some base has period exactly
+n minus one, then n is prime.
+
+93
+00:05:56,359 --> 00:05:59,667
+This is the converse of
+Fermat’s theorem, due to Lucas.
+
+94
+00:05:59,867 --> 00:06:05,496
+The proof is counting. The powers of b form
+a cycle of length L, all of them units.
+
+95
+00:06:05,516 --> 00:06:08,900
+There are only phi of n
+units, and for a composite,
+
+96
+00:06:08,920 --> 00:06:11,507
+phi of n is less than n minus one.
+
+97
+00:06:11,527 --> 00:06:14,429
+A cycle of length n minus one cannot fit.
+
+98
+00:06:15,143 --> 00:06:19,026
+Then for ninety-seven: the
+ninety-six powers of ten fill
+
+99
+00:06:19,046 --> 00:06:21,288
+all ninety-six slots exactly.
+
+100
+00:06:21,828 --> 00:06:23,830
+We need not walk the whole cycle.
+
+101
+00:06:23,850 --> 00:06:27,127
+It is enough that b to the n minus one is one,
+
+102
+00:06:27,147 --> 00:06:30,353
+while b to the n minus one over q is not one,
+
+103
+00:06:30,373 --> 00:06:33,405
+for each prime q dividing n minus one.
+
+104
+00:06:33,425 --> 00:06:35,900
+Then the order is no proper divisor.
+
+105
+00:06:36,100 --> 00:06:39,318
+A worked certificate for
+ninety-seven, in base ten.
+
+106
+00:06:39,338 --> 00:06:42,066
+Ninety-six is two to the fifth times three.
+
+107
+00:06:42,086 --> 00:06:44,174
+Ten to the ninety-six is one.
+
+108
+00:06:44,194 --> 00:06:48,628
+Ten to the forty-eight is ninety-six,
+that is minus one, not one.
+
+109
+00:06:48,648 --> 00:06:51,483
+Ten to the thirty-two is sixty-one, not one.
+
+110
+00:06:51,503 --> 00:06:53,167
+Ninety-seven is prime.
+
+111
+00:06:53,367 --> 00:06:57,375
+The certificate needs the primes two
+and three to be prime themselves,
+
+112
+00:06:57,395 --> 00:06:59,935
+and we can certify those the same way.
+
+113
+00:06:59,955 --> 00:07:04,411
+Following the chain down gives a tree
+of small checks: Pratt’s certificate.
+
+114
+00:07:04,431 --> 00:07:07,013
+Every prime has a short proof of this kind.
+
+115
+00:07:09,213 --> 00:07:14,010
+Remember the confession: index one,
+a full period, proves primality.
+
+116
+00:07:14,030 --> 00:07:18,059
+Our suspect, with period seven,
+is very far from confessing.
+
+117
+00:07:18,079 --> 00:07:24,284
+Its index is 158 730. We need
+tools that work with less.
+
+118
+00:07:27,767 --> 00:07:32,030
+Lucas needs the complete
+factorization of n minus one.
+
+119
+00:07:32,050 --> 00:07:34,159
+Often we know only a part of it.
+
+120
+00:07:34,179 --> 00:07:36,828
+Pocklington’s theorem says: a part is enough,
+
+121
+00:07:36,848 --> 00:07:39,492
+if it is larger than the square root of n.
+
+122
+00:07:39,692 --> 00:07:42,313
+This idea is the heart of the lecture.
+
+123
+00:07:42,333 --> 00:07:44,677
+Let p be any prime factor of n.
+
+124
+00:07:44,697 --> 00:07:51,051
+A gcd of one means b to the n minus
+one over q is not one modulo p.
+
+125
+00:07:51,071 --> 00:07:56,917
+So the period modulo p contains the full
+power of q, and divides p minus one.
+
+126
+00:07:58,015 --> 00:08:02,439
+So each successful test forces every
+prime factor into a residue class,
+
+127
+00:08:02,459 --> 00:08:05,884
+and several tests force
+it into the intersection.
+
+128
+00:08:05,904 --> 00:08:08,333
+Watch this on eighteen hundred and one.
+
+129
+00:08:08,353 --> 00:08:13,171
+Eighteen hundred is two cubed, times
+three squared, times five squared.
+
+130
+00:08:13,191 --> 00:08:15,347
+Take F equal to seventy-two.
+
+131
+00:08:16,111 --> 00:08:21,384
+Base eleven. Eleven to the nine hundred
+is minus one, so the gcd is one:
+
+132
+00:08:21,404 --> 00:08:24,641
+every prime factor is one modulo eight.
+
+133
+00:08:24,661 --> 00:08:27,282
+Only seventeen and forty-one survive.
+
+134
+00:08:27,302 --> 00:08:30,535
+Eleven to the six hundred gives gcd one again:
+
+135
+00:08:30,555 --> 00:08:33,404
+every prime factor is one modulo nine.
+
+136
+00:08:33,604 --> 00:08:36,225
+Together: one modulo seventy-two.
+
+137
+00:08:36,245 --> 00:08:39,208
+The smallest possible prime
+factor is seventy-three,
+
+138
+00:08:39,228 --> 00:08:42,450
+beyond the square root of
+eighteen hundred and one.
+
+139
+00:08:42,470 --> 00:08:46,115
+But a composite must have a prime
+factor below its square root.
+
+140
+00:08:46,135 --> 00:08:48,611
+So eighteen hundred and one is prime.
+
+141
+00:08:48,811 --> 00:08:55,080
+And if a gcd is not one? Then the gcd is
+a proper factor of n: the test leaks.
+
+142
+00:08:55,100 --> 00:08:58,902
+Take the Carmichael number five
+hundred sixty-one in base two,
+
+143
+00:08:58,922 --> 00:09:03,015
+and the test for five: two to the
+one hundred twelve, minus one.
+
+144
+00:09:03,215 --> 00:09:08,887
+Modulo three and modulo seventeen the
+power is one; modulo eleven it is four.
+
+145
+00:09:08,907 --> 00:09:14,749
+So the gcd is three times seventeen,
+fifty-one, and the factorization falls out.
+
+146
+00:09:14,769 --> 00:09:18,759
+The leak happens whenever the prime
+factors disagree about the period.
+
+147
+00:09:18,959 --> 00:09:23,030
+A famous special case: Proth
+numbers, k times two to the m,
+
+148
+00:09:23,050 --> 00:09:25,911
+plus one, with k below two to the m.
+
+149
+00:09:25,931 --> 00:09:30,003
+The power of two exceeds the
+square root, so one test decides.
+
+150
+00:09:30,023 --> 00:09:33,447
+One hundred thirteen is seven
+times sixteen plus one,
+
+151
+00:09:33,467 --> 00:09:36,231
+and three to the fifty-six is minus one.
+
+152
+00:09:36,431 --> 00:09:39,537
+We can even stop at the cube
+root, with one more step,
+
+153
+00:09:39,557 --> 00:09:42,167
+due to Brillhart, Lehmer and Selfridge.
+
+154
+00:09:42,187 --> 00:09:46,046
+Write n in base F, with
+digits c two, c one, and one.
+
+155
+00:09:46,066 --> 00:09:50,354
+If c one squared minus four c
+two is not a square, n is prime.
+
+156
+00:09:50,554 --> 00:09:56,567
+Why? A composite n would be a product of
+two factors, a F plus one and b F plus one.
+
+157
+00:09:56,587 --> 00:10:01,256
+Multiplied out, its base F digits
+are a times b, and a plus b.
+
+158
+00:10:01,276 --> 00:10:05,245
+Then c one squared minus four
+c two is a minus b, squared.
+
+159
+00:10:05,445 --> 00:10:10,519
+An example from decimals. One over two
+hundred thirty-nine has period seven,
+
+160
+00:10:10,539 --> 00:10:15,614
+and two hundred thirty-nine is four
+times forty-nine, plus six times seven,
+
+161
+00:10:15,634 --> 00:10:16,599
+plus one.
+
+162
+00:10:16,619 --> 00:10:19,966
+Six squared minus sixteen
+is twenty, not a square.
+
+163
+00:10:19,986 --> 00:10:23,805
+So two hundred thirty-nine is
+prime, proved by its period.
+
+164
+00:10:29,267 --> 00:10:34,205
+Back to the liars. A sharper test hides
+in a simple fact: modulo a prime,
+
+165
+00:10:34,225 --> 00:10:38,053
+the only square roots of
+one are one and minus one.
+
+166
+00:10:38,073 --> 00:10:42,017
+If x squared is one, p divides
+x minus one times x plus
+
+167
+00:10:42,037 --> 00:10:44,452
+one, so it divides one of them.
+
+168
+00:10:45,462 --> 00:10:47,976
+Modulo a composite there can be more.
+
+169
+00:10:47,996 --> 00:10:51,742
+Modulo three hundred forty-one,
+two to the fifth is thirty-two,
+
+170
+00:10:51,762 --> 00:10:53,881
+and thirty-two squared is one.
+
+171
+00:10:53,901 --> 00:10:58,049
+That impossible square root exposes
+the lie, and even the factors:
+
+172
+00:10:58,069 --> 00:11:02,947
+thirty-one and thirty-three share the
+factors thirty-one and eleven with n.
+
+173
+00:11:03,147 --> 00:11:06,238
+The strong test of Miller and Rabin uses this.
+
+174
+00:11:06,258 --> 00:11:10,223
+Write n minus one as two to
+the s, times an odd number t.
+
+175
+00:11:10,243 --> 00:11:13,376
+Compute b to the t, then
+square again and again.
+
+176
+00:11:13,396 --> 00:11:18,355
+For a prime, this ladder starts at one,
+or passes through minus one just before
+
+177
+00:11:18,375 --> 00:11:18,837
+one.
+
+178
+00:11:19,037 --> 00:11:22,319
+Composites that still pass
+are strong pseudoprimes.
+
+179
+00:11:22,339 --> 00:11:29,888
+In base two the first are 2047, 3277, 4033.
+
+180
+00:11:29,908 --> 00:11:33,681
+In base ten: nine, ninety-one, 1729.
+
+181
+00:11:33,701 --> 00:11:38,160
+And for any odd composite, at most a
+quarter of the bases are strong liars.
+
+182
+00:11:38,360 --> 00:11:44,502
+Now the bridge to decimals. Suppose the
+period L divides n minus one and is even.
+
+183
+00:11:44,522 --> 00:11:50,168
+Then the strong test in base ten passes
+exactly when ten to the L over two is minus
+
+184
+00:11:50,188 --> 00:11:54,656
+one: exactly when the two halves
+of the period add up to nines.
+
+185
+00:11:54,856 --> 00:11:57,690
+Why? The ladder first reaches one at height L,
+
+186
+00:11:57,710 --> 00:12:02,661
+so the rung just below is ten to the
+L over two, and it must be minus one.
+
+187
+00:12:02,681 --> 00:12:06,288
+And the repetend factors
+as ten to the h minus one,
+
+188
+00:12:06,308 --> 00:12:09,039
+times ten to the h plus one, over n.
+
+189
+00:12:09,239 --> 00:12:12,461
+Look at one over ninety-one: 010, 989.
+
+190
+00:12:12,481 --> 00:12:19,257
+010 plus 989 is 999. The halfway test
+passes, and ninety-one is composite.
+
+191
+00:12:19,277 --> 00:12:24,083
+Midy’s nines are a strong
+test in disguise: beautiful,
+
+192
+00:12:24,103 --> 00:12:27,317
+and fooled in exactly the same way.
+
+193
+00:12:32,800 --> 00:12:36,872
+Why only halves? Midy’s theorem
+works with any number of blocks.
+
+194
+00:12:36,892 --> 00:12:38,484
+One over seven in thirds:
+
+195
+00:12:38,504 --> 00:12:42,521
+fourteen plus twenty-eight plus
+fifty-seven is ninety-nine.
+
+196
+00:12:42,541 --> 00:12:48,561
+The q blocks add to a multiple of ten to
+the h minus one exactly when n divides
+
+197
+00:12:48,581 --> 00:12:52,355
+the q-th cyclotomic
+polynomial at ten to the h.
+
+198
+00:12:52,555 --> 00:12:56,051
+So the halfway test has a
+cousin for every prime q.
+
+199
+00:12:56,071 --> 00:12:59,246
+Write n minus one as q to the a, times t.
+
+200
+00:12:59,266 --> 00:13:03,850
+Start with b to the t and raise to
+the q-th power, again and again.
+
+201
+00:13:03,870 --> 00:13:07,732
+A prime passes through a
+cyclotomic root just before one.
+
+202
+00:13:07,932 --> 00:13:12,153
+Why must a prime pass? Take the
+rung y just before the first one.
+
+203
+00:13:12,173 --> 00:13:14,794
+y is not one, but y to the q is.
+
+204
+00:13:14,814 --> 00:13:19,974
+Modulo a prime, y minus one, times
+the cyclotomic value, is zero.
+
+205
+00:13:19,994 --> 00:13:24,155
+Since y minus one is not zero,
+the cyclotomic value is.
+
+206
+00:13:24,355 --> 00:13:29,585
+Composites that pass are q-strong
+pseudoprimes: for q equals three in base ten,
+
+207
+00:13:29,605 --> 00:13:33,888
+ninety-one, two hundred fifty-nine,
+four hundred fifty-one.
+
+208
+00:13:33,908 --> 00:13:38,980
+The reward for a pass, by Castillo,
+Garcia-Pulgarin and Velasquez-Soto:
+
+209
+00:13:39,000 --> 00:13:44,383
+a root at height j forces every prime
+factor to be one modulo q to the j.
+
+210
+00:13:44,870 --> 00:13:47,507
+The proof is Pocklington’s idea again:
+
+211
+00:13:47,527 --> 00:13:51,737
+modulo each prime factor, the
+rung has order exactly q.
+
+212
+00:13:51,757 --> 00:13:56,746
+Example: fourteen fifty-nine minus
+one is two times three to the sixth.
+
+213
+00:13:56,766 --> 00:13:59,572
+In base two the root appears at height five,
+
+214
+00:13:59,592 --> 00:14:03,572
+so every prime factor is one
+modulo two hundred forty-three.
+
+215
+00:14:03,772 --> 00:14:08,270
+Now demand every block division
+at once: the total Midy property.
+
+216
+00:14:08,290 --> 00:14:13,599
+It needs one check per prime factor: each
+must have the same period as n itself.
+
+217
+00:14:13,619 --> 00:14:16,177
+Such composites are overpseudoprimes.
+
+218
+00:14:16,197 --> 00:14:19,908
+2047 is twenty-three times eighty-nine,
+
+219
+00:14:19,928 --> 00:14:22,939
+and all three have period eleven in base two.
+
+220
+00:14:23,139 --> 00:14:28,042
+An overpseudoprime passes the strong
+test and every q-ladder in its base.
+
+221
+00:14:28,062 --> 00:14:35,372
+And here is our suspect again: 1
+111 111 is two hundred thirty-nine
+
+222
+00:14:35,392 --> 00:14:40,198
+times 4649, and both have period seven.
+
+223
+00:14:40,218 --> 00:14:42,587
+It passes everything base ten can ask.
+
+224
+00:14:48,200 --> 00:14:50,416
+Here is the first hard question.
+
+225
+00:14:50,436 --> 00:14:53,099
+Suppose someone hands you the exact period.
+
+226
+00:14:53,119 --> 00:14:55,591
+Not a guess: a guaranteed value.
+
+227
+00:14:55,611 --> 00:14:58,104
+Does that make L a good primality test?
+
+228
+00:14:58,124 --> 00:15:01,432
+The cleanest place to ask
+is the table of repunits.
+
+229
+00:15:01,632 --> 00:15:07,517
+Every prime of decimal period k divides
+the k-th cyclotomic value at ten.
+
+230
+00:15:07,537 --> 00:15:11,177
+Kamada’s tables list the
+factorizations of these numbers,
+
+231
+00:15:11,197 --> 00:15:13,827
+for k up to beyond seventy thousand.
+
+232
+00:15:13,847 --> 00:15:15,764
+So for every factor in the table,
+
+233
+00:15:15,784 --> 00:15:19,864
+the period is known before anyone
+knows whether the factor is prime.
+
+234
+00:15:20,064 --> 00:15:26,145
+The bad news is a theorem. If N divides
+the k-th cyclotomic value and shares no
+
+235
+00:15:26,165 --> 00:15:31,944
+factor with ten times k, then every
+divisor of N has period exactly k.
+
+236
+00:15:31,964 --> 00:15:35,562
+So every composite divisor
+is a Fermat pseudoprime,
+
+237
+00:15:35,582 --> 00:15:39,559
+a strong pseudoprime, and
+total Midy, all in base ten.
+
+238
+00:15:39,759 --> 00:15:44,925
+Pause and predict. The cyclotomic value
+for k equals thirteen has three prime
+
+239
+00:15:44,945 --> 00:15:49,775
+factors: fifty-three, seventy-nine,
+and two hundred sixty-five million,
+
+240
+00:15:49,795 --> 00:15:54,199
+three hundred seventy-one
+thousand, six hundred fifty-three.
+
+241
+00:15:54,219 --> 00:15:55,990
+Multiply any two of them.
+
+242
+00:15:56,531 --> 00:15:59,113
+Which tests in base ten will the product pass?
+
+243
+00:16:03,813 --> 00:16:05,751
+All of them pass everything.
+
+244
+00:16:05,771 --> 00:16:10,370
+4187, fifty-three times seventy-nine,
+
+245
+00:16:10,390 --> 00:16:15,433
+has period thirteen and passes Fermat,
+strong and total Midy in base ten.
+
+246
+00:16:15,453 --> 00:16:18,662
+I checked every composite divisor in my table,
+
+247
+00:16:18,682 --> 00:16:22,749
+up to k equals forty: no
+exception, as the theorem says.
+
+248
+00:16:22,949 --> 00:16:25,080
+So what does a known period prove?
+
+249
+00:16:25,100 --> 00:16:28,617
+Only that every prime factor is one modulo k.
+
+250
+00:16:28,637 --> 00:16:32,110
+That proves primality when
+k squared exceeds N, or,
+
+251
+00:16:32,130 --> 00:16:35,716
+with the cube-root step,
+when k cubed exceeds N.
+
+252
+00:16:35,736 --> 00:16:40,107
+Fifty-three and seventy-nine are
+certified by period thirteen.
+
+253
+00:16:40,127 --> 00:16:43,477
+Two hundred sixty-five
+million is far beyond reach.
+
+254
+00:16:44,088 --> 00:16:51,190
+The paper’s own example is one line
+of Kamada’s table: k equals 71 401.
+
+255
+00:16:51,210 --> 00:16:57,991
+The first factor, 856 813,
+is twelve times k plus one.
+
+256
+00:16:58,011 --> 00:17:01,318
+k squared is larger, so the
+period proves it prime.
+
+257
+00:17:01,518 --> 00:17:06,187
+The second factor has eighteen digits
+and is already larger than k cubed.
+
+258
+00:17:06,207 --> 00:17:11,047
+And the cofactor C has 64 877 digits.
+
+259
+00:17:11,067 --> 00:17:13,197
+Its period is known exactly.
+
+260
+00:17:13,217 --> 00:17:16,375
+As evidence of primality
+it is nearly worthless.
+
+261
+00:17:16,575 --> 00:17:21,101
+Compare a long period. If L is n
+minus one over a small index d,
+
+262
+00:17:21,121 --> 00:17:26,002
+the information is enormous: up to
+index sixty-four only two hundred
+
+263
+00:17:26,022 --> 00:17:28,946
+thirty-four composites exist at all.
+
+264
+00:17:28,966 --> 00:17:34,961
+Index 158 000 tells almost nothing;
+index four, almost everything.
+
+265
+00:17:41,433 --> 00:17:44,716
+The second hard question:
+how do you find L at all?
+
+266
+00:17:44,736 --> 00:17:48,348
+The simplest way is to run the
+long division and count until
+
+267
+00:17:48,368 --> 00:17:50,450
+the remainder returns to one.
+
+268
+00:17:50,470 --> 00:17:53,795
+That takes L steps, and
+L can be as large as n.
+
+269
+00:17:53,815 --> 00:17:56,120
+Ten digits means billions of steps.
+
+270
+00:17:56,320 --> 00:17:59,453
+Baby-step giant-step trades memory for time.
+
+271
+00:17:59,473 --> 00:18:03,502
+Store the first square root of
+n powers of b: the baby steps.
+
+272
+00:18:03,522 --> 00:18:06,563
+Then jump ahead by the
+square root of n at a time,
+
+273
+00:18:06,583 --> 00:18:09,941
+the giant steps, until you
+land on a stored value.
+
+274
+00:18:09,961 --> 00:18:12,415
+About two square roots of n operations.
+
+275
+00:18:12,615 --> 00:18:16,942
+Pollard’s rho and kangaroo methods
+do the same with almost no memory,
+
+276
+00:18:16,962 --> 00:18:20,974
+walking pseudo-randomly until
+the path bites its own tail.
+
+277
+00:18:20,994 --> 00:18:23,367
+Sutherland’s methods often do better,
+
+278
+00:18:23,387 --> 00:18:28,343
+but no classical method is known that
+runs in time polynomial in the number of
+
+279
+00:18:28,363 --> 00:18:29,016
+digits.
+
+280
+00:18:29,216 --> 00:18:34,120
+There is a much faster way, if you know
+a multiple of L and its factorization.
+
+281
+00:18:34,140 --> 00:18:37,380
+For a prime n, that multiple is n minus one.
+
+282
+00:18:37,400 --> 00:18:41,237
+Strip prime factors one at a
+time, while the power stays one.
+
+283
+00:18:41,257 --> 00:18:44,799
+A handful of modular powers
+gives the exact order.
+
+284
+00:18:44,999 --> 00:18:47,620
+For a composite modulus comes the catch.
+
+285
+00:18:47,640 --> 00:18:49,970
+The useful multiple is lambda of n,
+
+286
+00:18:49,990 --> 00:18:54,528
+and to get lambda you must factor
+n, and then every p minus one.
+
+287
+00:18:54,548 --> 00:18:59,476
+Finding a period modulo an unfactored
+composite comes down to factoring.
+
+288
+00:18:59,676 --> 00:19:04,342
+How hard is factoring? Trial division
+and Pollard’s rho cost about the square
+
+289
+00:19:04,362 --> 00:19:07,396
+root of the smallest prime factor, or worse.
+
+290
+00:19:07,416 --> 00:19:12,415
+Lenstra’s elliptic curve method is
+sub-exponential in the size of that factor;
+
+291
+00:19:12,435 --> 00:19:16,206
+the quadratic and number field
+sieves, in the size of n.
+
+292
+00:19:16,406 --> 00:19:18,601
+The tie runs the other way too.
+
+293
+00:19:18,621 --> 00:19:22,308
+If you could find periods
+modulo n, you could factor n.
+
+294
+00:19:22,328 --> 00:19:25,680
+Find the period of a base and
+look at the halfway power,
+
+295
+00:19:25,700 --> 00:19:30,820
+as with three hundred forty-one: an extra
+square root of one hands you the factors.
+
+296
+00:19:31,020 --> 00:19:34,281
+That is exactly what Shor’s
+quantum algorithm does.
+
+297
+00:19:34,301 --> 00:19:39,364
+A quantum computer can find periods in
+time polynomial in the number of digits,
+
+298
+00:19:39,384 --> 00:19:43,365
+and the classical gcd step
+turns the period into factors.
+
+299
+00:19:43,385 --> 00:19:47,972
+On classical hardware, order finding
+and factoring remain equally hard.
+
+300
+00:19:48,172 --> 00:19:51,625
+Now the contrast: deciding primality is easy.
+
+301
+00:19:51,645 --> 00:19:55,653
+A Miller-Rabin round costs about
+the cube of the number of digits.
+
+302
+00:19:55,673 --> 00:20:01,259
+Baillie PSW adds a Lucas test, and
+no composite is known to fool it.
+
+303
+00:20:01,279 --> 00:20:05,461
+ECPP and AKS give proofs in polynomial time.
+
+304
+00:20:05,661 --> 00:20:09,476
+Here is the race on one chart:
+operations against digits,
+
+305
+00:20:09,496 --> 00:20:14,298
+on a logarithmic scale, from standard
+estimates in the literature.
+
+306
+00:20:14,318 --> 00:20:18,871
+Naive stepping climbs a straight wall,
+the square-root methods half as steep,
+
+307
+00:20:18,891 --> 00:20:22,852
+the sieves bend, and the primality
+tests barely leave the floor.
+
+308
+00:20:24,150 --> 00:20:28,520
+And here is what I measured on this
+computer, on one core, in seconds,
+
+309
+00:20:28,540 --> 00:20:33,790
+on a separate panel, because real programs
+have constants the formulas ignore.
+
+310
+00:20:33,810 --> 00:20:37,048
+Stepping, baby steps and
+giant steps, factoring,
+
+311
+00:20:37,068 --> 00:20:40,210
+and primality tests up to a thousand digits.
+
+312
+00:20:40,410 --> 00:20:42,125
+The lesson for our toolbox:
+
+313
+00:20:42,145 --> 00:20:46,424
+never compute a period just to
+feed it into a primality test.
+
+314
+00:20:46,444 --> 00:20:49,406
+The toolbox shines when
+the period comes for free,
+
+315
+00:20:49,426 --> 00:20:53,143
+from the structure of the problem,
+as in the repunit tables.
+
+316
+00:20:58,600 --> 00:21:02,228
+The author of the toolbox
+asked: what is the best rescue,
+
+317
+00:21:02,248 --> 00:21:06,768
+using Fermat and generalized Midy
+in two or three number systems?
+
+318
+00:21:06,788 --> 00:21:10,347
+Is it not a Miller-Rabin
+test with q other than two?
+
+319
+00:21:10,367 --> 00:21:12,651
+Yes, and we can measure how good it is.
+
+320
+00:21:12,851 --> 00:21:17,947
+The q-ladders need no knowledge of
+L, only that q divides n minus one.
+
+321
+00:21:17,967 --> 00:21:24,684
+Watch two of them on 4681, thirty-one
+times one hundred fifty-one, in base two.
+
+322
+00:21:24,704 --> 00:21:27,435
+The two-ladder starts at one: a strong pass.
+
+323
+00:21:27,635 --> 00:21:31,472
+The three-ladder jumps
+from 1024 straight to one.
+
+324
+00:21:31,492 --> 00:21:33,325
+That is a cube root of one,
+
+325
+00:21:33,345 --> 00:21:37,612
+but not a root of the third
+cyclotomic polynomial: illegal.
+
+326
+00:21:37,632 --> 00:21:41,874
+The gcd of 1023 and n is thirty-one.
+
+327
+00:21:41,894 --> 00:21:44,199
+The liar is caught, and leaks a factor.
+
+328
+00:21:44,448 --> 00:21:49,216
+In general, passing the q-ladder means
+the power of q in the period of b
+
+329
+00:21:49,236 --> 00:21:52,125
+is the same modulo every prime factor.
+
+330
+00:21:52,145 --> 00:21:57,241
+Passing all the ladders means the whole
+period is the same everywhere: total Midy.
+
+331
+00:21:57,261 --> 00:22:00,504
+The one-base rescue is
+the overpseudoprime test.
+
+332
+00:22:00,704 --> 00:22:03,197
+How many liars does each ladder remove?
+
+333
+00:22:03,217 --> 00:22:08,177
+With two prime factors, the q-part of
+the liars shrinks to one plus q minus
+
+334
+00:22:08,197 --> 00:22:12,895
+one squared, out of q squared: one
+half for two, five ninths for three,
+
+335
+00:22:12,915 --> 00:22:15,438
+seventeen twenty-fifths for five.
+
+336
+00:22:15,458 --> 00:22:17,102
+Larger q cut less.
+
+337
+00:22:17,302 --> 00:22:19,795
+For ninety-one: thirty-six Fermat liars,
+
+338
+00:22:19,815 --> 00:22:23,315
+eighteen strong liars, ten
+that pass every ladder.
+
+339
+00:22:23,335 --> 00:22:26,297
+The strong test can leave
+a quarter of the bases.
+
+340
+00:22:26,317 --> 00:22:29,663
+With all the ladders, the
+share never exceeds one sixth,
+
+341
+00:22:29,683 --> 00:22:32,458
+apart from nine, fifteen and twenty-five.
+
+342
+00:22:32,478 --> 00:22:34,804
+A real gain, but a modest one.
+
+343
+00:22:35,004 --> 00:22:39,947
+Why one sixth? The survivors are the
+bases whose period L divides the
+
+344
+00:22:39,967 --> 00:22:43,975
+common divisor G, phi of L
+to the k of them for each L,
+
+345
+00:22:43,995 --> 00:22:47,741
+at most two to the one
+minus k, times g to the k.
+
+346
+00:22:47,941 --> 00:22:51,927
+Write each p minus one as g
+times u, with distinct u.
+
+347
+00:22:51,947 --> 00:22:56,408
+Then the share is at most two to the
+one minus k over the product of the
+
+348
+00:22:56,428 --> 00:22:59,723
+u, and only the smallest
+products need a closer look:
+
+349
+00:22:59,743 --> 00:23:02,593
+they leave twenty-one at exactly one sixth.
+
+350
+00:23:02,793 --> 00:23:07,127
+What does a pass prove? A non-trivial
+root at height c forces every
+
+351
+00:23:07,147 --> 00:23:10,172
+prime factor to be one modulo q to the c.
+
+352
+00:23:10,192 --> 00:23:13,581
+Over several bases, take
+the least common multiple.
+
+353
+00:23:13,601 --> 00:23:16,805
+Above the square root of n,
+that is Pocklington’s proof;
+
+354
+00:23:16,825 --> 00:23:19,746
+above the cube root, the
+cube-root step decides.
+
+355
+00:23:19,946 --> 00:23:25,460
+For a prime, k random bases reach the
+full power of every q with probability at
+
+356
+00:23:25,480 --> 00:23:31,591
+least one over zeta of k: sixty-one percent
+for two bases, eighty-three for three.
+
+357
+00:23:31,611 --> 00:23:35,835
+Then the forced modulus is all
+of n minus one: a Lucas proof.
+
+358
+00:23:36,035 --> 00:23:40,580
+The catch: to stack the forced
+modulus, you must factor n minus one;
+
+359
+00:23:40,600 --> 00:23:44,587
+otherwise the rescue sees
+only its small, smooth part.
+
+360
+00:23:44,607 --> 00:23:48,463
+Without periods, the rescue is
+the n minus one method plus a
+
+361
+00:23:48,483 --> 00:23:50,603
+slightly sharper Miller-Rabin.
+
+362
+00:23:50,803 --> 00:23:54,000
+Now let the periods be known
+in two or three bases.
+
+363
+00:23:54,020 --> 00:23:59,542
+The combined index is n minus one over
+the least common multiple of the periods.
+
+364
+00:23:59,562 --> 00:24:04,914
+For a composite it is a multiple of d
+lambda, at least four, in a finite row.
+
+365
+00:24:04,934 --> 00:24:07,089
+For primes, it is often one.
+
+366
+00:24:07,289 --> 00:24:12,367
+How often? Among all 664 000
+primes below ten million,
+
+367
+00:24:12,387 --> 00:24:16,801
+base two alone gives index one
+for about thirty-seven percent.
+
+368
+00:24:16,821 --> 00:24:19,860
+Bases two and three give seventy percent; two,
+
+369
+00:24:19,880 --> 00:24:24,651
+three and five give eighty-six percent,
+with no index above fifty-six.
+
+370
+00:24:24,851 --> 00:24:28,987
+Finally the funnel, on all odd
+composites below two billion.
+
+371
+00:24:29,007 --> 00:24:33,270
+Base two Fermat lets through 7536.
+
+372
+00:24:33,290 --> 00:24:39,359
+The strong test keeps 1681,
+ladders for two and three 1098,
+
+373
+00:24:39,379 --> 00:24:44,022
+adding five 981, all ladders 872.
+
+374
+00:24:44,222 --> 00:24:46,987
+Add a second base, three,
+with all its ladders:
+
+375
+00:24:47,007 --> 00:24:53,051
+twenty survivors, the first 5 173 601.
+
+376
+00:24:53,071 --> 00:25:01,068
+Add a third base, five:
+one survivor, 960 946 321.
+
+377
+00:25:01,088 --> 00:25:02,923
+None survives the size step.
+
+378
+00:25:04,246 --> 00:25:08,532
+Look at the first survivor. The least
+common multiple of its two periods is
+
+379
+00:25:08,552 --> 00:25:11,603
+nine hundred twenty-eight,
+above the cube root.
+
+380
+00:25:11,623 --> 00:25:15,823
+In base nine hundred twenty-eight
+its digits are six, seven, one.
+
+381
+00:25:15,843 --> 00:25:19,578
+Seven squared minus twenty-four
+is twenty-five, a square,
+
+382
+00:25:19,598 --> 00:25:23,438
+and out fall nine twenty-nine
+and fifty-five sixty-nine.
+
+383
+00:25:23,638 --> 00:25:25,641
+How far does each test reach?
+
+384
+00:25:25,661 --> 00:25:28,410
+Look for the smallest
+composite that slips through.
+
+385
+00:25:28,430 --> 00:25:33,828
+With base two alone, it is 2047,
+however many ladders we climb.
+
+386
+00:25:34,028 --> 00:25:38,508
+With bases two and three, the strong
+test first fails near one point four
+
+387
+00:25:38,528 --> 00:25:42,153
+million; with the ladders,
+at five point two million.
+
+388
+00:25:42,173 --> 00:25:45,964
+With two, three and five, the reach
+grows from twenty-five million
+
+389
+00:25:45,984 --> 00:25:48,125
+to nine hundred and sixty million.
+
+390
+00:25:48,891 --> 00:25:52,577
+The author’s example, thirteen,
+seventeen and thirty-seven,
+
+391
+00:25:52,597 --> 00:25:54,840
+reaches two point one billion.
+
+392
+00:25:54,860 --> 00:25:59,088
+And if we may pick any three bases,
+primes below one hundred or ten,
+
+393
+00:25:59,108 --> 00:26:04,184
+the strong test reaches four point eight
+billion with two, seven and sixty-one.
+
+394
+00:26:04,384 --> 00:26:09,543
+The ladders reach one hundred and seventy-four
+billion, with three, five and ten.
+
+395
+00:26:09,563 --> 00:26:13,844
+Every one of these escapers has
+the same shape: two primes, p,
+
+396
+00:26:13,864 --> 00:26:17,223
+and a small multiple of p minus one, plus one.
+
+397
+00:26:17,423 --> 00:26:20,044
+More bases help more than more ladders.
+
+398
+00:26:20,064 --> 00:26:24,459
+But once the primes of n minus one are
+known, the ladders are almost free.
+
+399
+00:26:24,659 --> 00:26:28,522
+So the verdict is plain. With
+exact periods in three bases,
+
+400
+00:26:28,542 --> 00:26:31,142
+the test is almost always a proof.
+
+401
+00:26:31,162 --> 00:26:36,058
+Without them, it is the n minus one
+method plus Miller-Rabin for every q:
+
+402
+00:26:36,078 --> 00:26:40,759
+the seed of the cyclotomy tests
+of Adleman, Pomerance and Rumely.
+
+403
+00:26:40,779 --> 00:26:42,529
+The price is the periods.
+
+404
+00:26:49,767 --> 00:26:52,345
+Let us collect the evidence on one page.
+
+405
+00:26:52,365 --> 00:26:57,781
+Given n, a base, and the exact period:
+if L is n minus one, n is prime.
+
+406
+00:26:57,801 --> 00:27:01,531
+If L does not divide n
+minus one, n is composite.
+
+407
+00:27:01,551 --> 00:27:05,221
+If it divides, n is prime
+or a Fermat pseudoprime.
+
+408
+00:27:05,421 --> 00:27:09,088
+Halves adding to nines:
+prime or strong pseudoprime.
+
+409
+00:27:09,108 --> 00:27:13,713
+Every prime factor with the same
+period: prime or overpseudoprime.
+
+410
+00:27:13,733 --> 00:27:18,615
+A q-Midy root: every prime factor
+is one modulo a power of q.
+
+411
+00:27:18,635 --> 00:27:21,058
+A forced modulus above the square root,
+
+412
+00:27:21,078 --> 00:27:25,014
+or above the cube root with a
+non-square discriminant: prime.
+
+413
+00:27:25,214 --> 00:27:27,783
+And the last line: if the index is small,
+
+414
+00:27:27,803 --> 00:27:31,697
+n is prime unless it is one
+of finitely many exceptions.
+
+415
+00:27:31,717 --> 00:27:35,319
+Index 158 000: weak evidence.
+
+416
+00:27:35,339 --> 00:27:38,302
+Index four: nine is the only composite.
+
+417
+00:27:38,322 --> 00:27:40,968
+The index decides how much a period proves.
+
+418
+00:27:44,128 --> 00:27:47,837
+In the next lecture we sort
+every odd number by this index.
+
+419
+00:27:47,857 --> 00:27:50,095
+The primes spread over every row.
+
+420
+00:27:50,115 --> 00:27:54,097
+The composites crowd into finite
+rows that we can list completely,
+
+421
+00:27:54,117 --> 00:27:55,488
+up to sixty-four.
+
+422
+00:27:55,508 --> 00:27:56,618
+See you there.

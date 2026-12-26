@@ -1,0 +1,1318 @@
+﻿1
+00:00:00,300 --> 00:00:03,625
+Stell dir ein Prisma vor, nicht
+für Licht, sondern für Zahlen.
+
+2
+00:00:03,645 --> 00:00:07,293
+Jede ungerade Zahl, die hineingeht,
+kommt als eine helle Linie heraus,
+
+3
+00:00:07,313 --> 00:00:09,381
+an einer Position auf einem Schirm.
+
+4
+00:00:09,401 --> 00:00:10,810
+Schau dir die ersten an.
+
+5
+00:00:11,210 --> 00:00:13,831
+Die Primzahlen stapeln
+sich alle auf Position 1.
+
+6
+00:00:13,851 --> 00:00:19,210
+Die anderen, die zusammengesetzten,
+streuen: 9 landet bei 4, 15 bei 7,
+
+7
+00:00:19,230 --> 00:00:22,726
+21 bei 10, 25 bei 6. Jetzt schneller.
+
+8
+00:00:28,374 --> 00:00:30,931
+Wo eine Zahl landet,
+das nennt man ihren Index.
+
+9
+00:00:30,951 --> 00:00:35,475
+Heute bauen wir das ganze Spektrum und
+sehen einen verblüffenden Kontrast:
+
+10
+00:00:35,495 --> 00:00:38,913
+Die zusammengesetzten Zahlen weit
+links sind so wenige, dass wir
+
+11
+00:00:38,933 --> 00:00:43,197
+bis Position 64 jede einzelne
+von ihnen auflisten können.
+
+12
+00:00:47,300 --> 00:00:51,402
+Zuerst eine Minute Wiederholung.
+Teile 1 durch 7 zur Basis 10:
+
+13
+00:00:51,422 --> 00:00:56,748
+1/7 ist gleich 0,142857,
+und das wiederholt sich.
+
+14
+00:00:56,768 --> 00:00:59,239
+Der Block aus sechs
+Ziffern ist die Periode.
+
+15
+00:00:59,259 --> 00:01:00,945
+Ihre Länge L ist 6.
+
+16
+00:01:01,346 --> 00:01:05,230
+Die Periode ist die Zahl
+der Schritte, bis 10 hoch L
+
+17
+00:01:05,250 --> 00:01:07,337
+kongruent 1 modulo n ist.
+
+18
+00:01:07,357 --> 00:01:10,405
+Das ist die multiplikative
+Ordnung der Basis.
+
+19
+00:01:10,425 --> 00:01:13,924
+In jeder Basis b ist L die
+Ordnung von b modulo n.
+
+20
+00:01:14,324 --> 00:01:17,447
+Der kleine Satz von Fermat
+sagt: Für eine Primzahl p
+
+21
+00:01:17,467 --> 00:01:20,316
+teilt die Periode immer p − 1.
+
+22
+00:01:20,336 --> 00:01:24,899
+Also ist der Quotient, p − 1
+geteilt durch L, eine ganze Zahl.
+
+23
+00:01:24,919 --> 00:01:26,690
+Wir nennen ihn den Index d.
+
+24
+00:01:27,090 --> 00:01:32,195
+Index 1 ist der beste Fall: Die Periode
+ist so lang wie möglich, und dann
+
+25
+00:01:32,215 --> 00:01:36,794
+muss n, wie Lambert 1769
+bemerkte, eine Primzahl sein.
+
+26
+00:01:36,814 --> 00:01:41,252
+Der Test, ob L die Zahl n − 1
+teilt, ist der Fermat-Test.
+
+27
+00:01:41,652 --> 00:01:43,761
+Doch auch Zusammengesetzte können das.
+
+28
+00:01:43,781 --> 00:01:46,117
+91 ist 7 mal 13,
+
+29
+00:01:46,137 --> 00:01:49,836
+und 10 hoch 90 ist 1 modulo 91.
+
+30
+00:01:49,856 --> 00:01:55,101
+Die Periode von 1/91 ist 6, also ist
+ihr Index zur Basis 10 gleich 15.
+
+31
+00:01:55,121 --> 00:01:57,298
+91 ist eine Pseudoprimzahl.
+
+32
+00:01:57,698 --> 00:02:01,791
+Der Index einer Pseudoprimzahl ist
+also nie 1, aber er kann klein sein.
+
+33
+00:02:01,811 --> 00:02:05,307
+Die Frage dieser Vorlesung:
+Wie klein, und wie oft?
+
+34
+00:02:05,327 --> 00:02:08,272
+Die Antwort teilt die ungeraden
+Zahlen in zwei Welten.
+
+35
+00:02:12,033 --> 00:02:15,945
+Die erste Überraschung: Jede
+ungerade zusammengesetzte Zahl ist
+
+36
+00:02:15,965 --> 00:02:19,326
+in irgendeinem Zahlensystem
+eine Pseudoprimzahl. Nimm 9.
+
+37
+00:02:19,346 --> 00:02:23,287
+Zur Basis 10 fällt sie nicht durch:
+10 ist um 1 größer als 9,
+
+38
+00:02:23,307 --> 00:02:27,070
+also ist 1/9 gleich 0,111, Periode 1.
+
+39
+00:02:27,470 --> 00:02:32,267
+Jede ungerade zusammengesetzte Zahl
+besteht den Fermat-Test in einer Basis.
+
+40
+00:02:32,287 --> 00:02:36,551
+Nimm die Basis n − 1, das ist −1 modulo n.
+
+41
+00:02:36,571 --> 00:02:40,390
+Ihre Periode ist 2,
+und 2 teilt immer n − 1.
+
+42
+00:02:41,387 --> 00:02:43,966
+Gibt es eine Basis,
+die für 9 besser abschneidet?
+
+43
+00:02:43,986 --> 00:02:47,269
+Versuch Basis 8: 8 ist −1 modulo 9,
+
+44
+00:02:47,289 --> 00:02:51,428
+also ist die Periode 2,
+und 2 teilt 8. Index 4.
+
+45
+00:02:51,448 --> 00:02:55,246
+Kann eine Basis eine Periode länger
+als 2 haben, die noch 8 teilt?
+
+46
+00:02:55,646 --> 00:02:59,276
+Nein. Die Ordnungen modulo
+9 sind 1, 2, 3 und 6,
+
+47
+00:02:59,296 --> 00:03:01,915
+und nur 1 und 2 teilen 8.
+
+48
+00:03:01,935 --> 00:03:07,124
+Die längste zulässige Periode
+ist der ggT von n − 1 und
+
+49
+00:03:07,144 --> 00:03:10,810
+der Carmichael-Funktion λ(n),
+der größten Ordnung überhaupt.
+
+50
+00:03:11,210 --> 00:03:15,288
+Teilt man n − 1 durch diese längste
+Periode, erhält man den kleinsten
+
+51
+00:03:15,308 --> 00:03:17,757
+Index, den n in irgendeiner
+Basis haben kann.
+
+52
+00:03:17,777 --> 00:03:20,910
+Wir schreiben ihn d_λ(n). Für 9 ist er 4.
+
+53
+00:03:20,930 --> 00:03:23,892
+Jede ungerade zusammengesetzte
+Zahl bekommt eine solche Zahl.
+
+54
+00:03:23,912 --> 00:03:25,300
+Sie ist ihre Adresse.
+
+55
+00:03:25,700 --> 00:03:30,334
+91: λ ist 12, der ggT von 90 und
+
+56
+00:03:30,354 --> 00:03:33,206
+12 ist 6, also ist d_λ gleich 15.
+
+57
+00:03:33,226 --> 00:03:37,842
+561, die erste Carmichael-Zahl: λ ist 80,
+
+58
+00:03:37,862 --> 00:03:41,995
+das teilt 560, also ist d_λ nur 7.
+
+59
+00:03:42,395 --> 00:03:44,845
+Sieh zu: Eine Zahl findet ihre Adresse.
+
+60
+00:03:44,865 --> 00:03:50,644
+Nimm 1045, also 5 mal 11 mal 19,
+und probiere Basis um Basis.
+
+61
+00:03:50,664 --> 00:03:52,709
+Die meisten Basen erwischen sie sofort.
+
+62
+00:03:52,729 --> 00:03:56,075
+Basis 12 lässt sie durch, beim Index 87.
+
+63
+00:03:56,095 --> 00:03:58,865
+Basis 21 schafft es besser: 58.
+
+64
+00:03:58,885 --> 00:04:03,050
+Basis 23 hat die längste
+zulässige Periode, 36,
+
+65
+00:04:03,070 --> 00:04:06,182
+und 1045 landet auf Linie 29.
+
+66
+00:04:09,082 --> 00:04:11,725
+So eine Zahl kann auf
+mehreren Linien sitzen.
+
+67
+00:04:11,745 --> 00:04:14,984
+Zur Basis 10 hat 9 den Index 8, nicht 4.
+
+68
+00:04:15,004 --> 00:04:19,490
+Die Indizes von n in allen Basen
+sind genau die Vielfachen von d
+
+69
+00:04:19,510 --> 00:04:22,169
+λ, die n − 1 teilen.
+
+70
+00:04:22,189 --> 00:04:25,689
+Das kleinste ist ihre echte Linie;
+die anderen sind geerbt.
+
+71
+00:04:26,089 --> 00:04:30,107
+Die echten Linien teilen die ungeraden
+zusammengesetzten Zahlen in Zeilen,
+
+72
+00:04:30,127 --> 00:04:34,150
+geschrieben G von d,
+und jede sitzt in genau einer.
+
+73
+00:04:34,170 --> 00:04:38,909
+Basis 10 setzte 561 auf 35,
+eine geerbte Linie;
+
+74
+00:04:38,929 --> 00:04:42,832
+die echte Linie, 7, braucht
+eine andere Basis, etwa 5.
+
+75
+00:04:43,232 --> 00:04:46,952
+Für Primzahlen ergibt
+dieselbe Formel d_λ gleich 1,
+
+76
+00:04:46,972 --> 00:04:49,672
+weil λ(p) gleich p − 1 ist.
+
+77
+00:04:49,692 --> 00:04:53,035
+Und für eine zusammengesetzte
+Zahl ist λ kleiner als n − 1,
+
+78
+00:04:53,055 --> 00:04:55,406
+also ist die Adresse größer als 1.
+
+79
+00:04:55,426 --> 00:04:58,456
+Das ist das Kriterium von
+Lambert in seiner reinsten Form.
+
+80
+00:04:58,856 --> 00:05:02,733
+Halte an und rate. Die ungeraden
+zusammengesetzten Zahlen unter 10 Millionen:
+
+81
+00:05:02,753 --> 00:05:04,997
+mehr als 4 Millionen Stück.
+
+82
+00:05:05,017 --> 00:05:09,839
+Wie viele haben wohl eine Adresse von
+höchstens 64? Eine Million? Tausend?
+
+83
+00:05:15,039 --> 00:05:17,148
+Nur 187.
+
+84
+00:05:17,168 --> 00:05:22,157
+Die Hälfte aller davon landet bei
+einer Adresse ab etwa einer Million.
+
+85
+00:05:22,177 --> 00:05:26,935
+Die niedrigen Adressen sind fast leer;
+die nächsten drei Kapitel zeigen, warum.
+
+86
+00:05:30,700 --> 00:05:32,844
+Nun die Primzahlen.
+Erlaubt man jede Basis,
+
+87
+00:05:32,864 --> 00:05:37,908
+kann eine Primzahl p genau dann auf Linie
+d sitzen, wenn d die Zahl p − 1 teilt.
+
+88
+00:05:37,928 --> 00:05:41,097
+Nach dem Satz von Dirichlet über
+Primzahlen in Progressionen
+
+89
+00:05:41,117 --> 00:05:44,474
+geschieht das bei einer
+von φ(d) aller Primzahlen.
+
+90
+00:05:44,494 --> 00:05:46,116
+Jede Linie ist unendlich.
+
+91
+00:05:46,516 --> 00:05:48,988
+Das ist das Spektrum über alle Basen.
+
+92
+00:05:49,008 --> 00:05:52,642
+Eine feinere Frage hält eine
+Basis fest, etwa 10, und fragt:
+
+93
+00:05:52,662 --> 00:05:58,157
+Bei welchem Anteil der Primzahlen
+ist die Periode von 1/p genau p − 1?
+
+94
+00:05:58,177 --> 00:06:01,100
+Das sind die Primzahlen
+mit 10 als Primitivwurzel.
+
+95
+00:06:01,500 --> 00:06:06,779
+Halte an und rate. Welcher Anteil aller
+Primzahlen hat 10 als Primitivwurzel,
+
+96
+00:06:06,799 --> 00:06:11,930
+sodass 1/p die längstmögliche Periode
+hat? Die Hälfte? Ein Drittel?
+
+97
+00:06:11,950 --> 00:06:13,358
+Etwas Seltsameres?
+
+98
+00:06:18,558 --> 00:06:22,075
+Emil Artin hat die Antwort 1927 erraten.
+
+99
+00:06:22,095 --> 00:06:26,751
+Für jede Primzahl q ist 10 keine
+Primitivwurzel, wenn p gleich 1
+
+100
+00:06:26,771 --> 00:06:29,623
+modulo q ist und 10 eine q-te Potenz ist.
+
+101
+00:06:29,643 --> 00:06:33,505
+Das passiert mit Wahrscheinlichkeit
+1 durch q · (q − 1).
+
+102
+00:06:33,905 --> 00:06:38,998
+Multipliziere die Überlebenschancen über
+alle q: Du erhältst die Artin-Konstante,
+
+103
+00:06:39,018 --> 00:06:43,331
+das Produkt von 1 − 1/(q · (q − 1)).
+
+104
+00:06:43,351 --> 00:06:47,320
+Ihr Wert ist 0,3739558.
+
+105
+00:06:47,720 --> 00:06:52,392
+Und die Primzahlen stimmen zu.
+Unter 100 Millionen gibt es 5 Millionen
+
+106
+00:06:52,412 --> 00:06:56,528
+761 Tausend Primzahlen,
+und 10 ist Primitivwurzel für
+
+107
+00:06:56,548 --> 00:06:59,621
+37,41 Prozent davon.
+
+108
+00:06:59,641 --> 00:07:02,842
+Artins Vorhersage: 37,40.
+
+109
+00:07:03,242 --> 00:07:08,630
+Ist das ein Satz? Noch nicht.
+1967 bewies Christopher Hooley
+
+110
+00:07:08,650 --> 00:07:14,354
+Artins Vermutung, aber nur unter der
+verallgemeinerten riemannschen Vermutung.
+
+111
+00:07:14,374 --> 00:07:17,868
+Ohne diese Hypothese kennt
+man keine einzige Basis, die
+
+112
+00:07:17,888 --> 00:07:20,689
+für unendlich viele Primzahlen
+Primitivwurzel ist.
+
+113
+00:07:21,089 --> 00:07:25,723
+Das beste unbedingte Resultat,
+von Heath-Brown, sagt: Mindestens eine von 2,
+
+114
+00:07:25,743 --> 00:07:29,531
+3 und 5 ist Primitivwurzel für
+unendlich viele Primzahlen,
+
+115
+00:07:29,551 --> 00:07:31,394
+aber niemand weiß, welche.
+
+116
+00:07:31,962 --> 00:07:34,604
+Dieselbe Idee klappt für jeden Index.
+
+117
+00:07:34,624 --> 00:07:39,396
+Wagstaff, Murata, Lenstra und Moree
+bestimmten die Dichte der Primzahlen mit
+
+118
+00:07:39,416 --> 00:07:42,706
+Index d zur Basis b,
+die Fast-Primitivwurzeln.
+
+119
+00:07:42,726 --> 00:07:46,452
+Für eine typische Basis ist sie
+die Artin-Konstante durch d²,
+
+120
+00:07:46,472 --> 00:07:49,980
+mal eine kleine Korrektur für
+jede Primzahl, die d teilt.
+
+121
+00:07:50,380 --> 00:07:55,615
+Warum 1/d²? Bei Index d muss
+d die Zahl p − 1 teilen,
+
+122
+00:07:55,635 --> 00:08:00,366
+das kostet 1/φ(d), und dann
+muss 10 eine d-te Potenz sein,
+
+123
+00:08:00,386 --> 00:08:02,986
+das kostet noch einmal 1/d.
+
+124
+00:08:03,006 --> 00:08:07,572
+Der restliche Index muss primitiv sein,
+das ist wieder Artins Problem.
+
+125
+00:08:07,972 --> 00:08:10,209
+Nun das ganze Spektrum bei fester Basis.
+
+126
+00:08:10,229 --> 00:08:13,766
+Jeder gelbe Balken ist der
+Anteil der Primzahlen unter 100
+
+127
+00:08:13,786 --> 00:08:16,391
+Millionen mit diesem Index zur Basis 10.
+
+128
+00:08:16,411 --> 00:08:18,477
+Die weißen Ticks sind die Vorhersagen.
+
+129
+00:08:18,497 --> 00:08:21,442
+Sie liegen aufeinander, Linie für Linie.
+
+130
+00:08:23,842 --> 00:08:28,339
+Schau auf Index 4. Zur Basis
+2 ist der Anteil etwa 4,7
+
+131
+00:08:28,359 --> 00:08:31,285
+Prozent; zur Basis 10 sind es 7,1.
+
+132
+00:08:31,305 --> 00:08:33,177
+Die Dichten hängen von der Basis ab,
+
+133
+00:08:33,197 --> 00:08:36,297
+über den quadratischen
+Körper der Wurzel aus b.
+
+134
+00:08:36,697 --> 00:08:38,636
+Der Autor fand eine klare Regel.
+
+135
+00:08:38,656 --> 00:08:43,914
+Für jede Basis, die keine echte Potenz ist
+und deren quadratfreier Teil nicht um 1
+
+136
+00:08:43,934 --> 00:08:48,999
+über einem Vielfachen von 4 liegt, hat jeder
+ungerade Index die universelle Dichte E(d).
+
+137
+00:08:49,019 --> 00:08:52,284
+Die Basen 2, 3, 7 und 10
+stimmen dort alle überein.
+
+138
+00:08:53,033 --> 00:08:56,038
+Und wo die Bedingung verletzt ist,
+kann die Regel völlig scheitern.
+
+139
+00:08:56,058 --> 00:08:59,298
+Zur Basis 5 hat überhaupt
+keine Primzahl den Index 5.
+
+140
+00:08:59,318 --> 00:09:04,100
+Der Grund: Teilt 5 den Index,
+so ist p gleich 1 modulo 5,
+
+141
+00:09:04,120 --> 00:09:08,428
+also ist 5 ein Quadrat modulo p,
+und der Index muss gerade sein.
+
+142
+00:09:08,828 --> 00:09:11,300
+Addiere die Linien von 1 bis 64.
+
+143
+00:09:11,320 --> 00:09:15,647
+Zur Basis 10 landen 98,4
+Prozent aller Primzahlen dort.
+
+144
+00:09:15,667 --> 00:09:19,932
+Unter allen Basen, die keine Potenzen
+sind, liegt das Minimum bei Basis 2,
+
+145
+00:09:19,952 --> 00:09:22,772
+mit 98,27 Prozent.
+
+146
+00:09:23,172 --> 00:09:25,409
+Seien wir ehrlich, was davon bewiesen ist.
+
+147
+00:09:25,429 --> 00:09:29,522
+Das existenzielle Spektrum,
+1/φ(d), ist ein Satz.
+
+148
+00:09:29,542 --> 00:09:35,193
+Dichten bei fester Basis gelten nur unter der
+verallgemeinerten riemannschen Vermutung.
+
+149
+00:09:35,213 --> 00:09:38,797
+Und die Übereinstimmung bis 100
+Millionen ist eine Beobachtung.
+
+150
+00:09:39,197 --> 00:09:43,647
+Noch zur letzten Vorlesung:
+Nimm zwei oder drei Basen zugleich,
+
+151
+00:09:43,667 --> 00:09:49,102
+dann ist der kombinierte Index,
+n − 1 durch das kgV der Perioden,
+
+152
+00:09:49,122 --> 00:09:53,296
+bei etwa 70 und 86 Prozent
+der Primzahlen gleich 1.
+
+153
+00:09:53,316 --> 00:09:56,474
+Bei zusammengesetzten Zahlen
+fällt er nie unter d_λ.
+
+154
+00:10:02,233 --> 00:10:04,236
+Also ist jede Primzahllinie voll.
+
+155
+00:10:04,256 --> 00:10:09,433
+Nun die zusammengesetzten Linien.
+1989 bewies Lawrence Somer: Für
+
+156
+00:10:09,453 --> 00:10:13,128
+jedes d haben nur endlich viele
+zusammengesetzte Zahlen den Index d.
+
+157
+00:10:13,148 --> 00:10:16,220
+Hier ist die Hauptidee,
+sie passt auf einen Bildschirm.
+
+158
+00:10:16,620 --> 00:10:21,865
+Sei n zusammengesetzt mit
+Periode L gleich (n − 1)/d.
+
+159
+00:10:21,885 --> 00:10:25,232
+Dann teilt L die Zahl λ, und λ teilt φ.
+
+160
+00:10:25,252 --> 00:10:28,513
+Also ist φ(n) eine ganze Zahl j mal L.
+
+161
+00:10:28,533 --> 00:10:34,293
+Das ergibt die Euler-Gleichung:
+d · φ(n) ist gleich j · (n − 1).
+
+162
+00:10:34,693 --> 00:10:39,872
+Teile durch n. Links ist φ(n)/n
+ein Produkt über die Primzahlen
+
+163
+00:10:39,892 --> 00:10:43,011
+in n: je ein Faktor 1 − 1/p.
+
+164
+00:10:43,031 --> 00:10:46,036
+Rechts steht fast genau j/d.
+
+165
+00:10:46,056 --> 00:10:50,302
+Also müssen die Primzahlen mit dem
+Produkt einen Bruch mit Nenner d treffen.
+
+166
+00:10:50,702 --> 00:10:53,088
+Nur wenige Primzahlen
+können so ein Ziel treffen.
+
+167
+00:10:53,108 --> 00:10:57,138
+Jeder Primfaktor bringt eine
+gerade Zahl, p − 1, in φ ein,
+
+168
+00:10:57,158 --> 00:11:00,785
+aber λ behält nur ihr kleinstes
+gemeinsames Vielfaches.
+
+169
+00:11:00,805 --> 00:11:05,392
+Also teilt 2^(s−1) die Zahl j,
+und j ist kleiner als d.
+
+170
+00:11:05,792 --> 00:11:08,735
+Die Anzahl s der verschiedenen
+Primfaktoren ist daher
+
+171
+00:11:08,755 --> 00:11:12,083
+höchstens 1 plus
+Zweierlogarithmus von d − 1.
+
+172
+00:11:12,103 --> 00:11:17,071
+Bis Linie 8 höchstens drei Primzahlen;
+bis Linie 64 höchstens sechs.
+
+173
+00:11:17,091 --> 00:11:18,990
+Die Anzahl der Primzahlen ist beschränkt.
+
+174
+00:11:19,390 --> 00:11:23,481
+Bei wenigen Faktoren ist die kleinste
+Primzahl gefangen: Wäre sie groß,
+
+175
+00:11:23,501 --> 00:11:27,472
+bliebe das Produkt zu nah
+bei 1, um j/d zu erreichen.
+
+176
+00:11:27,492 --> 00:11:31,781
+Dann ist die nächste gefangen, die letzten
+zwei folgen aus einer Faktorisierung.
+
+177
+00:11:33,828 --> 00:11:36,343
+Rechnen wir es für d bis 8 von Hand.
+
+178
+00:11:36,363 --> 00:11:39,760
+Mit einer Primzahl ist n eine
+Primzahlpotenz p hoch k,
+
+179
+00:11:39,780 --> 00:11:45,384
+und die Gleichung erzwingt:
+p^(k−1) teilt j, höchstens 7.
+
+180
+00:11:45,404 --> 00:11:48,455
+Nur 9, 25 und 49 überleben.
+
+181
+00:11:48,855 --> 00:11:53,939
+Mit zwei Primzahlen p und q wird
+daraus ein Produkt zweier Faktoren
+
+182
+00:11:53,959 --> 00:11:57,535
+gleich j², mit j gleich 2, 4 oder 6.
+
+183
+00:11:57,555 --> 00:12:01,694
+Drei Kandidaten erscheinen: 15, 65 und 91.
+
+184
+00:12:02,094 --> 00:12:05,611
+Bei drei Primzahlen muss j
+gleich 4 und n quadratfrei sein.
+
+185
+00:12:05,631 --> 00:12:10,540
+Die kleinste liegt in einem winzigen Fenster,
+Faktorpaare liefern drei weitere:
+
+186
+00:12:10,560 --> 00:12:15,573
+561, 6601 und 8911.
+
+187
+00:12:15,973 --> 00:12:18,931
+Prüfe eine davon. Für 6601
+
+188
+00:12:18,951 --> 00:12:21,496
+ist φ gleich 5280.
+
+189
+00:12:21,516 --> 00:12:24,775
+Das Fünffache davon ist 26 400,
+
+190
+00:12:24,795 --> 00:12:27,998
+und das ist genau 4 mal 6600.
+
+191
+00:12:28,018 --> 00:12:31,112
+Die Gleichung gilt mit d
+gleich 5 und j gleich 4.
+
+192
+00:12:31,512 --> 00:12:34,731
+Die Euler-Gleichung ist
+notwendig, nicht hinreichend.
+
+193
+00:12:34,751 --> 00:12:39,846
+Der letzte Test fragt,
+ob (n − 1)/d wirklich λ teilt.
+
+194
+00:12:39,866 --> 00:12:43,043
+Bei 91 teilt 18 nicht 12;
+
+195
+00:12:43,063 --> 00:12:47,846
+bei 65 und 8911 scheitert
+der Test auch. Raus damit.
+
+196
+00:12:48,246 --> 00:12:51,805
+Was bleibt, ist die vollständige
+Liste der ersten acht Linien.
+
+197
+00:12:51,825 --> 00:12:54,276
+Die Zeilen 1, 2 und 3 sind leer.
+
+198
+00:12:54,296 --> 00:12:57,532
+Dann 9, 6601, 25,
+
+199
+00:12:57,552 --> 00:13:02,448
+15 und 561, und schließlich
+49, wieder mit 9,
+
+200
+00:13:02,468 --> 00:13:03,321
+geerbt.
+
+201
+00:13:05,721 --> 00:13:08,470
+Der Beweis liefert auch
+eine explizite Schranke.
+
+202
+00:13:08,490 --> 00:13:11,635
+Ist M die größte Zweierpotenz
+unterhalb von d,
+
+203
+00:13:11,655 --> 00:13:17,980
+ist jedes Mitglied der Zeile d kleiner
+als (M + 1) hoch 2M, geteilt durch M.
+
+204
+00:13:18,000 --> 00:13:21,585
+Für Linie 7 sind das 97 500.
+
+205
+00:13:21,985 --> 00:13:27,593
+Wie gut ist sie? Für die Zeilen 33
+bis 64 hat die Schranke 96 Stellen.
+
+206
+00:13:27,613 --> 00:13:29,935
+Das größte echte Mitglied hat 16.
+
+207
+00:13:29,955 --> 00:13:33,547
+Die Schranke beweist die Endlichkeit,
+ist aber zum Suchen nutzlos;
+
+208
+00:13:33,567 --> 00:13:35,524
+der Suchbaum erledigt die Arbeit.
+
+209
+00:13:39,300 --> 00:13:43,265
+Arbeit A führt die Suche
+durch alle Linien bis 64.
+
+210
+00:13:43,285 --> 00:13:48,061
+Das Ergebnis: insgesamt 234 ungerade
+zusammengesetzte Zahlen, sonst keine.
+
+211
+00:13:48,081 --> 00:13:51,708
+Hier sind sie alle,
+aufgetragen nach Index und Größe.
+
+212
+00:13:52,108 --> 00:13:55,667
+21 sind Primzahlpotenzen,
+50 haben zwei Primfaktoren,
+
+213
+00:13:55,687 --> 00:13:59,871
+137 haben drei, und 26 haben vier.
+
+214
+00:13:59,891 --> 00:14:03,347
+Keine hat fünf, obwohl
+die Theorie fünf ab Linie
+
+215
+00:14:03,367 --> 00:14:06,078
+17 erlaubt und sechs ab Linie 33.
+
+216
+00:14:06,478 --> 00:14:11,680
+Die Primzahlpotenzen bilden eine saubere
+Diagonale: p² sitzt auf Linie p + 1.
+
+217
+00:14:11,700 --> 00:14:16,405
+25 auf 6, 49 auf 8, 121 auf 12,
+
+218
+00:14:16,425 --> 00:14:19,996
+bis hin zu 61² auf Linie 62.
+
+219
+00:14:20,016 --> 00:14:22,406
+Dazu kommen vier Kuben
+und eine vierte Potenz.
+
+220
+00:14:22,806 --> 00:14:25,283
+Die Mitglieder mit zwei
+Primzahlen haben eine Decke:
+
+221
+00:14:25,303 --> 00:14:28,905
+höchstens (d − 1) · (d − 2) / 2.
+
+222
+00:14:28,925 --> 00:14:33,546
+Sie wird von p · (2p − 1) erreicht,
+wenn beides Primzahlen sind: 15,
+
+223
+00:14:33,566 --> 00:14:37,245
+91, 703, 1891.
+
+224
+00:14:37,645 --> 00:14:43,015
+Der Riese sitzt auf Linie 49:
+1 208 361 237 478 669,
+
+225
+00:14:43,035 --> 00:14:46,260
+das Produkt aus 53, 653,
+
+226
+00:14:46,280 --> 00:14:49,139
+26 479
+
+227
+00:14:49,159 --> 00:14:54,048
+und 1 318 579.
+
+228
+00:14:54,068 --> 00:14:55,860
+Er ist eine Carmichael-Zahl.
+
+229
+00:14:56,260 --> 00:14:58,810
+26 Mitglieder sind Carmichael-Zahlen,
+
+230
+00:14:58,830 --> 00:15:02,551
+die den Fermat-Test in jeder zu
+ihnen teilerfremden Basis bestehen.
+
+231
+00:15:02,571 --> 00:15:05,981
+Die erste ist 561, auf Linie 7.
+
+232
+00:15:06,001 --> 00:15:11,015
+Sie passen zu Richard Pinchs früherer
+Liste der Carmichael-Zahlen kleinen Index.
+
+233
+00:15:11,415 --> 00:15:14,762
+Die vollste Zeile ist 53,
+mit 13 Mitgliedern.
+
+234
+00:15:14,782 --> 00:15:19,579
+14 Zeilen enthalten nur eine Zahl,
+und nur vier erreichen zehn oder mehr.
+
+235
+00:15:19,599 --> 00:15:21,519
+Nirgends wird eine Zeile überfüllt.
+
+236
+00:15:23,919 --> 00:15:25,986
+Nun setze die beiden Seiten zusammen.
+
+237
+00:15:26,006 --> 00:15:30,091
+Oberhalb der Achse: die Primzahlen
+unter 100 Millionen zur Basis 10,
+
+238
+00:15:30,111 --> 00:15:34,643
+5,67 Millionen davon auf
+den Linien 1 bis 64.
+
+239
+00:15:34,663 --> 00:15:38,817
+Unterhalb: alle Pseudoprimzahlen
+zur Basis 10 im selben Bereich mit
+
+240
+00:15:38,837 --> 00:15:41,298
+Index höchstens 64: achtzehn.
+
+241
+00:15:42,470 --> 00:15:45,516
+Selbst wenn wir die Basis
+für jede Zahl wechseln,
+
+242
+00:15:45,536 --> 00:15:50,816
+ist die ganze zusammengesetzte Seite
+unter Linie 64 genau 234 Zahlen,
+
+243
+00:15:50,836 --> 00:15:52,537
+für immer, in jeder Größe.
+
+244
+00:15:52,557 --> 00:15:55,391
+Die Primzahlseite ist auf
+jeder Linie unendlich.
+
+245
+00:15:55,411 --> 00:15:57,033
+Das ist die Spektrallücke.
+
+246
+00:16:00,318 --> 00:16:04,155
+Wie fand man die Liste? Nicht mit
+der Schranke, die viel zu groß ist.
+
+247
+00:16:04,175 --> 00:16:07,847
+Jede Linie wurde in Klassen zerlegt:
+nach der Zahl der Primzahlen,
+
+248
+00:16:07,867 --> 00:16:10,273
+nach j und nach dem wiederholten Teil.
+
+249
+00:16:10,293 --> 00:16:14,091
+Jede Klasse ist ein endlicher
+Suchbaum, bis zum Ende erkundet.
+
+250
+00:16:16,385 --> 00:16:18,814
+Warum sollte die Liste vollständig sein?
+
+251
+00:16:18,834 --> 00:16:22,926
+Sie wurde dreimal berechnet,
+von Programmen ohne gemeinsamen Code,
+
+252
+00:16:22,946 --> 00:16:25,466
+eines nur mit Primalitätsbeweisen.
+
+253
+00:16:25,486 --> 00:16:29,456
+Und zwei Siebe, durch alle ungeraden
+Zahlen unter 100 Milliarden bzw. einer
+
+254
+00:16:29,476 --> 00:16:32,591
+Billion, fanden genau die
+Mitglieder in ihrem Bereich.
+
+255
+00:16:32,991 --> 00:16:35,292
+Der Lohn ist ein Primzahltest.
+
+256
+00:16:35,312 --> 00:16:40,949
+Nimm ein ungerades n und eine Basis.
+Teilt die Periode L die Zahl n − 1 mit Index
+
+257
+00:16:40,969 --> 00:16:46,427
+höchstens 64 und steht n nicht in
+dieser Zeile der Tabelle, ist n prim.
+
+258
+00:16:48,709 --> 00:16:52,403
+Aber beachte den Preis.
+Man muss die exakte Periode kennen,
+
+259
+00:16:52,423 --> 00:16:57,411
+und um L zu finden, muss man n − 1
+faktorisieren, das ist der teure Teil.
+
+260
+00:16:57,431 --> 00:17:00,884
+Primzahlen bestehen meist;
+zusammengesetzte werden meist nie gefragt.
+
+261
+00:17:00,904 --> 00:17:04,360
+Vorlesung 2 erklärt, warum L
+allein ein schwacher Test ist.
+
+262
+00:17:10,133 --> 00:17:12,797
+Die Tabelle liefert neue Zahlenfolgen.
+
+263
+00:17:12,817 --> 00:17:17,444
+Der Index von n: 1, 1,
+3, 1, 5, 1, 7, 4, 9.
+
+264
+00:17:17,464 --> 00:17:22,218
+Die Zeilengrößen: 0, 0,
+0, 1, 1, 1, 2, 1, 3.
+
+265
+00:17:22,238 --> 00:17:25,789
+Und die kleinsten Mitglieder: 9, 6601,
+
+266
+00:17:25,809 --> 00:17:28,127
+25, 15, 49.
+
+267
+00:17:28,952 --> 00:17:32,743
+Die erste ungerade zusammengesetzte
+Zahl, die in der Tabelle fehlt, ist
+
+268
+00:17:32,763 --> 00:17:35,370
+135, mit Index 67.
+
+269
+00:17:35,390 --> 00:17:39,471
+Jenseits von Linie 64 können Mitglieder
+bis zu sieben Primfaktoren haben,
+
+270
+00:17:39,491 --> 00:17:41,812
+und die Suche wird viel schwerer.
+
+271
+00:17:42,212 --> 00:17:44,257
+Lies diese Folge noch einmal.
+
+272
+00:17:44,277 --> 00:17:49,480
+Jede ungerade zusammengesetzte Zahl
+bis 133 hat höchstens den Index 64.
+
+273
+00:17:49,500 --> 00:17:54,403
+Die kleinen drängen sich auf niedrigen Linien;
+die großen fliehen zu riesigen Indizes.
+
+274
+00:17:54,423 --> 00:17:56,941
+Nur 234 bleiben für immer.
+
+275
+00:17:57,341 --> 00:18:01,933
+Von den Zeilen 65 bis
+128 sind inzwischen 46
+
+276
+00:18:01,953 --> 00:18:05,722
+vollständig; Zeile 101 hat 29 Mitglieder.
+
+277
+00:18:05,742 --> 00:18:09,834
+Und Zeile 135 hat kein
+Mitglied unter 10 hoch
+
+278
+00:18:09,854 --> 00:18:12,484
+20. Ist sie leer? Niemand weiß es.
+
+279
+00:18:12,884 --> 00:18:17,599
+Nächstes Mal zählen wir: wie viele auf
+einer Linie leben, wie groß sie werden
+
+280
+00:18:17,619 --> 00:18:21,543
+und wie wahrscheinlich ein n mit
+kleinem Index eine Primzahl ist.
+
+281
+00:18:21,563 --> 00:18:23,676
+Dieses Bild solltest du im Kopf behalten.
+
+282
+00:18:24,076 --> 00:18:26,355
+Jede ungerade Zahl hat eine Adresse.
+
+283
+00:18:26,375 --> 00:18:30,276
+Die Primzahlen füllen jede Linie,
+in den Anteilen, die Artin vorhersagte.
+
+284
+00:18:30,296 --> 00:18:32,035
+Die anderen sind dünn gestreut,
+
+285
+00:18:32,055 --> 00:18:35,648
+und unterhalb von 64 sind es nur 234.
+
+286
+00:18:35,668 --> 00:18:37,674
+Diese Lücke ist das Indexspektrum.

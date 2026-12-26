@@ -1,0 +1,1408 @@
+﻿1
+00:00:00,500 --> 00:00:06,214
+Jede ungerade zusammengesetzte Zahl hat
+eine Adresse: eine Tabellenzeile mit Index.
+
+2
+00:00:06,234 --> 00:00:09,453
+Die Zeilen bis 64 sind
+vollständig kartiert.
+
+3
+00:00:09,473 --> 00:00:12,926
+234 Zahlen, und keine einzige fehlt.
+
+4
+00:00:12,946 --> 00:00:15,144
+Heute überschreiten wir den Kartenrand.
+
+5
+00:00:16,151 --> 00:00:20,112
+Jenseits von Zeile 64 kann eine Zahl
+bis zu 7 verschiedene Primfaktoren
+
+6
+00:00:20,132 --> 00:00:22,804
+haben, und der Suchraum explodiert.
+
+7
+00:00:22,824 --> 00:00:27,156
+Dies ist die Geschichte dieser Expedition:
+was nötig war, was gefunden wurde
+
+8
+00:00:27,176 --> 00:00:30,590
+und wo genau das
+unerforschte Gebiet beginnt.
+
+9
+00:00:35,167 --> 00:00:39,452
+Teile 1 durch 7, und die Ziffern
+wiederholen sich alle sechs Stellen.
+
+10
+00:00:39,472 --> 00:00:41,820
+Diese Länge ist die Periode L:
+
+11
+00:00:41,840 --> 00:00:46,423
+die kleinste Potenz der Basis,
+die kongruent 1 modulo n ist.
+
+12
+00:00:46,443 --> 00:00:50,327
+Für eine Primzahl p teilt
+die Periode immer p − 1.
+
+13
+00:00:50,727 --> 00:00:53,476
+Also messen wir,
+wie weit sie zurückbleibt.
+
+14
+00:00:53,496 --> 00:00:56,949
+Der Index d ist n − 1, geteilt durch L.
+
+15
+00:00:56,969 --> 00:01:01,382
+7 hat zur Basis 10 den Index 1:
+die längstmögliche Periode.
+
+16
+00:01:01,402 --> 00:01:05,008
+Eine zusammengesetzte Zahl erreicht
+Index 1 nie, in keiner Basis.
+
+17
+00:01:05,408 --> 00:01:09,864
+Für zusammengesetztes n setzt die
+Carmichael-Funktion λ die Grenze:
+
+18
+00:01:09,884 --> 00:01:13,298
+Sie ist die längste Periode,
+die modulo n möglich ist.
+
+19
+00:01:13,318 --> 00:01:17,507
+Der kleinste Index über
+alle Basen ist d_λ: n − 1,
+
+20
+00:01:17,527 --> 00:01:22,919
+geteilt durch den ggT von n − 1 und λ(n).
+
+21
+00:01:23,319 --> 00:01:27,690
+Nimm 561, also 3 · 11 · 17.
+
+22
+00:01:27,710 --> 00:01:32,208
+Zur Basis 10 ist die Periode
+16, der Index also 35.
+
+23
+00:01:32,228 --> 00:01:35,873
+Aber λ ist 80, und 80 teilt 560.
+
+24
+00:01:35,893 --> 00:01:39,798
+Eine Basis erreicht also Periode 80,
+und der kleinste Index ist 7.
+
+25
+00:01:40,198 --> 00:01:44,803
+Fasse die ungeraden zusammengesetzten Zahlen
+mit kleinstem Index d zur Zeile G(d).
+
+26
+00:01:44,823 --> 00:01:47,725
+Jede davon liegt in genau einer Zeile,
+
+27
+00:01:47,745 --> 00:01:50,708
+und Somer hat bewiesen,
+dass jede Zeile endlich ist.
+
+28
+00:01:50,728 --> 00:01:54,786
+Die Zeilen bis 64 enthalten 234 Zahlen,
+
+29
+00:01:54,806 --> 00:01:57,427
+keine mit mehr als 4 Primfaktoren.
+
+30
+00:01:57,827 --> 00:02:00,491
+Diese Endlichkeit ist ein Primzahltest.
+
+31
+00:02:00,511 --> 00:02:03,719
+Hat n eine Periode mit Index höchstens 64
+
+32
+00:02:03,739 --> 00:02:09,041
+und ist n keine dieser 234 Zahlen,
+dann ist n eine Primzahl.
+
+33
+00:02:09,061 --> 00:02:13,350
+Die Karte bis Zeile 128 zu erweitern,
+verdoppelt die Reichweite dieses Tests.
+
+34
+00:02:19,333 --> 00:02:21,549
+Warum endete die Karte bei 64?
+
+35
+00:02:21,569 --> 00:02:26,180
+Ein Mitglied der Zeile d hat höchstens 1
+plus den abgerundeten Zweierlogarithmus von
+
+36
+00:02:26,200 --> 00:02:28,948
+d − 1 verschiedene Primfaktoren.
+
+37
+00:02:28,968 --> 00:02:32,787
+Für d von 65 bis 128 sind das 7.
+
+38
+00:02:33,187 --> 00:02:36,226
+Und die Größenschranke, die jede
+Zeile endlich macht, hat hier
+
+39
+00:02:36,246 --> 00:02:38,389
+231 Ziffern.
+
+40
+00:02:38,409 --> 00:02:41,798
+Kein Computer kann bis
+dahin Zahl für Zahl testen.
+
+41
+00:02:41,818 --> 00:02:45,744
+Also suchen wir über die
+Primfaktoren, nie über n selbst.
+
+42
+00:02:46,144 --> 00:02:48,701
+Drei Verhältnisse ordnen alles.
+
+43
+00:02:48,721 --> 00:02:54,052
+L ist (n − 1)/d. Kappa sagt,
+wie oft L in λ passt.
+
+44
+00:02:54,072 --> 00:02:58,570
+H sagt, wie oft λ in φ passt,
+Eulers Anzahl der Einheiten.
+
+45
+00:02:58,590 --> 00:03:01,514
+Ihr Produkt κ · H nennen wir j.
+
+46
+00:03:01,914 --> 00:03:07,927
+Multipliziere die Verhältnisse, und alles
+fällt zu einer einzigen Gleichung zusammen:
+
+47
+00:03:07,947 --> 00:03:11,724
+d · φ(n) = j · (n − 1).
+
+48
+00:03:11,744 --> 00:03:16,117
+Das ist die Euler-Gleichung. Jedes
+Mitglied der Zeile d erfüllt sie,
+
+49
+00:03:16,137 --> 00:03:18,827
+mit einer ganzen Zahl j kleiner als d.
+
+50
+00:03:19,227 --> 00:03:22,425
+Eine Klasse besteht aus
+vier Größen: d, j, K und s.
+
+51
+00:03:22,445 --> 00:03:25,023
+s zählt die verschiedenen Primzahlen.
+
+52
+00:03:25,043 --> 00:03:30,181
+K ist n geteilt durch sein Radikal,
+also der Teil aus wiederholten Primzahlen.
+
+53
+00:03:30,201 --> 00:03:34,206
+261 ist 3² · 29:
+
+54
+00:03:34,226 --> 00:03:37,498
+Zeile 65, j = 42, K = 3, s = 2.
+
+55
+00:03:37,898 --> 00:03:41,784
+651, also 3 · 7 · 31,
+
+56
+00:03:41,804 --> 00:03:45,938
+liegt in derselben Zeile,
+mit j = 36, K = 1, s = 3.
+
+57
+00:03:45,958 --> 00:03:50,081
+Und 52 018 341,
+
+58
+00:03:50,101 --> 00:03:54,641
+mit 5 Primzahlen, liegt in
+der Klasse (79, 48, 1, 5).
+
+59
+00:03:55,041 --> 00:04:00,437
+Nun die Kernbedingung. Jede ungerade
+Primzahl liefert eine gerade Zahl, p − 1,
+
+60
+00:04:00,457 --> 00:04:03,934
+und H misst, wie stark sich
+diese Zahlen überschneiden.
+
+61
+00:04:03,954 --> 00:04:08,517
+2^(s−1) teilt immer H und damit auch j.
+
+62
+00:04:08,537 --> 00:04:11,545
+Mehr Primzahlen zwingen j zu
+einer größeren Zweierpotenz.
+
+63
+00:04:11,945 --> 00:04:16,043
+Halte an und rate. Nimm
+in den Zeilen 65 bis 128
+
+64
+00:04:16,063 --> 00:04:18,854
+ein Mitglied mit sieben Primfaktoren.
+
+65
+00:04:18,874 --> 00:04:22,335
+Welche Werte kann j annehmen?
+Denk dran: j ist kleiner als d,
+
+66
+00:04:22,355 --> 00:04:27,366
+also höchstens 127,
+und 2 hoch 6 muss j teilen.
+
+67
+00:04:33,266 --> 00:04:39,087
+Nur 64. Bei sieben Primzahlen
+muss j = 64 und K = 1 sein.
+
+68
+00:04:39,107 --> 00:04:43,456
+Bei sechs Primzahlen ist
+j gleich 32, 64 oder 96.
+
+69
+00:04:43,476 --> 00:04:46,888
+Zählt man alle zulässigen
+Quadrupel, sind 12 438
+
+70
+00:04:46,908 --> 00:04:49,237
+Klassen zu durchsuchen.
+
+71
+00:04:55,200 --> 00:04:58,013
+Wie durchsucht man eine
+Klasse ohne Schranke für n?
+
+72
+00:04:58,033 --> 00:05:02,702
+Wähle die Primzahlen einzeln,
+die kleinste zuerst; jede Wahl ist ein Zweig.
+
+73
+00:05:02,722 --> 00:05:05,469
+Nach r Primzahlen merken
+wir uns zwei Zahlen: a,
+
+74
+00:05:05,489 --> 00:05:11,683
+d mal Produkt der p − 1, und b,
+j mal Produkt der Primzahlen.
+
+75
+00:05:12,083 --> 00:05:15,161
+Regel 1: Die Lücke Δ muss positiv bleiben,
+
+76
+00:05:15,181 --> 00:05:19,056
+und die nächste Primzahl
+muss a/Δ übersteigen.
+
+77
+00:05:19,076 --> 00:05:22,657
+Ist die Lücke winzig, muss die
+nächste Primzahl riesig sein.
+
+78
+00:05:22,677 --> 00:05:24,747
+Bei kleinen Lücken tut die Suche weh.
+
+79
+00:05:25,147 --> 00:05:30,397
+Regel 2 ist eine Decke. Fehlen noch
+t Primzahlen, muss p hoch t, mal b,
+
+80
+00:05:30,417 --> 00:05:33,933
+größer sein als (p − 1) hoch t, mal a.
+
+81
+00:05:33,953 --> 00:05:37,090
+Eine zu große Primzahl lässt den übrigen
+
+82
+00:05:37,110 --> 00:05:39,031
+zu wenig Raum für die Balance.
+
+83
+00:05:39,431 --> 00:05:41,861
+Zwei weitere Regeln folgen
+aus der Teilbarkeit.
+
+84
+00:05:41,881 --> 00:05:47,936
+Keine Primzahl darf d teilen. Die Überschneidungen
+der p − 1 müssen noch in j passen.
+
+85
+00:05:47,956 --> 00:05:52,352
+Und eine Primzahl darf nur begrenzt
+viele der anderen p − 1 teilen.
+
+86
+00:05:52,752 --> 00:05:56,119
+Bleiben nur zwei Primzahlen,
+gibt es kein Raten mehr.
+
+87
+00:05:56,139 --> 00:06:00,478
+Die Euler-Gleichung wird
+zum Produkt: (Δx − a)
+
+88
+00:06:00,498 --> 00:06:04,414
+mal (Δy − a) ist eine bekannte Zahl T.
+
+89
+00:06:04,434 --> 00:06:07,101
+Jede Vervollständigung
+ist ein Faktorpaar von T.
+
+90
+00:06:08,647 --> 00:06:10,457
+Durchsuchen wir eine ganze Klasse.
+
+91
+00:06:10,477 --> 00:06:13,248
+Klasse (65, 36, 1, 3).
+
+92
+00:06:13,268 --> 00:06:16,830
+Die erste Primzahl muss 65/29 übersteigen,
+
+93
+00:06:16,850 --> 00:06:20,458
+ist also mindestens 3;
+und Regel 2 begrenzt sie auf 5.
+
+94
+00:06:21,585 --> 00:06:25,038
+5 teilt 65, also streicht Regel 5 sie.
+
+95
+00:06:25,058 --> 00:06:29,419
+Nur 3 überlebt. Mit dem
+Präfix 3 ist a = 130,
+
+96
+00:06:29,439 --> 00:06:34,677
+b = 108, Δ = 22, und T ist gleich
+
+97
+00:06:34,697 --> 00:06:35,661
+13 248.
+
+98
+00:06:36,061 --> 00:06:38,277
+T hat 21 Faktorpaare.
+
+99
+00:06:38,297 --> 00:06:42,083
+Bei beiden Faktoren muss
+130 dazu ein Vielfaches
+
+100
+00:06:42,103 --> 00:06:44,331
+von 22 ergeben; drei Paare bestehen.
+
+101
+00:06:44,351 --> 00:06:47,655
+Nur eines liefert zwei
+Primzahlen: 7 und 31.
+
+102
+00:06:47,675 --> 00:06:51,686
+Die Klasse enthält also
+genau eine Zahl: 651.
+
+103
+00:06:54,686 --> 00:06:57,649
+Eine Klasse mit fünf Primzahlen
+ist größer, aber noch zahm.
+
+104
+00:06:57,669 --> 00:07:03,189
+Klasse (76, 64, 1, 5): eine
+Wurzel, sechs Zweige, dann 26,
+
+105
+00:07:03,209 --> 00:07:07,262
+dann 322 Präfixe und
+ein einziges Mitglied:
+
+106
+00:07:07,282 --> 00:07:12,535
+11 · 17 · 107 · 173
+
+107
+00:07:12,555 --> 00:07:15,909
+· 1 373.
+
+108
+00:07:16,309 --> 00:07:20,851
+Nun eine Klasse mit sieben
+Primzahlen: (65, 64, 1, 7).
+
+109
+00:07:20,871 --> 00:07:24,978
+Hier ist die erste Lücke 1. Für die
+erste Primzahl gibt es 69 Möglichkeiten,
+
+110
+00:07:24,998 --> 00:07:28,575
+für zwei Primzahlen 2 901 Präfixe
+
+111
+00:07:28,595 --> 00:07:31,662
+und für drei 436 000.
+
+112
+00:07:31,682 --> 00:07:33,475
+Und es fehlen noch vier Ebenen.
+
+113
+00:07:33,875 --> 00:07:36,624
+Schuld ist die erste Primzahl 67.
+
+114
+00:07:36,644 --> 00:07:41,294
+Ihre Lücke ist nur 2, also darf die
+zweite Primzahl irgendwo zwischen
+
+115
+00:07:41,314 --> 00:07:45,345
+2 146 und 12 867 liegen.
+
+116
+00:07:45,365 --> 00:07:48,310
+Der Baum ist endlich, aber
+viel zu groß zum Ablaufen.
+
+117
+00:07:54,267 --> 00:07:58,204
+Manchmal können wir eine Klasse
+ohne jede Suche für leer erklären,
+
+118
+00:07:58,224 --> 00:08:01,240
+nur durch einen Blick
+auf die Reste modulo 3.
+
+119
+00:08:01,260 --> 00:08:04,712
+Nimm die Klasse (67, 64, 1, 6):
+
+120
+00:08:04,732 --> 00:08:07,660
+sechs Primzahlen, mit j = 64.
+
+121
+00:08:08,060 --> 00:08:11,021
+Die erste Primzahl muss 67/3 übersteigen,
+
+122
+00:08:11,041 --> 00:08:15,311
+also ist jede Primzahl
+mindestens 23, und keine ist 3.
+
+123
+00:08:15,331 --> 00:08:18,699
+3 teilt weder 67 noch 64.
+
+124
+00:08:18,719 --> 00:08:21,770
+Jede Primzahl sitzt also auf
+der Uhr bei 1 oder bei 2.
+
+125
+00:08:22,170 --> 00:08:26,391
+Fakt 1: H teilt j,
+und j hat keinen Faktor 3.
+
+126
+00:08:26,411 --> 00:08:28,638
+Wären zwei Primzahlen 1 modulo 3,
+
+127
+00:08:28,658 --> 00:08:31,310
+würde 3 zwei der p − 1 teilen,
+
+128
+00:08:31,330 --> 00:08:34,237
+und diese Überschneidung
+brächte eine 3 in H.
+
+129
+00:08:34,257 --> 00:08:36,452
+Also sitzt höchstens eine Primzahl bei 1.
+
+130
+00:08:36,472 --> 00:08:38,115
+Alle anderen sitzen bei 2.
+
+131
+00:08:38,515 --> 00:08:40,987
+Fakt 2 kommt aus der Euler-Gleichung.
+
+132
+00:08:41,007 --> 00:08:46,822
+Da d und j keinen Faktor 3 enthalten,
+teilt 3 genau dann n − 1,
+
+133
+00:08:46,842 --> 00:08:51,546
+wenn 3 ein p − 1 teilt: also
+wenn eine Primzahl bei 1 sitzt.
+
+134
+00:08:51,946 --> 00:08:56,818
+Nun multipliziere. Sitzt keine bei 1,
+ist n gleich 2 hoch 6, also 1
+
+135
+00:08:56,838 --> 00:09:00,199
+modulo 3; dann sollte eine
+Primzahl bei 1 sitzen.
+
+136
+00:09:00,219 --> 00:09:05,144
+Widerspruch. Sitzt eine bei 1,
+ist n gleich 2 hoch 5, also 2.
+
+137
+00:09:05,164 --> 00:09:06,573
+Wieder ein Widerspruch.
+
+138
+00:09:06,973 --> 00:09:11,535
+Also muss die Anzahl der Primzahlen
+ungerade sein: Sechs sind unmöglich.
+
+139
+00:09:11,555 --> 00:09:14,010
+Die Klasse ist leer,
+in vier Zeilen bewiesen,
+
+140
+00:09:14,030 --> 00:09:16,889
+obwohl keine Computersuche
+sie je beendet hat.
+
+141
+00:09:17,289 --> 00:09:20,074
+Hier ist eine echte Zahl,
+die der Regel gehorcht:
+
+142
+00:09:20,094 --> 00:09:24,415
+11 · 17 · 107
+
+143
+00:09:24,435 --> 00:09:28,871
+· 173 · 1 373.
+
+144
+00:09:28,891 --> 00:09:33,773
+Fünf Primzahlen, alle bei 2. 5 ist
+ungerade, das Produkt ist 2 modulo 3,
+
+145
+00:09:33,793 --> 00:09:36,781
+und 3 teilt n − 1 nicht.
+
+146
+00:09:36,801 --> 00:09:38,231
+Kein Widerspruch.
+
+147
+00:09:38,631 --> 00:09:42,105
+Dasselbe Argument mit der Primzahl
+2 liefert eine zweite Regel.
+
+148
+00:09:42,125 --> 00:09:46,537
+Ist s gerade und hat j
+genau s − 1 Faktoren 2,
+
+149
+00:09:46,557 --> 00:09:51,210
+dann ist jede Primzahl 3 modulo 4,
+und d muss gerade sein.
+
+150
+00:09:51,230 --> 00:09:56,074
+Die Klasse (97, 96, 1, 6) hat
+ungerades d: Sie ist leer.
+
+151
+00:09:56,474 --> 00:10:00,673
+Diese Regeln leeren fünf Klassen,
+die die Suchen nicht beenden konnten.
+
+152
+00:10:00,693 --> 00:10:04,773
+Insgesamt greifen sie bei 1 448 Klassen,
+
+153
+00:10:04,793 --> 00:10:08,904
+und die Suchen hatten jede davon
+leer gefunden, wie es sein muss.
+
+154
+00:10:08,924 --> 00:10:12,448
+Ein Scan der Reste modulo
+kleiner Primzahlpotenzen fand
+
+155
+00:10:12,468 --> 00:10:14,770
+kein weiteres Hindernis dieser Art.
+
+156
+00:10:15,170 --> 00:10:18,474
+Wo die Regeln eine Klasse nicht
+leeren, stutzen sie sie trotzdem.
+
+157
+00:10:18,494 --> 00:10:21,634
+In der Klasse (75, 64, 1, 6)
+
+158
+00:10:21,654 --> 00:10:24,400
+muss jede Primzahl 2 modulo 3 sein.
+
+159
+00:10:24,420 --> 00:10:27,929
+Das entfernt die erste Primzahl 7,
+deren Lücke nur 2 ist,
+
+160
+00:10:27,949 --> 00:10:31,866
+und die Suche sinkt von über einer
+Stunde auf etwa eine Sekunde.
+
+161
+00:10:37,833 --> 00:10:40,838
+Trotzdem widerstanden 29 Klassen.
+
+162
+00:10:40,858 --> 00:10:44,205
+Können wir sie nicht zu Ende durchsuchen,
+können wir immer noch fragen:
+
+163
+00:10:44,225 --> 00:10:46,786
+Gibt es ein Mitglied
+unterhalb einer Schranke X?
+
+164
+00:10:46,806 --> 00:10:50,957
+Ein Präfix mit Produkt m nimmt
+dann eine Primzahl p nur, wenn
+
+165
+00:10:50,977 --> 00:10:53,356
+m mal p hoch t höchstens X ist.
+
+166
+00:10:53,756 --> 00:10:56,550
+Dieser Schnitt macht jede
+Klasse praktisch endlich,
+
+167
+00:10:56,570 --> 00:11:00,964
+doch pro Faktor 10 in X wachsen die
+Kosten auf mehr als das Dreifache.
+
+168
+00:11:00,984 --> 00:11:04,677
+Der Durchbruch war,
+die Euler-Gleichung anders zu lesen:
+
+169
+00:11:04,697 --> 00:11:09,411
+nicht als Gleichung für Primzahlen,
+sondern als Kongruenz für den ganzen Kofaktor.
+
+170
+00:11:09,811 --> 00:11:14,928
+Nimm den Präfix 11, 17, 107 unseres
+Mitglieds mit fünf Primzahlen.
+
+171
+00:11:14,948 --> 00:11:19,831
+Sein Produkt m ist 20 009;
+der Kofaktor R ist unbekannt.
+
+172
+00:11:19,851 --> 00:11:22,714
+Doch die Euler-Gleichung erzwingt: n ist 1
+
+173
+00:11:22,734 --> 00:11:27,979
+modulo einer berechenbaren
+Zahl M, hier 80 560.
+
+174
+00:11:28,379 --> 00:11:33,821
+Also muss R das Inverse von
+m modulo M sein: 76 409,
+
+175
+00:11:33,841 --> 00:11:37,891
+plus ein Vielfaches von 80 560.
+
+176
+00:11:37,911 --> 00:11:40,984
+Unterhalb von 10 hoch 10
+bleiben sechs Kandidaten,
+
+177
+00:11:41,004 --> 00:11:43,949
+statt einer Viertelmillion
+ungerader Zahlen.
+
+178
+00:11:44,349 --> 00:11:47,930
+Besser noch: Jeder Kandidat
+bringt sein eigenes φ mit.
+
+179
+00:11:47,950 --> 00:11:51,853
+Der dritte Kandidat ist 237 529,
+
+180
+00:11:51,873 --> 00:11:54,859
+und die Gleichung liefert uns sein φ.
+
+181
+00:11:54,879 --> 00:12:01,144
+Ist R ein Produkt zweier Primzahlen
+x und y, so ist x + y gleich R − φ
+
+182
+00:12:01,164 --> 00:12:01,707
++ 1.
+
+183
+00:12:02,107 --> 00:12:04,386
+Das sind 1 546.
+
+184
+00:12:04,406 --> 00:12:09,136
+Die quadratische Gleichung mit Summe 1 546
+und Produkt R hat Diskriminante 1 200²
+
+185
+00:12:09,156 --> 00:12:14,260
+und die Lösungen 173 und 1 373.
+
+186
+00:12:14,280 --> 00:12:17,374
+Das Mitglied erscheint wieder,
+ohne eine einzige Primzahl zu testen.
+
+187
+00:12:17,774 --> 00:12:20,053
+Eine Größenschranke schärft den Schnitt.
+
+188
+00:12:20,073 --> 00:12:24,477
+Wegen der Konkavität muss ein Kofaktor
+aus t Primzahlen etwa t hoch t
+
+189
+00:12:24,497 --> 00:12:27,558
+mal größer sein, als die
+alte Regel erlaubte.
+
+190
+00:12:27,578 --> 00:12:31,013
+Hier muss die Wurzel aus
+R größer als 307 sein,
+
+191
+00:12:31,033 --> 00:12:33,232
+statt als 154.
+
+192
+00:12:33,632 --> 00:12:38,371
+Fehlen noch drei Primzahlen, läuft das
+Programm über die kleinste davon und
+
+193
+00:12:38,391 --> 00:12:42,077
+löst zwei lineare Kongruenzen
+zugleich, in kompiliertem Code.
+
+194
+00:12:42,097 --> 00:12:47,303
+Jede Klasse wird nach kleinster Primzahl
+in Aufträge geteilt, die parallel laufen.
+
+195
+00:12:47,703 --> 00:12:50,937
+Halte an und rate.
+Unterhalb von 10 hoch 22
+
+196
+00:12:50,957 --> 00:12:56,143
+brauchte die einfache Suche mit dem
+Größenschnitt 6,6 Stunden für die 29
+
+197
+00:12:56,163 --> 00:12:57,045
+Klassen.
+
+198
+00:12:57,065 --> 00:13:01,887
+Wie lange brauchte die Kofaktor-Methode,
+gleiche Klassen, gleiche Schranke?
+
+199
+00:13:07,787 --> 00:13:10,621
+Vier Minuten: etwa hundertmal schneller.
+
+200
+00:13:10,641 --> 00:13:13,876
+Dieses Tempo trug die
+Suche bis 10 hoch 28,
+
+201
+00:13:13,896 --> 00:13:15,737
+in 7,7 Stunden.
+
+202
+00:13:15,757 --> 00:13:20,070
+Kein Mitglied wurde gefunden. Doch die
+Kosten wachsen etwa aufs Fünffache für
+
+203
+00:13:20,090 --> 00:13:22,541
+jeden Faktor 100 in X.
+
+204
+00:13:22,941 --> 00:13:27,568
+Können wir dem trauen? Die vollständigen
+Klassensuchen stammen von drei Programmen.
+
+205
+00:13:27,588 --> 00:13:31,055
+Das dritte wurde allein nach der
+Beschreibung der Rekursion geschrieben
+
+206
+00:13:31,075 --> 00:13:33,302
+und teilt keinen Code mit den anderen.
+
+207
+00:13:33,322 --> 00:13:37,974
+Wo immer zwei Programme eine Klasse abschlossen,
+sind ihre Mitgliederlisten gleich.
+
+208
+00:13:38,374 --> 00:13:41,037
+Sie unterscheiden sich darin,
+wie sie Primalität feststellen.
+
+209
+00:13:41,057 --> 00:13:45,005
+Das zweite Programm ist exakt
+unterhalb von 2 hoch 64
+
+210
+00:13:45,025 --> 00:13:48,414
+und vertraut darüber dem Baillie-PSW-Test.
+
+211
+00:13:48,434 --> 00:13:51,212
+Das dritte beweist jede
+Primzahl: per Tabelle,
+
+212
+00:13:51,232 --> 00:13:55,646
+per starkem Test zu dreizehn
+Basen oder per Lucas-Zertifikat.
+
+213
+00:13:56,046 --> 00:13:59,669
+Ein Lucas-Zertifikat ist ein Beweis,
+den man von Hand prüfen kann.
+
+214
+00:13:59,689 --> 00:14:03,343
+Für q = 1 373
+
+215
+00:14:03,363 --> 00:14:06,172
+ist q − 1 gleich 4 · 7³.
+
+216
+00:14:06,192 --> 00:14:10,712
+2^(q−1) ist 1; hoch (q − 1)/2
+und hoch (q − 1)/7 nicht.
+
+217
+00:14:10,732 --> 00:14:12,098
+Also ist q prim.
+
+218
+00:14:16,363 --> 00:14:19,977
+Hier ist die ehrliche Bilanz.
+Unterhalb von 10 hoch 21
+
+219
+00:14:19,997 --> 00:14:22,397
+sind sich drei Programme
+einig: kein Mitglied.
+
+220
+00:14:22,417 --> 00:14:25,508
+Unterhalb von 10 hoch 22 zwei Programme.
+
+221
+00:14:25,528 --> 00:14:29,083
+Bis 10 hoch 28 ein Programm, validiert:
+
+222
+00:14:29,103 --> 00:14:34,384
+Es findet jedes bekannte Mitglied wieder,
+außer wenn die Schranke knapp
+
+223
+00:14:34,404 --> 00:14:35,192
+darunter liegt.
+
+224
+00:14:39,167 --> 00:14:40,422
+Nun zur Karte.
+
+225
+00:14:40,442 --> 00:14:45,338
+Die Zeilen 65 bis 128 enthalten genau
+
+226
+00:14:45,358 --> 00:14:49,742
+504 Mitglieder mit höchstens fünf
+Primfaktoren: 14 Primzahlpotenzen,
+
+227
+00:14:49,762 --> 00:14:53,572
+84 mit zwei Primzahlen, 304 mit drei,
+
+228
+00:14:53,592 --> 00:14:56,934
+67 mit vier und 35 mit fünf.
+
+229
+00:14:57,334 --> 00:15:01,341
+Von den 256 Klassen mit
+sechs oder sieben Primzahlen
+
+230
+00:15:01,361 --> 00:15:06,018
+sind 238 leer: 228 durch Suche,
+
+231
+00:15:06,038 --> 00:15:10,622
+fünf durch Suche unter einer Kongruenz
+und fünf allein durch Kongruenzen.
+
+232
+00:15:10,642 --> 00:15:15,506
+18 bleiben offen, alle mit sieben
+Primzahlen, j = 64 und K = 1.
+
+233
+00:15:15,906 --> 00:15:18,143
+Also sind 46 Zeilen vollständig.
+
+234
+00:15:18,163 --> 00:15:22,900
+Die anderen 18, 65 bis 73, 75, 76,
+
+235
+00:15:22,920 --> 00:15:26,969
+81, 82, 84, 97, 98,
+
+236
+00:15:26,989 --> 00:15:31,412
+100 und 106, sind vollständig
+bekannt unterhalb von
+
+237
+00:15:31,432 --> 00:15:32,521
+10 hoch 28.
+
+238
+00:15:32,921 --> 00:15:37,446
+Unterhalb von 10 hoch 28
+gibt es genau 732 ungerade
+
+239
+00:15:37,466 --> 00:15:41,068
+zusammengesetzte Zahlen
+mit Index höchstens 128.
+
+240
+00:15:41,088 --> 00:15:45,202
+Zum Vergleich Primzahlen:
+geschätzt 10 hoch 26 davon.
+
+241
+00:15:45,222 --> 00:15:47,230
+Und von den Primzahlen unter einer Million
+
+242
+00:15:47,250 --> 00:15:51,815
+haben 99 % zur Basis 10 einen
+Index von höchstens 128.
+
+243
+00:15:52,215 --> 00:15:56,725
+Das kleinste Mitglied
+mit fünf Primzahlen ist
+
+244
+00:15:56,745 --> 00:16:01,194
+52 018 341; also 3 · 23 · 31
+
+245
+00:16:01,214 --> 00:16:04,265
+· 83 · 293.
+
+246
+00:16:04,285 --> 00:16:08,220
+λ ist das kgV von 2, 22, 30,
+
+247
+00:16:08,240 --> 00:16:11,433
+82 und 292: nämlich
+
+248
+00:16:11,453 --> 00:16:15,187
+1 975 380.
+
+249
+00:16:15,587 --> 00:16:20,648
+Sein ggT mit n − 1 ist
+genau ein Drittel von λ:
+
+250
+00:16:20,668 --> 00:16:24,672
+658 460.
+
+251
+00:16:24,692 --> 00:16:28,257
+Also ist κ = 3, die bestmögliche
+Periode ist ein Drittel
+
+252
+00:16:28,277 --> 00:16:30,983
+von λ, und der Index ist 79.
+
+253
+00:16:31,003 --> 00:16:34,225
+φ durch λ ist 16, also ist j = 48.
+
+254
+00:16:34,625 --> 00:16:39,869
+Ein zweites Porträt, zehn
+Ziffern lang: 3 · 17 · 29
+
+255
+00:16:39,889 --> 00:16:44,670
+· 317 · 4 643.
+
+256
+00:16:44,690 --> 00:16:49,719
+Jedes p − 1 teilt n − 1, also
+ist das eine Carmichael-Zahl,
+
+257
+00:16:49,739 --> 00:16:54,440
+und λ passt genau 106-mal in n − 1.
+
+258
+00:16:54,840 --> 00:16:58,720
+Sie wohnt in Zeile 106,
+einer der offenen Zeilen.
+
+259
+00:16:58,740 --> 00:17:02,299
+Und ihr φ ist genau 64-mal ihr λ.
+
+260
+00:17:02,319 --> 00:17:05,085
+Merk dir dieses Muster:
+Genau so müsste ein fehlendes
+
+261
+00:17:05,105 --> 00:17:06,907
+Mitglied aussehen.
+
+262
+00:17:07,307 --> 00:17:11,744
+35 Mitglieder haben fünf Primfaktoren,
+verteilt auf 21 Zeilen,
+
+263
+00:17:11,764 --> 00:17:14,685
+und 20 von ihnen sind Carmichael-Zahlen.
+
+264
+00:17:14,705 --> 00:17:18,883
+Nur sieben liegen unter 10 hoch
+12, in Reichweite eines Siebs.
+
+265
+00:17:18,903 --> 00:17:22,297
+Das größte hat 38 Ziffern, in Zeile 81,
+
+266
+00:17:22,317 --> 00:17:25,027
+und sein größter
+Primfaktor hat 16 Ziffern.
+
+267
+00:17:25,427 --> 00:17:30,587
+Die vollste Zeile ist 101, mit 29
+Mitgliedern, vollständig bestimmt.
+
+268
+00:17:30,607 --> 00:17:35,107
+Die dünnste bekannte Zeile ist 72:
+Ihr einziges bekanntes Mitglied ist
+
+269
+00:17:35,127 --> 00:17:35,812
+71².
+
+270
+00:17:36,212 --> 00:17:38,407
+Wie sähe also eine fehlende Zahl aus?
+
+271
+00:17:38,427 --> 00:17:40,989
+Sieben Primzahlen zwingen j auf 64,
+
+272
+00:17:41,009 --> 00:17:45,144
+und 2 hoch 6 teilt H,
+das wiederum 64 teilt.
+
+273
+00:17:45,164 --> 00:17:48,977
+Also ist H = 64 und κ = 1:
+eine Carmichael-Zahl
+
+274
+00:17:48,997 --> 00:17:54,103
+über 10 hoch 28, mit φ gleich 64 mal λ.
+
+275
+00:17:54,503 --> 00:17:58,106
+Mehr noch: Ihr Index ist
+eine der 18 offenen Zeilen.
+
+276
+00:17:58,126 --> 00:18:01,984
+Die ungeraden Anteile der p −
+1 sind paarweise teilerfremd.
+
+277
+00:18:02,004 --> 00:18:06,737
+Höchstens eine Primzahl ist 1 modulo 4,
+genau eine, falls d gerade ist.
+
+278
+00:18:06,757 --> 00:18:11,131
+Und teilt 3 die Zahl d,
+ist genau eine Primzahl 1 modulo 3.
+
+279
+00:18:11,531 --> 00:18:14,695
+Weil jede fehlende Zahl
+eine Carmichael-Zahl wäre,
+
+280
+00:18:14,715 --> 00:18:16,712
+gibt es eine unabhängige Prüfung.
+
+281
+00:18:16,732 --> 00:18:20,888
+Pinch hat alle Carmichael-Zahlen
+unter 10 hoch 21 tabelliert,
+
+282
+00:18:20,908 --> 00:18:25,361
+und Shallue und Webster gingen
+weiter bis 10 hoch 22 und
+
+283
+00:18:25,381 --> 00:18:28,872
+10 hoch 24: über 300 Millionen Zahlen.
+
+284
+00:18:29,272 --> 00:18:32,283
+Unsere Zeilen enthalten
+34 Carmichael-Zahlen,
+
+285
+00:18:32,303 --> 00:18:36,641
+darunter alle 25 aus Pinchs
+Liste mit Index 65 bis
+
+286
+00:18:36,661 --> 00:18:40,746
+99, und neun weitere mit
+Index 100 oder mehr.
+
+287
+00:18:40,766 --> 00:18:43,994
+Ein Vergleich mit den großen
+Tabellen steht noch aus;
+
+288
+00:18:44,014 --> 00:18:46,484
+er würde alle unsere
+Programme auf einmal testen.
+
+289
+00:18:46,884 --> 00:18:51,067
+Und der Lohn: Hat eine Basis
+eine Periode, die n − 1 teilt,
+
+290
+00:18:51,087 --> 00:18:54,069
+mit Index höchstens 128,
+
+291
+00:18:54,089 --> 00:18:59,788
+ist n unter 10 hoch 28 und nicht in
+der Tabelle, dann ist n eine Primzahl.
+
+292
+00:18:59,808 --> 00:19:02,859
+In den vollständigen Zeilen
+braucht es keine Größenschranke.
+
+293
+00:19:08,833 --> 00:19:11,838
+Was würde die Lücke schließen?
+Drei Fragen bleiben.
+
+294
+00:19:11,858 --> 00:19:15,712
+Gibt es eine Carmichael-Zahl mit
+sieben Primfaktoren und Index
+
+295
+00:19:15,732 --> 00:19:18,085
+höchstens 128?
+
+296
+00:19:18,105 --> 00:19:21,963
+Gibt es eine weitere Kongruenz,
+die einige der 18 Klassen erledigt?
+
+297
+00:19:21,983 --> 00:19:24,224
+Oder eine klügere Suche,
+die sie zu Ende bringt?
+
+298
+00:19:24,624 --> 00:19:28,335
+Reste modulo 3 und 4 reichten
+für sechs Primzahlen,
+
+299
+00:19:28,355 --> 00:19:31,512
+weil sie jeder Primzahl
+einen Rest aufzwangen.
+
+300
+00:19:31,532 --> 00:19:36,094
+Bei sieben Primzahlen weiß die Rekursion
+schon alles, was diese Regeln sagen.
+
+301
+00:19:36,114 --> 00:19:40,384
+Es braucht eine neue Idee,
+vielleicht eine für Carmichael-Zahlen,
+
+302
+00:19:40,404 --> 00:19:43,219
+bei denen φ durch λ eine Zweierpotenz ist.
+
+303
+00:19:43,619 --> 00:19:46,917
+Der Nebel ist auf ein schmales
+Band geschrumpft: 18 Klassen,
+
+304
+00:19:46,937 --> 00:19:49,568
+leer unterhalb von 10 hoch 28.
+
+305
+00:19:49,588 --> 00:19:51,654
+Nächstes Mal wechseln wir die Linse.
+
+306
+00:19:51,674 --> 00:19:57,245
+Statt λ nehmen wir Eulers φ und treffen
+ein berühmtes offenes Problem von Lehmer:
+
+307
+00:19:57,265 --> 00:20:01,190
+Kann φ(n) die Zahl n − 1 teilen,
+wenn n zusammengesetzt ist?

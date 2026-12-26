@@ -1,0 +1,178 @@
+The clockwork inside 1/n
+L & Primality, Lecture 1: periods, orders, phi and lambda
+
+== 1. Two small mysteries  [0:00]
+
+[0:00] Divide one by forty-one. You get zero point, 02439, and then 02439 again, and again, for ever. Five digits on repeat. Nothing alarming so far. But inside this little rhythm hides a question that sounds impossible to answer.
+
+[0:18] Which other primes repeat after exactly five digits? A handful? Infinitely many? The answer: exactly one more. Two hundred seventy-one. Not one that we happen to have found so far; one, for ever. By the end of this lecture, that will be a one-line calculation.
+
+[0:38] Second mystery. One over seven repeats after six digits. One over seven squared needs forty-two, seven times as many. Prime after prime behaves like that. But one over four hundred eighty-seven repeats after four hundred eighty-six digits, and its square? Also four hundred eighty-six. Something got stuck.
+
+[0:59] Both mysteries come from one small machine, hidden inside every fraction. It is a clock. Not a clock that adds, like the one on your wall, but one that multiplies. Let us open the case, gear by gear, and derive everything we need from school arithmetic.
+
+== 2. Long division is a clock  [1:16]
+
+[1:18] Divide one by seven, the way you learned at school. Bring down a zero: ten. Seven goes once, remainder three. Bring down a zero: thirty. Seven goes four times, remainder two. Then twenty: twice, remainder six. Watch what we write down, and watch what we keep.
+
+[1:36] For its next step the machine needs only the current remainder. Not the digits already written. A remainder goes in; a digit and a new remainder come out. One rule: multiply by ten, then take away as many sevens as you can.
+
+[1:51] So let us seat the remainders around a dial. Seven seats, numbered zero to six, and one hand that points at the current remainder. It starts at one, because we are dividing one. Every tick multiplies by ten and wraps around the dial.
+
+[2:05] And the digit? Take a thread ten times as long as the remainder, and wind it around the dial. From three: thirty units, four full turns, two left over. The full turns are the digit. Where the thread ends is the next seat.
+
+[2:19] Now let it run. One, three, two, six, four, five, and back to one. The hand has returned to its first seat. Since the seat is all the machine remembers, everything must now repeat. One four two, eight five seven, for ever.
+
+[2:34] Must this always happen? A dial with n seats has only n minus one besides zero. After that many ticks at the latest, the hand must sit down somewhere it has been before. So the decimal either stops or repeats, and the period is always shorter than n.
+
+[2:50] It returns, yes, but where? Try one over twelve: zero point zero eight three three three. The hand goes from one to ten, from ten to four, and stays there. Seat one is never visited again: a tail, then a loop.
+
+[3:04] A tail needs a collision: one seat, reached from two different seats. Here, four is reached from ten, and from four itself. Then ten times the difference is a multiple of n, although the difference is not. That can only happen if n shares a factor with ten.
+
+[3:21] So here is a first theorem. If n has no factor two and no factor five, every seat has exactly one arrow in and one arrow out. No tails, only loops: the decimal repeats from the first digit. If n has such a factor, the hand never returns to one.
+
+[3:40] The period now gets its proper name. After k ticks, the hand stands at ten to the power k, modulo n. The period L is the first k for which ten to the power k is congruent to one. That is the multiplicative order of ten, modulo n. The period is an order.
+
+[3:58] One line of algebra belongs here. Call the repeating block A. Shift the decimal by L places and subtract: the endless tails cancel. What remains says: n times A equals ten to the L, minus one. A row of nines. Seven times 142857: six nines.
+
+[4:17] This explains a famous party trick. Double 142857: 285714. Triple it: 428571. The same digits, rotated. Of course! Two over seven is the same loop, entered at a different seat.
+
+[4:33] Nothing here needed ten. In any base b, the hand multiplies by b instead. In base two, one over seven repeats after three digits. In base eight, the hand never moves. And base three walks exactly like base ten, because on this dial, ten and three are the same seat.
+
+== 3. Loops: Fermat's little theorem  [4:53]
+
+[4:55] Now take thirteen. One, ten, nine, twelve, three, four, and home. Six ticks. But six of the twelve seats were never touched. Pause and predict. If we put the hand on an empty seat, say two, how long will its loop be?
+
+[5:17] Two, seven, five, eleven, six, eight, and home. Six again. No accident: if we start at seat s, every position is simply multiplied by s. So the hand returns to s exactly when ten to the k returns to one. Every loop is a copy of the first.
+
+[5:36] So a prime dial is cut into equal loops. Forty-one: eight loops of five. Thirty-seven: twelve loops of three. One hundred one: twenty-five loops of four. Period times number of loops is p minus one, so the period divides p minus one. Remember that number of loops: it is the hero of this series.
+
+[5:55] There is a more famous way to see this. Take a multiplier that p does not divide, say three on the dial of seven, and send every seat to three times itself. One goes to three, two to six, three to two. No two seats collide: the seats are merely shuffled.
+
+[6:12] Multiply all six seats, before and after. The products agree, since only the order changed. But afterwards each factor carries an extra three. So three to the sixth, times the product, is congruent to the product. Seven divides no factor, so we cancel. Three to the sixth is congruent to one.
+
+[6:31] Nothing was special about three or seven. For every prime p, and every a that p does not divide, a to the power p minus one is congruent to one, modulo p. This is Fermat's little theorem, and we have just proved it.
+
+[6:45] Here is another proof, without any dial. String five beads in two colours. That makes thirty-two strings. Two of them are plain. Every other string can be rotated into five different ones. So the remaining thirty fall into bundles of five, and thirty-two minus two is a multiple of five.
+
+[7:04] Why a prime? With four beads, blue yellow blue yellow repeats after two steps. Its bundle has only two members, and the count fails. A prime length has no shorter rhythm inside. So a to the p, minus a, is a multiple of p: Fermat again.
+
+[7:21] But Fermat only gives a ceiling. Seven, seventeen and ninety-seven reach it: one loop through every seat. Thirteen reaches half of it, forty-one an eighth. Which primes land where is a subtle question, for the third lecture.
+
+== 4. Good seats: Euler's phi  [7:36]
+
+[7:38] Now let us break it. Twenty-one is three times seven. Its dial has twenty seats besides zero, and the hand comes home after six ticks. But six does not divide twenty. So what became of our equal loops? Let us start the hand everywhere, and look.
+
+[7:54] Multiples of seven do not move at all: seventy wraps around to seven. Multiples of three run in a loop of their own. These seats share a factor with twenty-one, and no loop can carry them to one. The other seats behave perfectly: two loops of six.
+
+[8:10] These good seats are called units. They are the numbers you can cancel, or divide by, modulo n. Their number is Euler's phi function: phi of twenty-one is twelve. And on the units, everything we proved for primes works word for word: the shuffling, the cancelling, the equal loops.
+
+[8:28] The same proof gives Euler's theorem: for a coprime to n, a to the power phi of n is congruent to one, modulo n. So the period of one over n divides phi of n. For a prime, every seat is good, phi is p minus one, and we are back at Fermat.
+
+[8:45] How do we find phi without inspecting every seat? For a prime power, cross out. Write one to twenty-five in rows of five. Only multiples of five share a factor: one per row. Twenty-five minus five is twenty. In general, p to the k, minus p to the k minus one.
+
+[9:03] For different primes we need a beautiful old idea: the Chinese remainder theorem. Draw a grid with three rows and five columns, and walk diagonally, one down and one to the right, wrapping at the edges. Step number x lands in row x modulo three, column x modulo five.
+
+[9:22] Can a cell be hit twice? If two numbers shared a cell, their difference would be a multiple of three and of five, hence of fifteen. Too large. So fifteen steps fill fifteen cells, each exactly once. Glue the edges, and one single thread covers a doughnut.
+
+[9:40] So a number modulo fifteen is just a pair of remainders. And the way back has a recipe. Ten has the remainders one, zero. Six has zero, one. For the pair two, four, take two tens and four sixes: forty-four. Modulo fifteen, fourteen.
+
+[9:59] Now phi is easy. A number is coprime to fifteen when it avoids row zero and column zero. Strike them out. Two rows times four columns remain: eight units. So phi multiplies, whenever the two factors have no prime in common. With prime powers, that gives phi of every number.
+
+== 5. Dials inside the dial: Carmichael's lambda  [10:19]
+
+[10:21] The grid says more: the dial of a composite number is secretly several smaller dials, running side by side. Take four hundred seven, eleven times thirty-seven. One tick multiplies by ten on the large dial and, at the same moment, on both small ones.
+
+[10:38] On the dial of eleven, the hand is home every two ticks. On the dial of thirty-seven, every three. When are both home together? After two ticks, only the first. After three, only the second. After six, both. And both at home means: the large hand is at home.
+
+[10:55] So the period of a product of coprime factors is the least common multiple of their periods. Not the product of the periods; the least common multiple. And one over four hundred and seven indeed repeats after six digits: 002, 457.
+
+[11:13] Now let the base vary too. What is the longest period n can show, in any base? This is Carmichael's lambda. On every small dial, choose the best hand, and take the least common multiple. So, how good is the best hand on a prime dial?
+
+[11:29] Perfect. For every prime there is a base whose hand visits every seat in one single loop. It is called a primitive root. Here is why, on the dial of thirteen. Give every seat a colour by its own order: how many ticks until that hand comes home?
+
+[11:44] Suppose seat g has order k. Then k different powers of g solve x to the k equals one. Modulo a prime, such an equation has at most k solutions, so there are no others. Exactly phi of k of these powers have order k. So each tray is empty, or holds phi of k.
+
+[12:03] Now write down the fractions one twelfth, two twelfths, up to twelve twelfths, and reduce them. Denominator k appears exactly phi of k times. So the phis of the divisors of twelve add up to twelve. Twelve seats, twelve places: no tray may stay empty. In particular, not the last one.
+
+[12:25] Fifteen is different. Its eight units form a clock of two seats times a clock of four. The best hand is home after four ticks; nobody needs eight. And x squared equals one has four solutions: one, four, eleven, fourteen. Remember that. It will break something later.
+
+[12:42] Powers of two have a quirk. The square of any odd number is one more than a multiple of eight. So on the dial of eight, every hand is home after two ticks. Each doubling of the modulus costs one more squaring. From eight on, lambda is half of phi.
+
+[12:58] Put it together for five hundred sixty-one: three times eleven times seventeen. Phi multiplies: two times ten times sixteen, three hundred twenty. Lambda takes the least common multiple: eighty. In base ten, the three hands have periods one, two and sixteen. So the period is sixteen.
+
+[13:17] Always the same chain: the period divides lambda, and lambda divides phi. And a coincidence for your pocket: five hundred sixty is seven times eighty. So in every base prime to it, the period divides n minus one, as if this number were prime. It is not. Lecture two starts there.
+
+== 6. Unrolling: prime powers and Wieferich  [13:38]
+
+[13:40] One kind of modulus is left: powers of a prime. The Chinese grid does not help, because seven and seven are not coprime. One over seven has period six. Pause and predict: what is the period of one over forty-nine? Six? Thirty-six? Forty-two? Forty-nine?
+
+[14:05] Forty-two. And look at how it starts: 02, 04, 08, sixteen, thirty-two. The powers of two march past, because one hundred leaves the remainder two, modulo forty-nine. But why six times seven? For that, we unroll the dial.
+
+[14:22] A number modulo forty-nine is a seat modulo seven plus a floor, zero to six: a tower with seven floors. Start at seat one, ground floor. After six ticks, the hand is above seat one again. On which floor? Ten to the sixth, modulo forty-nine, is eight. Seat one, first floor.
+
+[14:41] One lap lifts the hand by one floor. The next lap multiplies by eight once more: fifteen, twenty-two, twenty-nine, thirty-six, forty-three, and with the seventh lap, back to one. The tower closes. Seven laps of six ticks: forty-two.
+
+[14:57] In general, one lap brings us to one plus k times p. After j laps, to one plus j k p, because the other terms contain p squared. Home means p divides j times k. Two cases. If p does not divide k, we need p laps. If it does, the hand never climbs.
+
+[15:19] And k is an old friend: k times p is ten to the L, minus one, so k is the repeating block. The hand is stuck exactly when p divides its own block. One over three is zero point three, repeating. Its block, three, is divisible by three: stuck. So one over nine has period one, too.
+
+[15:39] The next stuck prime is four hundred eighty-seven. Its block has four hundred eighty-six digits, and that monster is a multiple of four hundred eighty-seven. Second mystery solved. A third: 56 598 313. Our computer search below sixty million found just these three.
+
+[15:59] They are called Wieferich primes, here for base ten. In base two, the same search finds only one thousand ninety-three and three thousand five hundred eleven. Are there infinitely many? Nobody knows. For all other primes, the hand climbs, and then climbs again at every further power.
+
+[16:17] And if we may choose the base, being stuck is no obstacle. If a primitive root g is stuck, then g plus p is not. So for every odd prime power, some hand visits all units in one loop: lambda equals phi. With that, lambda is known for every number.
+
+== 7. Sorting primes by period  [16:38]
+
+[16:40] Now turn the question around. Not: here is a number, what is its period? But: here is a period, which primes have it? If the period is L, n divides ten to the L, minus one: a row of L nines. That is nine times a row of L ones, a repunit.
+
+[16:56] Try six. The primes in six nines are three, seven, eleven, thirteen and thirty-seven. But three has period one, eleven has period two, and thirty-seven has period three. They only came along because one, two and three divide six. We need a sieve that sorts by exact period.
+
+[17:15] The sieve comes from geometry. Write x instead of ten, and solve x to the sixth equals one in complex numbers: six points, evenly spaced on a circle. Another dial! Multiplying is turning. And each point has its own order: how many ticks until it comes home?
+
+[17:34] One has order one. Minus one, order two. These two, order three. And these two, order six. Collect the factors by order, and x to the sixth minus one splits into four layers. The layers are called cyclotomic polynomials: one for each order.
+
+[17:50] Now put ten back in. Nine, times eleven, times one hundred eleven, times ninety-one. Together, six nines. And the sixth layer, ninety-one, is seven times thirteen. Exactly the two primes of period six. The geometry of the circle has sorted the primes.
+
+[18:07] And the first mystery? Period five. The fifth layer, at ten, is eleven thousand one hundred eleven. Which is forty-one times two hundred seventy-one. A number has only one factorization into primes. So these are all the primes of period five. For ever.
+
+[18:26] Let us be careful. If p has period k, it divides ten to the k, minus one, so it divides one of the layers. Not a lower layer d, for then the hand would have been home after d ticks. So p must sit in layer k.
+
+[18:40] Conversely, can layer k hold a prime of smaller period e? Divide ten to the k, minus one, by ten to the e, minus one. The quotient is a sum of k over e terms, each congruent to one. So p divides k over e. The only intruders divide k, like the three in one hundred eleven.
+
+[19:00] Factoring these layers gives a dictionary: period in, primes out. Period four belongs to one hundred one, alone. Period eight to seventy-three and one hundred thirty-seven. And period nineteen has a single owner: the number written with nineteen ones. It is prime.
+
+[19:17] Makoto Kamada keeps large public tables of such factorizations: a dictionary of periods. For large k, two kinds of entries remain unresolved. Some factors are known to be composite, but nobody has split them yet. Others pass every test of primality, but no proof is known. In both cases the period is known exactly. Lecture two lives in that strange situation.
+
+[19:42] Does every period have at least one prime of its own? In base ten, yes: that is a theorem of Bang and Zsigmondy. We quote it without proof. We checked the first two thousand layers: each one brings a new prime.
+
+== 8. Half a loop: Midy's nines  [20:00]
+
+[20:02] One more gear, and it is the prettiest. Cut the block of one over seven in half. 142, 857. Add them: nine nine nine. One over thirteen: 076, and 923. Again nine nine nine. One over seventeen: eight nines. Why?
+
+[20:21] Look at the hand halfway round. On the dial of seven, after three ticks, it stands at six: minus one. Two halves make a full loop, so the halfway seat x has x squared equal to one. Modulo a prime, x is then one or minus one. One would be too early. So, minus one.
+
+[20:39] So half a loop multiplies by minus one: it sends seat r to its mirror, n minus r. Compare the threads. Ten r and ten times n minus r make ten full turns together. Their loose ends make one turn. So the two digits add up to nine.
+
+[20:56] Nine, nine, nine. This is Midy's theorem: if a prime has an even period, the two halves of its repeating block add up to a row of nines. We found it by looking at a hand that has gone halfway.
+
+[21:08] And composites? One over ninety-one: 010, and 989. Three nines. It works. Now you. One over twenty-one is 047, 619, repeating. Pause, and predict the sum of the halves before you add them.
+
+[21:31] Six six six. The halfway seat is thirteen. Its square is one, yet it is neither one nor minus one. On the dial of three, the hand is at one; on the dial of seven, at minus one. Out of step. A composite has extra square roots of one, and through that crack we see that it is composite.
+
+[21:49] You can cut into more pieces. One over seven in three: fourteen, twenty-eight, fifty-seven. Ninety-nine. In general, cut into q pieces of h digits. Adding the pieces keeps the remainder modulo h nines, just as adding digits keeps the remainder modulo nine.
+
+[22:07] So the pieces add up to a multiple of the nines exactly when n divides that long sum. For prime q, it is cyclotomic layer q, at ten to the h. A prime always passes. Seventy-seven passes with two pieces, and fails with three: one, twenty-nine, eighty-seven make one hundred seventeen.
+
+== 9. The fingerprint  [22:29]
+
+[22:32] Close the case. It was one hand, multiplying. Its loop is the period. The good seats are phi. The best hand is lambda. The tower explains prime powers, the layers sort the primes by period, and half a loop makes the nines.
+
+[22:49] And now the hero returns. For a prime, the number of loops is p minus one, divided by the period. We give it a name: the index, d. Seven has index one. Thirteen has index two. Forty-one has index eight.
+
+[23:04] But the formula makes sense for every odd n, whenever the division comes out whole. Twenty-one: twenty divided by six. It does not. So twenty-one cannot be prime, and we know that without finding a factor. Ninety-one: ninety divided by six is fifteen. It comes out.
+
+[23:29] Three dials, without names. Two belong to primes, one to a composite. All loops are equal, all divisions come out, all halves make nines. Which one is the impostor? The one in the middle.
+
+[23:42] Ninety-one. Ninety seats, fifteen loops, all of size six. We have met it before: the whole sixth layer, seven times thirteen. How can a period lie so well? And when may we trust it? That is the next lecture: can a period prove primality?

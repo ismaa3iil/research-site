@@ -1,0 +1,226 @@
+Can a period prove primality?
+pseudoprimes, certificates, and the rescue of the period test
+
+== 1. The suspect  [0:00]
+
+[0:00] A number walks into the room and says: I am prime. You cannot factor it; it is far too large. But you can watch its reciprocal. One over the number, written in decimals, starts repeating. The length of that repeating block is your only evidence.
+
+[0:15] Here is a famous honest witness. One over seven is zero point 142, 857, repeating. The period is six, which is seven minus one: as long as a period modulo seven can possibly be. Hold on to that coincidence. It will become a proof.
+
+[0:33] Our suspect, 1 111 111, has period seven: tiny compared with the number itself. Suspicious, or innocent? Today we find out what a period can prove, what it cannot, and what it costs to find.
+
+[0:49] The plan. First the liars, which pass the obvious test without being prime. Then certificates that cannot be fooled. Then the hard questions: why a known period is weak evidence, what a period costs, and how several number systems can rescue the test.
+
+== 2. The clockwork in sixty seconds  [1:05]
+
+[1:08] A quick recap of lecture one. Long division of one by n is a machine: the remainder is multiplied by ten and reduced modulo n. The digits repeat exactly when the remainder comes back to one. So the period is the multiplicative order of ten modulo n.
+
+[1:25] Fermat’s little theorem says that for a prime p, every base not divisible by p satisfies b to the power p minus one, congruent to one. So the period divides p minus one. The units modulo n form a group with phi of n elements.
+
+[1:42] Carmichael’s lambda of n is the exponent of that group: the longest period any base can have modulo n. Every period divides lambda, and lambda divides phi. And by the Chinese remainder theorem, the order modulo n is the least common multiple of the orders modulo its prime power factors.
+
+[2:01] One more piece: Midy’s theorem. Split the period of one over seven in halves: 142 plus 857 is 999, because ten cubed is minus one modulo seven. And the index, n minus one over L, measures how far a period falls short.
+
+== 3. The liars  [2:19]
+
+[2:22] Fermat’s theorem gives an obvious test. Pick a base b and compute b to the power n minus one, modulo n. If the answer is not one, n is certainly composite. If it is one, n passes. The trouble is that some composites pass.
+
+[2:37] In base ten, the smallest liars are nine, thirty-three, ninety-one, ninety-nine, two hundred fifty-nine, four hundred fifty-one, four hundred eighty-one. In base two the first is three hundred forty-one, eleven times thirty-one. Each one passes Fermat’s test without being prime.
+
+[2:55] In the language of periods, b to the n minus one is one exactly when the period divides n minus one. A composite with that property is a Fermat pseudoprime to base b. Ninety-one has decimal period six, and six divides ninety.
+
+[3:11] Now let us look at all the bases at once. Ninety-one has seventy-two units.
+
+[3:16] Before I show you, pause and predict: how many of these seventy-two bases are liars for ninety-one?
+
+[3:27] Exactly half: thirty-six. Watch them light up. They are not scattered at random. They form a sub-pattern closed under multiplication: multiply two liars and you get a liar. The liars form a group.
+
+[3:40] Why thirty-six? By the Chinese remainder theorem, a base is a pair of residues, modulo seven and modulo thirteen. Modulo each prime p, the bases that pass form a cyclic group, whose size is the greatest common divisor of ninety and p minus one: the gcd.
+
+[3:59] And the longest period among the liars? It divides both n minus one and lambda of n, and in this group every divisor of their gcd actually occurs. For ninety-one, the gcd of ninety and twelve is six: the longest admissible period.
+
+[4:15] Now a surprising consequence. For any odd composite n, the base n minus one, which is minus one, always passes: minus one to an even power is one. So every odd composite is a pseudoprime in some number system. Only its best period varies.
+
+[4:33] So each odd composite has a least index: n minus one, divided by its longest admissible period. We call it d lambda of n. Ninety-one sits at fifteen, fifteen and five hundred sixty-one at seven, nine at four. Each odd composite gets exactly one position.
+
+[4:52] Notice that rows one, two and three stay empty: no odd composite has index below four. Lecture three sorts all odd numbers on this ladder of indices. But first, the most notorious liars of all.
+
+[5:05] Five hundred sixty-one is three times eleven times seventeen. Here, the liars are not half the units. They are all of them, all three hundred twenty. Numbers like this are called Carmichael numbers: they pass Fermat’s test in every base coprime to them.
+
+[5:22] Korselt’s criterion explains why: n is squarefree, and p minus one divides n minus one for every prime factor p. For five hundred sixty-one, two, ten and sixteen all divide five hundred sixty. So lambda divides n minus one, and every base passes.
+
+== 4. A full period is a confession  [5:43]
+
+[5:45] Liars can pass Fermat’s test. But there is one thing no composite can fake: a full period. If some base has period exactly n minus one, then n is prime. This is the converse of Fermat’s theorem, due to Lucas.
+
+[5:59] The proof is counting. The powers of b form a cycle of length L, all of them units. There are only phi of n units, and for a composite, phi of n is less than n minus one. A cycle of length n minus one cannot fit.
+
+[6:14] Then for ninety-seven: the ninety-six powers of ten fill all ninety-six slots exactly.
+
+[6:21] We need not walk the whole cycle. It is enough that b to the n minus one is one, while b to the n minus one over q is not one, for each prime q dividing n minus one. Then the order is no proper divisor.
+
+[6:36] A worked certificate for ninety-seven, in base ten. Ninety-six is two to the fifth times three. Ten to the ninety-six is one. Ten to the forty-eight is ninety-six, that is minus one, not one. Ten to the thirty-two is sixty-one, not one. Ninety-seven is prime.
+
+[6:53] The certificate needs the primes two and three to be prime themselves, and we can certify those the same way. Following the chain down gives a tree of small checks: Pratt’s certificate. Every prime has a short proof of this kind.
+
+[7:09] Remember the confession: index one, a full period, proves primality. Our suspect, with period seven, is very far from confessing. Its index is 158 730. We need tools that work with less.
+
+== 5. A net of residue classes  [7:25]
+
+[7:27] Lucas needs the complete factorization of n minus one. Often we know only a part of it. Pocklington’s theorem says: a part is enough, if it is larger than the square root of n.
+
+[7:39] This idea is the heart of the lecture. Let p be any prime factor of n. A gcd of one means b to the n minus one over q is not one modulo p. So the period modulo p contains the full power of q, and divides p minus one.
+
+[7:58] So each successful test forces every prime factor into a residue class, and several tests force it into the intersection. Watch this on eighteen hundred and one. Eighteen hundred is two cubed, times three squared, times five squared. Take F equal to seventy-two.
+
+[8:16] Base eleven. Eleven to the nine hundred is minus one, so the gcd is one: every prime factor is one modulo eight. Only seventeen and forty-one survive. Eleven to the six hundred gives gcd one again: every prime factor is one modulo nine.
+
+[8:33] Together: one modulo seventy-two. The smallest possible prime factor is seventy-three, beyond the square root of eighteen hundred and one. But a composite must have a prime factor below its square root. So eighteen hundred and one is prime.
+
+[8:48] And if a gcd is not one? Then the gcd is a proper factor of n: the test leaks. Take the Carmichael number five hundred sixty-one in base two, and the test for five: two to the one hundred twelve, minus one.
+
+[9:03] Modulo three and modulo seventeen the power is one; modulo eleven it is four. So the gcd is three times seventeen, fifty-one, and the factorization falls out. The leak happens whenever the prime factors disagree about the period.
+
+[9:18] A famous special case: Proth numbers, k times two to the m, plus one, with k below two to the m. The power of two exceeds the square root, so one test decides. One hundred thirteen is seven times sixteen plus one, and three to the fifty-six is minus one.
+
+[9:36] We can even stop at the cube root, with one more step, due to Brillhart, Lehmer and Selfridge. Write n in base F, with digits c two, c one, and one. If c one squared minus four c two is not a square, n is prime.
+
+[9:50] Why? A composite n would be a product of two factors, a F plus one and b F plus one. Multiplied out, its base F digits are a times b, and a plus b. Then c one squared minus four c two is a minus b, squared.
+
+[10:05] An example from decimals. One over two hundred thirty-nine has period seven, and two hundred thirty-nine is four times forty-nine, plus six times seven, plus one. Six squared minus sixteen is twenty, not a square. So two hundred thirty-nine is prime, proved by its period.
+
+== 6. The halfway test  [10:26]
+
+[10:29] Back to the liars. A sharper test hides in a simple fact: modulo a prime, the only square roots of one are one and minus one. If x squared is one, p divides x minus one times x plus one, so it divides one of them.
+
+[10:45] Modulo a composite there can be more. Modulo three hundred forty-one, two to the fifth is thirty-two, and thirty-two squared is one. That impossible square root exposes the lie, and even the factors: thirty-one and thirty-three share the factors thirty-one and eleven with n.
+
+[11:03] The strong test of Miller and Rabin uses this. Write n minus one as two to the s, times an odd number t. Compute b to the t, then square again and again. For a prime, this ladder starts at one, or passes through minus one just before one.
+
+[11:19] Composites that still pass are strong pseudoprimes. In base two the first are 2047, 3277, 4033. In base ten: nine, ninety-one, 1729. And for any odd composite, at most a quarter of the bases are strong liars.
+
+[11:38] Now the bridge to decimals. Suppose the period L divides n minus one and is even. Then the strong test in base ten passes exactly when ten to the L over two is minus one: exactly when the two halves of the period add up to nines.
+
+[11:54] Why? The ladder first reaches one at height L, so the rung just below is ten to the L over two, and it must be minus one. And the repetend factors as ten to the h minus one, times ten to the h plus one, over n.
+
+[12:09] Look at one over ninety-one: 010, 989. 010 plus 989 is 999. The halfway test passes, and ninety-one is composite. Midy’s nines are a strong test in disguise: beautiful, and fooled in exactly the same way.
+
+== 7. Ladders for every q  [12:30]
+
+[12:32] Why only halves? Midy’s theorem works with any number of blocks. One over seven in thirds: fourteen plus twenty-eight plus fifty-seven is ninety-nine. The q blocks add to a multiple of ten to the h minus one exactly when n divides the q-th cyclotomic polynomial at ten to the h.
+
+[12:52] So the halfway test has a cousin for every prime q. Write n minus one as q to the a, times t. Start with b to the t and raise to the q-th power, again and again. A prime passes through a cyclotomic root just before one.
+
+[13:07] Why must a prime pass? Take the rung y just before the first one. y is not one, but y to the q is. Modulo a prime, y minus one, times the cyclotomic value, is zero. Since y minus one is not zero, the cyclotomic value is.
+
+[13:24] Composites that pass are q-strong pseudoprimes: for q equals three in base ten, ninety-one, two hundred fifty-nine, four hundred fifty-one. The reward for a pass, by Castillo, Garcia-Pulgarin and Velasquez-Soto: a root at height j forces every prime factor to be one modulo q to the j.
+
+[13:44] The proof is Pocklington’s idea again: modulo each prime factor, the rung has order exactly q. Example: fourteen fifty-nine minus one is two times three to the sixth. In base two the root appears at height five, so every prime factor is one modulo two hundred forty-three.
+
+[14:03] Now demand every block division at once: the total Midy property. It needs one check per prime factor: each must have the same period as n itself. Such composites are overpseudoprimes. 2047 is twenty-three times eighty-nine, and all three have period eleven in base two.
+
+[14:23] An overpseudoprime passes the strong test and every q-ladder in its base. And here is our suspect again: 1 111 111 is two hundred thirty-nine times 4649, and both have period seven. It passes everything base ten can ask.
+
+== 8. Why a known period is weak evidence  [14:46]
+
+[14:48] Here is the first hard question. Suppose someone hands you the exact period. Not a guess: a guaranteed value. Does that make L a good primality test? The cleanest place to ask is the table of repunits.
+
+[15:01] Every prime of decimal period k divides the k-th cyclotomic value at ten. Kamada’s tables list the factorizations of these numbers, for k up to beyond seventy thousand. So for every factor in the table, the period is known before anyone knows whether the factor is prime.
+
+[15:20] The bad news is a theorem. If N divides the k-th cyclotomic value and shares no factor with ten times k, then every divisor of N has period exactly k. So every composite divisor is a Fermat pseudoprime, a strong pseudoprime, and total Midy, all in base ten.
+
+[15:39] Pause and predict. The cyclotomic value for k equals thirteen has three prime factors: fifty-three, seventy-nine, and two hundred sixty-five million, three hundred seventy-one thousand, six hundred fifty-three. Multiply any two of them.
+
+[15:56] Which tests in base ten will the product pass?
+
+[16:03] All of them pass everything. 4187, fifty-three times seventy-nine, has period thirteen and passes Fermat, strong and total Midy in base ten. I checked every composite divisor in my table, up to k equals forty: no exception, as the theorem says.
+
+[16:22] So what does a known period prove? Only that every prime factor is one modulo k. That proves primality when k squared exceeds N, or, with the cube-root step, when k cubed exceeds N. Fifty-three and seventy-nine are certified by period thirteen. Two hundred sixty-five million is far beyond reach.
+
+[16:44] The paper’s own example is one line of Kamada’s table: k equals 71 401. The first factor, 856 813, is twelve times k plus one. k squared is larger, so the period proves it prime.
+
+[17:01] The second factor has eighteen digits and is already larger than k cubed. And the cofactor C has 64 877 digits. Its period is known exactly. As evidence of primality it is nearly worthless.
+
+[17:16] Compare a long period. If L is n minus one over a small index d, the information is enormous: up to index sixty-four only two hundred thirty-four composites exist at all. Index 158 000 tells almost nothing; index four, almost everything.
+
+== 9. The price of a period  [17:40]
+
+[17:41] The second hard question: how do you find L at all? The simplest way is to run the long division and count until the remainder returns to one. That takes L steps, and L can be as large as n. Ten digits means billions of steps.
+
+[17:56] Baby-step giant-step trades memory for time. Store the first square root of n powers of b: the baby steps. Then jump ahead by the square root of n at a time, the giant steps, until you land on a stored value. About two square roots of n operations.
+
+[18:12] Pollard’s rho and kangaroo methods do the same with almost no memory, walking pseudo-randomly until the path bites its own tail. Sutherland’s methods often do better, but no classical method is known that runs in time polynomial in the number of digits.
+
+[18:29] There is a much faster way, if you know a multiple of L and its factorization. For a prime n, that multiple is n minus one. Strip prime factors one at a time, while the power stays one. A handful of modular powers gives the exact order.
+
+[18:44] For a composite modulus comes the catch. The useful multiple is lambda of n, and to get lambda you must factor n, and then every p minus one. Finding a period modulo an unfactored composite comes down to factoring.
+
+[18:59] How hard is factoring? Trial division and Pollard’s rho cost about the square root of the smallest prime factor, or worse. Lenstra’s elliptic curve method is sub-exponential in the size of that factor; the quadratic and number field sieves, in the size of n.
+
+[19:16] The tie runs the other way too. If you could find periods modulo n, you could factor n. Find the period of a base and look at the halfway power, as with three hundred forty-one: an extra square root of one hands you the factors.
+
+[19:31] That is exactly what Shor’s quantum algorithm does. A quantum computer can find periods in time polynomial in the number of digits, and the classical gcd step turns the period into factors. On classical hardware, order finding and factoring remain equally hard.
+
+[19:48] Now the contrast: deciding primality is easy. A Miller-Rabin round costs about the cube of the number of digits. Baillie PSW adds a Lucas test, and no composite is known to fool it. ECPP and AKS give proofs in polynomial time.
+
+[20:05] Here is the race on one chart: operations against digits, on a logarithmic scale, from standard estimates in the literature. Naive stepping climbs a straight wall, the square-root methods half as steep, the sieves bend, and the primality tests barely leave the floor.
+
+[20:24] And here is what I measured on this computer, on one core, in seconds, on a separate panel, because real programs have constants the formulas ignore. Stepping, baby steps and giant steps, factoring, and primality tests up to a thousand digits.
+
+[20:40] The lesson for our toolbox: never compute a period just to feed it into a primality test. The toolbox shines when the period comes for free, from the structure of the problem, as in the repunit tables.
+
+== 10. The rescue  [20:56]
+
+[20:58] The author of the toolbox asked: what is the best rescue, using Fermat and generalized Midy in two or three number systems? Is it not a Miller-Rabin test with q other than two? Yes, and we can measure how good it is.
+
+[21:12] The q-ladders need no knowledge of L, only that q divides n minus one. Watch two of them on 4681, thirty-one times one hundred fifty-one, in base two. The two-ladder starts at one: a strong pass.
+
+[21:27] The three-ladder jumps from 1024 straight to one. That is a cube root of one, but not a root of the third cyclotomic polynomial: illegal. The gcd of 1023 and n is thirty-one. The liar is caught, and leaks a factor.
+
+[21:44] In general, passing the q-ladder means the power of q in the period of b is the same modulo every prime factor. Passing all the ladders means the whole period is the same everywhere: total Midy. The one-base rescue is the overpseudoprime test.
+
+[22:00] How many liars does each ladder remove? With two prime factors, the q-part of the liars shrinks to one plus q minus one squared, out of q squared: one half for two, five ninths for three, seventeen twenty-fifths for five. Larger q cut less.
+
+[22:17] For ninety-one: thirty-six Fermat liars, eighteen strong liars, ten that pass every ladder. The strong test can leave a quarter of the bases. With all the ladders, the share never exceeds one sixth, apart from nine, fifteen and twenty-five. A real gain, but a modest one.
+
+[22:35] Why one sixth? The survivors are the bases whose period L divides the common divisor G, phi of L to the k of them for each L, at most two to the one minus k, times g to the k.
+
+[22:47] Write each p minus one as g times u, with distinct u. Then the share is at most two to the one minus k over the product of the u, and only the smallest products need a closer look: they leave twenty-one at exactly one sixth.
+
+[23:02] What does a pass prove? A non-trivial root at height c forces every prime factor to be one modulo q to the c. Over several bases, take the least common multiple. Above the square root of n, that is Pocklington’s proof; above the cube root, the cube-root step decides.
+
+[23:19] For a prime, k random bases reach the full power of every q with probability at least one over zeta of k: sixty-one percent for two bases, eighty-three for three. Then the forced modulus is all of n minus one: a Lucas proof.
+
+[23:36] The catch: to stack the forced modulus, you must factor n minus one; otherwise the rescue sees only its small, smooth part. Without periods, the rescue is the n minus one method plus a slightly sharper Miller-Rabin.
+
+[23:50] Now let the periods be known in two or three bases. The combined index is n minus one over the least common multiple of the periods. For a composite it is a multiple of d lambda, at least four, in a finite row. For primes, it is often one.
+
+[24:07] How often? Among all 664 000 primes below ten million, base two alone gives index one for about thirty-seven percent. Bases two and three give seventy percent; two, three and five give eighty-six percent, with no index above fifty-six.
+
+[24:24] Finally the funnel, on all odd composites below two billion. Base two Fermat lets through 7536. The strong test keeps 1681, ladders for two and three 1098, adding five 981, all ladders 872.
+
+[24:44] Add a second base, three, with all its ladders: twenty survivors, the first 5 173 601. Add a third base, five: one survivor, 960 946 321. None survives the size step.
+
+[25:04] Look at the first survivor. The least common multiple of its two periods is nine hundred twenty-eight, above the cube root. In base nine hundred twenty-eight its digits are six, seven, one. Seven squared minus twenty-four is twenty-five, a square, and out fall nine twenty-nine and fifty-five sixty-nine.
+
+[25:23] How far does each test reach? Look for the smallest composite that slips through. With base two alone, it is 2047, however many ladders we climb.
+
+[25:34] With bases two and three, the strong test first fails near one point four million; with the ladders, at five point two million. With two, three and five, the reach grows from twenty-five million to nine hundred and sixty million.
+
+[25:48] The author’s example, thirteen, seventeen and thirty-seven, reaches two point one billion. And if we may pick any three bases, primes below one hundred or ten, the strong test reaches four point eight billion with two, seven and sixty-one.
+
+[26:04] The ladders reach one hundred and seventy-four billion, with three, five and ten. Every one of these escapers has the same shape: two primes, p, and a small multiple of p minus one, plus one.
+
+[26:17] More bases help more than more ladders. But once the primes of n minus one are known, the ladders are almost free.
+
+[26:24] So the verdict is plain. With exact periods in three bases, the test is almost always a proof. Without them, it is the n minus one method plus Miller-Rabin for every q: the seed of the cyclotomy tests of Adleman, Pomerance and Rumely. The price is the periods.
+
+== 11. The decision map  [26:47]
+
+[26:49] Let us collect the evidence on one page. Given n, a base, and the exact period: if L is n minus one, n is prime. If L does not divide n minus one, n is composite. If it divides, n is prime or a Fermat pseudoprime.
+
+[27:05] Halves adding to nines: prime or strong pseudoprime. Every prime factor with the same period: prime or overpseudoprime. A q-Midy root: every prime factor is one modulo a power of q. A forced modulus above the square root, or above the cube root with a non-square discriminant: prime.
+
+[27:25] And the last line: if the index is small, n is prime unless it is one of finitely many exceptions. Index 158 000: weak evidence. Index four: nine is the only composite. The index decides how much a period proves.
+
+[27:44] In the next lecture we sort every odd number by this index. The primes spread over every row. The composites crowd into finite rows that we can list completely, up to sixty-four. See you there.

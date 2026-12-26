@@ -1,0 +1,123 @@
+1
+00:00:02,400 --> 00:00:06,595
+Divide one by seven. Each step
+multiplies the remainder by ten
+
+2
+00:00:06,615 --> 00:00:08,737
+and keeps what is left over.
+
+3
+00:00:08,887 --> 00:00:13,257
+After six steps the remainder one
+comes back, so everything repeats.
+
+4
+00:00:13,277 --> 00:00:14,728
+The period is six.
+
+5
+00:00:14,878 --> 00:00:16,860
+Put the remainders on a clock.
+
+6
+00:00:16,880 --> 00:00:21,339
+The walk hops from one to three, two,
+six, four, five, and back to one.
+
+7
+00:00:22,936 --> 00:00:27,375
+In symbols: ten to the sixth is
+congruent to one, modulo seven,
+
+8
+00:00:27,395 --> 00:00:30,659
+and six is the multiplicative order of ten.
+
+9
+00:00:33,167 --> 00:00:36,879
+Split the repetend of one seventh
+in half, and add the halves.
+
+10
+00:00:39,468 --> 00:00:41,157
+Nine nine nine. In thirds:
+
+11
+00:00:41,177 --> 00:00:45,271
+fourteen plus twenty-eight plus
+fifty-seven is ninety-nine.
+
+12
+00:00:45,421 --> 00:00:49,983
+Your turn: one thirteenth repeats 076923.
+
+13
+00:00:50,003 --> 00:00:51,775
+Predict the sum of its halves.
+
+14
+00:00:55,025 --> 00:01:00,316
+Nine nine nine. Multiply the cyclic
+number by three, and its necklace turns.
+
+15
+00:01:02,585 --> 00:01:04,801
+A table of period and index.
+
+16
+00:01:04,821 --> 00:01:07,847
+Seven, seventeen and nineteen have index one.
+
+17
+00:01:07,867 --> 00:01:12,007
+Here is the index for forty bases
+and a hundred and twenty primes.
+
+18
+00:01:12,157 --> 00:01:14,973
+Dim every row but base ten, and zoom in.
+
+19
+00:01:18,100 --> 00:01:21,361
+Plot the period of each
+prime below fifteen hundred.
+
+20
+00:01:21,381 --> 00:01:26,267
+The points fall on lines: L equals
+p minus one, over the index d.
+
+21
+00:01:26,417 --> 00:01:29,959
+Index one wins, with thirty-eight
+percent of the primes.
+
+22
+00:01:30,109 --> 00:01:33,816
+Some composites pass the same
+test: below one hundred, nine,
+
+23
+00:01:33,836 --> 00:01:36,595
+thirty-three, ninety-one and ninety-nine.
+
+24
+00:01:39,426 --> 00:01:44,001
+A computer finds periods by factoring:
+ten to the sixth, minus one,
+
+25
+00:01:44,021 --> 00:01:48,493
+is three cubed times seven,
+eleven, thirteen and thirty-seven.
+
+26
+00:01:48,643 --> 00:01:53,611
+One idea runs through the series: a
+long period is evidence of a prime.
+
+27
+00:01:53,631 --> 00:01:57,621
+How strong that evidence is, is
+the story of the six lectures.

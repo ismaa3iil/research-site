@@ -1,0 +1,1324 @@
+1
+00:00:00,300 --> 00:00:03,625
+Imagine a prism, not for
+light, but for numbers.
+
+2
+00:00:03,645 --> 00:00:07,293
+Every odd number that goes in
+comes out as one bright line,
+
+3
+00:00:07,313 --> 00:00:09,381
+at one position on a screen.
+
+4
+00:00:09,401 --> 00:00:10,810
+Watch the first few.
+
+5
+00:00:11,210 --> 00:00:13,831
+The primes all pile up at position one.
+
+6
+00:00:13,851 --> 00:00:19,210
+The others, the composite numbers, scatter:
+nine lands at four, fifteen at seven,
+
+7
+00:00:19,230 --> 00:00:22,726
+twenty-one at ten, twenty-five
+at six. Faster now.
+
+8
+00:00:28,374 --> 00:00:30,931
+Where a number lands is called its index.
+
+9
+00:00:30,951 --> 00:00:35,475
+Today we build this whole spectrum,
+and we will see a startling contrast:
+
+10
+00:00:35,495 --> 00:00:38,913
+the composites that land near
+the left are so few that,
+
+11
+00:00:38,933 --> 00:00:43,197
+through position sixty-four, we
+can list every single one of them.
+
+12
+00:00:47,300 --> 00:00:51,402
+First, a one-minute recap.
+Divide one by seven in base ten:
+
+13
+00:00:51,422 --> 00:00:56,748
+one seventh equals zero point one
+four two eight five seven, repeating.
+
+14
+00:00:56,768 --> 00:00:59,239
+The block of six digits is the period.
+
+15
+00:00:59,259 --> 00:01:00,945
+Its length, L, is six.
+
+16
+00:01:01,346 --> 00:01:05,230
+The period is the number of steps
+until ten to the power L is
+
+17
+00:01:05,250 --> 00:01:07,337
+congruent to one, modulo n.
+
+18
+00:01:07,357 --> 00:01:10,405
+That is the multiplicative order of the base.
+
+19
+00:01:10,425 --> 00:01:13,924
+In any base b, L is the order of b modulo n.
+
+20
+00:01:14,324 --> 00:01:17,447
+Fermat’s little theorem
+says that for a prime p,
+
+21
+00:01:17,467 --> 00:01:20,316
+the period always divides p minus one.
+
+22
+00:01:20,336 --> 00:01:24,899
+So the quotient, p minus one,
+divided by L, is a whole number.
+
+23
+00:01:24,919 --> 00:01:26,690
+We call it the index, d.
+
+24
+00:01:27,090 --> 00:01:32,195
+Index one is the best case: the period
+is as long as it can be, and then,
+
+25
+00:01:32,215 --> 00:01:36,794
+as Lambert noticed in seventeen
+sixty-nine, n must be prime.
+
+26
+00:01:36,814 --> 00:01:41,252
+The test that checks whether L divides
+n minus one is the Fermat test.
+
+27
+00:01:41,652 --> 00:01:43,761
+But composites can pass it too.
+
+28
+00:01:43,781 --> 00:01:46,117
+Ninety-one is seven times thirteen,
+
+29
+00:01:46,137 --> 00:01:49,836
+and ten to the ninetieth
+is one, modulo ninety-one.
+
+30
+00:01:49,856 --> 00:01:55,101
+The period of one ninety-first is six,
+so in base ten its index is fifteen.
+
+31
+00:01:55,121 --> 00:01:57,298
+Ninety-one is a pseudoprime.
+
+32
+00:01:57,698 --> 00:02:01,791
+So the index of a pseudoprime is
+never one, but it can be small.
+
+33
+00:02:01,811 --> 00:02:05,307
+The question of this lecture:
+how small, and how often?
+
+34
+00:02:05,327 --> 00:02:08,272
+The answer splits the odd
+numbers into two worlds.
+
+35
+00:02:12,033 --> 00:02:15,945
+Here is the first surprise.
+Every odd composite number is a
+
+36
+00:02:15,965 --> 00:02:19,326
+pseudoprime in some number system. Take nine.
+
+37
+00:02:19,346 --> 00:02:23,287
+In base ten it fails nothing:
+ten is one more than nine,
+
+38
+00:02:23,307 --> 00:02:27,070
+so one ninth is zero point
+one one one, period one.
+
+39
+00:02:27,470 --> 00:02:32,267
+In fact every odd composite passes
+the Fermat test in at least one base.
+
+40
+00:02:32,287 --> 00:02:36,551
+Take the base n minus one,
+which is minus one modulo n.
+
+41
+00:02:36,571 --> 00:02:40,390
+Its period is two, and two
+always divides n minus one.
+
+42
+00:02:41,387 --> 00:02:43,966
+Is there a base that does better for nine?
+
+43
+00:02:43,986 --> 00:02:47,269
+Try base eight: eight is
+minus one, modulo nine,
+
+44
+00:02:47,289 --> 00:02:51,428
+so its period is two, and two
+divides eight. Index four.
+
+45
+00:02:51,448 --> 00:02:55,246
+Can any base give a period longer
+than two that still divides eight?
+
+46
+00:02:55,646 --> 00:02:59,276
+No. The orders modulo nine
+are one, two, three and six,
+
+47
+00:02:59,296 --> 00:03:01,915
+and only one and two divide eight.
+
+48
+00:03:01,935 --> 00:03:07,124
+The longest admissible period is the
+greatest common divisor of n minus one and
+
+49
+00:03:07,144 --> 00:03:10,810
+Carmichael’s lambda of n,
+the largest order there is.
+
+50
+00:03:11,210 --> 00:03:15,288
+Dividing n minus one by that
+longest period gives the least
+
+51
+00:03:15,308 --> 00:03:17,757
+index n can have, in any base.
+
+52
+00:03:17,777 --> 00:03:20,910
+We write it d lambda of
+n. For nine it is four.
+
+53
+00:03:20,930 --> 00:03:23,892
+Every odd composite gets one such number.
+
+54
+00:03:23,912 --> 00:03:25,300
+It is its address.
+
+55
+00:03:25,700 --> 00:03:30,334
+Ninety-one: lambda is twelve, the
+greatest common divisor of ninety and
+
+56
+00:03:30,354 --> 00:03:33,206
+twelve is six, so d lambda is fifteen.
+
+57
+00:03:33,226 --> 00:03:37,842
+Five hundred sixty-one, the first
+Carmichael number: lambda is eighty,
+
+58
+00:03:37,862 --> 00:03:41,995
+which divides five hundred sixty,
+so d lambda is only seven.
+
+59
+00:03:42,395 --> 00:03:44,845
+Watch one composite find its address.
+
+60
+00:03:44,865 --> 00:03:50,644
+Take ten forty-five, five times eleven
+times nineteen, and try base after base.
+
+61
+00:03:50,664 --> 00:03:52,709
+Most bases catch it at once.
+
+62
+00:03:52,729 --> 00:03:56,075
+Base twelve lets it pass,
+at index eighty-seven.
+
+63
+00:03:56,095 --> 00:03:58,865
+Base twenty-one does better: fifty-eight.
+
+64
+00:03:58,885 --> 00:04:03,050
+Base twenty-three has the longest
+admissible period, thirty-six,
+
+65
+00:04:03,070 --> 00:04:06,182
+and ten forty-five lands on line twenty-nine.
+
+66
+00:04:09,082 --> 00:04:11,725
+A composite can sit on more than one line.
+
+67
+00:04:11,745 --> 00:04:14,984
+In base ten, nine has index eight, not four.
+
+68
+00:04:15,004 --> 00:04:19,490
+The indices of n in all bases
+are exactly the multiples of d
+
+69
+00:04:19,510 --> 00:04:22,169
+lambda that divide n minus one.
+
+70
+00:04:22,189 --> 00:04:25,689
+The least one is its genuine
+line; the others are inherited.
+
+71
+00:04:26,089 --> 00:04:30,107
+So the genuine lines split the odd
+composites into separate rows,
+
+72
+00:04:30,127 --> 00:04:34,150
+written G of d, and each
+composite sits in exactly one.
+
+73
+00:04:34,170 --> 00:04:38,909
+Base ten put five hundred sixty-one
+at thirty-five, an inherited line;
+
+74
+00:04:38,929 --> 00:04:42,832
+its genuine line, seven, needs
+another base, like five.
+
+75
+00:04:43,232 --> 00:04:46,952
+For primes the same formula
+gives d lambda equal to one,
+
+76
+00:04:46,972 --> 00:04:49,672
+because lambda of p is p minus one.
+
+77
+00:04:49,692 --> 00:04:53,035
+And for a composite, lambda
+is less than n minus one,
+
+78
+00:04:53,055 --> 00:04:55,406
+so the address is more than one.
+
+79
+00:04:55,426 --> 00:04:58,456
+That is Lambert’s criterion
+in its cleanest form.
+
+80
+00:04:58,856 --> 00:05:02,733
+Pause and predict. Look at the
+odd composites below ten million:
+
+81
+00:05:02,753 --> 00:05:04,997
+more than four million of them.
+
+82
+00:05:05,017 --> 00:05:09,839
+How many do you think have an address of
+sixty-four or less? A million? A thousand?
+
+83
+00:05:15,039 --> 00:05:17,148
+Only one hundred eighty-seven.
+
+84
+00:05:17,168 --> 00:05:22,157
+Half of all odd composites land at an
+address of about a million or beyond.
+
+85
+00:05:22,177 --> 00:05:26,935
+The low addresses are almost empty, and
+the next three chapters explain why.
+
+86
+00:05:30,700 --> 00:05:32,844
+Now the primes. Allow any base,
+
+87
+00:05:32,864 --> 00:05:37,908
+and a prime p can sit on line d
+exactly when d divides p minus one.
+
+88
+00:05:37,928 --> 00:05:41,097
+By Dirichlet’s theorem on
+primes in progressions,
+
+89
+00:05:41,117 --> 00:05:44,474
+that happens for one in
+phi of d of all primes.
+
+90
+00:05:44,494 --> 00:05:46,116
+Every line is infinite.
+
+91
+00:05:46,516 --> 00:05:48,988
+That is the spectrum over all bases.
+
+92
+00:05:49,008 --> 00:05:52,642
+A finer question fixes one
+base, say ten, and asks:
+
+93
+00:05:52,662 --> 00:05:58,157
+for what share of primes is the period
+of one over p exactly p minus one?
+
+94
+00:05:58,177 --> 00:06:01,100
+These are the primes with
+ten as a primitive root.
+
+95
+00:06:01,500 --> 00:06:06,779
+Pause and predict. Among all primes, what
+fraction have ten as a primitive root,
+
+96
+00:06:06,799 --> 00:06:11,930
+so that one over p has the longest
+possible period? One half? One third?
+
+97
+00:06:11,950 --> 00:06:13,358
+Something stranger?
+
+98
+00:06:18,558 --> 00:06:22,075
+Emil Artin guessed the answer
+in nineteen twenty-seven.
+
+99
+00:06:22,095 --> 00:06:26,751
+For each prime q, ten fails to
+be a primitive root if p is one,
+
+100
+00:06:26,771 --> 00:06:29,623
+modulo q, and ten is a q-th power.
+
+101
+00:06:29,643 --> 00:06:33,505
+That happens with probability
+one over q times q minus one.
+
+102
+00:06:33,905 --> 00:06:38,998
+Multiply the survivals over all primes
+q and you get Artin’s constant:
+
+103
+00:06:39,018 --> 00:06:43,331
+the product of one minus one
+over q times q minus one.
+
+104
+00:06:43,351 --> 00:06:47,320
+Its value is 0.3739558.
+
+105
+00:06:47,720 --> 00:06:52,392
+And the primes agree. Below one hundred
+million there are five million seven
+
+106
+00:06:52,412 --> 00:06:56,528
+hundred sixty-one thousand primes,
+and ten is a primitive root for
+
+107
+00:06:56,548 --> 00:06:59,621
+thirty-seven point four one percent of them.
+
+108
+00:06:59,641 --> 00:07:02,842
+Artin’s prediction:
+thirty-seven point four zero.
+
+109
+00:07:03,242 --> 00:07:08,630
+Is this a theorem? Not yet. In nineteen
+sixty-seven Christopher Hooley proved
+
+110
+00:07:08,650 --> 00:07:14,354
+Artin’s conjecture, but only by assuming
+the generalized Riemann hypothesis.
+
+111
+00:07:14,374 --> 00:07:17,868
+Without that hypothesis, no
+single base is known to be a
+
+112
+00:07:17,888 --> 00:07:20,689
+primitive root for infinitely many primes.
+
+113
+00:07:21,089 --> 00:07:25,723
+The best unconditional result, by
+Heath-Brown, says that at least one of two,
+
+114
+00:07:25,743 --> 00:07:29,531
+three and five is a primitive
+root for infinitely many primes,
+
+115
+00:07:29,551 --> 00:07:31,394
+but nobody knows which one.
+
+116
+00:07:31,962 --> 00:07:34,604
+The same idea works for every index.
+
+117
+00:07:34,624 --> 00:07:39,396
+Wagstaff, Murata, Lenstra and Moree
+worked out the density of primes of
+
+118
+00:07:39,416 --> 00:07:42,706
+index d in base b, the near-primitive roots.
+
+119
+00:07:42,726 --> 00:07:46,452
+For a typical base it is Artin’s
+constant over d squared,
+
+120
+00:07:46,472 --> 00:07:49,980
+times a small correction
+for each prime dividing d.
+
+121
+00:07:50,380 --> 00:07:55,615
+Why one over d squared? A prime of
+index d needs d to divide p minus one,
+
+122
+00:07:55,635 --> 00:08:00,366
+which costs one over phi of d, and
+then ten must be a d-th power,
+
+123
+00:08:00,386 --> 00:08:02,986
+which costs another one over d.
+
+124
+00:08:03,006 --> 00:08:07,572
+Then the remaining index must be
+primitive, which is Artin’s problem again.
+
+125
+00:08:07,972 --> 00:08:10,209
+Now the full fixed-base spectrum.
+
+126
+00:08:10,229 --> 00:08:13,766
+Each yellow bar is the share
+of primes below one hundred
+
+127
+00:08:13,786 --> 00:08:16,391
+million with that index in base ten.
+
+128
+00:08:16,411 --> 00:08:18,477
+The white ticks are the predictions.
+
+129
+00:08:18,497 --> 00:08:21,442
+They sit on top of each
+other, line after line.
+
+130
+00:08:23,842 --> 00:08:28,339
+Look at index four. In base two the
+share is about four point seven
+
+131
+00:08:28,359 --> 00:08:31,285
+percent; in base ten, seven point one.
+
+132
+00:08:31,305 --> 00:08:33,177
+The densities depend on the base,
+
+133
+00:08:33,197 --> 00:08:36,297
+through the quadratic field
+of the square root of b.
+
+134
+00:08:36,697 --> 00:08:38,636
+The author found a clean rule.
+
+135
+00:08:38,656 --> 00:08:43,914
+For any base that is not a perfect power
+and whose squarefree part is not one more
+
+136
+00:08:43,934 --> 00:08:48,999
+than a multiple of four, every odd
+index has the universal density E of d.
+
+137
+00:08:49,019 --> 00:08:52,284
+Bases two, three, seven
+and ten all agree there.
+
+138
+00:08:53,033 --> 00:08:56,038
+And bases where it fails can fail completely.
+
+139
+00:08:56,058 --> 00:08:59,298
+In base five, no prime at all has index five.
+
+140
+00:08:59,318 --> 00:09:04,100
+Here is why: if five divides the
+index, then p is one modulo five,
+
+141
+00:09:04,120 --> 00:09:08,428
+so five is a square modulo p,
+and the index must be even.
+
+142
+00:09:08,828 --> 00:09:11,300
+Add the lines from one to sixty-four.
+
+143
+00:09:11,320 --> 00:09:15,647
+In base ten, ninety-eight point four
+percent of all primes land there.
+
+144
+00:09:15,667 --> 00:09:19,932
+Over all bases that are not perfect
+powers, the minimum is base two,
+
+145
+00:09:19,952 --> 00:09:22,772
+with ninety-eight point two seven percent.
+
+146
+00:09:23,172 --> 00:09:25,409
+Let us be honest about the status.
+
+147
+00:09:25,429 --> 00:09:29,522
+The existential spectrum, one
+over phi of d, is a theorem.
+
+148
+00:09:29,542 --> 00:09:35,193
+Every fixed-base density is proved only
+under the generalized Riemann hypothesis.
+
+149
+00:09:35,213 --> 00:09:38,797
+And the agreement up to one
+hundred million is an observation.
+
+150
+00:09:39,197 --> 00:09:43,647
+One aside from the previous lecture:
+use two or three bases at once,
+
+151
+00:09:43,667 --> 00:09:49,102
+and the combined index, n minus one over
+the least common multiple of the periods,
+
+152
+00:09:49,122 --> 00:09:53,296
+is one for about seventy and
+eighty-six percent of primes.
+
+153
+00:09:53,316 --> 00:09:56,474
+For a composite it never drops below d lambda.
+
+154
+00:10:02,233 --> 00:10:04,236
+So every prime line is full.
+
+155
+00:10:04,256 --> 00:10:09,433
+Now the composite lines. In nineteen
+eighty-nine Lawrence Somer proved that for
+
+156
+00:10:09,453 --> 00:10:13,128
+each d, only finitely many
+composites have index d.
+
+157
+00:10:13,148 --> 00:10:16,220
+Here is the main idea, and
+it fits on one screen.
+
+158
+00:10:16,620 --> 00:10:21,865
+Suppose n is composite with period
+L equal to n minus one over d.
+
+159
+00:10:21,885 --> 00:10:25,232
+Then L divides lambda, and lambda divides phi.
+
+160
+00:10:25,252 --> 00:10:28,513
+So phi of n is some whole number j times L.
+
+161
+00:10:28,533 --> 00:10:34,293
+That gives the Euler equation: d times
+phi of n equals j times n minus one.
+
+162
+00:10:34,693 --> 00:10:39,872
+Divide by n. On the left, phi of n
+over n is a product over the primes
+
+163
+00:10:39,892 --> 00:10:43,011
+of n: one minus one over p, for each.
+
+164
+00:10:43,031 --> 00:10:46,036
+On the right, almost exactly j over d.
+
+165
+00:10:46,056 --> 00:10:50,302
+So the primes must make the product
+hit a fraction with denominator d.
+
+166
+00:10:50,702 --> 00:10:53,088
+Few primes can hit such a target.
+
+167
+00:10:53,108 --> 00:10:57,138
+Each prime factor puts an even
+number, p minus one, into phi,
+
+168
+00:10:57,158 --> 00:11:00,785
+but lambda keeps only their
+least common multiple.
+
+169
+00:11:00,805 --> 00:11:05,392
+So two to the power s minus one
+divides j, and j is below d.
+
+170
+00:11:05,792 --> 00:11:08,735
+So the number of distinct prime factors, s,
+
+171
+00:11:08,755 --> 00:11:12,083
+is at most one plus log two of d minus one.
+
+172
+00:11:12,103 --> 00:11:17,071
+Up to line eight, at most three primes;
+up to line sixty-four, at most six.
+
+173
+00:11:17,091 --> 00:11:18,990
+The count of primes is bounded.
+
+174
+00:11:19,390 --> 00:11:23,481
+With few factors, the smallest
+prime is trapped: if it were large,
+
+175
+00:11:23,501 --> 00:11:27,472
+the product would stay too
+close to one to reach j over d.
+
+176
+00:11:27,492 --> 00:11:31,781
+Then the next prime is trapped, and the
+last two come from factoring one number.
+
+177
+00:11:33,828 --> 00:11:36,343
+Let us run it by hand for d up to eight.
+
+178
+00:11:36,363 --> 00:11:39,760
+With one prime, n is a prime power p to the k,
+
+179
+00:11:39,780 --> 00:11:45,384
+and the equation forces p to the k
+minus one to divide j, at most seven.
+
+180
+00:11:45,404 --> 00:11:48,455
+Only nine, twenty-five and forty-nine survive.
+
+181
+00:11:48,855 --> 00:11:53,939
+With two primes p and q, the equation
+becomes a product of two factors
+
+182
+00:11:53,959 --> 00:11:57,535
+equal to j squared, with j two, four or six.
+
+183
+00:11:57,555 --> 00:12:01,694
+Three candidates appear: fifteen,
+sixty-five and ninety-one.
+
+184
+00:12:02,094 --> 00:12:05,611
+With three primes, j must
+be four and n squarefree.
+
+185
+00:12:05,631 --> 00:12:10,540
+The smallest prime lies in a tiny window,
+and factor pairs give three more:
+
+186
+00:12:10,560 --> 00:12:15,573
+five hundred sixty-one, sixty-six
+hundred and one, and eighty-nine eleven.
+
+187
+00:12:15,973 --> 00:12:18,931
+Check one of them. For
+sixty-six hundred and one,
+
+188
+00:12:18,951 --> 00:12:21,496
+phi is fifty-two hundred and eighty.
+
+189
+00:12:21,516 --> 00:12:24,775
+Five times that is twenty-six
+thousand four hundred,
+
+190
+00:12:24,795 --> 00:12:27,998
+which is exactly four times sixty-six hundred.
+
+191
+00:12:28,018 --> 00:12:31,112
+The equation holds with d five and j four.
+
+192
+00:12:31,512 --> 00:12:34,731
+The Euler equation is
+necessary, not sufficient.
+
+193
+00:12:34,751 --> 00:12:39,846
+The final test asks whether n minus
+one over d really divides lambda.
+
+194
+00:12:39,866 --> 00:12:43,043
+For ninety-one, eighteen
+does not divide twelve;
+
+195
+00:12:43,063 --> 00:12:47,846
+for sixty-five and eighty-nine eleven
+the test fails too. Out they go.
+
+196
+00:12:48,246 --> 00:12:51,805
+What remains is the complete
+list for the first eight lines.
+
+197
+00:12:51,825 --> 00:12:54,276
+Rows one, two and three are empty.
+
+198
+00:12:54,296 --> 00:12:57,532
+Then nine, sixty-six hundred
+and one, twenty-five,
+
+199
+00:12:57,552 --> 00:13:02,448
+fifteen and five hundred sixty-one, and
+finally forty-nine, with nine again,
+
+200
+00:13:02,468 --> 00:13:03,321
+inherited.
+
+201
+00:13:05,721 --> 00:13:08,470
+The proof also gives an explicit bound.
+
+202
+00:13:08,490 --> 00:13:11,635
+If M is the largest power of two below d,
+
+203
+00:13:11,655 --> 00:13:17,980
+every member of row d is less than M plus
+one to the power two M, divided by M.
+
+204
+00:13:18,000 --> 00:13:21,585
+For line seven that is ninety-seven
+thousand five hundred.
+
+205
+00:13:21,985 --> 00:13:27,593
+How good is it? For rows thirty-three to
+sixty-four the bound has ninety-six digits.
+
+206
+00:13:27,613 --> 00:13:29,935
+The largest real member has sixteen.
+
+207
+00:13:29,955 --> 00:13:33,547
+The bound proves finiteness, but
+it is useless for searching;
+
+208
+00:13:33,567 --> 00:13:35,524
+the search tree does the work.
+
+209
+00:13:39,300 --> 00:13:43,265
+Paper A carries the search through
+every line up to sixty-four.
+
+210
+00:13:43,285 --> 00:13:48,061
+The result: two hundred thirty-four
+odd composites in all, and no others.
+
+211
+00:13:48,081 --> 00:13:51,708
+Here they are, every one,
+plotted by index and by size.
+
+212
+00:13:52,108 --> 00:13:55,667
+Twenty-one are prime powers,
+fifty have two prime factors,
+
+213
+00:13:55,687 --> 00:13:59,871
+one hundred thirty-seven have
+three, and twenty-six have four.
+
+214
+00:13:59,891 --> 00:14:03,347
+None has five, although the
+theory allows five from line
+
+215
+00:14:03,367 --> 00:14:06,078
+seventeen and six from line thirty-three.
+
+216
+00:14:06,478 --> 00:14:11,680
+The prime powers draw a clean diagonal:
+p squared sits on line p plus one.
+
+217
+00:14:11,700 --> 00:14:16,405
+Twenty-five on six, forty-nine on eight,
+one hundred twenty-one on twelve,
+
+218
+00:14:16,425 --> 00:14:19,996
+all the way to sixty-one
+squared on line sixty-two.
+
+219
+00:14:20,016 --> 00:14:22,406
+Four cubes and a fourth power join them.
+
+220
+00:14:22,806 --> 00:14:25,283
+The two-prime members obey a ceiling:
+
+221
+00:14:25,303 --> 00:14:28,905
+at most d minus one times
+d minus two, over two.
+
+222
+00:14:28,925 --> 00:14:33,546
+It is reached by p times two p minus
+one when both are prime: fifteen,
+
+223
+00:14:33,566 --> 00:14:37,245
+ninety-one, seven hundred
+three, eighteen ninety-one.
+
+224
+00:14:37,645 --> 00:14:43,015
+The giant sits on line forty-nine:
+1 208 361 237 478 669,
+
+225
+00:14:43,035 --> 00:14:46,260
+the product of fifty-three,
+six hundred fifty-three,
+
+226
+00:14:46,280 --> 00:14:49,139
+twenty-six thousand four hundred seventy-nine,
+
+227
+00:14:49,159 --> 00:14:54,048
+and one million three hundred eighteen
+thousand five hundred seventy-nine.
+
+228
+00:14:54,068 --> 00:14:55,860
+It is a Carmichael number.
+
+229
+00:14:56,260 --> 00:14:58,810
+Twenty-six members are Carmichael numbers,
+
+230
+00:14:58,830 --> 00:15:02,551
+which pass the Fermat test
+in every base prime to them.
+
+231
+00:15:02,571 --> 00:15:05,981
+The first is five hundred
+sixty-one, on line seven.
+
+232
+00:15:06,001 --> 00:15:11,015
+They agree with Richard Pinch’s earlier
+list of Carmichael numbers of small index.
+
+233
+00:15:11,415 --> 00:15:14,762
+The fullest row is fifty-three,
+with thirteen members.
+
+234
+00:15:14,782 --> 00:15:19,579
+Fourteen rows hold a single number,
+and only four rows reach ten or more.
+
+235
+00:15:19,599 --> 00:15:21,519
+Nowhere does a row get crowded.
+
+236
+00:15:23,919 --> 00:15:25,986
+Now put the two sides together.
+
+237
+00:15:26,006 --> 00:15:30,091
+Above the axis, the base-ten
+primes below one hundred million:
+
+238
+00:15:30,111 --> 00:15:34,643
+five point six seven million of
+them on lines one to sixty-four.
+
+239
+00:15:34,663 --> 00:15:38,817
+Below the axis, all base-ten
+pseudoprimes in the same range with
+
+240
+00:15:38,837 --> 00:15:41,298
+index sixty-four or less: eighteen.
+
+241
+00:15:42,470 --> 00:15:45,516
+Even if we let the base
+change with each number,
+
+242
+00:15:45,536 --> 00:15:50,816
+the whole composite side below line sixty-four
+is two hundred thirty-four numbers,
+
+243
+00:15:50,836 --> 00:15:52,537
+forever, at any size.
+
+244
+00:15:52,557 --> 00:15:55,391
+The prime side is infinite on every line.
+
+245
+00:15:55,411 --> 00:15:57,033
+That is the spectral gap.
+
+246
+00:16:00,318 --> 00:16:04,155
+How was the list found? Not with
+the bound, which is far too big.
+
+247
+00:16:04,175 --> 00:16:07,847
+Each line was cut into classes
+by the number of primes,
+
+248
+00:16:07,867 --> 00:16:10,273
+by j, and by the repeated part.
+
+249
+00:16:10,293 --> 00:16:14,091
+Each class is one finite search
+tree, explored to the end.
+
+250
+00:16:16,385 --> 00:16:18,814
+Why should we believe the list is complete?
+
+251
+00:16:18,834 --> 00:16:22,926
+It was computed three times, by
+programs that share no code,
+
+252
+00:16:22,946 --> 00:16:25,466
+one using primality proofs only.
+
+253
+00:16:25,486 --> 00:16:29,456
+And two sieves, through all odd
+numbers below a hundred billion and a
+
+254
+00:16:29,476 --> 00:16:32,591
+trillion, found exactly the
+members in their range.
+
+255
+00:16:32,991 --> 00:16:35,292
+The payoff is a primality test.
+
+256
+00:16:35,312 --> 00:16:40,949
+Take an odd n and any base. If the period
+L divides n minus one with an index of
+
+257
+00:16:40,969 --> 00:16:46,427
+sixty-four or less, and n is not in
+that row of the table, then n is prime.
+
+258
+00:16:48,709 --> 00:16:52,403
+But notice what it costs. You
+must know the exact period,
+
+259
+00:16:52,423 --> 00:16:57,411
+and finding L means factoring n minus
+one, which is the expensive part.
+
+260
+00:16:57,431 --> 00:17:00,884
+Most primes pass; most
+composites are never asked.
+
+261
+00:17:00,904 --> 00:17:04,360
+Lecture two explains why
+L alone is a poor test.
+
+262
+00:17:10,133 --> 00:17:12,797
+The table gives new integer sequences.
+
+263
+00:17:12,817 --> 00:17:17,444
+The index of n: one, one, three,
+one, five, one, seven, four, nine.
+
+264
+00:17:17,464 --> 00:17:22,218
+The row sizes: zero, zero, zero,
+one, one, one, two, one, three.
+
+265
+00:17:22,238 --> 00:17:25,789
+And the least members: nine,
+sixty-six hundred and one,
+
+266
+00:17:25,809 --> 00:17:28,127
+twenty-five, fifteen, forty-nine.
+
+267
+00:17:28,952 --> 00:17:32,743
+The first odd composite missing
+from the table is one hundred
+
+268
+00:17:32,763 --> 00:17:35,370
+thirty-five, with index sixty-seven.
+
+269
+00:17:35,390 --> 00:17:39,471
+Beyond line sixty-four, members can
+have up to seven prime factors,
+
+270
+00:17:39,491 --> 00:17:41,812
+and the search becomes much harder.
+
+271
+00:17:42,212 --> 00:17:44,257
+Read that sequence once more.
+
+272
+00:17:44,277 --> 00:17:49,480
+Every odd composite up to one hundred
+thirty-three has index at most sixty-four.
+
+273
+00:17:49,500 --> 00:17:54,403
+The small composites crowd the low lines;
+the big ones flee to huge indices.
+
+274
+00:17:54,423 --> 00:17:56,941
+Only two hundred thirty-four ever stay.
+
+275
+00:17:57,341 --> 00:18:01,933
+Forty-six of the rows from sixty-five
+to one hundred twenty-eight are now
+
+276
+00:18:01,953 --> 00:18:05,722
+complete; row one hundred
+one has twenty-nine members.
+
+277
+00:18:05,742 --> 00:18:09,834
+And row one hundred thirty-five
+has no member below ten to the
+
+278
+00:18:09,854 --> 00:18:12,484
+twentieth. Is it empty? Nobody knows.
+
+279
+00:18:12,884 --> 00:18:17,599
+Next time we count: how many composites
+live on a line, how big they can get,
+
+280
+00:18:17,619 --> 00:18:21,543
+and the probability that an n
+with a small index is prime.
+
+281
+00:18:21,563 --> 00:18:23,676
+Here is the picture to keep in mind.
+
+282
+00:18:24,076 --> 00:18:26,355
+Every odd number has one address.
+
+283
+00:18:26,375 --> 00:18:30,276
+The primes fill every line, in
+proportions Artin predicted.
+
+284
+00:18:30,296 --> 00:18:32,035
+The composites are spread thin,
+
+285
+00:18:32,055 --> 00:18:35,648
+and below sixty-four they are
+just two hundred thirty-four.
+
+286
+00:18:35,668 --> 00:18:37,674
+That gap is the index spectrum.

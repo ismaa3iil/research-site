@@ -1,0 +1,1950 @@
+﻿1
+00:00:00,000 --> 00:00:03,112
+Eine Zahl kommt herein
+und sagt: Ich bin prim.
+
+2
+00:00:03,132 --> 00:00:05,945
+Faktorisieren kannst du
+sie nicht: viel zu groß.
+
+3
+00:00:05,965 --> 00:00:08,117
+Aber ihren Kehrwert kannst du beobachten.
+
+4
+00:00:08,137 --> 00:00:11,739
+1 durch die Zahl, dezimal
+geschrieben, wird periodisch.
+
+5
+00:00:11,759 --> 00:00:14,938
+Die Länge des wiederholten
+Blocks ist dein einziges Indiz.
+
+6
+00:00:15,546 --> 00:00:17,961
+Hier ein berühmter, ehrlicher Zeuge.
+
+7
+00:00:17,981 --> 00:00:21,532
+1/7 ist 0,142857, periodisch.
+
+8
+00:00:21,552 --> 00:00:25,147
+Die Periode ist 6, also 7 minus 1:
+
+9
+00:00:25,167 --> 00:00:28,849
+so lang, wie eine Periode
+modulo 7 nur sein kann.
+
+10
+00:00:28,869 --> 00:00:31,158
+Merk dir diesen Zufall.
+
+11
+00:00:31,178 --> 00:00:33,108
+Er wird ein Beweis.
+
+12
+00:00:33,308 --> 00:00:41,753
+Unser Verdächtiger, 1 111 111, hat Periode 7:
+winzig gegenüber der Zahl selbst.
+
+13
+00:00:41,773 --> 00:00:45,975
+Verdächtig oder unschuldig? Heute klären
+wir, was eine Periode beweisen kann,
+
+14
+00:00:45,995 --> 00:00:48,814
+was nicht, und was es
+kostet, sie zu finden.
+
+15
+00:00:49,014 --> 00:00:53,918
+Der Plan: Zuerst die Lügner, die den
+naheliegenden Test bestehen, ohne prim zu sein.
+
+16
+00:00:53,938 --> 00:00:56,324
+Dann Zertifikate, die sich
+nicht täuschen lassen.
+
+17
+00:00:56,344 --> 00:01:01,374
+Dann die harten Fragen: Warum ist eine
+bekannte Periode schwach? Was kostet sie?
+
+18
+00:01:01,394 --> 00:01:04,708
+Und wie mehrere Zahlensysteme
+den Test retten können.
+
+19
+00:01:08,167 --> 00:01:10,190
+Kurz zurück zur ersten Vorlesung.
+
+20
+00:01:10,210 --> 00:01:13,085
+Die schriftliche Division von
+1 durch n ist eine Maschine:
+
+21
+00:01:13,105 --> 00:01:17,525
+Der Rest wird mit 10 multipliziert
+und modulo n reduziert.
+
+22
+00:01:17,545 --> 00:01:21,510
+Die Ziffern wiederholen sich genau
+dann, wenn der Rest wieder 1 ist.
+
+23
+00:01:21,530 --> 00:01:25,712
+Die Periode ist also die multiplikative
+Ordnung von 10 modulo n.
+
+24
+00:01:25,912 --> 00:01:29,285
+Der kleine Satz von Fermat
+sagt: Für eine Primzahl p
+
+25
+00:01:29,305 --> 00:01:34,092
+erfüllt jede Basis, die nicht
+durch p teilbar ist, b^(p−1)
+
+26
+00:01:34,112 --> 00:01:35,680
+kongruent 1.
+
+27
+00:01:35,700 --> 00:01:38,214
+Also teilt die Periode p − 1.
+
+28
+00:01:38,234 --> 00:01:42,011
+Die Einheiten modulo n bilden
+eine Gruppe mit φ(n) Elementen.
+
+29
+00:01:42,211 --> 00:01:45,653
+Carmichaels λ(n) ist der
+Exponent dieser Gruppe:
+
+30
+00:01:45,673 --> 00:01:48,928
+die längste Periode, die eine
+Basis modulo n haben kann.
+
+31
+00:01:48,948 --> 00:01:52,529
+Jede Periode teilt λ, und λ teilt φ.
+
+32
+00:01:52,549 --> 00:01:57,457
+Und nach dem Chinesischen Restsatz
+ist die Ordnung modulo n das kgV
+
+33
+00:01:57,477 --> 00:02:01,147
+der Ordnungen modulo ihrer
+Primzahlpotenzfaktoren.
+
+34
+00:02:01,347 --> 00:02:04,054
+Noch ein Baustein: der Satz von Midy.
+
+35
+00:02:04,074 --> 00:02:09,301
+Halbiere die Periode von 1/7:
+142 plus 857 ist 999,
+
+36
+00:02:09,321 --> 00:02:12,824
+weil 10³ modulo 7 gleich −1 ist.
+
+37
+00:02:12,844 --> 00:02:18,704
+Und der Index, (n − 1)/L, misst,
+wie weit eine Periode zurückbleibt.
+
+38
+00:02:22,167 --> 00:02:24,852
+Der Satz von Fermat liefert
+einen naheliegenden Test.
+
+39
+00:02:24,872 --> 00:02:29,519
+Wähle eine Basis b und
+berechne b^(n−1) modulo n.
+
+40
+00:02:29,539 --> 00:02:32,971
+Kommt nicht 1 heraus,
+ist n sicher zusammengesetzt.
+
+41
+00:02:32,991 --> 00:02:37,259
+Kommt 1 heraus, besteht n. Das Problem:
+Manche zusammengesetzte bestehen auch.
+
+42
+00:02:37,459 --> 00:02:42,280
+Zur Basis 10 sind die kleinsten
+Lügner 9, 33, 91, 99,
+
+43
+00:02:42,300 --> 00:02:47,013
+259, 451, 481.
+
+44
+00:02:47,033 --> 00:02:52,022
+Zur Basis 2 ist der
+erste 341, also 11 · 31.
+
+45
+00:02:52,042 --> 00:02:55,115
+Jeder besteht den Fermat-Test,
+ohne prim zu sein.
+
+46
+00:02:55,315 --> 00:02:59,501
+In der Sprache der Perioden:
+b^(n−1) ist genau dann 1,
+
+47
+00:02:59,521 --> 00:03:02,288
+wenn die Periode n − 1 teilt.
+
+48
+00:03:02,308 --> 00:03:06,956
+Eine solche zusammengesetzte Zahl ist
+eine Fermat-Pseudoprimzahl zur Basis b.
+
+49
+00:03:06,976 --> 00:03:11,115
+91 hat dezimal die Periode 6,
+und 6 teilt 90.
+
+50
+00:03:11,315 --> 00:03:14,000
+Nun betrachten wir alle Basen auf einmal.
+
+51
+00:03:14,020 --> 00:03:16,346
+91 hat 72 Einheiten.
+
+52
+00:03:16,546 --> 00:03:18,878
+Bevor ich es zeige: Halte an und rate:
+
+53
+00:03:18,898 --> 00:03:22,989
+Wie viele dieser 72 Basen
+sind Lügner für 91?
+
+54
+00:03:27,689 --> 00:03:30,972
+Genau die Hälfte: 36.
+Schau, wie sie aufleuchten.
+
+55
+00:03:30,992 --> 00:03:32,952
+Sie sind nicht zufällig verstreut.
+
+56
+00:03:32,972 --> 00:03:36,331
+Sie bilden ein Teilmuster,
+abgeschlossen unter Multiplikation:
+
+57
+00:03:36,351 --> 00:03:39,134
+Multipliziere zwei Lügner,
+und du erhältst einen Lügner.
+
+58
+00:03:39,154 --> 00:03:40,755
+Die Lügner bilden eine Gruppe.
+
+59
+00:03:40,955 --> 00:03:44,311
+Warum 36? Nach dem Chinesischen Restsatz
+
+60
+00:03:44,331 --> 00:03:49,037
+ist eine Basis ein Paar von Resten:
+modulo 7 und modulo 13.
+
+61
+00:03:49,057 --> 00:03:53,572
+Modulo jeder Primzahl p bilden die
+bestehenden Basen eine zyklische Gruppe,
+
+62
+00:03:53,592 --> 00:03:59,447
+deren Größe der größte gemeinsame
+Teiler von 90 und p − 1 ist: der ggT.
+
+63
+00:03:59,647 --> 00:04:02,033
+Und die längste Periode unter den Lügnern?
+
+64
+00:04:02,053 --> 00:04:05,210
+Sie teilt sowohl n − 1 als auch λ(n),
+
+65
+00:04:05,230 --> 00:04:09,901
+und in dieser Gruppe kommt jeder
+Teiler ihres ggT wirklich vor.
+
+66
+00:04:09,921 --> 00:04:15,661
+Für 91 ist der ggT von 90 und 12 gleich 6:
+die längste zulässige Periode.
+
+67
+00:04:15,861 --> 00:04:18,012
+Nun eine überraschende Folgerung.
+
+68
+00:04:18,032 --> 00:04:22,801
+Für jedes ungerade zusammengesetzte
+n besteht die Basis n − 1, also −1,
+
+69
+00:04:22,821 --> 00:04:26,691
+immer: −1 hoch eine gerade Zahl ist 1.
+
+70
+00:04:26,711 --> 00:04:31,166
+Jede ungerade zusammengesetzte Zahl ist
+also in irgendeiner Basis pseudoprim.
+
+71
+00:04:31,186 --> 00:04:33,150
+Nur ihre beste Periode ist verschieden.
+
+72
+00:04:33,749 --> 00:04:37,490
+Also hat jede einen
+kleinsten Index: n − 1,
+
+73
+00:04:37,510 --> 00:04:40,786
+geteilt durch ihre längste
+zulässige Periode.
+
+74
+00:04:40,806 --> 00:04:44,456
+Wir nennen ihn d_λ(n). 91 liegt bei 15,
+
+75
+00:04:44,476 --> 00:04:48,782
+15 und 561 bei 7, 9 bei 4.
+
+76
+00:04:48,802 --> 00:04:52,024
+Jede ungerade zusammengesetzte
+Zahl bekommt genau einen Platz.
+
+77
+00:04:52,619 --> 00:04:55,781
+Beachte: Die Zeilen 1,
+2 und 3 bleiben leer:
+
+78
+00:04:55,801 --> 00:04:58,738
+Keine ungerade zusammengesetzte
+Zahl hat einen Index unter 4.
+
+79
+00:04:58,758 --> 00:05:02,894
+Vorlesung 3 ordnet alle ungeraden
+Zahlen auf dieser Indexleiter.
+
+80
+00:05:02,914 --> 00:05:05,709
+Doch zuerst die berüchtigtsten
+Lügner überhaupt.
+
+81
+00:05:05,909 --> 00:05:10,258
+561 ist 3 · 11 · 17.
+
+82
+00:05:10,278 --> 00:05:12,836
+Hier sind die Lügner nicht
+die Hälfte der Einheiten.
+
+83
+00:05:12,856 --> 00:05:15,711
+Es sind alle, alle 320.
+
+84
+00:05:15,731 --> 00:05:18,646
+Solche Zahlen heißen Carmichael-Zahlen:
+
+85
+00:05:18,666 --> 00:05:22,111
+Sie bestehen den Fermat-Test
+zu jeder teilerfremden Basis.
+
+86
+00:05:22,311 --> 00:05:25,995
+Das Korselt-Kriterium erklärt,
+warum: n ist quadratfrei,
+
+87
+00:05:26,015 --> 00:05:30,905
+und p − 1 teilt n − 1
+für jeden Primfaktor p.
+
+88
+00:05:30,925 --> 00:05:36,469
+Bei 561 teilen 2, 10 und 16 alle 560.
+
+89
+00:05:36,489 --> 00:05:40,351
+Also teilt λ die Zahl n − 1,
+und jede Basis besteht.
+
+90
+00:05:45,833 --> 00:05:48,006
+Lügner können den Fermat-Test bestehen.
+
+91
+00:05:48,026 --> 00:05:52,034
+Doch eines kann keine zusammengesetzte
+Zahl fälschen: eine volle Periode.
+
+92
+00:05:52,054 --> 00:05:56,339
+Hat eine Basis genau die
+Periode n − 1, dann ist n prim.
+
+93
+00:05:56,359 --> 00:05:59,667
+Das ist die Umkehrung des
+Satzes von Fermat, nach Lucas.
+
+94
+00:05:59,867 --> 00:06:05,496
+Der Beweis ist Abzählen: Die Potenzen von b
+bilden einen Zyklus der Länge L aus Einheiten.
+
+95
+00:06:05,516 --> 00:06:08,900
+Es gibt nur φ(n) Einheiten,
+und bei zusammengesetztem n
+
+96
+00:06:08,920 --> 00:06:11,507
+ist φ(n) kleiner als n − 1.
+
+97
+00:06:11,527 --> 00:06:14,429
+Ein Zyklus der Länge n
+− 1 passt nicht hinein.
+
+98
+00:06:15,143 --> 00:06:19,026
+Nun zu 97: Die 96 Potenzen von 10 füllen
+
+99
+00:06:19,046 --> 00:06:21,288
+alle 96 Plätze genau aus.
+
+100
+00:06:21,828 --> 00:06:23,830
+Wir müssen nicht den
+ganzen Zyklus ablaufen.
+
+101
+00:06:23,850 --> 00:06:27,127
+Es genügt, dass b^(n−1) gleich 1 ist,
+
+102
+00:06:27,147 --> 00:06:30,353
+aber b hoch (n − 1)/q nicht gleich 1 ist,
+
+103
+00:06:30,373 --> 00:06:33,405
+für jede Primzahl q, die n − 1 teilt.
+
+104
+00:06:33,425 --> 00:06:35,900
+Dann ist die Ordnung kein echter Teiler.
+
+105
+00:06:36,100 --> 00:06:39,318
+Ein Zertifikat für 97 zur Basis 10.
+
+106
+00:06:39,338 --> 00:06:42,066
+96 ist 2⁵ · 3.
+
+107
+00:06:42,086 --> 00:06:44,174
+10 hoch 96 ist 1.
+
+108
+00:06:44,194 --> 00:06:48,628
+10 hoch 48 ist 96, also −1, nicht 1.
+
+109
+00:06:48,648 --> 00:06:51,483
+10 hoch 32 ist 61, nicht 1.
+
+110
+00:06:51,503 --> 00:06:53,167
+97 ist prim.
+
+111
+00:06:53,367 --> 00:06:57,375
+Das Zertifikat braucht, dass die
+Primzahlen 2 und 3 selbst prim sind,
+
+112
+00:06:57,395 --> 00:06:59,935
+und die lassen sich genauso zertifizieren.
+
+113
+00:06:59,955 --> 00:07:04,411
+Folgt man der Kette nach unten, entsteht ein
+Baum kleiner Prüfungen: Pratt-Zertifikat.
+
+114
+00:07:04,431 --> 00:07:07,013
+Jede Primzahl hat so einen kurzen Beweis.
+
+115
+00:07:09,213 --> 00:07:14,010
+Denk an das Geständnis: Index 1,
+eine volle Periode, beweist Primalität.
+
+116
+00:07:14,030 --> 00:07:18,059
+Unser Verdächtiger mit Periode 7 ist
+weit von einem Geständnis entfernt.
+
+117
+00:07:18,079 --> 00:07:24,284
+Sein Index ist 158 730. Wir brauchen
+Werkzeuge, die mit weniger auskommen.
+
+118
+00:07:27,767 --> 00:07:32,030
+Lucas braucht die vollständige
+Faktorisierung von n − 1.
+
+119
+00:07:32,050 --> 00:07:34,159
+Oft kennen wir nur einen Teil davon.
+
+120
+00:07:34,179 --> 00:07:36,828
+Der Satz von Pocklington
+sagt: Ein Teil genügt,
+
+121
+00:07:36,848 --> 00:07:39,492
+wenn er größer als die Wurzel aus n ist.
+
+122
+00:07:39,692 --> 00:07:42,313
+Diese Idee ist das Herz der Vorlesung.
+
+123
+00:07:42,333 --> 00:07:44,677
+Sei p ein beliebiger Primfaktor von n.
+
+124
+00:07:44,697 --> 00:07:51,051
+Ein ggT von 1 bedeutet: b hoch
+(n − 1)/q ist modulo p nicht 1.
+
+125
+00:07:51,071 --> 00:07:56,917
+Die Periode mod p enthält also die
+volle Potenz von q und teilt p − 1.
+
+126
+00:07:58,015 --> 00:08:02,439
+Jeder bestandene Test zwingt so
+jeden Primfaktor in eine Restklasse,
+
+127
+00:08:02,459 --> 00:08:05,884
+und mehrere Tests zwingen
+ihn in den Durchschnitt.
+
+128
+00:08:05,904 --> 00:08:08,333
+Schau dir das an 1801 an.
+
+129
+00:08:08,353 --> 00:08:13,171
+1800 ist 2³ · 3² · 5².
+
+130
+00:08:13,191 --> 00:08:15,347
+Nimm F gleich 72.
+
+131
+00:08:16,111 --> 00:08:21,384
+Basis 11: 11 hoch 900 ist −1,
+also ist der ggT gleich 1:
+
+132
+00:08:21,404 --> 00:08:24,641
+Jeder Primfaktor ist 1 modulo 8.
+
+133
+00:08:24,661 --> 00:08:27,282
+Nur 17 und 41 bleiben übrig.
+
+134
+00:08:27,302 --> 00:08:30,535
+11 hoch 600 liefert wieder ggT 1:
+
+135
+00:08:30,555 --> 00:08:33,404
+Jeder Primfaktor ist 1 modulo 9.
+
+136
+00:08:33,604 --> 00:08:36,225
+Zusammen: 1 modulo 72.
+
+137
+00:08:36,245 --> 00:08:39,208
+Der kleinste mögliche Primfaktor ist 73,
+
+138
+00:08:39,228 --> 00:08:42,450
+schon über der Wurzel aus 1801.
+
+139
+00:08:42,470 --> 00:08:46,115
+Eine zusammengesetzte Zahl hat aber
+einen Primfaktor unter ihrer Wurzel.
+
+140
+00:08:46,135 --> 00:08:48,611
+Also ist 1801 prim.
+
+141
+00:08:48,811 --> 00:08:55,080
+Und wenn ein ggT nicht 1 ist? Dann ist er
+ein echter Faktor von n: Der Test leckt.
+
+142
+00:08:55,100 --> 00:08:58,902
+Nimm die Carmichael-Zahl 561 zur Basis 2
+
+143
+00:08:58,922 --> 00:09:03,015
+und den Test für 5: 2 hoch 112, minus 1.
+
+144
+00:09:03,215 --> 00:09:08,887
+Modulo 3 und modulo 17 ist die
+Potenz 1; modulo 11 ist sie 4.
+
+145
+00:09:08,907 --> 00:09:14,749
+Der ggT ist also 3 · 17 = 51,
+und die Faktorisierung fällt heraus.
+
+146
+00:09:14,769 --> 00:09:18,759
+Das Leck tritt auf, sobald die Primfaktoren
+sich über die Periode uneinig sind.
+
+147
+00:09:18,959 --> 00:09:23,030
+Ein berühmter Spezialfall:
+Proth-Zahlen, k · 2 hoch m,
+
+148
+00:09:23,050 --> 00:09:25,911
+plus 1, mit k kleiner als 2 hoch m.
+
+149
+00:09:25,931 --> 00:09:30,003
+Die Zweierpotenz übersteigt die Wurzel,
+also entscheidet ein einziger Test.
+
+150
+00:09:30,023 --> 00:09:33,447
+113 ist 7 · 16 + 1,
+
+151
+00:09:33,467 --> 00:09:36,231
+und 3 hoch 56 ist −1.
+
+152
+00:09:36,431 --> 00:09:39,537
+Mit einem Schritt mehr reicht
+sogar die dritte Wurzel,
+
+153
+00:09:39,557 --> 00:09:42,167
+nach Brillhart, Lehmer und Selfridge.
+
+154
+00:09:42,187 --> 00:09:46,046
+Schreib n zur Basis F,
+mit den Ziffern c₂, c₁ und 1.
+
+155
+00:09:46,066 --> 00:09:50,354
+Ist c₁² − 4c₂ kein Quadrat,
+dann ist n prim.
+
+156
+00:09:50,554 --> 00:09:56,567
+Warum? Ein zusammengesetztes n wäre ein
+Produkt zweier Faktoren, aF + 1 und bF + 1.
+
+157
+00:09:56,587 --> 00:10:01,256
+Ausmultipliziert sind die Ziffern
+zur Basis F gleich a · b und a + b.
+
+158
+00:10:01,276 --> 00:10:05,245
+Dann ist c₁² − 4c₂ gleich (a − b)².
+
+159
+00:10:05,445 --> 00:10:10,519
+Ein Dezimalbeispiel: 1/239 hat Periode 7,
+
+160
+00:10:10,539 --> 00:10:15,614
+und 239 ist 4 · 49, plus 6 · 7,
+
+161
+00:10:15,634 --> 00:10:16,599
+plus 1.
+
+162
+00:10:16,619 --> 00:10:19,966
+6² − 16 ist 20, kein Quadrat.
+
+163
+00:10:19,986 --> 00:10:23,805
+Also ist 239 prim,
+bewiesen durch seine Periode.
+
+164
+00:10:29,267 --> 00:10:34,205
+Zurück zu den Lügnern. Ein schärferer
+Test steckt darin: Modulo einer Primzahl
+
+165
+00:10:34,225 --> 00:10:38,053
+hat 1 nur die Quadratwurzeln 1 und −1.
+
+166
+00:10:38,073 --> 00:10:42,017
+Ist x² gleich 1, so teilt p
+das Produkt (x − 1)(x + 1),
+
+167
+00:10:42,037 --> 00:10:44,452
+also einen der beiden Faktoren.
+
+168
+00:10:45,462 --> 00:10:47,976
+Modulo einer zusammengesetzten
+Zahl kann es mehr geben.
+
+169
+00:10:47,996 --> 00:10:51,742
+Modulo 341 ist 2⁵ gleich 32,
+
+170
+00:10:51,762 --> 00:10:53,881
+und 32² ist 1.
+
+171
+00:10:53,901 --> 00:10:58,049
+Diese unmögliche Wurzel entlarvt
+die Lüge, sogar die Faktoren:
+
+172
+00:10:58,069 --> 00:11:02,947
+31 und 33 haben mit n die
+Faktoren 31 und 11 gemeinsam.
+
+173
+00:11:03,147 --> 00:11:06,238
+Das nutzt der starke Test
+von Miller und Rabin.
+
+174
+00:11:06,258 --> 00:11:10,223
+Schreib n − 1 als 2 hoch s
+mal eine ungerade Zahl t.
+
+175
+00:11:10,243 --> 00:11:13,376
+Berechne b hoch t und
+quadriere immer wieder.
+
+176
+00:11:13,396 --> 00:11:18,355
+Bei einer Primzahl startet die Leiter
+bei 1 oder kommt kurz vor der 1
+
+177
+00:11:18,375 --> 00:11:18,837
+durch −1.
+
+178
+00:11:19,037 --> 00:11:22,319
+Bestehen Zusammengesetzte dennoch,
+sind sie starke Pseudoprimzahlen.
+
+179
+00:11:22,339 --> 00:11:29,888
+Zur Basis 2 sind die
+ersten 2047, 3277, 4033.
+
+180
+00:11:29,908 --> 00:11:33,681
+Zur Basis 10: 9, 91, 1729.
+
+181
+00:11:33,701 --> 00:11:38,160
+Und bei ungeradem zusammengesetztem n ist
+höchstens ein Viertel der Basen starke Lügner.
+
+182
+00:11:38,360 --> 00:11:44,502
+Nun die Brücke zu den Dezimalzahlen.
+Angenommen, L teilt n − 1 und ist gerade.
+
+183
+00:11:44,522 --> 00:11:50,168
+Dann besteht der starke Test zur Basis
+10 genau dann, wenn 10 hoch L/2 gleich
+
+184
+00:11:50,188 --> 00:11:54,656
+−1 ist: genau wenn sich die beiden
+Periodenhälften zu Neunen addieren.
+
+185
+00:11:54,856 --> 00:11:57,690
+Warum? Die Leiter erreicht
+die 1 erstmals auf Höhe L,
+
+186
+00:11:57,710 --> 00:12:02,661
+also ist die Sprosse darunter 10
+hoch L/2, und sie muss −1 sein.
+
+187
+00:12:02,681 --> 00:12:06,288
+Und der Periodenblock
+zerfällt in (10^h − 1),
+
+188
+00:12:06,308 --> 00:12:09,039
+mal (10^h + 1), durch n.
+
+189
+00:12:09,239 --> 00:12:12,461
+Sieh dir 1/91 an: 010, 989.
+
+190
+00:12:12,481 --> 00:12:19,257
+010 plus 989 ist 999. Der Halbweg-Test ist
+bestanden, und 91 ist zusammengesetzt.
+
+191
+00:12:19,277 --> 00:12:24,083
+Midys Neunen sind ein
+verkleideter starker Test: schön,
+
+192
+00:12:24,103 --> 00:12:27,317
+und auf genau dieselbe Weise zu täuschen.
+
+193
+00:12:32,800 --> 00:12:36,872
+Warum nur Hälften? Der Satz von Midy
+gilt für beliebig viele Blöcke.
+
+194
+00:12:36,892 --> 00:12:38,484
+1/7 in Dritteln:
+
+195
+00:12:38,504 --> 00:12:42,521
+14 plus 28 plus 57 ist 99.
+
+196
+00:12:42,541 --> 00:12:48,561
+Die q Blöcke ergeben ein Vielfaches
+von (10^h − 1) genau dann, wenn n
+
+197
+00:12:48,581 --> 00:12:52,355
+das q-te Kreisteilungspolynom
+bei 10 hoch h teilt.
+
+198
+00:12:52,555 --> 00:12:56,051
+Der Halbweg-Test hat also für
+jede Primzahl q einen Verwandten.
+
+199
+00:12:56,071 --> 00:12:59,246
+Schreib n − 1 als q hoch a mal t.
+
+200
+00:12:59,266 --> 00:13:03,850
+Starte mit b hoch t und
+potenziere immer wieder mit q.
+
+201
+00:13:03,870 --> 00:13:07,732
+Eine Primzahl kommt kurz vor der 1
+an einer Kreisteilungswurzel vorbei.
+
+202
+00:13:07,932 --> 00:13:12,153
+Warum muss sie das? Nimm die
+Sprosse y kurz vor der ersten 1.
+
+203
+00:13:12,173 --> 00:13:14,794
+y ist nicht 1, aber y hoch q schon.
+
+204
+00:13:14,814 --> 00:13:19,974
+Modulo einer Primzahl ist (y − 1)
+mal dem Kreisteilungswert null.
+
+205
+00:13:19,994 --> 00:13:24,155
+Da y − 1 nicht null ist,
+ist es der Kreisteilungswert.
+
+206
+00:13:24,355 --> 00:13:29,585
+Zusammengesetzte, die bestehen, sind q-starke
+Pseudoprimzahlen: für q = 3 zur Basis 10
+
+207
+00:13:29,605 --> 00:13:33,888
+91, 259, 451.
+
+208
+00:13:33,908 --> 00:13:38,980
+Der Lohn fürs Bestehen, nach Castillo,
+Garcia-Pulgarin und Velasquez-Soto:
+
+209
+00:13:39,000 --> 00:13:44,383
+Eine Wurzel auf Höhe j zwingt jeden
+Primfaktor, 1 modulo q hoch j zu sein.
+
+210
+00:13:44,870 --> 00:13:47,507
+Der Beweis ist wieder Pocklingtons Idee:
+
+211
+00:13:47,527 --> 00:13:51,737
+Modulo jedem Primfaktor hat die
+Sprosse genau die Ordnung q.
+
+212
+00:13:51,757 --> 00:13:56,746
+Beispiel: 1459 minus 1 ist 2 · 3⁶.
+
+213
+00:13:56,766 --> 00:13:59,572
+Zur Basis 2 erscheint
+die Wurzel auf Höhe 5,
+
+214
+00:13:59,592 --> 00:14:03,572
+also ist jeder Primfaktor 1 modulo 243.
+
+215
+00:14:03,772 --> 00:14:08,270
+Nun verlange jede Blockteilung zugleich:
+die totale Midy-Eigenschaft.
+
+216
+00:14:08,290 --> 00:14:13,599
+Eine Prüfung je Primfaktor genügt: Jeder
+braucht dieselbe Periode wie n selbst.
+
+217
+00:14:13,619 --> 00:14:16,177
+Solche Zahlen sind Überpseudoprimzahlen.
+
+218
+00:14:16,197 --> 00:14:19,908
+2047 ist 23 · 89,
+
+219
+00:14:19,928 --> 00:14:22,939
+und alle drei haben zur
+Basis 2 die Periode 11.
+
+220
+00:14:23,139 --> 00:14:28,042
+Eine Überpseudoprimzahl besteht den starken
+Test und jede q-Leiter ihrer Basis.
+
+221
+00:14:28,062 --> 00:14:35,372
+Und da ist wieder unser
+Verdächtiger: 1 111 111 ist 239
+
+222
+00:14:35,392 --> 00:14:40,198
+mal 4649, und beide haben Periode 7.
+
+223
+00:14:40,218 --> 00:14:42,587
+Er besteht alles,
+was Basis 10 fragen kann.
+
+224
+00:14:48,200 --> 00:14:50,416
+Nun die erste harte Frage.
+
+225
+00:14:50,436 --> 00:14:53,099
+Angenommen, jemand gibt
+dir die exakte Periode.
+
+226
+00:14:53,119 --> 00:14:55,591
+Nicht geraten: ein garantierter Wert.
+
+227
+00:14:55,611 --> 00:14:58,104
+Ist L dann ein guter Primzahltest?
+
+228
+00:14:58,124 --> 00:15:01,432
+Am klarsten fragt man das an
+der Tabelle der Repunits.
+
+229
+00:15:01,632 --> 00:15:07,517
+Jede Primzahl mit Dezimalperiode k teilt
+den k-ten Kreisteilungswert bei 10.
+
+230
+00:15:07,537 --> 00:15:11,177
+Kamadas Tabellen listen die
+Faktorisierungen dieser Zahlen,
+
+231
+00:15:11,197 --> 00:15:13,827
+für k bis über 70 000.
+
+232
+00:15:13,847 --> 00:15:15,764
+Für jeden Faktor in der Tabelle
+
+233
+00:15:15,784 --> 00:15:19,864
+kennt man also die Periode,
+bevor man weiß, ob er prim ist.
+
+234
+00:15:20,064 --> 00:15:26,145
+Die schlechte Nachricht ist ein Satz:
+Teilt N den k-ten Kreisteilungswert und ist
+
+235
+00:15:26,165 --> 00:15:31,944
+teilerfremd zu 10k, so hat jeder
+Teiler von N genau die Periode k.
+
+236
+00:15:31,964 --> 00:15:35,562
+Jeder zusammengesetzte Teiler
+ist also Fermat-Pseudoprimzahl,
+
+237
+00:15:35,582 --> 00:15:39,559
+stark pseudoprim und total
+Midy, alles zur Basis 10.
+
+238
+00:15:39,759 --> 00:15:44,925
+Halte an und rate:
+Der Kreisteilungswert für k = 13 hat drei
+
+239
+00:15:44,945 --> 00:15:49,775
+Primfaktoren: 53, 79
+
+240
+00:15:49,795 --> 00:15:54,199
+und 265 371 653.
+
+241
+00:15:54,219 --> 00:15:55,990
+Multipliziere zwei davon.
+
+242
+00:15:56,531 --> 00:15:59,113
+Welche Tests zur Basis
+10 besteht das Produkt?
+
+243
+00:16:03,813 --> 00:16:05,751
+Sie alle bestehen alles.
+
+244
+00:16:05,771 --> 00:16:10,370
+4187, also 53 · 79,
+
+245
+00:16:10,390 --> 00:16:15,433
+hat Periode 13 und besteht Fermat,
+stark und total Midy zur Basis 10.
+
+246
+00:16:15,453 --> 00:16:18,662
+Ich habe jeden zusammengesetzten
+Teiler meiner Tabelle geprüft,
+
+247
+00:16:18,682 --> 00:16:22,749
+bis k = 40: keine Ausnahme,
+wie der Satz sagt.
+
+248
+00:16:22,949 --> 00:16:25,080
+Was beweist also eine bekannte Periode?
+
+249
+00:16:25,100 --> 00:16:28,617
+Nur, dass jeder Primfaktor 1 modulo k ist.
+
+250
+00:16:28,637 --> 00:16:32,110
+Das beweist Primalität,
+wenn k² größer als N ist, oder,
+
+251
+00:16:32,130 --> 00:16:35,716
+mit dem Kubikwurzel-Schritt,
+wenn k³ größer als N ist.
+
+252
+00:16:35,736 --> 00:16:40,107
+53 und 79 sind durch
+Periode 13 zertifiziert.
+
+253
+00:16:40,127 --> 00:16:43,477
+265 Millionen liegen
+weit außer Reichweite.
+
+254
+00:16:44,088 --> 00:16:51,190
+Das Beispiel der Arbeit ist eine Zeile
+aus Kamadas Tabelle: k = 71 401.
+
+255
+00:16:51,210 --> 00:16:57,991
+Der erste Faktor, 856 813, ist 12 · k + 1.
+
+256
+00:16:58,011 --> 00:17:01,318
+k² ist größer, also beweist
+die Periode, dass er prim ist.
+
+257
+00:17:01,518 --> 00:17:06,187
+Der zweite Faktor hat 18 Ziffern
+und ist schon größer als k³.
+
+258
+00:17:06,207 --> 00:17:11,047
+Und der Kofaktor C hat 64 877 Ziffern.
+
+259
+00:17:11,067 --> 00:17:13,197
+Seine Periode ist exakt bekannt.
+
+260
+00:17:13,217 --> 00:17:16,375
+Als Indiz für Primalität
+ist sie fast wertlos.
+
+261
+00:17:16,575 --> 00:17:21,101
+Zum Vergleich eine lange Periode: Ist L
+gleich (n − 1)/d mit kleinem Index d,
+
+262
+00:17:21,121 --> 00:17:26,002
+so ist die Information enorm:
+Bis Index 64 gibt es überhaupt nur
+
+263
+00:17:26,022 --> 00:17:28,946
+234 zusammengesetzte Zahlen.
+
+264
+00:17:28,966 --> 00:17:34,961
+Index 158 000 sagt fast nichts;
+Index 4 fast alles.
+
+265
+00:17:41,433 --> 00:17:44,716
+Die zweite harte Frage:
+Wie findet man L überhaupt?
+
+266
+00:17:44,736 --> 00:17:48,348
+Am einfachsten: schriftlich
+dividieren und zählen,
+
+267
+00:17:48,368 --> 00:17:50,450
+bis der Rest wieder 1 ist.
+
+268
+00:17:50,470 --> 00:17:53,795
+Das braucht L Schritte,
+und L kann so groß wie n sein.
+
+269
+00:17:53,815 --> 00:17:56,120
+Zehn Ziffern heißen Milliarden Schritte.
+
+270
+00:17:56,320 --> 00:17:59,453
+Babystep-Giantstep tauscht
+Speicher gegen Zeit.
+
+271
+00:17:59,473 --> 00:18:03,502
+Speichere die ersten √n Potenzen
+von b: die kleinen Schritte.
+
+272
+00:18:03,522 --> 00:18:06,563
+Dann springe jeweils um √n voran,
+
+273
+00:18:06,583 --> 00:18:09,941
+die Riesenschritte, bis du auf
+einem gespeicherten Wert landest.
+
+274
+00:18:09,961 --> 00:18:12,415
+Etwa 2 · √n Operationen.
+
+275
+00:18:12,615 --> 00:18:16,942
+Pollards Rho- und Känguru-Methoden
+leisten das fast ohne Speicher:
+
+276
+00:18:16,962 --> 00:18:20,974
+Sie laufen pseudozufällig, bis sich
+der Pfad in den Schwanz beißt.
+
+277
+00:18:20,994 --> 00:18:23,367
+Sutherlands Methoden sind oft besser,
+
+278
+00:18:23,387 --> 00:18:28,343
+doch kein klassisches Verfahren läuft
+in polynomieller Zeit in der Zahl der
+
+279
+00:18:28,363 --> 00:18:29,016
+Ziffern.
+
+280
+00:18:29,216 --> 00:18:34,120
+Viel schneller geht es mit einem
+Vielfachen von L samt Faktorisierung.
+
+281
+00:18:34,140 --> 00:18:37,380
+Bei primem n ist dieses Vielfache n − 1.
+
+282
+00:18:37,400 --> 00:18:41,237
+Streiche Primfaktoren einzeln,
+solange die Potenz 1 bleibt.
+
+283
+00:18:41,257 --> 00:18:44,799
+Eine Handvoll modularer Potenzen
+liefert die exakte Ordnung.
+
+284
+00:18:44,999 --> 00:18:47,620
+Bei zusammengesetztem
+Modul kommt der Haken.
+
+285
+00:18:47,640 --> 00:18:49,970
+Das nützliche Vielfache ist λ(n),
+
+286
+00:18:49,990 --> 00:18:54,528
+und für λ musst du n faktorisieren,
+und dann jedes p − 1.
+
+287
+00:18:54,548 --> 00:18:59,476
+Die Periode modulo unfaktorisiertem n zu
+finden, läuft aufs Faktorisieren hinaus.
+
+288
+00:18:59,676 --> 00:19:04,342
+Wie schwer ist das? Probedivision und
+Pollards Rho kosten etwa die Wurzel
+
+289
+00:19:04,362 --> 00:19:07,396
+des kleinsten Primfaktors oder mehr.
+
+290
+00:19:07,416 --> 00:19:12,415
+Lenstras Methode mit elliptischen Kurven
+ist subexponentiell in dessen Größe,
+
+291
+00:19:12,435 --> 00:19:16,206
+das quadratische und das
+Zahlkörpersieb in der Größe von n.
+
+292
+00:19:16,406 --> 00:19:18,601
+Die Verbindung gilt auch umgekehrt.
+
+293
+00:19:18,621 --> 00:19:22,308
+Könnte man Perioden modulo n finden,
+könnte man n faktorisieren.
+
+294
+00:19:22,328 --> 00:19:25,680
+Finde die Periode einer Basis und
+betrachte die Potenz auf halbem Weg,
+
+295
+00:19:25,700 --> 00:19:30,820
+wie bei 341: Eine zusätzliche Wurzel
+aus 1 liefert dir die Faktoren.
+
+296
+00:19:31,020 --> 00:19:34,281
+Genau das macht Shors Quantenalgorithmus.
+
+297
+00:19:34,301 --> 00:19:39,364
+Ein Quantencomputer findet Perioden in
+polynomieller Zeit in der Ziffernzahl,
+
+298
+00:19:39,384 --> 00:19:43,365
+und der klassische ggT-Schritt
+macht daraus Faktoren.
+
+299
+00:19:43,385 --> 00:19:47,972
+Klassisch bleiben Ordnung finden
+und Faktorisieren gleich schwer.
+
+300
+00:19:48,172 --> 00:19:51,625
+Der Kontrast: Primalität
+zu entscheiden ist leicht.
+
+301
+00:19:51,645 --> 00:19:55,653
+Eine Miller-Rabin-Runde kostet
+etwa die Ziffernzahl hoch 3.
+
+302
+00:19:55,673 --> 00:20:01,259
+Baillie-PSW ergänzt einen Lucas-Test;
+keine Zusammengesetzte täuscht ihn bisher.
+
+303
+00:20:01,279 --> 00:20:05,461
+ECPP und AKS liefern Beweise
+in polynomieller Zeit.
+
+304
+00:20:05,661 --> 00:20:09,476
+Hier das Rennen in einem Diagramm:
+Operationen gegen Ziffern,
+
+305
+00:20:09,496 --> 00:20:14,298
+logarithmisch, nach
+Standardschätzungen aus der Literatur.
+
+306
+00:20:14,318 --> 00:20:18,871
+Naives Zählen steigt als steile Wand,
+Wurzelverfahren halb so steil,
+
+307
+00:20:18,891 --> 00:20:22,852
+die Siebe biegen ab, die Primzahltests
+heben kaum vom Boden ab.
+
+308
+00:20:24,150 --> 00:20:28,520
+Und das habe ich auf diesem Rechner
+gemessen, auf einem Kern, in Sekunden,
+
+309
+00:20:28,540 --> 00:20:33,790
+in einem eigenen Feld: Echte Programme
+haben Konstanten, die Formeln ignorieren.
+
+310
+00:20:33,810 --> 00:20:37,048
+Schrittweise, Babystep-Giantstep,
+Faktorisieren
+
+311
+00:20:37,068 --> 00:20:40,210
+und Primzahltests bis 1000 Ziffern.
+
+312
+00:20:40,410 --> 00:20:42,125
+Die Lehre für unseren Werkzeugkasten:
+
+313
+00:20:42,145 --> 00:20:46,424
+Berechne nie eine Periode nur,
+um sie in einen Primzahltest zu stecken.
+
+314
+00:20:46,444 --> 00:20:49,406
+Der Werkzeugkasten glänzt,
+wenn die Periode gratis kommt,
+
+315
+00:20:49,426 --> 00:20:53,143
+aus der Struktur des Problems,
+wie bei den Repunit-Tabellen.
+
+316
+00:20:58,600 --> 00:21:02,228
+Der Autor des Werkzeugkastens fragte:
+Was ist die beste Rettung,
+
+317
+00:21:02,248 --> 00:21:06,768
+mit Fermat und verallgemeinertem Midy
+in zwei oder drei Zahlensystemen?
+
+318
+00:21:06,788 --> 00:21:10,347
+Ist das nicht ein Miller-Rabin-Test
+mit q ungleich 2?
+
+319
+00:21:10,367 --> 00:21:12,651
+Ja, und wir können messen, wie gut er ist.
+
+320
+00:21:12,851 --> 00:21:17,947
+Die q-Leitern brauchen kein L,
+nur dass q die Zahl n − 1 teilt.
+
+321
+00:21:17,967 --> 00:21:24,684
+Sieh zwei davon an 4681
+= 31 · 151 zur Basis 2.
+
+322
+00:21:24,704 --> 00:21:27,435
+Die 2-Leiter startet bei 1:
+stark bestanden.
+
+323
+00:21:27,635 --> 00:21:31,472
+Die 3-Leiter springt
+von 1024 direkt auf 1.
+
+324
+00:21:31,492 --> 00:21:33,325
+Das ist eine dritte Wurzel aus 1,
+
+325
+00:21:33,345 --> 00:21:37,612
+aber keine Nullstelle des dritten
+Kreisteilungspolynoms: illegal.
+
+326
+00:21:37,632 --> 00:21:41,874
+Der ggT von 1023 und n ist 31.
+
+327
+00:21:41,894 --> 00:21:44,199
+Der Lügner ist ertappt
+und verrät einen Faktor.
+
+328
+00:21:44,448 --> 00:21:49,216
+Allgemein heißt Bestehen der q-Leiter:
+Die q-Potenz in der Periode von b
+
+329
+00:21:49,236 --> 00:21:52,125
+ist modulo jedem Primfaktor gleich.
+
+330
+00:21:52,145 --> 00:21:57,241
+Alle Leitern zu bestehen heißt: Die ganze
+Periode ist überall gleich: total Midy.
+
+331
+00:21:57,261 --> 00:22:00,504
+Die Rettung mit einer Basis ist
+der Überpseudoprimzahl-Test.
+
+332
+00:22:00,704 --> 00:22:03,197
+Wie viele Lügner entfernt jede Leiter?
+
+333
+00:22:03,217 --> 00:22:08,177
+Bei zwei Primfaktoren schrumpft
+der q-Anteil der Lügner auf
+
+334
+00:22:08,197 --> 00:22:12,895
+1 + (q − 1)² von q²: die Hälfte
+für 2, fünf Neuntel für 3,
+
+335
+00:22:12,915 --> 00:22:15,438
+17/25 für 5.
+
+336
+00:22:15,458 --> 00:22:17,102
+Größere q schneiden weniger.
+
+337
+00:22:17,302 --> 00:22:19,795
+Bei 91: 36 Fermat-Lügner,
+
+338
+00:22:19,815 --> 00:22:23,315
+18 starke Lügner, 10,
+die jede Leiter bestehen.
+
+339
+00:22:23,335 --> 00:22:26,297
+Der starke Test kann ein
+Viertel der Basen übrig lassen.
+
+340
+00:22:26,317 --> 00:22:29,663
+Mit allen Leitern ist der Anteil
+nie größer als ein Sechstel,
+
+341
+00:22:29,683 --> 00:22:32,458
+außer bei 9, 15 und 25.
+
+342
+00:22:32,478 --> 00:22:34,804
+Ein echter, aber bescheidener Gewinn.
+
+343
+00:22:35,004 --> 00:22:39,947
+Warum ein Sechstel? Es überleben
+die Basen, deren Periode L den
+
+344
+00:22:39,967 --> 00:22:43,975
+gemeinsamen Teiler G teilt,
+je φ(L) hoch k für jedes L,
+
+345
+00:22:43,995 --> 00:22:47,741
+höchstens 2^(1−k) · g^k.
+
+346
+00:22:47,941 --> 00:22:51,927
+Schreib jedes p − 1 als g
+· u, mit verschiedenen u.
+
+347
+00:22:51,947 --> 00:22:56,408
+Dann ist der Anteil höchstens
+2^(1−k) durch das Produkt der
+
+348
+00:22:56,428 --> 00:22:59,723
+u, und nur die kleinsten Produkte
+muss man genauer ansehen:
+
+349
+00:22:59,743 --> 00:23:02,593
+Bei ihnen bleibt 21 bei
+genau einem Sechstel.
+
+350
+00:23:02,793 --> 00:23:07,127
+Was beweist ein Bestehen? Eine nichttriviale
+Wurzel auf Höhe c zwingt jeden
+
+351
+00:23:07,147 --> 00:23:10,172
+Primfaktor, 1 modulo q hoch c zu sein.
+
+352
+00:23:10,192 --> 00:23:13,581
+Bei mehreren Basen nimm das kgV.
+
+353
+00:23:13,601 --> 00:23:16,805
+Über der Wurzel aus n ist
+das Pocklingtons Beweis;
+
+354
+00:23:16,825 --> 00:23:19,746
+über der dritten Wurzel entscheidet
+der Kubikwurzel-Schritt.
+
+355
+00:23:19,946 --> 00:23:25,460
+Bei einer Primzahl erreichen k Zufallsbasen
+die volle Potenz jedes q mit mindestens
+
+356
+00:23:25,480 --> 00:23:31,591
+Wahrscheinlichkeit 1/ζ(k): 61 %
+bei zwei Basen, 83 % bei drei.
+
+357
+00:23:31,611 --> 00:23:35,835
+Dann ist der erzwungene Modul
+ganz n − 1: ein Lucas-Beweis.
+
+358
+00:23:36,035 --> 00:23:40,580
+Der Haken: Um den Modul aufzubauen,
+musst du n − 1 faktorisieren;
+
+359
+00:23:40,600 --> 00:23:44,587
+sonst sieht die Rettung nur
+seinen kleinen, glatten Teil.
+
+360
+00:23:44,607 --> 00:23:48,463
+Ohne Perioden ist die Rettung
+die (n − 1)-Methode plus ein
+
+361
+00:23:48,483 --> 00:23:50,603
+etwas schärferer Miller-Rabin.
+
+362
+00:23:50,803 --> 00:23:54,000
+Nun seien die Perioden in
+zwei oder drei Basen bekannt.
+
+363
+00:23:54,020 --> 00:23:59,542
+Der kombinierte Index ist n −
+1 durch das kgV der Perioden.
+
+364
+00:23:59,562 --> 00:24:04,914
+Zusammengesetzt ist er ein Vielfaches von
+d_λ, mindestens 4, in endlicher Zeile.
+
+365
+00:24:04,934 --> 00:24:07,089
+Bei Primzahlen ist er oft 1.
+
+366
+00:24:07,289 --> 00:24:12,367
+Wie oft? Unter allen 664 000
+Primzahlen unter 10 Millionen
+
+367
+00:24:12,387 --> 00:24:16,801
+liefert Basis 2 allein
+Index 1 für etwa 37 %.
+
+368
+00:24:16,821 --> 00:24:19,860
+Die Basen 2 und 3 liefern 70 %; 2,
+
+369
+00:24:19,880 --> 00:24:24,651
+3 und 5 liefern 86 %, ohne Index über 56.
+
+370
+00:24:24,851 --> 00:24:28,987
+Zuletzt der Trichter: alle ungeraden
+Zusammengesetzten unter 2 Milliarden.
+
+371
+00:24:29,007 --> 00:24:33,270
+Fermat zur Basis 2 lässt 7536 durch.
+
+372
+00:24:33,290 --> 00:24:39,359
+Der starke Test behält 1681,
+die Leitern für 2 und 3 1098,
+
+373
+00:24:39,379 --> 00:24:44,022
+mit 5 sind es 981, mit allen 872.
+
+374
+00:24:44,222 --> 00:24:46,987
+Nimm eine zweite Basis,
+3, mit allen Leitern:
+
+375
+00:24:47,007 --> 00:24:53,051
+20 Überlebende, der erste ist 5 173 601.
+
+376
+00:24:53,071 --> 00:25:01,068
+Nimm eine dritte Basis, 5:
+ein Überlebender, 960 946 321.
+
+377
+00:25:01,088 --> 00:25:02,923
+Keiner übersteht den Größenschritt.
+
+378
+00:25:04,246 --> 00:25:08,532
+Schau auf den ersten Überlebenden:
+Das kgV seiner beiden Perioden ist
+
+379
+00:25:08,552 --> 00:25:11,603
+928, über der dritten Wurzel.
+
+380
+00:25:11,623 --> 00:25:15,823
+Zur Basis 928 lauten
+seine Ziffern 6, 7, 1.
+
+381
+00:25:15,843 --> 00:25:19,578
+7² − 24 ist 25, ein Quadrat,
+
+382
+00:25:19,598 --> 00:25:23,438
+und heraus fallen 929 und 5569.
+
+383
+00:25:23,638 --> 00:25:25,641
+Wie weit reicht jeder Test?
+
+384
+00:25:25,661 --> 00:25:28,410
+Suche die kleinste Zusammengesetzte,
+die durchschlüpft.
+
+385
+00:25:28,430 --> 00:25:33,828
+Mit Basis 2 allein ist es 2047,
+egal wie viele Leitern wir nehmen.
+
+386
+00:25:34,028 --> 00:25:38,508
+Mit 2 und 3 versagt der starke
+Test erstmals bei etwa 1,4
+
+387
+00:25:38,528 --> 00:25:42,153
+Millionen, mit den Leitern
+bei 5,2 Millionen.
+
+388
+00:25:42,173 --> 00:25:45,964
+Mit 2, 3 und 5 wächst die
+Reichweite von 25 Millionen
+
+389
+00:25:45,984 --> 00:25:48,125
+auf 960 Millionen.
+
+390
+00:25:48,891 --> 00:25:52,577
+Das Beispiel des Autors, 13, 17 und 37,
+
+391
+00:25:52,597 --> 00:25:54,840
+reicht bis 2,1 Milliarden.
+
+392
+00:25:54,860 --> 00:25:59,088
+Dürfen wir drei Basen frei wählen,
+Primzahlen unter 100 oder die 10,
+
+393
+00:25:59,108 --> 00:26:04,184
+reicht der starke Test bis 4,8
+Milliarden mit 2, 7 und 61.
+
+394
+00:26:04,384 --> 00:26:09,543
+Die Leitern reichen bis 174
+Milliarden, mit 3, 5 und 10.
+
+395
+00:26:09,563 --> 00:26:13,844
+Jeder dieser Durchschlüpfer hat
+dieselbe Form: zwei Primzahlen, p,
+
+396
+00:26:13,864 --> 00:26:17,223
+und ein kleines Vielfaches
+von p − 1, plus 1.
+
+397
+00:26:17,423 --> 00:26:20,044
+Mehr Basen helfen mehr als mehr Leitern.
+
+398
+00:26:20,064 --> 00:26:24,459
+Doch kennt man die Primfaktoren von
+n − 1, sind die Leitern fast gratis.
+
+399
+00:26:24,659 --> 00:26:28,522
+Das Urteil ist klar:
+Mit exakten Perioden in drei Basen
+
+400
+00:26:28,542 --> 00:26:31,142
+ist der Test fast immer ein Beweis.
+
+401
+00:26:31,162 --> 00:26:36,058
+Ohne sie ist es die (n − 1)-Methode
+plus Miller-Rabin für jedes q:
+
+402
+00:26:36,078 --> 00:26:40,759
+der Keim der Kreisteilungstests
+von Adleman, Pomerance und Rumely.
+
+403
+00:26:40,779 --> 00:26:42,529
+Der Preis sind die Perioden.
+
+404
+00:26:49,767 --> 00:26:52,345
+Sammeln wir die Indizien auf einer Seite.
+
+405
+00:26:52,365 --> 00:26:57,781
+Gegeben n, eine Basis und die exakte
+Periode: Ist L gleich n − 1, ist n prim.
+
+406
+00:26:57,801 --> 00:27:01,531
+Teilt L die Zahl n − 1 nicht,
+ist n zusammengesetzt.
+
+407
+00:27:01,551 --> 00:27:05,221
+Teilt L sie, ist n prim
+oder Fermat-pseudoprim.
+
+408
+00:27:05,421 --> 00:27:09,088
+Hälften ergeben Neunen:
+prim oder stark pseudoprim.
+
+409
+00:27:09,108 --> 00:27:13,713
+Jeder Primfaktor mit gleicher Periode:
+prim oder überpseudoprim.
+
+410
+00:27:13,733 --> 00:27:18,615
+Eine q-Midy-Wurzel: Jeder Primfaktor
+ist 1 modulo einer Potenz von q.
+
+411
+00:27:18,635 --> 00:27:21,058
+Ein erzwungener Modul über der Wurzel,
+
+412
+00:27:21,078 --> 00:27:25,014
+oder über der dritten Wurzel mit
+nichtquadratischer Diskriminante: prim.
+
+413
+00:27:25,214 --> 00:27:27,783
+Und die letzte Zeile: Ist der Index klein,
+
+414
+00:27:27,803 --> 00:27:31,697
+ist n prim, bis auf
+endlich viele Ausnahmen.
+
+415
+00:27:31,717 --> 00:27:35,319
+Index 158 000: schwaches Indiz.
+
+416
+00:27:35,339 --> 00:27:38,302
+Index 4: 9 ist die
+einzige Zusammengesetzte.
+
+417
+00:27:38,322 --> 00:27:40,968
+Der Index entscheidet,
+wie viel eine Periode beweist.
+
+418
+00:27:44,128 --> 00:27:47,837
+In der nächsten Vorlesung sortieren wir
+jede ungerade Zahl nach diesem Index.
+
+419
+00:27:47,857 --> 00:27:50,095
+Die Primzahlen verteilen
+sich auf alle Zeilen.
+
+420
+00:27:50,115 --> 00:27:54,097
+Die Zusammengesetzten drängen sich in
+endliche Zeilen, vollständig auflistbar,
+
+421
+00:27:54,117 --> 00:27:55,488
+bis 64.
+
+422
+00:27:55,508 --> 00:27:56,618
+Bis dann.

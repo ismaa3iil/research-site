@@ -1,0 +1,1729 @@
+1
+00:00:00,300 --> 00:00:05,043
+Divide one by forty-one.
+You get zero point, 02439,
+
+2
+00:00:05,063 --> 00:00:09,577
+and then 02439 again, and again, for ever.
+
+3
+00:00:09,597 --> 00:00:13,242
+Five digits on repeat.
+Nothing alarming so far.
+
+4
+00:00:13,262 --> 00:00:18,319
+But inside this little rhythm hides a
+question that sounds impossible to answer.
+
+5
+00:00:18,519 --> 00:00:22,889
+Which other primes repeat after
+exactly five digits? A handful?
+
+6
+00:00:22,909 --> 00:00:26,448
+Infinitely many? The answer: exactly one more.
+
+7
+00:00:26,468 --> 00:00:31,116
+Two hundred seventy-one. Not one that
+we happen to have found so far; one,
+
+8
+00:00:31,136 --> 00:00:32,054
+for ever.
+
+9
+00:00:32,074 --> 00:00:35,851
+By the end of this lecture, that
+will be a one-line calculation.
+
+10
+00:00:38,751 --> 00:00:42,695
+Second mystery. One over seven
+repeats after six digits.
+
+11
+00:00:42,715 --> 00:00:47,000
+One over seven squared needs
+forty-two, seven times as many.
+
+12
+00:00:47,020 --> 00:00:49,427
+Prime after prime behaves like that.
+
+13
+00:00:49,447 --> 00:00:53,303
+But one over four hundred eighty-seven
+repeats after four hundred
+
+14
+00:00:53,323 --> 00:00:55,674
+eighty-six digits, and its square?
+
+15
+00:00:55,694 --> 00:00:57,824
+Also four hundred eighty-six.
+
+16
+00:00:57,844 --> 00:00:59,274
+Something got stuck.
+
+17
+00:00:59,474 --> 00:01:04,250
+Both mysteries come from one small
+machine, hidden inside every fraction.
+
+18
+00:01:04,270 --> 00:01:06,385
+It is a clock. Not a clock that adds,
+
+19
+00:01:06,405 --> 00:01:09,622
+like the one on your wall,
+but one that multiplies.
+
+20
+00:01:09,642 --> 00:01:11,798
+Let us open the case, gear by gear,
+
+21
+00:01:11,818 --> 00:01:15,232
+and derive everything we
+need from school arithmetic.
+
+22
+00:01:18,700 --> 00:01:21,833
+Divide one by seven, the
+way you learned at school.
+
+23
+00:01:21,853 --> 00:01:26,053
+Bring down a zero: ten. Seven
+goes once, remainder three.
+
+24
+00:01:26,073 --> 00:01:30,486
+Bring down a zero: thirty. Seven
+goes four times, remainder two.
+
+25
+00:01:30,506 --> 00:01:33,063
+Then twenty: twice, remainder six.
+
+26
+00:01:33,083 --> 00:01:35,836
+Watch what we write down,
+and watch what we keep.
+
+27
+00:01:36,036 --> 00:01:39,830
+For its next step the machine
+needs only the current remainder.
+
+28
+00:01:39,850 --> 00:01:41,874
+Not the digits already written.
+
+29
+00:01:41,894 --> 00:01:45,902
+A remainder goes in; a digit
+and a new remainder come out.
+
+30
+00:01:45,922 --> 00:01:50,893
+One rule: multiply by ten, then take
+away as many sevens as you can.
+
+31
+00:01:51,093 --> 00:01:53,799
+So let us seat the remainders around a dial.
+
+32
+00:01:53,819 --> 00:01:55,866
+Seven seats, numbered zero to six,
+
+33
+00:01:55,886 --> 00:01:59,193
+and one hand that points
+at the current remainder.
+
+34
+00:01:59,213 --> 00:02:02,090
+It starts at one, because we are dividing one.
+
+35
+00:02:02,110 --> 00:02:05,716
+Every tick multiplies by ten
+and wraps around the dial.
+
+36
+00:02:05,916 --> 00:02:08,996
+And the digit? Take a thread
+ten times as long as the
+
+37
+00:02:09,016 --> 00:02:11,651
+remainder, and wind it around the dial.
+
+38
+00:02:11,671 --> 00:02:15,423
+From three: thirty units, four
+full turns, two left over.
+
+39
+00:02:15,443 --> 00:02:17,467
+The full turns are the digit.
+
+40
+00:02:17,487 --> 00:02:19,578
+Where the thread ends is the next seat.
+
+41
+00:02:19,778 --> 00:02:24,298
+Now let it run. One, three, two,
+six, four, five, and back to one.
+
+42
+00:02:24,318 --> 00:02:26,662
+The hand has returned to its first seat.
+
+43
+00:02:26,682 --> 00:02:30,967
+Since the seat is all the machine
+remembers, everything must now repeat.
+
+44
+00:02:30,987 --> 00:02:33,761
+One four two, eight five seven, for ever.
+
+45
+00:02:34,699 --> 00:02:40,286
+Must this always happen? A dial with n
+seats has only n minus one besides zero.
+
+46
+00:02:40,306 --> 00:02:42,268
+After that many ticks at the latest,
+
+47
+00:02:42,288 --> 00:02:45,423
+the hand must sit down
+somewhere it has been before.
+
+48
+00:02:45,443 --> 00:02:50,329
+So the decimal either stops or repeats,
+and the period is always shorter than n.
+
+49
+00:02:50,529 --> 00:02:53,546
+It returns, yes, but where?
+Try one over twelve:
+
+50
+00:02:53,566 --> 00:02:56,456
+zero point zero eight three three three.
+
+51
+00:02:56,476 --> 00:03:00,484
+The hand goes from one to ten,
+from ten to four, and stays there.
+
+52
+00:03:00,504 --> 00:03:03,940
+Seat one is never visited
+again: a tail, then a loop.
+
+53
+00:03:04,140 --> 00:03:08,425
+A tail needs a collision: one seat,
+reached from two different seats.
+
+54
+00:03:08,445 --> 00:03:11,876
+Here, four is reached from
+ten, and from four itself.
+
+55
+00:03:11,896 --> 00:03:16,608
+Then ten times the difference is a multiple
+of n, although the difference is not.
+
+56
+00:03:16,628 --> 00:03:19,594
+That can only happen if n
+shares a factor with ten.
+
+57
+00:03:21,667 --> 00:03:26,701
+So here is a first theorem. If n has
+no factor two and no factor five,
+
+58
+00:03:26,721 --> 00:03:30,987
+every seat has exactly one
+arrow in and one arrow out.
+
+59
+00:03:31,007 --> 00:03:35,399
+No tails, only loops: the decimal
+repeats from the first digit.
+
+60
+00:03:35,419 --> 00:03:38,961
+If n has such a factor, the
+hand never returns to one.
+
+61
+00:03:40,661 --> 00:03:43,026
+The period now gets its proper name.
+
+62
+00:03:43,046 --> 00:03:47,566
+After k ticks, the hand stands
+at ten to the power k, modulo n.
+
+63
+00:03:47,586 --> 00:03:52,873
+The period L is the first k for which
+ten to the power k is congruent to one.
+
+64
+00:03:52,893 --> 00:03:56,603
+That is the multiplicative
+order of ten, modulo n.
+
+65
+00:03:56,623 --> 00:03:58,330
+The period is an order.
+
+66
+00:03:58,530 --> 00:04:00,788
+One line of algebra belongs here.
+
+67
+00:04:00,808 --> 00:04:04,945
+Call the repeating block A. Shift
+the decimal by L places and
+
+68
+00:04:04,965 --> 00:04:07,675
+subtract: the endless tails cancel.
+
+69
+00:04:07,695 --> 00:04:12,001
+What remains says: n times A
+equals ten to the L, minus one.
+
+70
+00:04:12,021 --> 00:04:17,120
+A row of nines. Seven times 142857: six nines.
+
+71
+00:04:17,320 --> 00:04:19,664
+This explains a famous party trick.
+
+72
+00:04:19,684 --> 00:04:27,336
+Double 142857: 285714. Triple it: 428571.
+
+73
+00:04:27,356 --> 00:04:30,275
+The same digits, rotated. Of course!
+
+74
+00:04:30,295 --> 00:04:33,795
+Two over seven is the same loop,
+entered at a different seat.
+
+75
+00:04:33,995 --> 00:04:39,283
+Nothing here needed ten. In any base
+b, the hand multiplies by b instead.
+
+76
+00:04:39,303 --> 00:04:43,204
+In base two, one over seven
+repeats after three digits.
+
+77
+00:04:43,224 --> 00:04:45,717
+In base eight, the hand never moves.
+
+78
+00:04:45,737 --> 00:04:49,613
+And base three walks exactly like
+base ten, because on this dial,
+
+79
+00:04:49,633 --> 00:04:51,732
+ten and three are the same seat.
+
+80
+00:04:55,733 --> 00:05:01,042
+Now take thirteen. One, ten, nine,
+twelve, three, four, and home. Six ticks.
+
+81
+00:05:01,062 --> 00:05:03,812
+But six of the twelve
+seats were never touched.
+
+82
+00:05:03,832 --> 00:05:07,253
+Pause and predict. If we put
+the hand on an empty seat,
+
+83
+00:05:07,273 --> 00:05:09,635
+say two, how long will its loop be?
+
+84
+00:05:17,335 --> 00:05:21,492
+Two, seven, five, eleven, six,
+eight, and home. Six again.
+
+85
+00:05:21,512 --> 00:05:27,120
+No accident: if we start at seat s, every
+position is simply multiplied by s.
+
+86
+00:05:27,140 --> 00:05:32,235
+So the hand returns to s exactly
+when ten to the k returns to one.
+
+87
+00:05:32,255 --> 00:05:34,368
+Every loop is a copy of the first.
+
+88
+00:05:36,068 --> 00:05:38,817
+So a prime dial is cut into equal loops.
+
+89
+00:05:38,837 --> 00:05:41,074
+Forty-one: eight loops of five.
+
+90
+00:05:41,094 --> 00:05:43,545
+Thirty-seven: twelve loops of three.
+
+91
+00:05:43,565 --> 00:05:46,548
+One hundred one: twenty-five loops of four.
+
+92
+00:05:46,568 --> 00:05:52,091
+Period times number of loops is p minus
+one, so the period divides p minus one.
+
+93
+00:05:52,111 --> 00:05:55,781
+Remember that number of loops:
+it is the hero of this series.
+
+94
+00:05:55,981 --> 00:05:58,261
+There is a more famous way to see this.
+
+95
+00:05:58,281 --> 00:06:03,078
+Take a multiplier that p does not
+divide, say three on the dial of seven,
+
+96
+00:06:03,098 --> 00:06:06,192
+and send every seat to three times itself.
+
+97
+00:06:06,212 --> 00:06:09,047
+One goes to three, two to six, three to two.
+
+98
+00:06:09,067 --> 00:06:12,374
+No two seats collide: the
+seats are merely shuffled.
+
+99
+00:06:12,574 --> 00:06:15,558
+Multiply all six seats, before and after.
+
+100
+00:06:15,578 --> 00:06:18,583
+The products agree, since
+only the order changed.
+
+101
+00:06:18,603 --> 00:06:22,056
+But afterwards each factor
+carries an extra three.
+
+102
+00:06:22,076 --> 00:06:26,318
+So three to the sixth, times the
+product, is congruent to the product.
+
+103
+00:06:26,338 --> 00:06:29,194
+Seven divides no factor, so we cancel.
+
+104
+00:06:29,214 --> 00:06:31,540
+Three to the sixth is congruent to one.
+
+105
+00:06:31,740 --> 00:06:34,255
+Nothing was special about three or seven.
+
+106
+00:06:34,275 --> 00:06:38,086
+For every prime p, and every
+a that p does not divide,
+
+107
+00:06:38,106 --> 00:06:42,442
+a to the power p minus one is
+congruent to one, modulo p.
+
+108
+00:06:42,462 --> 00:06:45,727
+This is Fermat's little theorem,
+and we have just proved it.
+
+109
+00:06:45,927 --> 00:06:48,463
+Here is another proof, without any dial.
+
+110
+00:06:48,483 --> 00:06:50,784
+String five beads in two colours.
+
+111
+00:06:50,804 --> 00:06:52,742
+That makes thirty-two strings.
+
+112
+00:06:52,762 --> 00:06:57,837
+Two of them are plain. Every other string
+can be rotated into five different ones.
+
+113
+00:06:57,857 --> 00:07:00,925
+So the remaining thirty
+fall into bundles of five,
+
+114
+00:07:00,945 --> 00:07:04,001
+and thirty-two minus two
+is a multiple of five.
+
+115
+00:07:04,201 --> 00:07:09,468
+Why a prime? With four beads, blue yellow
+blue yellow repeats after two steps.
+
+116
+00:07:09,488 --> 00:07:12,834
+Its bundle has only two
+members, and the count fails.
+
+117
+00:07:12,854 --> 00:07:15,689
+A prime length has no shorter rhythm inside.
+
+118
+00:07:15,709 --> 00:07:19,699
+So a to the p, minus a, is a
+multiple of p: Fermat again.
+
+119
+00:07:21,399 --> 00:07:23,572
+But Fermat only gives a ceiling.
+
+120
+00:07:23,592 --> 00:07:28,218
+Seven, seventeen and ninety-seven
+reach it: one loop through every seat.
+
+121
+00:07:28,238 --> 00:07:31,265
+Thirteen reaches half of
+it, forty-one an eighth.
+
+122
+00:07:31,285 --> 00:07:35,125
+Which primes land where is a subtle
+question, for the third lecture.
+
+123
+00:07:38,600 --> 00:07:42,074
+Now let us break it. Twenty-one
+is three times seven.
+
+124
+00:07:42,094 --> 00:07:47,297
+Its dial has twenty seats besides zero,
+and the hand comes home after six ticks.
+
+125
+00:07:47,317 --> 00:07:49,533
+But six does not divide twenty.
+
+126
+00:07:49,553 --> 00:07:51,790
+So what became of our equal loops?
+
+127
+00:07:51,810 --> 00:07:54,200
+Let us start the hand everywhere, and look.
+
+128
+00:07:54,711 --> 00:07:59,444
+Multiples of seven do not move at
+all: seventy wraps around to seven.
+
+129
+00:07:59,464 --> 00:08:02,469
+Multiples of three run in a loop of their own.
+
+130
+00:08:02,489 --> 00:08:06,859
+These seats share a factor with twenty-one,
+and no loop can carry them to one.
+
+131
+00:08:06,879 --> 00:08:10,165
+The other seats behave
+perfectly: two loops of six.
+
+132
+00:08:10,365 --> 00:08:12,560
+These good seats are called units.
+
+133
+00:08:12,580 --> 00:08:16,737
+They are the numbers you can
+cancel, or divide by, modulo n.
+
+134
+00:08:16,757 --> 00:08:21,085
+Their number is Euler's phi function:
+phi of twenty-one is twelve.
+
+135
+00:08:21,105 --> 00:08:25,196
+And on the units, everything we proved
+for primes works word for word:
+
+136
+00:08:25,216 --> 00:08:28,145
+the shuffling, the
+cancelling, the equal loops.
+
+137
+00:08:28,824 --> 00:08:32,625
+The same proof gives Euler's
+theorem: for a coprime to n,
+
+138
+00:08:32,645 --> 00:08:36,629
+a to the power phi of n is
+congruent to one, modulo n.
+
+139
+00:08:36,649 --> 00:08:40,208
+So the period of one over n divides phi of n.
+
+140
+00:08:40,228 --> 00:08:45,392
+For a prime, every seat is good, phi is
+p minus one, and we are back at Fermat.
+
+141
+00:08:45,592 --> 00:08:48,853
+How do we find phi without
+inspecting every seat?
+
+142
+00:08:48,873 --> 00:08:51,003
+For a prime power, cross out.
+
+143
+00:08:51,023 --> 00:08:53,943
+Write one to twenty-five in rows of five.
+
+144
+00:08:53,963 --> 00:08:57,523
+Only multiples of five share
+a factor: one per row.
+
+145
+00:08:57,543 --> 00:08:59,844
+Twenty-five minus five is twenty.
+
+146
+00:08:59,864 --> 00:09:03,726
+In general, p to the k,
+minus p to the k minus one.
+
+147
+00:09:03,926 --> 00:09:09,171
+For different primes we need a beautiful
+old idea: the Chinese remainder theorem.
+
+148
+00:09:09,191 --> 00:09:13,294
+Draw a grid with three rows and
+five columns, and walk diagonally,
+
+149
+00:09:13,314 --> 00:09:16,932
+one down and one to the
+right, wrapping at the edges.
+
+150
+00:09:16,952 --> 00:09:22,051
+Step number x lands in row x modulo
+three, column x modulo five.
+
+151
+00:09:22,251 --> 00:09:25,347
+Can a cell be hit twice? If
+two numbers shared a cell,
+
+152
+00:09:25,367 --> 00:09:28,750
+their difference would be a
+multiple of three and of five,
+
+153
+00:09:28,770 --> 00:09:30,739
+hence of fifteen. Too large.
+
+154
+00:09:30,759 --> 00:09:34,618
+So fifteen steps fill fifteen
+cells, each exactly once.
+
+155
+00:09:34,638 --> 00:09:37,945
+Glue the edges, and one single
+thread covers a doughnut.
+
+156
+00:09:40,773 --> 00:09:44,695
+So a number modulo fifteen is
+just a pair of remainders.
+
+157
+00:09:44,715 --> 00:09:46,760
+And the way back has a recipe.
+
+158
+00:09:46,780 --> 00:09:49,231
+Ten has the remainders one, zero.
+
+159
+00:09:49,251 --> 00:09:54,049
+Six has zero, one. For the pair two,
+four, take two tens and four sixes:
+
+160
+00:09:54,069 --> 00:09:55,157
+forty-four.
+
+161
+00:09:55,177 --> 00:09:57,183
+Modulo fifteen, fourteen.
+
+162
+00:09:59,128 --> 00:10:03,015
+Now phi is easy. A number is
+coprime to fifteen when it
+
+163
+00:10:03,035 --> 00:10:05,675
+avoids row zero and column zero.
+
+164
+00:10:05,695 --> 00:10:10,236
+Strike them out. Two rows times
+four columns remain: eight units.
+
+165
+00:10:10,256 --> 00:10:14,925
+So phi multiplies, whenever the two
+factors have no prime in common.
+
+166
+00:10:14,945 --> 00:10:18,060
+With prime powers, that
+gives phi of every number.
+
+167
+00:10:21,967 --> 00:10:26,399
+The grid says more: the dial of a
+composite number is secretly several
+
+168
+00:10:26,419 --> 00:10:29,068
+smaller dials, running side by side.
+
+169
+00:10:29,088 --> 00:10:32,626
+Take four hundred seven,
+eleven times thirty-seven.
+
+170
+00:10:32,646 --> 00:10:35,945
+One tick multiplies by ten
+on the large dial and,
+
+171
+00:10:35,965 --> 00:10:38,769
+at the same moment, on both small ones.
+
+172
+00:10:38,969 --> 00:10:42,465
+On the dial of eleven, the
+hand is home every two ticks.
+
+173
+00:10:42,485 --> 00:10:45,128
+On the dial of thirty-seven, every three.
+
+174
+00:10:45,148 --> 00:10:46,937
+When are both home together?
+
+175
+00:10:46,957 --> 00:10:49,194
+After two ticks, only the first.
+
+176
+00:10:49,214 --> 00:10:51,366
+After three, only the second.
+
+177
+00:10:51,386 --> 00:10:55,738
+After six, both. And both at home
+means: the large hand is at home.
+
+178
+00:10:55,938 --> 00:10:59,348
+So the period of a product of
+coprime factors is the least
+
+179
+00:10:59,368 --> 00:11:01,674
+common multiple of their periods.
+
+180
+00:11:01,694 --> 00:11:05,254
+Not the product of the periods;
+the least common multiple.
+
+181
+00:11:05,274 --> 00:11:12,208
+And one over four hundred and seven indeed
+repeats after six digits: 002, 457.
+
+182
+00:11:13,908 --> 00:11:19,238
+Now let the base vary too. What is the
+longest period n can show, in any base?
+
+183
+00:11:19,258 --> 00:11:21,090
+This is Carmichael's lambda.
+
+184
+00:11:21,110 --> 00:11:25,971
+On every small dial, choose the best
+hand, and take the least common multiple.
+
+185
+00:11:25,991 --> 00:11:28,872
+So, how good is the best hand on a prime dial?
+
+186
+00:11:29,072 --> 00:11:32,638
+Perfect. For every prime there
+is a base whose hand visits
+
+187
+00:11:32,658 --> 00:11:34,871
+every seat in one single loop.
+
+188
+00:11:34,891 --> 00:11:36,830
+It is called a primitive root.
+
+189
+00:11:36,850 --> 00:11:39,449
+Here is why, on the dial of thirteen.
+
+190
+00:11:39,469 --> 00:11:41,903
+Give every seat a colour by its own order:
+
+191
+00:11:41,923 --> 00:11:44,526
+how many ticks until that hand comes home?
+
+192
+00:11:44,726 --> 00:11:48,993
+Suppose seat g has order k.
+Then k different powers of g
+
+193
+00:11:49,013 --> 00:11:51,529
+solve x to the k equals one.
+
+194
+00:11:51,549 --> 00:11:57,071
+Modulo a prime, such an equation has at
+most k solutions, so there are no others.
+
+195
+00:11:57,091 --> 00:12:00,373
+Exactly phi of k of these powers have order k.
+
+196
+00:12:00,393 --> 00:12:03,359
+So each tray is empty, or holds phi of k.
+
+197
+00:12:03,559 --> 00:12:06,689
+Now write down the fractions
+one twelfth, two twelfths,
+
+198
+00:12:06,709 --> 00:12:09,295
+up to twelve twelfths, and reduce them.
+
+199
+00:12:09,315 --> 00:12:13,067
+Denominator k appears exactly phi of k times.
+
+200
+00:12:13,087 --> 00:12:16,817
+So the phis of the divisors
+of twelve add up to twelve.
+
+201
+00:12:16,837 --> 00:12:20,653
+Twelve seats, twelve places:
+no tray may stay empty.
+
+202
+00:12:20,673 --> 00:12:22,786
+In particular, not the last one.
+
+203
+00:12:25,423 --> 00:12:28,839
+Fifteen is different. Its eight
+units form a clock of two
+
+204
+00:12:28,859 --> 00:12:30,902
+seats times a clock of four.
+
+205
+00:12:30,922 --> 00:12:34,738
+The best hand is home after
+four ticks; nobody needs eight.
+
+206
+00:12:34,758 --> 00:12:40,046
+And x squared equals one has four
+solutions: one, four, eleven, fourteen.
+
+207
+00:12:40,066 --> 00:12:42,563
+Remember that. It will break something later.
+
+208
+00:12:42,763 --> 00:12:46,260
+Powers of two have a quirk. The
+square of any odd number is one
+
+209
+00:12:46,280 --> 00:12:48,306
+more than a multiple of eight.
+
+210
+00:12:48,326 --> 00:12:52,206
+So on the dial of eight, every
+hand is home after two ticks.
+
+211
+00:12:52,226 --> 00:12:55,423
+Each doubling of the modulus
+costs one more squaring.
+
+212
+00:12:55,443 --> 00:12:57,833
+From eight on, lambda is half of phi.
+
+213
+00:12:58,227 --> 00:13:03,344
+Put it together for five hundred sixty-one:
+three times eleven times seventeen.
+
+214
+00:13:03,364 --> 00:13:08,097
+Phi multiplies: two times ten times
+sixteen, three hundred twenty.
+
+215
+00:13:08,117 --> 00:13:11,336
+Lambda takes the least
+common multiple: eighty.
+
+216
+00:13:11,356 --> 00:13:15,449
+In base ten, the three hands have
+periods one, two and sixteen.
+
+217
+00:13:15,469 --> 00:13:17,219
+So the period is sixteen.
+
+218
+00:13:17,880 --> 00:13:22,955
+Always the same chain: the period
+divides lambda, and lambda divides phi.
+
+219
+00:13:22,975 --> 00:13:27,985
+And a coincidence for your pocket: five
+hundred sixty is seven times eighty.
+
+220
+00:13:28,005 --> 00:13:32,197
+So in every base prime to it,
+the period divides n minus one,
+
+221
+00:13:32,217 --> 00:13:35,298
+as if this number were prime. It is not.
+
+222
+00:13:35,318 --> 00:13:37,047
+Lecture two starts there.
+
+223
+00:13:40,933 --> 00:13:44,429
+One kind of modulus is
+left: powers of a prime.
+
+224
+00:13:44,449 --> 00:13:48,798
+The Chinese grid does not help, because
+seven and seven are not coprime.
+
+225
+00:13:48,818 --> 00:13:51,183
+One over seven has period six.
+
+226
+00:13:51,203 --> 00:13:55,695
+Pause and predict: what is the
+period of one over forty-nine? Six?
+
+227
+00:13:55,715 --> 00:13:58,223
+Thirty-six? Forty-two? Forty-nine?
+
+228
+00:14:05,923 --> 00:14:12,298
+Forty-two. And look at how it starts:
+02, 04, 08, sixteen, thirty-two.
+
+229
+00:14:12,318 --> 00:14:14,164
+The powers of two march past,
+
+230
+00:14:14,184 --> 00:14:18,523
+because one hundred leaves the
+remainder two, modulo forty-nine.
+
+231
+00:14:18,543 --> 00:14:22,192
+But why six times seven? For
+that, we unroll the dial.
+
+232
+00:14:22,392 --> 00:14:26,835
+A number modulo forty-nine is a
+seat modulo seven plus a floor,
+
+233
+00:14:26,855 --> 00:14:29,984
+zero to six: a tower with seven floors.
+
+234
+00:14:30,004 --> 00:14:32,241
+Start at seat one, ground floor.
+
+235
+00:14:32,261 --> 00:14:35,586
+After six ticks, the hand
+is above seat one again.
+
+236
+00:14:35,606 --> 00:14:39,806
+On which floor? Ten to the sixth,
+modulo forty-nine, is eight.
+
+237
+00:14:39,826 --> 00:14:41,448
+Seat one, first floor.
+
+238
+00:14:41,648 --> 00:14:44,141
+One lap lifts the hand by one floor.
+
+239
+00:14:44,161 --> 00:14:49,016
+The next lap multiplies by eight once
+more: fifteen, twenty-two, twenty-nine,
+
+240
+00:14:49,036 --> 00:14:53,331
+thirty-six, forty-three, and with
+the seventh lap, back to one.
+
+241
+00:14:53,351 --> 00:14:57,277
+The tower closes. Seven laps
+of six ticks: forty-two.
+
+242
+00:14:57,477 --> 00:15:01,314
+In general, one lap brings
+us to one plus k times p.
+
+243
+00:15:01,334 --> 00:15:06,942
+After j laps, to one plus j k p, because
+the other terms contain p squared.
+
+244
+00:15:06,962 --> 00:15:10,735
+Home means p divides j times k. Two cases.
+
+245
+00:15:10,755 --> 00:15:13,803
+If p does not divide k, we need p laps.
+
+246
+00:15:13,823 --> 00:15:16,106
+If it does, the hand never climbs.
+
+247
+00:15:19,234 --> 00:15:23,581
+And k is an old friend: k times
+p is ten to the L, minus one,
+
+248
+00:15:23,601 --> 00:15:25,972
+so k is the repeating block.
+
+249
+00:15:25,992 --> 00:15:29,872
+The hand is stuck exactly
+when p divides its own block.
+
+250
+00:15:29,892 --> 00:15:33,068
+One over three is zero point three, repeating.
+
+251
+00:15:33,088 --> 00:15:36,392
+Its block, three, is
+divisible by three: stuck.
+
+252
+00:15:36,412 --> 00:15:38,823
+So one over nine has period one, too.
+
+253
+00:15:39,023 --> 00:15:41,921
+The next stuck prime is
+four hundred eighty-seven.
+
+254
+00:15:41,941 --> 00:15:44,636
+Its block has four hundred eighty-six digits,
+
+255
+00:15:44,656 --> 00:15:48,552
+and that monster is a multiple
+of four hundred eighty-seven.
+
+256
+00:15:48,572 --> 00:15:55,865
+Second mystery solved. A third: 56 598 313.
+
+257
+00:15:55,885 --> 00:15:59,662
+Our computer search below sixty
+million found just these three.
+
+258
+00:15:59,862 --> 00:16:03,037
+They are called Wieferich
+primes, here for base ten.
+
+259
+00:16:03,057 --> 00:16:06,863
+In base two, the same search finds
+only one thousand ninety-three
+
+260
+00:16:06,883 --> 00:16:09,497
+and three thousand five hundred eleven.
+
+261
+00:16:09,517 --> 00:16:12,351
+Are there infinitely many? Nobody knows.
+
+262
+00:16:12,371 --> 00:16:16,776
+For all other primes, the hand climbs,
+and then climbs again at every further
+
+263
+00:16:16,796 --> 00:16:17,343
+power.
+
+264
+00:16:17,543 --> 00:16:21,081
+And if we may choose the base,
+being stuck is no obstacle.
+
+265
+00:16:21,101 --> 00:16:25,002
+If a primitive root g is
+stuck, then g plus p is not.
+
+266
+00:16:25,022 --> 00:16:26,987
+So for every odd prime power,
+
+267
+00:16:27,007 --> 00:16:31,206
+some hand visits all units in
+one loop: lambda equals phi.
+
+268
+00:16:31,226 --> 00:16:33,851
+With that, lambda is known for every number.
+
+269
+00:16:40,433 --> 00:16:42,393
+Now turn the question around.
+
+270
+00:16:42,413 --> 00:16:45,226
+Not: here is a number, what is its period?
+
+271
+00:16:45,246 --> 00:16:47,995
+But: here is a period, which primes have it?
+
+272
+00:16:48,015 --> 00:16:53,431
+If the period is L, n divides ten to
+the L, minus one: a row of L nines.
+
+273
+00:16:53,451 --> 00:16:56,694
+That is nine times a row of L ones, a repunit.
+
+274
+00:16:56,894 --> 00:17:00,892
+Try six. The primes in six
+nines are three, seven, eleven,
+
+275
+00:17:00,912 --> 00:17:03,078
+thirteen and thirty-seven.
+
+276
+00:17:03,098 --> 00:17:08,791
+But three has period one, eleven has period
+two, and thirty-seven has period three.
+
+277
+00:17:08,811 --> 00:17:12,456
+They only came along because
+one, two and three divide six.
+
+278
+00:17:12,476 --> 00:17:15,165
+We need a sieve that sorts by exact period.
+
+279
+00:17:15,365 --> 00:17:17,410
+The sieve comes from geometry.
+
+280
+00:17:17,430 --> 00:17:22,992
+Write x instead of ten, and solve x to
+the sixth equals one in complex numbers:
+
+281
+00:17:23,012 --> 00:17:27,006
+six points, evenly spaced
+on a circle. Another dial!
+
+282
+00:17:27,026 --> 00:17:30,520
+Multiplying is turning. And
+each point has its own order:
+
+283
+00:17:30,540 --> 00:17:32,872
+how many ticks until it comes home?
+
+284
+00:17:34,531 --> 00:17:37,642
+One has order one. Minus one, order two.
+
+285
+00:17:37,662 --> 00:17:40,667
+These two, order three.
+And these two, order six.
+
+286
+00:17:40,687 --> 00:17:46,146
+Collect the factors by order, and x to the
+sixth minus one splits into four layers.
+
+287
+00:17:46,166 --> 00:17:50,433
+The layers are called cyclotomic
+polynomials: one for each order.
+
+288
+00:17:50,633 --> 00:17:56,646
+Now put ten back in. Nine, times eleven,
+times one hundred eleven, times ninety-one.
+
+289
+00:17:56,666 --> 00:18:01,762
+Together, six nines. And the sixth layer,
+ninety-one, is seven times thirteen.
+
+290
+00:18:01,782 --> 00:18:04,360
+Exactly the two primes of period six.
+
+291
+00:18:04,380 --> 00:18:07,389
+The geometry of the circle
+has sorted the primes.
+
+292
+00:18:07,589 --> 00:18:10,168
+And the first mystery? Period five.
+
+293
+00:18:10,188 --> 00:18:14,131
+The fifth layer, at ten, is eleven
+thousand one hundred eleven.
+
+294
+00:18:14,151 --> 00:18:17,092
+Which is forty-one times
+two hundred seventy-one.
+
+295
+00:18:17,112 --> 00:18:20,544
+A number has only one
+factorization into primes.
+
+296
+00:18:20,564 --> 00:18:23,935
+So these are all the primes
+of period five. For ever.
+
+297
+00:18:26,799 --> 00:18:30,934
+Let us be careful. If p has period
+k, it divides ten to the k,
+
+298
+00:18:30,954 --> 00:18:34,198
+minus one, so it divides one of the layers.
+
+299
+00:18:34,218 --> 00:18:38,482
+Not a lower layer d, for then the hand
+would have been home after d ticks.
+
+300
+00:18:38,502 --> 00:18:40,359
+So p must sit in layer k.
+
+301
+00:18:40,559 --> 00:18:44,417
+Conversely, can layer k hold
+a prime of smaller period e?
+
+302
+00:18:44,437 --> 00:18:48,850
+Divide ten to the k, minus one,
+by ten to the e, minus one.
+
+303
+00:18:48,870 --> 00:18:53,283
+The quotient is a sum of k over
+e terms, each congruent to one.
+
+304
+00:18:53,303 --> 00:18:56,993
+So p divides k over e. The
+only intruders divide k,
+
+305
+00:18:57,013 --> 00:18:59,875
+like the three in one hundred eleven.
+
+306
+00:19:00,075 --> 00:19:04,402
+Factoring these layers gives a
+dictionary: period in, primes out.
+
+307
+00:19:04,422 --> 00:19:07,619
+Period four belongs to one hundred one, alone.
+
+308
+00:19:07,639 --> 00:19:11,327
+Period eight to seventy-three
+and one hundred thirty-seven.
+
+309
+00:19:11,347 --> 00:19:13,628
+And period nineteen has a single owner:
+
+310
+00:19:13,648 --> 00:19:16,788
+the number written with
+nineteen ones. It is prime.
+
+311
+00:19:17,198 --> 00:19:20,642
+Makoto Kamada keeps large
+public tables of such
+
+312
+00:19:20,662 --> 00:19:23,979
+factorizations: a dictionary of periods.
+
+313
+00:19:23,999 --> 00:19:27,665
+For large k, two kinds of
+entries remain unresolved.
+
+314
+00:19:27,685 --> 00:19:32,120
+Some factors are known to be composite,
+but nobody has split them yet.
+
+315
+00:19:32,140 --> 00:19:36,041
+Others pass every test of
+primality, but no proof is known.
+
+316
+00:19:36,061 --> 00:19:39,130
+In both cases the period is known exactly.
+
+317
+00:19:39,150 --> 00:19:42,180
+Lecture two lives in that strange situation.
+
+318
+00:19:42,380 --> 00:19:45,449
+Does every period have at
+least one prime of its own?
+
+319
+00:19:45,469 --> 00:19:49,605
+In base ten, yes: that is a
+theorem of Bang and Zsigmondy.
+
+320
+00:19:49,625 --> 00:19:52,978
+We quote it without proof. We
+checked the first two thousand
+
+321
+00:19:52,998 --> 00:19:55,193
+layers: each one brings a new prime.
+
+322
+00:20:02,433 --> 00:20:04,926
+One more gear, and it is the prettiest.
+
+323
+00:20:04,946 --> 00:20:10,081
+Cut the block of one over
+seven in half. 142, 857.
+
+324
+00:20:10,101 --> 00:20:16,050
+Add them: nine nine nine. One
+over thirteen: 076, and 923.
+
+325
+00:20:16,070 --> 00:20:20,486
+Again nine nine nine. One over
+seventeen: eight nines. Why?
+
+326
+00:20:21,945 --> 00:20:23,990
+Look at the hand halfway round.
+
+327
+00:20:24,010 --> 00:20:28,679
+On the dial of seven, after three
+ticks, it stands at six: minus one.
+
+328
+00:20:28,699 --> 00:20:33,390
+Two halves make a full loop, so the
+halfway seat x has x squared equal to one.
+
+329
+00:20:33,410 --> 00:20:36,948
+Modulo a prime, x is then one or minus one.
+
+330
+00:20:36,968 --> 00:20:39,572
+One would be too early. So, minus one.
+
+331
+00:20:39,791 --> 00:20:45,889
+So half a loop multiplies by minus one:
+it sends seat r to its mirror, n minus r.
+
+332
+00:20:45,909 --> 00:20:51,538
+Compare the threads. Ten r and ten times
+n minus r make ten full turns together.
+
+333
+00:20:51,558 --> 00:20:53,646
+Their loose ends make one turn.
+
+334
+00:20:53,666 --> 00:20:55,800
+So the two digits add up to nine.
+
+335
+00:20:56,159 --> 00:21:01,018
+Nine, nine, nine. This is Midy's
+theorem: if a prime has an even period,
+
+336
+00:21:01,038 --> 00:21:05,671
+the two halves of its repeating
+block add up to a row of nines.
+
+337
+00:21:05,691 --> 00:21:08,657
+We found it by looking at a
+hand that has gone halfway.
+
+338
+00:21:08,857 --> 00:21:16,235
+And composites? One over ninety-one: 010,
+and 989. Three nines. It works. Now you.
+
+339
+00:21:16,255 --> 00:21:20,925
+One over twenty-one is 047, 619, repeating.
+
+340
+00:21:20,945 --> 00:21:24,337
+Pause, and predict the sum of
+the halves before you add them.
+
+341
+00:21:31,037 --> 00:21:34,149
+Six six six. The halfway seat is thirteen.
+
+342
+00:21:34,169 --> 00:21:37,729
+Its square is one, yet it is
+neither one nor minus one.
+
+343
+00:21:37,749 --> 00:21:40,279
+On the dial of three, the hand is at one;
+
+344
+00:21:40,299 --> 00:21:43,570
+on the dial of seven, at
+minus one. Out of step.
+
+345
+00:21:43,590 --> 00:21:46,023
+A composite has extra square roots of one,
+
+346
+00:21:46,043 --> 00:21:49,159
+and through that crack we
+see that it is composite.
+
+347
+00:21:49,359 --> 00:21:51,340
+You can cut into more pieces.
+
+348
+00:21:51,360 --> 00:21:56,434
+One over seven in three: fourteen,
+twenty-eight, fifty-seven. Ninety-nine.
+
+349
+00:21:56,454 --> 00:21:59,672
+In general, cut into q pieces of h digits.
+
+350
+00:21:59,692 --> 00:22:03,192
+Adding the pieces keeps the
+remainder modulo h nines,
+
+351
+00:22:03,212 --> 00:22:06,946
+just as adding digits keeps
+the remainder modulo nine.
+
+352
+00:22:07,146 --> 00:22:10,633
+So the pieces add up to a
+multiple of the nines exactly
+
+353
+00:22:10,653 --> 00:22:12,861
+when n divides that long sum.
+
+354
+00:22:12,881 --> 00:22:17,166
+For prime q, it is cyclotomic
+layer q, at ten to the h.
+
+355
+00:22:17,186 --> 00:22:22,653
+A prime always passes. Seventy-seven passes
+with two pieces, and fails with three:
+
+356
+00:22:22,673 --> 00:22:26,723
+one, twenty-nine, eighty-seven
+make one hundred seventeen.
+
+357
+00:22:32,267 --> 00:22:35,442
+Close the case. It was one hand, multiplying.
+
+358
+00:22:35,462 --> 00:22:38,595
+Its loop is the period.
+The good seats are phi.
+
+359
+00:22:38,615 --> 00:22:42,298
+The best hand is lambda. The
+tower explains prime powers,
+
+360
+00:22:42,318 --> 00:22:47,000
+the layers sort the primes by period,
+and half a loop makes the nines.
+
+361
+00:22:49,057 --> 00:22:51,662
+And now the hero returns. For a prime,
+
+362
+00:22:51,682 --> 00:22:56,052
+the number of loops is p minus
+one, divided by the period.
+
+363
+00:22:56,072 --> 00:22:58,522
+We give it a name: the index, d.
+
+364
+00:22:58,542 --> 00:23:02,017
+Seven has index one. Thirteen has index two.
+
+365
+00:23:02,037 --> 00:23:03,915
+Forty-one has index eight.
+
+366
+00:23:04,481 --> 00:23:09,342
+But the formula makes sense for every odd
+n, whenever the division comes out whole.
+
+367
+00:23:09,362 --> 00:23:12,964
+Twenty-one: twenty divided
+by six. It does not.
+
+368
+00:23:12,984 --> 00:23:17,568
+So twenty-one cannot be prime, and we
+know that without finding a factor.
+
+369
+00:23:17,588 --> 00:23:21,919
+Ninety-one: ninety divided by
+six is fifteen. It comes out.
+
+370
+00:23:29,313 --> 00:23:34,025
+Three dials, without names. Two
+belong to primes, one to a composite.
+
+371
+00:23:34,045 --> 00:23:38,437
+All loops are equal, all divisions
+come out, all halves make nines.
+
+372
+00:23:38,457 --> 00:23:41,231
+Which one is the impostor?
+The one in the middle.
+
+373
+00:23:42,859 --> 00:23:46,696
+Ninety-one. Ninety seats,
+fifteen loops, all of size six.
+
+374
+00:23:46,716 --> 00:23:50,980
+We have met it before: the whole
+sixth layer, seven times thirteen.
+
+375
+00:23:51,000 --> 00:23:53,066
+How can a period lie so well?
+
+376
+00:23:53,086 --> 00:23:58,058
+And when may we trust it? That is the next
+lecture: can a period prove primality?

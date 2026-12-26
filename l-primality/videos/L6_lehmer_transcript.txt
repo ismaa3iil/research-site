@@ -1,0 +1,160 @@
+The Euler-phi spectrum and Lehmer's problem
+L & Primality, lecture 6 of 6
+
+== 1. One fraction, one address  [0:00]
+
+[0:00] Here is sixty-five. Count the numbers from one to sixty-four that share no factor with it. There are forty-eight. So forty-eight out of sixty-four: three quarters. Hold on to that fraction. It is going to tell us where sixty-five lives.
+
+[0:14] Write the reduced fraction as j over d. Put d down the side and j along the top, and sixty-five gets a square of its own: row four, column three. Every odd composite number gets exactly one such square.
+
+[0:31] Now look at the first column. To land there, a composite number would need its phi to divide n minus one. In 1932, Lehmer asked whether that ever happens. Nobody knows. Tonight we see the whole grid around that empty column.
+
+== 2. Recap: periods, Fermat, lambda  [0:48]
+
+[0:50] A quick recap for anyone joining here. One seventh in decimals repeats the block 142857, forever. The length of that block, six, is the period L. It is the number of steps until ten to the power L is congruent to one, modulo seven.
+
+[1:07] For a prime p, Fermat's little theorem says the period always divides p minus one. For a composite n, the longest period any base can have is lambda of n, Carmichael's function, the exponent of the group of units.
+
+[1:22] A composite n fools the Fermat test in base b when its period divides n minus one. The quotient, n minus one over the period, is the index. The smallest index any base can reach is d lambda of n.
+
+[1:37] Primes have index one, and only primes. Composite numbers sit in rows of index two, three, four and so on, and each such row is finite: Somer's theorem. The earlier lectures listed every row up to sixty-four, and the rows to one hundred twenty-eight but for eighteen open classes.
+
+[1:55] Today we add a second coordinate. The index becomes the row, and a new number, j, gives the column.
+
+== 3. The Euler grid  [2:03]
+
+[2:06] Today we use Euler's phi instead of lambda. Phi of n counts the units, the numbers below n that are prime to it. Compare it with n minus one. For a prime the two are equal. For a composite, phi is always smaller.
+
+[2:22] So the fraction, phi over n minus one, is one for primes and less than one for composites. Reduce it to lowest terms, j over d. The denominator d is the Euler index, d phi of n. The numerator is j phi of n.
+
+[2:38] Watch fifteen. Phi is eight, n minus one is fourteen, the common factor is two, so the fraction is four sevenths. Fifteen goes to row seven, column four. And five hundred sixty-one, the first Carmichael number, lands in the very same square.
+
+[2:54] Why is the address unique? Because a reduced fraction is unique. And because j is smaller than d, every composite falls strictly below the diagonal. So the rows partition the odd composites, and so do the columns. Every odd composite has one row and one column.
+
+[3:11] Rows by d, columns by j, and in each square the class j over d: all the composites solving d times phi of n equals j times n minus one. Many squares, one equation each.
+
+[3:25] Here is a puzzle. 1729 is seven times thirteen times nineteen. Its phi is six times twelve times eighteen.
+
+[3:35] Pause and predict: where on the grid does it land? Take a moment before I fill it in.
+
+[3:45] 1296 over 1728 is three quarters. 1729 joins sixty-five and nine in row four, column three. Here is a lovely way to see it: exactly one quarter of the numbers below each of them share a factor with it.
+
+[4:01] Try it yourself. Type any odd composite number into the address machine, and watch where it lands. Try ninety-nine, try three hundred forty-one, try your own year of birth if it is odd and composite.
+
+== 4. Elements versus subgroups  [4:16]
+
+[4:19] Sixty-five sits in row four of the new grid. But in the lambda spectrum its index is sixteen. Two different numbers, both called an index. What is the difference? It is the difference between elements and subgroups.
+
+[4:32] Here are the forty-eight units modulo sixty-five, arranged by the Chinese remainder theorem: four columns for the residue modulo five, twelve rows for the residue modulo thirteen. The group is a four by twelve torus.
+
+[4:50] An element of order k is a unit whose powers return to one after k steps. Here the largest order is twelve. No element has order sixteen. Sixty-four over sixteen is four, the best an element can do. That is why d lambda of sixty-five is sixteen.
+
+[5:07] Now ask for a subgroup of order sixteen instead. Sixteen divides forty-eight, so one exists: these sixteen units, a four by four block. Every one of them has order at most four. A subgroup, but no element.
+
+[5:21] That is the whole distinction. d lambda is the least d for which some element has order n minus one over d. d phi is the least d for which some subgroup has that order. Subgroups are easier to find than elements, so d phi divides d lambda.
+
+[5:38] The exact relation is a single formula. Let H be phi over lambda. Then d phi equals d lambda divided by the greatest common divisor of d lambda and H. For sixty-five, H is four, and sixteen over four is four.
+
+[5:54] The proof is three bars. Cut n minus one into d lambda pieces of length L. Lambda is kappa pieces, phi is H times kappa pieces. Their common part is L times the greatest common divisor of d lambda and H, since d lambda shares no factor with kappa.
+
+[6:12] Explore the units yourself. Pick a modulus, choose an element to trace its powers, and switch on the largest subgroup whose order divides n minus one. See when the two indices agree, and when they come apart.
+
+== 5. Lehmer's column, and its neighbour  [6:29]
+
+[6:31] Back to the first column. A composite in column one would have phi of n dividing n minus one. In 1932 Lehmer asked: does such a number exist? Primes do it trivially. For composites, not a single example is known.
+
+[6:47] What is known comes from simple facts with sharp consequences. Lehmer showed that a solution has no square factor and at least seven prime factors. Cohen and Hagis raised that to fourteen. If three divides it, Hagis, and later Burcsi, Czirbusz and Farkas, pushed it to forty million prime factors.
+
+[7:06] There are size bounds too: Burek and Żmija bound a solution by two to the power two to the power omega. And Luca and Pomerance showed that up to x there are at most about the square root of x solutions. Bounds, but not a single example.
+
+[7:22] Where do these come from? Three elementary facts, true in every square of the grid. First, n is prime to d. Second, a prime factor of n that does not divide j occurs only once, and no other prime factor is one more than a multiple of it.
+
+[7:38] Third, the product of one minus one over p, over the prime factors, is less than j over d. For column one, row two, that product must fall below one half. Small primes push it down fast. But the second rule keeps forbidding them.
+
+[7:55] Pause and predict: could three divide a composite with n minus one equal to two phi of n? Use the second rule, and work modulo three.
+
+[8:10] No. If three divides n, every other prime factor is two modulo three, so each of them, minus one, is one modulo three. Then two phi of n is one modulo three. But n minus one is two modulo three. So in row two, three never appears.
+
+[8:27] Next door is column two: phi of n divides twice n minus one. A conjecture of Ordowski, recorded in the OEIS, says it is empty for odd n too. The same rules apply: column two is just as hard to enter, and nobody has entered it.
+
+[8:43] Now try to build a Lehmer number yourself. Pick primes, watch the gauge, and watch the red lines of the forbidden pairs. You will feel how tight this corner of the grid is.
+
+== 6. Fences  [8:57]
+
+[9:00] Lehmer's corner is one region of the grid. Paper D asks the same questions everywhere. How far below the diagonal can a number sit? How big can it be? How many are there? Three fences, all proved.
+
+[9:13] Fence one. Phi over n minus one is bigger than phi over n, which is the product of one minus one over p. With s prime factors, that product is smallest when the primes are three, five, seven, and so on. So j over d stays above a fixed bound.
+
+[9:31] Turn it around: d is less than c sub s times j. A number with two prime factors in column three lies in a row below five point six. Rows four and five, and nothing else. The column is fenced into a wedge.
+
+[9:48] Fence two: size. A number with s prime factors in column j is less than j plus one, to the power two to the s. The idea: the next prime is trapped in a window about as large as the product so far, so the size roughly squares each step.
+
+[10:05] Put the two fences together, and every row and every column holds only finitely many numbers with a given number of prime factors. Not finitely many in total. Finitely many with two primes, with three, and so on.
+
+[10:19] For two primes the ceiling becomes sharp. If p times q sits in row d, then p times q is at most d cubed plus one. And equality holds exactly when d plus one, and d squared minus d plus one, are both prime.
+
+[10:34] Why? Write c for d minus j. The equation becomes: q times the quantity c p minus d equals d times p minus one, minus j. So q is a function of p, the product falls as p grows, and the biggest product comes from the smallest allowed p.
+
+[10:53] For c equal to one, the smallest allowed p is d plus one, and then q is d squared minus d plus one. Row four: five times thirteen, sixty-five. Row six: seven times thirty-one. Row sixteen: seventeen times two hundred forty-one. All exactly d cubed plus one.
+
+[11:12] Play with the curve. Choose a row and a column, and see the window of allowed primes, the curve, and which candidates give a prime partner. Then hunt for rows where the ceiling, d cubed plus one, is reached.
+
+[11:29] Fence three counts. Up to x, the number of composites in a fixed row or a fixed column is at most a constant times x to the power two thirds, times the log of x. Out of x over two odd numbers, that is a vanishing sliver.
+
+[11:46] Split on the largest prime p. If it exceeds the cube root of x, then p minus one divides j times m minus one, where m is the rest, so m and a divisor decide p. Otherwise a medium divisor m exists, and the rest lies in one residue class.
+
+== 7. The computations  [12:05]
+
+[12:07] Fences tell us where to look. Paper D then looks, with two programs written independently. Each searches a class, j over d with s primes, as a tree: choose the smallest prime, then the next, each in a window, and the last prime is forced.
+
+[12:24] First result: complete strata. For every row up to one hundred twenty-eight, all members with at most four prime factors are known: thirty-five prime powers, three hundred seventy-three with two primes, one thousand two hundred ninety with three, and one thousand eight hundred fifty-two with four.
+
+[12:42] Second, the census: every odd composite up to ten to the sixteenth with Euler index at most one hundred twenty-eight. Out of five million billion odd numbers, there are exactly 3851. Watch them arrive, decade by decade.
+
+[13:09] Look at the colours. Two-prime numbers fade out by ten to the seventh. Three primes peak around ten to the seventh, then fade. Four primes take over, then five. Each kind makes a bump, and the next kind replaces it.
+
+[13:23] Pause and predict. The new members per decade stay between about two hundred fifty and three hundred fifty. If we could go on to ten to the thirtieth, would the supply dry up?
+
+[13:39] The model of the next chapter says: roughly flat, for a very long time, because each new number of prime factors brings its own bump. And that is exactly why a census cannot tell a finite row from an infinite one.
+
+[13:53] Third, the columns. Because of fence one, a column with few prime factors involves only a few rows. So columns up to fifty-four are complete for four primes, up to twenty-five for five, up to seven for six. Column three has ten members with at most six primes.
+
+[14:11] And columns one and two? Both programs searched every class they could reach with up to seven prime factors, and found nothing. So a composite with phi dividing twice n minus one has at least eight prime factors and is larger than ten to the sixteenth.
+
+[14:27] What is not done: eight prime factors. Neither program finished the classes one half and two thirds with eight primes, even after many hours. That is the honest edge of the map.
+
+[14:39] Two more facts. Every row from four to four thousand ninety-six has a member. Row eleven seventy was the last holdout below ten to the eleventh, and it has one just above. And the Euler rows are far more crowded than the lambda rows.
+
+[14:54] Explore the census. Scrub through the decades, filter by the number of prime factors, and look up a point for its factorization and its address. Find the most crowded square.
+
+== 8. Finite or infinite?  [15:08]
+
+[15:11] In the lambda spectrum each row is finite: a theorem. Here, nobody can prove that a single row is finite, nor that a single one is infinite. Paper D offers a model instead. It is a heuristic, and we will treat it as one.
+
+[15:26] Think of the search tree as a family tree. Each prefix of primes has children: the next primes in its window. A member is born when the forced last number happens to be a prime. Here is the class five sixths.
+
+[15:39] Step one ignores arithmetic, and pretends the forced number is prime with the usual probability. Then something remarkable happens: the expected number of members with s primes tends to the same positive constant for every s. The equation is exactly critical.
+
+[15:58] Step two adds the arithmetic: the second rule. Each new prime must avoid being one more than a multiple of the earlier primes that do not divide j. That costs a fixed fraction at every step, so the critical process becomes subcritical.
+
+[16:14] Is the model any good? It was tested on one hundred seventy classes. For three primes it predicts about one hundred sixty members, and there are one hundred fifty-four. For four primes, about one hundred eighty-eight, against one hundred seventy-two. For two primes it is about twice too large.
+
+[16:32] What it suggests: every class, and so every row, is finite. But near the diagonal, where j over d is close to one, the decay starts only when s is about d over d minus j. Such numbers have far too many digits to compute.
+
+[16:48] And Lehmer's column in the model? Along the most favourable chain of primes, the expected number of solutions of n minus one equals two phi of n, with fourteen or more primes, comes out below one in a thousand. A rough hint, not a proof.
+
+[17:04] Now grow the trees yourself. Pick a class, watch the windows open, and see which leaves become members, and which branches the second rule cuts away.
+
+== 9. Open questions, and the whole series  [17:17]
+
+[17:19] So here is the map, and its white spaces. Is any row finite? Is any class infinite? Are columns one and two empty? Does every row from four on have a member? And can two thirds become one half in the counting theorem?
+
+[17:33] Let us step back to where the series began. One seventh: the digits 142857. Long division is a machine with finitely many states, so the digits must repeat, and the period is the order of ten.
+
+[17:47] Then Fermat: the period of a prime divides p minus one, and composites can imitate this, as pseudoprimes. Every odd composite fools some base, and its least index, d lambda, places it in exactly one row.
+
+[18:02] Those rows are finite, and tiny next to the primes of small index, so a small index is strong evidence of primality. Then we counted the rows, and pushed them to one hundred twenty-eight, where seven prime factors live.
+
+[18:16] Tonight we swapped elements for subgroups, lambda for phi, and gained a second coordinate. And with it came a question from 1932, sitting quietly in the first column.
+
+[18:27] Every odd composite number has a place in both spectra: one row in the lambda spectrum, one square in the phi spectrum. A row of the lambda spectrum is always finite; for the phi spectrum, that is an open question. Primes alone sit at index one. Whether a composite can ever sit in Lehmer's column is still unknown. Thank you for coming along.

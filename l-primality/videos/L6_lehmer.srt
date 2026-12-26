@@ -1,0 +1,1327 @@
+1
+00:00:00,000 --> 00:00:03,664
+Here is sixty-five. Count the
+numbers from one to sixty-four
+
+2
+00:00:03,684 --> 00:00:05,821
+that share no factor with it.
+
+3
+00:00:05,841 --> 00:00:10,190
+There are forty-eight. So forty-eight
+out of sixty-four: three quarters.
+
+4
+00:00:10,210 --> 00:00:14,584
+Hold on to that fraction. It is going
+to tell us where sixty-five lives.
+
+5
+00:00:14,984 --> 00:00:17,968
+Write the reduced fraction as j over d.
+
+6
+00:00:17,988 --> 00:00:20,658
+Put d down the side and j along the top,
+
+7
+00:00:20,678 --> 00:00:25,238
+and sixty-five gets a square of
+its own: row four, column three.
+
+8
+00:00:25,258 --> 00:00:28,992
+Every odd composite number
+gets exactly one such square.
+
+9
+00:00:31,664 --> 00:00:33,581
+Now look at the first column.
+
+10
+00:00:33,601 --> 00:00:38,675
+To land there, a composite number would
+need its phi to divide n minus one.
+
+11
+00:00:38,695 --> 00:00:43,705
+In 1932, Lehmer asked whether
+that ever happens. Nobody knows.
+
+12
+00:00:43,725 --> 00:00:47,011
+Tonight we see the whole grid
+around that empty column.
+
+13
+00:00:50,767 --> 00:00:53,217
+A quick recap for anyone joining here.
+
+14
+00:00:53,237 --> 00:00:58,781
+One seventh in decimals repeats
+the block 142857, forever.
+
+15
+00:00:58,801 --> 00:01:01,742
+The length of that block,
+six, is the period L.
+
+16
+00:01:01,762 --> 00:01:05,117
+It is the number of steps
+until ten to the power L is
+
+17
+00:01:05,137 --> 00:01:07,288
+congruent to one, modulo seven.
+
+18
+00:01:07,688 --> 00:01:13,530
+For a prime p, Fermat's little theorem says
+the period always divides p minus one.
+
+19
+00:01:13,550 --> 00:01:18,103
+For a composite n, the longest period
+any base can have is lambda of n,
+
+20
+00:01:18,123 --> 00:01:22,020
+Carmichael's function, the
+exponent of the group of units.
+
+21
+00:01:22,697 --> 00:01:28,881
+A composite n fools the Fermat test in base
+b when its period divides n minus one.
+
+22
+00:01:28,901 --> 00:01:32,824
+The quotient, n minus one over
+the period, is the index.
+
+23
+00:01:32,844 --> 00:01:36,450
+The smallest index any base
+can reach is d lambda of n.
+
+24
+00:01:37,255 --> 00:01:40,047
+Primes have index one, and only primes.
+
+25
+00:01:40,067 --> 00:01:44,398
+Composite numbers sit in rows of
+index two, three, four and so on,
+
+26
+00:01:44,418 --> 00:01:47,701
+and each such row is finite: Somer's theorem.
+
+27
+00:01:47,721 --> 00:01:51,061
+The earlier lectures listed
+every row up to sixty-four,
+
+28
+00:01:51,081 --> 00:01:55,551
+and the rows to one hundred twenty-eight
+but for eighteen open classes.
+
+29
+00:01:55,951 --> 00:01:58,317
+Today we add a second coordinate.
+
+30
+00:01:58,337 --> 00:02:02,177
+The index becomes the row, and a
+new number, j, gives the column.
+
+31
+00:02:06,300 --> 00:02:09,198
+Today we use Euler's phi instead of lambda.
+
+32
+00:02:09,218 --> 00:02:13,610
+Phi of n counts the units, the
+numbers below n that are prime to it.
+
+33
+00:02:13,630 --> 00:02:15,739
+Compare it with n minus one.
+
+34
+00:02:15,759 --> 00:02:17,783
+For a prime the two are equal.
+
+35
+00:02:17,803 --> 00:02:20,406
+For a composite, phi is always smaller.
+
+36
+00:02:22,414 --> 00:02:24,943
+So the fraction, phi over n minus one,
+
+37
+00:02:24,963 --> 00:02:28,747
+is one for primes and less
+than one for composites.
+
+38
+00:02:28,767 --> 00:02:31,666
+Reduce it to lowest terms, j over d.
+
+39
+00:02:31,686 --> 00:02:35,523
+The denominator d is the
+Euler index, d phi of n.
+
+40
+00:02:35,543 --> 00:02:37,634
+The numerator is j phi of n.
+
+41
+00:02:38,034 --> 00:02:41,446
+Watch fifteen. Phi is eight,
+n minus one is fourteen,
+
+42
+00:02:41,466 --> 00:02:45,647
+the common factor is two, so
+the fraction is four sevenths.
+
+43
+00:02:45,667 --> 00:02:48,502
+Fifteen goes to row seven, column four.
+
+44
+00:02:48,522 --> 00:02:51,929
+And five hundred sixty-one,
+the first Carmichael number,
+
+45
+00:02:51,949 --> 00:02:53,962
+lands in the very same square.
+
+46
+00:02:54,362 --> 00:02:58,370
+Why is the address unique? Because
+a reduced fraction is unique.
+
+47
+00:02:58,390 --> 00:03:03,806
+And because j is smaller than d, every
+composite falls strictly below the diagonal.
+
+48
+00:03:03,826 --> 00:03:07,898
+So the rows partition the odd
+composites, and so do the columns.
+
+49
+00:03:07,918 --> 00:03:11,097
+Every odd composite has
+one row and one column.
+
+50
+00:03:11,497 --> 00:03:16,435
+Rows by d, columns by j, and in
+each square the class j over d:
+
+51
+00:03:16,455 --> 00:03:22,417
+all the composites solving d times
+phi of n equals j times n minus one.
+
+52
+00:03:22,437 --> 00:03:24,549
+Many squares, one equation each.
+
+53
+00:03:25,946 --> 00:03:31,319
+Here is a puzzle. 1729 is seven
+times thirteen times nineteen.
+
+54
+00:03:31,339 --> 00:03:34,028
+Its phi is six times twelve times eighteen.
+
+55
+00:03:35,047 --> 00:03:38,031
+Pause and predict: where
+on the grid does it land?
+
+56
+00:03:38,051 --> 00:03:40,142
+Take a moment before I fill it in.
+
+57
+00:03:45,042 --> 00:03:49,114
+1296 over 1728 is three quarters.
+
+58
+00:03:49,134 --> 00:03:54,102
+1729 joins sixty-five and nine
+in row four, column three.
+
+59
+00:03:54,122 --> 00:03:58,013
+Here is a lovely way to see it:
+exactly one quarter of the numbers
+
+60
+00:03:58,033 --> 00:04:00,693
+below each of them share a factor with it.
+
+61
+00:04:01,093 --> 00:04:04,913
+Try it yourself. Type any odd
+composite number into the address
+
+62
+00:04:04,933 --> 00:04:07,362
+machine, and watch where it lands.
+
+63
+00:04:07,382 --> 00:04:10,102
+Try ninety-nine, try three hundred forty-one,
+
+64
+00:04:10,122 --> 00:04:13,548
+try your own year of birth
+if it is odd and composite.
+
+65
+00:04:19,300 --> 00:04:22,177
+Sixty-five sits in row four of the new grid.
+
+66
+00:04:22,197 --> 00:04:25,309
+But in the lambda spectrum
+its index is sixteen.
+
+67
+00:04:25,329 --> 00:04:28,057
+Two different numbers, both called an index.
+
+68
+00:04:28,077 --> 00:04:32,195
+What is the difference? It is the
+difference between elements and subgroups.
+
+69
+00:04:32,595 --> 00:04:35,903
+Here are the forty-eight
+units modulo sixty-five,
+
+70
+00:04:35,923 --> 00:04:38,824
+arranged by the Chinese remainder theorem:
+
+71
+00:04:38,844 --> 00:04:41,678
+four columns for the residue modulo five,
+
+72
+00:04:41,698 --> 00:04:45,050
+twelve rows for the residue modulo thirteen.
+
+73
+00:04:45,070 --> 00:04:47,354
+The group is a four by twelve torus.
+
+74
+00:04:50,178 --> 00:04:55,508
+An element of order k is a unit whose
+powers return to one after k steps.
+
+75
+00:04:55,528 --> 00:04:57,765
+Here the largest order is twelve.
+
+76
+00:04:57,785 --> 00:05:00,023
+No element has order sixteen.
+
+77
+00:05:00,043 --> 00:05:04,050
+Sixty-four over sixteen is four,
+the best an element can do.
+
+78
+00:05:04,070 --> 00:05:07,100
+That is why d lambda of sixty-five is sixteen.
+
+79
+00:05:07,500 --> 00:05:10,655
+Now ask for a subgroup of
+order sixteen instead.
+
+80
+00:05:10,675 --> 00:05:13,352
+Sixteen divides forty-eight, so one exists:
+
+81
+00:05:13,372 --> 00:05:16,304
+these sixteen units, a four by four block.
+
+82
+00:05:16,324 --> 00:05:18,987
+Every one of them has order at most four.
+
+83
+00:05:19,007 --> 00:05:20,864
+A subgroup, but no element.
+
+84
+00:05:21,318 --> 00:05:23,300
+That is the whole distinction.
+
+85
+00:05:23,320 --> 00:05:28,842
+d lambda is the least d for which some
+element has order n minus one over d.
+
+86
+00:05:28,862 --> 00:05:32,891
+d phi is the least d for which
+some subgroup has that order.
+
+87
+00:05:32,911 --> 00:05:37,648
+Subgroups are easier to find than
+elements, so d phi divides d lambda.
+
+88
+00:05:38,973 --> 00:05:41,893
+The exact relation is a single formula.
+
+89
+00:05:41,913 --> 00:05:46,872
+Let H be phi over lambda. Then d
+phi equals d lambda divided by the
+
+90
+00:05:46,892 --> 00:05:50,337
+greatest common divisor of d lambda and H.
+
+91
+00:05:50,357 --> 00:05:54,240
+For sixty-five, H is four, and
+sixteen over four is four.
+
+92
+00:05:54,640 --> 00:06:00,162
+The proof is three bars. Cut n minus
+one into d lambda pieces of length L.
+
+93
+00:06:00,182 --> 00:06:04,169
+Lambda is kappa pieces, phi
+is H times kappa pieces.
+
+94
+00:06:04,189 --> 00:06:09,195
+Their common part is L times the greatest
+common divisor of d lambda and H,
+
+95
+00:06:09,215 --> 00:06:12,275
+since d lambda shares no factor with kappa.
+
+96
+00:06:12,675 --> 00:06:17,891
+Explore the units yourself. Pick a modulus,
+choose an element to trace its powers,
+
+97
+00:06:17,911 --> 00:06:22,549
+and switch on the largest subgroup
+whose order divides n minus one.
+
+98
+00:06:22,569 --> 00:06:25,919
+See when the two indices agree,
+and when they come apart.
+
+99
+00:06:31,700 --> 00:06:35,790
+Back to the first column. A
+composite in column one would have
+
+100
+00:06:35,810 --> 00:06:38,161
+phi of n dividing n minus one.
+
+101
+00:06:38,181 --> 00:06:42,338
+In 1932 Lehmer asked:
+does such a number exist?
+
+102
+00:06:42,358 --> 00:06:46,818
+Primes do it trivially. For composites,
+not a single example is known.
+
+103
+00:06:47,626 --> 00:06:51,548
+What is known comes from simple
+facts with sharp consequences.
+
+104
+00:06:51,568 --> 00:06:55,897
+Lehmer showed that a solution has no
+square factor and at least seven prime
+
+105
+00:06:55,917 --> 00:06:56,728
+factors.
+
+106
+00:06:56,748 --> 00:06:59,390
+Cohen and Hagis raised that to fourteen.
+
+107
+00:06:59,410 --> 00:07:03,586
+If three divides it, Hagis, and
+later Burcsi, Czirbusz and Farkas,
+
+108
+00:07:03,606 --> 00:07:06,387
+pushed it to forty million prime factors.
+
+109
+00:07:06,787 --> 00:07:10,936
+There are size bounds too: Burek
+and Żmija bound a solution by two
+
+110
+00:07:10,956 --> 00:07:13,589
+to the power two to the power omega.
+
+111
+00:07:13,609 --> 00:07:17,086
+And Luca and Pomerance showed
+that up to x there are at most
+
+112
+00:07:17,106 --> 00:07:19,580
+about the square root of x solutions.
+
+113
+00:07:19,600 --> 00:07:21,819
+Bounds, but not a single example.
+
+114
+00:07:22,219 --> 00:07:27,059
+Where do these come from? Three elementary
+facts, true in every square of the grid.
+
+115
+00:07:27,079 --> 00:07:33,000
+First, n is prime to d. Second, a prime
+factor of n that does not divide j occurs
+
+116
+00:07:33,020 --> 00:07:38,386
+only once, and no other prime factor
+is one more than a multiple of it.
+
+117
+00:07:38,786 --> 00:07:41,783
+Third, the product of one minus one over p,
+
+118
+00:07:41,803 --> 00:07:45,396
+over the prime factors, is less than j over d.
+
+119
+00:07:45,416 --> 00:07:49,659
+For column one, row two, that
+product must fall below one half.
+
+120
+00:07:49,679 --> 00:07:51,959
+Small primes push it down fast.
+
+121
+00:07:51,979 --> 00:07:54,198
+But the second rule keeps forbidding them.
+
+122
+00:07:55,991 --> 00:07:59,796
+Pause and predict: could three
+divide a composite with n
+
+123
+00:07:59,816 --> 00:08:02,367
+minus one equal to two phi of n?
+
+124
+00:08:02,387 --> 00:08:05,182
+Use the second rule, and work modulo three.
+
+125
+00:08:10,082 --> 00:08:14,802
+No. If three divides n, every other
+prime factor is two modulo three,
+
+126
+00:08:14,822 --> 00:08:18,484
+so each of them, minus
+one, is one modulo three.
+
+127
+00:08:18,504 --> 00:08:21,467
+Then two phi of n is one modulo three.
+
+128
+00:08:21,487 --> 00:08:24,385
+But n minus one is two modulo three.
+
+129
+00:08:24,405 --> 00:08:26,817
+So in row two, three never appears.
+
+130
+00:08:27,618 --> 00:08:32,052
+Next door is column two: phi of
+n divides twice n minus one.
+
+131
+00:08:32,072 --> 00:08:37,936
+A conjecture of Ordowski, recorded in the
+OEIS, says it is empty for odd n too.
+
+132
+00:08:37,956 --> 00:08:41,639
+The same rules apply: column
+two is just as hard to enter,
+
+133
+00:08:41,659 --> 00:08:43,503
+and nobody has entered it.
+
+134
+00:08:43,972 --> 00:08:46,699
+Now try to build a Lehmer number yourself.
+
+135
+00:08:46,719 --> 00:08:51,666
+Pick primes, watch the gauge, and watch
+the red lines of the forbidden pairs.
+
+136
+00:08:51,686 --> 00:08:54,439
+You will feel how tight
+this corner of the grid is.
+
+137
+00:09:00,200 --> 00:09:03,098
+Lehmer's corner is one region of the grid.
+
+138
+00:09:03,118 --> 00:09:06,145
+Paper D asks the same questions everywhere.
+
+139
+00:09:06,165 --> 00:09:08,935
+How far below the diagonal can a number sit?
+
+140
+00:09:08,955 --> 00:09:11,470
+How big can it be? How many are there?
+
+141
+00:09:11,490 --> 00:09:13,432
+Three fences, all proved.
+
+142
+00:09:13,832 --> 00:09:18,107
+Fence one. Phi over n minus
+one is bigger than phi over n,
+
+143
+00:09:18,127 --> 00:09:21,829
+which is the product of one minus one over p.
+
+144
+00:09:21,849 --> 00:09:25,765
+With s prime factors, that product
+is smallest when the primes
+
+145
+00:09:25,785 --> 00:09:28,267
+are three, five, seven, and so on.
+
+146
+00:09:28,287 --> 00:09:31,083
+So j over d stays above a fixed bound.
+
+147
+00:09:31,483 --> 00:09:35,234
+Turn it around: d is less
+than c sub s times j.
+
+148
+00:09:35,254 --> 00:09:40,819
+A number with two prime factors in column
+three lies in a row below five point six.
+
+149
+00:09:40,839 --> 00:09:43,290
+Rows four and five, and nothing else.
+
+150
+00:09:43,310 --> 00:09:45,401
+The column is fenced into a wedge.
+
+151
+00:09:48,815 --> 00:09:54,000
+Fence two: size. A number with s prime
+factors in column j is less than
+
+152
+00:09:54,020 --> 00:09:57,175
+j plus one, to the power two to the s.
+
+153
+00:09:57,195 --> 00:10:01,887
+The idea: the next prime is trapped in
+a window about as large as the product
+
+154
+00:10:01,907 --> 00:10:04,897
+so far, so the size roughly squares each step.
+
+155
+00:10:05,301 --> 00:10:10,169
+Put the two fences together, and every
+row and every column holds only finitely
+
+156
+00:10:10,189 --> 00:10:13,639
+many numbers with a given
+number of prime factors.
+
+157
+00:10:13,659 --> 00:10:19,249
+Not finitely many in total. Finitely many
+with two primes, with three, and so on.
+
+158
+00:10:19,933 --> 00:10:22,554
+For two primes the ceiling becomes sharp.
+
+159
+00:10:22,574 --> 00:10:28,076
+If p times q sits in row d, then p
+times q is at most d cubed plus one.
+
+160
+00:10:28,096 --> 00:10:31,065
+And equality holds exactly when d plus one,
+
+161
+00:10:31,085 --> 00:10:34,496
+and d squared minus d
+plus one, are both prime.
+
+162
+00:10:34,896 --> 00:10:38,908
+Why? Write c for d minus
+j. The equation becomes:
+
+163
+00:10:38,928 --> 00:10:44,984
+q times the quantity c p minus d
+equals d times p minus one, minus j.
+
+164
+00:10:45,004 --> 00:10:48,586
+So q is a function of p, the
+product falls as p grows,
+
+165
+00:10:48,606 --> 00:10:52,621
+and the biggest product comes
+from the smallest allowed p.
+
+166
+00:10:53,021 --> 00:10:57,005
+For c equal to one, the smallest
+allowed p is d plus one,
+
+167
+00:10:57,025 --> 00:11:00,271
+and then q is d squared minus d plus one.
+
+168
+00:11:00,291 --> 00:11:03,552
+Row four: five times thirteen, sixty-five.
+
+169
+00:11:03,572 --> 00:11:06,193
+Row six: seven times thirty-one.
+
+170
+00:11:06,213 --> 00:11:09,858
+Row sixteen: seventeen times
+two hundred forty-one.
+
+171
+00:11:09,878 --> 00:11:12,162
+All exactly d cubed plus one.
+
+172
+00:11:12,562 --> 00:11:15,340
+Play with the curve.
+Choose a row and a column,
+
+173
+00:11:15,360 --> 00:11:18,258
+and see the window of
+allowed primes, the curve,
+
+174
+00:11:18,278 --> 00:11:21,135
+and which candidates give a prime partner.
+
+175
+00:11:21,155 --> 00:11:25,358
+Then hunt for rows where the ceiling,
+d cubed plus one, is reached.
+
+176
+00:11:29,758 --> 00:11:35,035
+Fence three counts. Up to x, the number
+of composites in a fixed row or a fixed
+
+177
+00:11:35,055 --> 00:11:40,848
+column is at most a constant times x to
+the power two thirds, times the log of x.
+
+178
+00:11:40,868 --> 00:11:44,581
+Out of x over two odd numbers,
+that is a vanishing sliver.
+
+179
+00:11:46,079 --> 00:11:48,167
+Split on the largest prime p.
+
+180
+00:11:48,187 --> 00:11:54,337
+If it exceeds the cube root of x, then p
+minus one divides j times m minus one,
+
+181
+00:11:54,357 --> 00:11:58,509
+where m is the rest, so m
+and a divisor decide p.
+
+182
+00:11:58,529 --> 00:12:03,991
+Otherwise a medium divisor m exists,
+and the rest lies in one residue class.
+
+183
+00:12:07,767 --> 00:12:09,684
+Fences tell us where to look.
+
+184
+00:12:09,704 --> 00:12:13,605
+Paper D then looks, with two
+programs written independently.
+
+185
+00:12:13,625 --> 00:12:17,275
+Each searches a class, j over
+d with s primes, as a tree:
+
+186
+00:12:17,295 --> 00:12:21,072
+choose the smallest prime, then
+the next, each in a window,
+
+187
+00:12:21,092 --> 00:12:23,140
+and the last prime is forced.
+
+188
+00:12:24,205 --> 00:12:26,442
+First result: complete strata.
+
+189
+00:12:26,462 --> 00:12:29,090
+For every row up to one hundred twenty-eight,
+
+190
+00:12:29,110 --> 00:12:33,751
+all members with at most four prime factors
+are known: thirty-five prime powers,
+
+191
+00:12:33,771 --> 00:12:36,341
+three hundred seventy-three with two primes,
+
+192
+00:12:36,361 --> 00:12:38,873
+one thousand two hundred ninety with three,
+
+193
+00:12:38,893 --> 00:12:42,036
+and one thousand eight
+hundred fifty-two with four.
+
+194
+00:12:42,436 --> 00:12:46,857
+Second, the census: every odd composite
+up to ten to the sixteenth with
+
+195
+00:12:46,877 --> 00:12:50,049
+Euler index at most one hundred twenty-eight.
+
+196
+00:12:50,069 --> 00:12:55,677
+Out of five million billion odd
+numbers, there are exactly 3851.
+
+197
+00:12:55,697 --> 00:12:58,215
+Watch them arrive, decade by decade.
+
+198
+00:13:09,773 --> 00:13:14,058
+Look at the colours. Two-prime numbers
+fade out by ten to the seventh.
+
+199
+00:13:14,078 --> 00:13:17,531
+Three primes peak around ten
+to the seventh, then fade.
+
+200
+00:13:17,551 --> 00:13:20,023
+Four primes take over, then five.
+
+201
+00:13:20,043 --> 00:13:23,222
+Each kind makes a bump, and
+the next kind replaces it.
+
+202
+00:13:23,622 --> 00:13:27,819
+Pause and predict. The new members
+per decade stay between about two
+
+203
+00:13:27,839 --> 00:13:30,553
+hundred fifty and three hundred fifty.
+
+204
+00:13:30,573 --> 00:13:34,392
+If we could go on to ten to the
+thirtieth, would the supply dry up?
+
+205
+00:13:39,292 --> 00:13:43,611
+The model of the next chapter says:
+roughly flat, for a very long time,
+
+206
+00:13:43,631 --> 00:13:47,716
+because each new number of prime
+factors brings its own bump.
+
+207
+00:13:47,736 --> 00:13:52,963
+And that is exactly why a census cannot
+tell a finite row from an infinite one.
+
+208
+00:13:53,363 --> 00:13:56,055
+Third, the columns. Because of fence one,
+
+209
+00:13:56,075 --> 00:14:00,208
+a column with few prime factors
+involves only a few rows.
+
+210
+00:14:00,228 --> 00:14:04,059
+So columns up to fifty-four
+are complete for four primes,
+
+211
+00:14:04,079 --> 00:14:07,628
+up to twenty-five for
+five, up to seven for six.
+
+212
+00:14:07,648 --> 00:14:10,977
+Column three has ten members
+with at most six primes.
+
+213
+00:14:11,377 --> 00:14:15,825
+And columns one and two? Both programs
+searched every class they could reach
+
+214
+00:14:15,845 --> 00:14:19,139
+with up to seven prime
+factors, and found nothing.
+
+215
+00:14:19,159 --> 00:14:24,042
+So a composite with phi dividing twice
+n minus one has at least eight prime
+
+216
+00:14:24,062 --> 00:14:27,373
+factors and is larger than
+ten to the sixteenth.
+
+217
+00:14:27,773 --> 00:14:30,437
+What is not done: eight prime factors.
+
+218
+00:14:30,457 --> 00:14:34,333
+Neither program finished the classes
+one half and two thirds with
+
+219
+00:14:34,353 --> 00:14:36,832
+eight primes, even after many hours.
+
+220
+00:14:36,852 --> 00:14:38,858
+That is the honest edge of the map.
+
+221
+00:14:39,258 --> 00:14:44,226
+Two more facts. Every row from four to
+four thousand ninety-six has a member.
+
+222
+00:14:44,246 --> 00:14:47,939
+Row eleven seventy was the
+last holdout below ten to the
+
+223
+00:14:47,959 --> 00:14:50,665
+eleventh, and it has one just above.
+
+224
+00:14:50,685 --> 00:14:54,141
+And the Euler rows are far more
+crowded than the lambda rows.
+
+225
+00:14:54,541 --> 00:14:57,322
+Explore the census. Scrub through the decades,
+
+226
+00:14:57,342 --> 00:15:02,254
+filter by the number of prime factors,
+and look up a point for its factorization
+
+227
+00:15:02,274 --> 00:15:03,605
+and its address.
+
+228
+00:15:03,625 --> 00:15:05,439
+Find the most crowded square.
+
+229
+00:15:11,200 --> 00:15:14,866
+In the lambda spectrum each
+row is finite: a theorem.
+
+230
+00:15:14,886 --> 00:15:18,054
+Here, nobody can prove that
+a single row is finite,
+
+231
+00:15:18,074 --> 00:15:20,516
+nor that a single one is infinite.
+
+232
+00:15:20,536 --> 00:15:23,050
+Paper D offers a model instead.
+
+233
+00:15:23,070 --> 00:15:26,057
+It is a heuristic, and
+we will treat it as one.
+
+234
+00:15:26,457 --> 00:15:29,121
+Think of the search tree as a family tree.
+
+235
+00:15:29,141 --> 00:15:33,320
+Each prefix of primes has children:
+the next primes in its window.
+
+236
+00:15:33,340 --> 00:15:37,369
+A member is born when the forced
+last number happens to be a prime.
+
+237
+00:15:37,389 --> 00:15:39,331
+Here is the class five sixths.
+
+238
+00:15:39,731 --> 00:15:43,789
+Step one ignores arithmetic, and
+pretends the forced number is
+
+239
+00:15:43,809 --> 00:15:46,341
+prime with the usual probability.
+
+240
+00:15:46,361 --> 00:15:51,474
+Then something remarkable happens: the
+expected number of members with s primes
+
+241
+00:15:51,494 --> 00:15:54,934
+tends to the same positive
+constant for every s.
+
+242
+00:15:54,954 --> 00:15:57,365
+The equation is exactly critical.
+
+243
+00:15:58,911 --> 00:16:02,086
+Step two adds the arithmetic: the second rule.
+
+244
+00:16:02,106 --> 00:16:06,142
+Each new prime must avoid being
+one more than a multiple of the
+
+245
+00:16:06,162 --> 00:16:08,802
+earlier primes that do not divide j.
+
+246
+00:16:08,822 --> 00:16:11,294
+That costs a fixed fraction at every step,
+
+247
+00:16:11,314 --> 00:16:14,071
+so the critical process becomes subcritical.
+
+248
+00:16:14,471 --> 00:16:18,820
+Is the model any good? It was tested
+on one hundred seventy classes.
+
+249
+00:16:18,840 --> 00:16:22,272
+For three primes it predicts
+about one hundred sixty members,
+
+250
+00:16:22,292 --> 00:16:24,704
+and there are one hundred fifty-four.
+
+251
+00:16:24,724 --> 00:16:29,755
+For four primes, about one hundred
+eighty-eight, against one hundred seventy-two.
+
+252
+00:16:29,775 --> 00:16:32,443
+For two primes it is about twice too large.
+
+253
+00:16:32,843 --> 00:16:36,744
+What it suggests: every class,
+and so every row, is finite.
+
+254
+00:16:36,764 --> 00:16:40,560
+But near the diagonal, where
+j over d is close to one,
+
+255
+00:16:40,580 --> 00:16:44,761
+the decay starts only when s
+is about d over d minus j.
+
+256
+00:16:44,781 --> 00:16:47,832
+Such numbers have far too
+many digits to compute.
+
+257
+00:16:48,232 --> 00:16:50,405
+And Lehmer's column in the model?
+
+258
+00:16:50,425 --> 00:16:53,251
+Along the most favourable chain of primes,
+
+259
+00:16:53,271 --> 00:16:57,816
+the expected number of solutions of
+n minus one equals two phi of n,
+
+260
+00:16:57,836 --> 00:17:02,433
+with fourteen or more primes,
+comes out below one in a thousand.
+
+261
+00:17:02,453 --> 00:17:04,139
+A rough hint, not a proof.
+
+262
+00:17:04,539 --> 00:17:06,435
+Now grow the trees yourself.
+
+263
+00:17:06,455 --> 00:17:10,970
+Pick a class, watch the windows open,
+and see which leaves become members,
+
+264
+00:17:10,990 --> 00:17:13,922
+and which branches the second rule cuts away.
+
+265
+00:17:19,700 --> 00:17:22,577
+So here is the map, and its white spaces.
+
+266
+00:17:22,597 --> 00:17:25,581
+Is any row finite? Is any class infinite?
+
+267
+00:17:25,601 --> 00:17:27,689
+Are columns one and two empty?
+
+268
+00:17:27,709 --> 00:17:30,287
+Does every row from four on have a member?
+
+269
+00:17:30,307 --> 00:17:33,593
+And can two thirds become one
+half in the counting theorem?
+
+270
+00:17:33,993 --> 00:17:36,486
+Let us step back to where the series began.
+
+271
+00:17:36,506 --> 00:17:40,173
+One seventh: the digits 142857.
+
+272
+00:17:40,193 --> 00:17:43,520
+Long division is a machine
+with finitely many states,
+
+273
+00:17:43,540 --> 00:17:47,596
+so the digits must repeat, and
+the period is the order of ten.
+
+274
+00:17:47,996 --> 00:17:51,708
+Then Fermat: the period of a
+prime divides p minus one,
+
+275
+00:17:51,728 --> 00:17:55,417
+and composites can imitate
+this, as pseudoprimes.
+
+276
+00:17:55,437 --> 00:17:59,205
+Every odd composite fools some
+base, and its least index,
+
+277
+00:17:59,225 --> 00:18:01,987
+d lambda, places it in exactly one row.
+
+278
+00:18:02,387 --> 00:18:06,639
+Those rows are finite, and tiny
+next to the primes of small index,
+
+279
+00:18:06,659 --> 00:18:10,192
+so a small index is strong
+evidence of primality.
+
+280
+00:18:10,212 --> 00:18:13,356
+Then we counted the rows, and
+pushed them to one hundred
+
+281
+00:18:13,376 --> 00:18:16,079
+twenty-eight, where seven prime factors live.
+
+282
+00:18:16,479 --> 00:18:19,938
+Tonight we swapped elements
+for subgroups, lambda for phi,
+
+283
+00:18:19,958 --> 00:18:22,172
+and gained a second coordinate.
+
+284
+00:18:22,192 --> 00:18:27,206
+And with it came a question from 1932,
+sitting quietly in the first column.
+
+285
+00:18:27,606 --> 00:18:31,057
+Every odd composite number
+has a place in both spectra:
+
+286
+00:18:31,077 --> 00:18:35,412
+one row in the lambda spectrum,
+one square in the phi spectrum.
+
+287
+00:18:35,432 --> 00:18:38,367
+A row of the lambda spectrum is always finite;
+
+288
+00:18:38,387 --> 00:18:41,701
+for the phi spectrum,
+that is an open question.
+
+289
+00:18:41,721 --> 00:18:44,064
+Primes alone sit at index one.
+
+290
+00:18:44,084 --> 00:18:48,327
+Whether a composite can ever sit in
+Lehmer's column is still unknown.
+
+291
+00:18:48,347 --> 00:18:50,054
+Thank you for coming along.

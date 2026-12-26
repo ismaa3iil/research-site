@@ -1,0 +1,158 @@
+The index spectrum: where every odd number lives
+Lecture 3 of L & Primality: Artin’s prime spectrum and the finite composite rows (paper A)
+
+== 1. A prism for numbers  [0:00]
+
+[0:00] Imagine a prism, not for light, but for numbers. Every odd number that goes in comes out as one bright line, at one position on a screen. Watch the first few.
+
+[0:11] The primes all pile up at position one. The others, the composite numbers, scatter: nine lands at four, fifteen at seven, twenty-one at ten, twenty-five at six. Faster now.
+
+[0:28] Where a number lands is called its index. Today we build this whole spectrum, and we will see a startling contrast: the composites that land near the left are so few that, through position sixty-four, we can list every single one of them.
+
+== 2. Recap: period, Fermat, index  [0:44]
+
+[0:47] First, a one-minute recap. Divide one by seven in base ten: one seventh equals zero point one four two eight five seven, repeating. The block of six digits is the period. Its length, L, is six.
+
+[1:01] The period is the number of steps until ten to the power L is congruent to one, modulo n. That is the multiplicative order of the base. In any base b, L is the order of b modulo n.
+
+[1:14] Fermat’s little theorem says that for a prime p, the period always divides p minus one. So the quotient, p minus one, divided by L, is a whole number. We call it the index, d.
+
+[1:27] Index one is the best case: the period is as long as it can be, and then, as Lambert noticed in seventeen sixty-nine, n must be prime. The test that checks whether L divides n minus one is the Fermat test.
+
+[1:41] But composites can pass it too. Ninety-one is seven times thirteen, and ten to the ninetieth is one, modulo ninety-one. The period of one ninety-first is six, so in base ten its index is fifteen. Ninety-one is a pseudoprime.
+
+[1:57] So the index of a pseudoprime is never one, but it can be small. The question of this lecture: how small, and how often? The answer splits the odd numbers into two worlds.
+
+== 3. An address for every odd number  [2:09]
+
+[2:12] Here is the first surprise. Every odd composite number is a pseudoprime in some number system. Take nine. In base ten it fails nothing: ten is one more than nine, so one ninth is zero point one one one, period one.
+
+[2:27] In fact every odd composite passes the Fermat test in at least one base. Take the base n minus one, which is minus one modulo n. Its period is two, and two always divides n minus one.
+
+[2:41] Is there a base that does better for nine? Try base eight: eight is minus one, modulo nine, so its period is two, and two divides eight. Index four. Can any base give a period longer than two that still divides eight?
+
+[2:55] No. The orders modulo nine are one, two, three and six, and only one and two divide eight. The longest admissible period is the greatest common divisor of n minus one and Carmichael’s lambda of n, the largest order there is.
+
+[3:11] Dividing n minus one by that longest period gives the least index n can have, in any base. We write it d lambda of n. For nine it is four. Every odd composite gets one such number. It is its address.
+
+[3:25] Ninety-one: lambda is twelve, the greatest common divisor of ninety and twelve is six, so d lambda is fifteen. Five hundred sixty-one, the first Carmichael number: lambda is eighty, which divides five hundred sixty, so d lambda is only seven.
+
+[3:42] Watch one composite find its address. Take ten forty-five, five times eleven times nineteen, and try base after base. Most bases catch it at once. Base twelve lets it pass, at index eighty-seven. Base twenty-one does better: fifty-eight. Base twenty-three has the longest admissible period, thirty-six, and ten forty-five lands on line twenty-nine.
+
+[4:09] A composite can sit on more than one line. In base ten, nine has index eight, not four. The indices of n in all bases are exactly the multiples of d lambda that divide n minus one. The least one is its genuine line; the others are inherited.
+
+[4:26] So the genuine lines split the odd composites into separate rows, written G of d, and each composite sits in exactly one. Base ten put five hundred sixty-one at thirty-five, an inherited line; its genuine line, seven, needs another base, like five.
+
+[4:43] For primes the same formula gives d lambda equal to one, because lambda of p is p minus one. And for a composite, lambda is less than n minus one, so the address is more than one. That is Lambert’s criterion in its cleanest form.
+
+[4:58] Pause and predict. Look at the odd composites below ten million: more than four million of them. How many do you think have an address of sixty-four or less? A million? A thousand?
+
+[5:15] Only one hundred eighty-seven. Half of all odd composites land at an address of about a million or beyond. The low addresses are almost empty, and the next three chapters explain why.
+
+== 4. The prime side: Artin’s spectrum  [5:28]
+
+[5:30] Now the primes. Allow any base, and a prime p can sit on line d exactly when d divides p minus one. By Dirichlet’s theorem on primes in progressions, that happens for one in phi of d of all primes. Every line is infinite.
+
+[5:46] That is the spectrum over all bases. A finer question fixes one base, say ten, and asks: for what share of primes is the period of one over p exactly p minus one? These are the primes with ten as a primitive root.
+
+[6:01] Pause and predict. Among all primes, what fraction have ten as a primitive root, so that one over p has the longest possible period? One half? One third? Something stranger?
+
+[6:18] Emil Artin guessed the answer in nineteen twenty-seven. For each prime q, ten fails to be a primitive root if p is one, modulo q, and ten is a q-th power. That happens with probability one over q times q minus one.
+
+[6:33] Multiply the survivals over all primes q and you get Artin’s constant: the product of one minus one over q times q minus one. Its value is 0.3739558.
+
+[6:47] And the primes agree. Below one hundred million there are five million seven hundred sixty-one thousand primes, and ten is a primitive root for thirty-seven point four one percent of them. Artin’s prediction: thirty-seven point four zero.
+
+[7:03] Is this a theorem? Not yet. In nineteen sixty-seven Christopher Hooley proved Artin’s conjecture, but only by assuming the generalized Riemann hypothesis. Without that hypothesis, no single base is known to be a primitive root for infinitely many primes.
+
+[7:21] The best unconditional result, by Heath-Brown, says that at least one of two, three and five is a primitive root for infinitely many primes, but nobody knows which one.
+
+[7:31] The same idea works for every index. Wagstaff, Murata, Lenstra and Moree worked out the density of primes of index d in base b, the near-primitive roots. For a typical base it is Artin’s constant over d squared, times a small correction for each prime dividing d.
+
+[7:50] Why one over d squared? A prime of index d needs d to divide p minus one, which costs one over phi of d, and then ten must be a d-th power, which costs another one over d. Then the remaining index must be primitive, which is Artin’s problem again.
+
+[8:07] Now the full fixed-base spectrum. Each yellow bar is the share of primes below one hundred million with that index in base ten. The white ticks are the predictions. They sit on top of each other, line after line.
+
+[8:23] Look at index four. In base two the share is about four point seven percent; in base ten, seven point one. The densities depend on the base, through the quadratic field of the square root of b.
+
+[8:36] The author found a clean rule. For any base that is not a perfect power and whose squarefree part is not one more than a multiple of four, every odd index has the universal density E of d. Bases two, three, seven and ten all agree there.
+
+[8:53] And bases where it fails can fail completely. In base five, no prime at all has index five. Here is why: if five divides the index, then p is one modulo five, so five is a square modulo p, and the index must be even.
+
+[9:08] Add the lines from one to sixty-four. In base ten, ninety-eight point four percent of all primes land there. Over all bases that are not perfect powers, the minimum is base two, with ninety-eight point two seven percent.
+
+[9:23] Let us be honest about the status. The existential spectrum, one over phi of d, is a theorem. Every fixed-base density is proved only under the generalized Riemann hypothesis. And the agreement up to one hundred million is an observation.
+
+[9:39] One aside from the previous lecture: use two or three bases at once, and the combined index, n minus one over the least common multiple of the periods, is one for about seventy and eighty-six percent of primes. For a composite it never drops below d lambda.
+
+== 5. The composite side: why every row is finite  [9:59]
+
+[10:02] So every prime line is full. Now the composite lines. In nineteen eighty-nine Lawrence Somer proved that for each d, only finitely many composites have index d. Here is the main idea, and it fits on one screen.
+
+[10:16] Suppose n is composite with period L equal to n minus one over d. Then L divides lambda, and lambda divides phi. So phi of n is some whole number j times L. That gives the Euler equation: d times phi of n equals j times n minus one.
+
+[10:34] Divide by n. On the left, phi of n over n is a product over the primes of n: one minus one over p, for each. On the right, almost exactly j over d. So the primes must make the product hit a fraction with denominator d.
+
+[10:50] Few primes can hit such a target. Each prime factor puts an even number, p minus one, into phi, but lambda keeps only their least common multiple. So two to the power s minus one divides j, and j is below d.
+
+[11:05] So the number of distinct prime factors, s, is at most one plus log two of d minus one. Up to line eight, at most three primes; up to line sixty-four, at most six. The count of primes is bounded.
+
+[11:19] With few factors, the smallest prime is trapped: if it were large, the product would stay too close to one to reach j over d. Then the next prime is trapped, and the last two come from factoring one number.
+
+[11:33] Let us run it by hand for d up to eight. With one prime, n is a prime power p to the k, and the equation forces p to the k minus one to divide j, at most seven. Only nine, twenty-five and forty-nine survive.
+
+[11:48] With two primes p and q, the equation becomes a product of two factors equal to j squared, with j two, four or six. Three candidates appear: fifteen, sixty-five and ninety-one.
+
+[12:02] With three primes, j must be four and n squarefree. The smallest prime lies in a tiny window, and factor pairs give three more: five hundred sixty-one, sixty-six hundred and one, and eighty-nine eleven.
+
+[12:15] Check one of them. For sixty-six hundred and one, phi is fifty-two hundred and eighty. Five times that is twenty-six thousand four hundred, which is exactly four times sixty-six hundred. The equation holds with d five and j four.
+
+[12:31] The Euler equation is necessary, not sufficient. The final test asks whether n minus one over d really divides lambda. For ninety-one, eighteen does not divide twelve; for sixty-five and eighty-nine eleven the test fails too. Out they go.
+
+[12:48] What remains is the complete list for the first eight lines. Rows one, two and three are empty. Then nine, sixty-six hundred and one, twenty-five, fifteen and five hundred sixty-one, and finally forty-nine, with nine again, inherited.
+
+[13:05] The proof also gives an explicit bound. If M is the largest power of two below d, every member of row d is less than M plus one to the power two M, divided by M. For line seven that is ninety-seven thousand five hundred.
+
+[13:21] How good is it? For rows thirty-three to sixty-four the bound has ninety-six digits. The largest real member has sixteen. The bound proves finiteness, but it is useless for searching; the search tree does the work.
+
+== 6. The table through 64  [13:36]
+
+[13:39] Paper A carries the search through every line up to sixty-four. The result: two hundred thirty-four odd composites in all, and no others. Here they are, every one, plotted by index and by size.
+
+[13:52] Twenty-one are prime powers, fifty have two prime factors, one hundred thirty-seven have three, and twenty-six have four. None has five, although the theory allows five from line seventeen and six from line thirty-three.
+
+[14:06] The prime powers draw a clean diagonal: p squared sits on line p plus one. Twenty-five on six, forty-nine on eight, one hundred twenty-one on twelve, all the way to sixty-one squared on line sixty-two. Four cubes and a fourth power join them.
+
+[14:22] The two-prime members obey a ceiling: at most d minus one times d minus two, over two. It is reached by p times two p minus one when both are prime: fifteen, ninety-one, seven hundred three, eighteen ninety-one.
+
+[14:37] The giant sits on line forty-nine: 1 208 361 237 478 669, the product of fifty-three, six hundred fifty-three, twenty-six thousand four hundred seventy-nine, and one million three hundred eighteen thousand five hundred seventy-nine. It is a Carmichael number.
+
+[14:56] Twenty-six members are Carmichael numbers, which pass the Fermat test in every base prime to them. The first is five hundred sixty-one, on line seven. They agree with Richard Pinch’s earlier list of Carmichael numbers of small index.
+
+[15:11] The fullest row is fifty-three, with thirteen members. Fourteen rows hold a single number, and only four rows reach ten or more. Nowhere does a row get crowded.
+
+[15:23] Now put the two sides together. Above the axis, the base-ten primes below one hundred million: five point six seven million of them on lines one to sixty-four. Below the axis, all base-ten pseudoprimes in the same range with index sixty-four or less: eighteen.
+
+[15:42] Even if we let the base change with each number, the whole composite side below line sixty-four is two hundred thirty-four numbers, forever, at any size. The prime side is infinite on every line. That is the spectral gap.
+
+[16:00] How was the list found? Not with the bound, which is far too big. Each line was cut into classes by the number of primes, by j, and by the repeated part. Each class is one finite search tree, explored to the end.
+
+[16:16] Why should we believe the list is complete? It was computed three times, by programs that share no code, one using primality proofs only. And two sieves, through all odd numbers below a hundred billion and a trillion, found exactly the members in their range.
+
+[16:32] The payoff is a primality test. Take an odd n and any base. If the period L divides n minus one with an index of sixty-four or less, and n is not in that row of the table, then n is prime.
+
+[16:48] But notice what it costs. You must know the exact period, and finding L means factoring n minus one, which is the expensive part. Most primes pass; most composites are never asked. Lecture two explains why L alone is a poor test.
+
+== 7. Sequences, beyond 64, and the spectral gap  [17:07]
+
+[17:10] The table gives new integer sequences. The index of n: one, one, three, one, five, one, seven, four, nine. The row sizes: zero, zero, zero, one, one, one, two, one, three. And the least members: nine, sixty-six hundred and one, twenty-five, fifteen, forty-nine.
+
+[17:28] The first odd composite missing from the table is one hundred thirty-five, with index sixty-seven. Beyond line sixty-four, members can have up to seven prime factors, and the search becomes much harder.
+
+[17:42] Read that sequence once more. Every odd composite up to one hundred thirty-three has index at most sixty-four. The small composites crowd the low lines; the big ones flee to huge indices. Only two hundred thirty-four ever stay.
+
+[17:57] Forty-six of the rows from sixty-five to one hundred twenty-eight are now complete; row one hundred one has twenty-nine members. And row one hundred thirty-five has no member below ten to the twentieth. Is it empty? Nobody knows.
+
+[18:12] Next time we count: how many composites live on a line, how big they can get, and the probability that an n with a small index is prime. Here is the picture to keep in mind.
+
+[18:24] Every odd number has one address. The primes fill every line, in proportions Artin predicted. The composites are spread thin, and below sixty-four they are just two hundred thirty-four. That gap is the index spectrum.

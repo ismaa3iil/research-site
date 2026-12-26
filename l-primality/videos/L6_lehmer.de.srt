@@ -1,0 +1,1343 @@
+﻿1
+00:00:00,000 --> 00:00:03,664
+Hier ist 65. Zähle die
+Zahlen von 1 bis 64,
+
+2
+00:00:03,684 --> 00:00:05,821
+die keinen Faktor mit ihr teilen.
+
+3
+00:00:05,841 --> 00:00:10,190
+Es sind 48. Also 48 von 64: drei Viertel.
+
+4
+00:00:10,210 --> 00:00:14,584
+Merk dir diesen Bruch.
+Er wird uns sagen, wo 65 wohnt.
+
+5
+00:00:14,984 --> 00:00:17,968
+Schreib den gekürzten Bruch als j/d.
+
+6
+00:00:17,988 --> 00:00:20,658
+Trage d an der Seite ab und j oben,
+
+7
+00:00:20,678 --> 00:00:25,238
+und 65 bekommt ein eigenes
+Feld: Zeile 4, Spalte 3.
+
+8
+00:00:25,258 --> 00:00:28,992
+Jede ungerade zusammengesetzte Zahl
+bekommt genau ein solches Feld.
+
+9
+00:00:31,664 --> 00:00:33,581
+Schau nun auf die erste Spalte.
+
+10
+00:00:33,601 --> 00:00:38,675
+Um dort zu landen, müsste φ(n) bei einer
+zusammengesetzten Zahl n − 1 teilen.
+
+11
+00:00:38,695 --> 00:00:43,705
+1932 fragte Lehmer, ob das je
+vorkommt. Niemand weiß es.
+
+12
+00:00:43,725 --> 00:00:47,011
+Heute Abend sehen wir das ganze
+Gitter rund um diese leere Spalte.
+
+13
+00:00:50,767 --> 00:00:53,217
+Kurze Wiederholung für alle,
+die hier einsteigen.
+
+14
+00:00:53,237 --> 00:00:58,781
+Ein Siebtel wiederholt als Dezimalzahl
+den Block 142857, für immer.
+
+15
+00:00:58,801 --> 00:01:01,742
+Die Länge dieses Blocks,
+6, ist die Periode L.
+
+16
+00:01:01,762 --> 00:01:05,117
+Das ist die Zahl der
+Schritte, bis 10 hoch L
+
+17
+00:01:05,137 --> 00:01:07,288
+kongruent 1 modulo 7 ist.
+
+18
+00:01:07,688 --> 00:01:13,530
+Für eine Primzahl p teilt die Periode
+nach Fermats kleinem Satz stets p − 1.
+
+19
+00:01:13,550 --> 00:01:18,103
+Bei zusammengesetztem n ist die längste
+Periode, die eine Basis haben kann, λ(n),
+
+20
+00:01:18,123 --> 00:01:22,020
+die Carmichael-Funktion,
+der Exponent der Einheitengruppe.
+
+21
+00:01:22,697 --> 00:01:28,881
+Ein zusammengesetztes n täuscht den Fermat-Test
+zur Basis b, wenn die Periode n − 1 teilt.
+
+22
+00:01:28,901 --> 00:01:32,824
+Der Quotient, n − 1 durch
+die Periode, ist der Index.
+
+23
+00:01:32,844 --> 00:01:36,450
+Der kleinste Index, den eine
+Basis erreichen kann, ist d_λ(n).
+
+24
+00:01:37,255 --> 00:01:40,047
+Primzahlen haben Index 1,
+und nur Primzahlen.
+
+25
+00:01:40,067 --> 00:01:44,398
+Zusammengesetzte Zahlen liegen in
+Zeilen mit Index 2, 3, 4 und so weiter,
+
+26
+00:01:44,418 --> 00:01:47,701
+und jede solche Zeile ist
+endlich: Somers Satz.
+
+27
+00:01:47,721 --> 00:01:51,061
+Die früheren Vorlesungen
+listeten alle Zeilen bis 64 auf,
+
+28
+00:01:51,081 --> 00:01:55,551
+und die Zeilen bis 128,
+bis auf 18 offene Klassen.
+
+29
+00:01:55,951 --> 00:01:58,317
+Heute fügen wir eine
+zweite Koordinate hinzu.
+
+30
+00:01:58,337 --> 00:02:02,177
+Der Index wird zur Zeile, und eine
+neue Zahl, j, gibt die Spalte an.
+
+31
+00:02:06,300 --> 00:02:09,198
+Heute verwenden wir Eulers φ statt λ.
+
+32
+00:02:09,218 --> 00:02:13,610
+φ(n) zählt die Einheiten, die Zahlen
+unter n, die teilerfremd zu n sind.
+
+33
+00:02:13,630 --> 00:02:15,739
+Vergleiche es mit n − 1.
+
+34
+00:02:15,759 --> 00:02:17,783
+Bei einer Primzahl sind beide gleich.
+
+35
+00:02:17,803 --> 00:02:20,406
+Bei einer zusammengesetzten
+Zahl ist φ stets kleiner.
+
+36
+00:02:22,414 --> 00:02:24,943
+Also ist der Bruch φ(n)/(n − 1)
+
+37
+00:02:24,963 --> 00:02:28,747
+1 für Primzahlen und kleiner als
+1 für zusammengesetzte Zahlen.
+
+38
+00:02:28,767 --> 00:02:31,666
+Kürze ihn vollständig zu j/d.
+
+39
+00:02:31,686 --> 00:02:35,523
+Der Nenner d ist der Euler-Index, d_φ(n).
+
+40
+00:02:35,543 --> 00:02:37,634
+Der Zähler ist j_φ(n).
+
+41
+00:02:38,034 --> 00:02:41,446
+Nimm 15. φ ist 8, n − 1 ist 14,
+
+42
+00:02:41,466 --> 00:02:45,647
+der gemeinsame Faktor ist 2,
+also ist der Bruch 4/7.
+
+43
+00:02:45,667 --> 00:02:48,502
+15 kommt in Zeile 7, Spalte 4.
+
+44
+00:02:48,522 --> 00:02:51,929
+Und 561, die erste Carmichael-Zahl,
+
+45
+00:02:51,949 --> 00:02:53,962
+landet in genau demselben Feld.
+
+46
+00:02:54,362 --> 00:02:58,370
+Warum ist die Adresse eindeutig?
+Weil ein gekürzter Bruch eindeutig ist.
+
+47
+00:02:58,390 --> 00:03:03,806
+Und wegen j < d liegt jede zusammengesetzte
+Zahl strikt unter der Diagonale.
+
+48
+00:03:03,826 --> 00:03:07,898
+Die Zeilen zerlegen also die ungeraden
+zusammengesetzten Zahlen, ebenso die Spalten.
+
+49
+00:03:07,918 --> 00:03:11,097
+Jede ungerade zusammengesetzte Zahl
+hat eine Zeile und eine Spalte.
+
+50
+00:03:11,497 --> 00:03:16,435
+Zeilen nach d, Spalten nach j,
+und in jedem Feld die Klasse j/d:
+
+51
+00:03:16,455 --> 00:03:22,417
+alle zusammengesetzten Zahlen,
+die d · φ(n) = j · (n − 1) lösen.
+
+52
+00:03:22,437 --> 00:03:24,549
+Viele Felder, je eine Gleichung.
+
+53
+00:03:25,946 --> 00:03:31,319
+Hier ist ein Rätsel. 1729 ist 7 · 13 · 19.
+
+54
+00:03:31,339 --> 00:03:34,028
+Ihr φ ist 6 · 12 · 18.
+
+55
+00:03:35,047 --> 00:03:38,031
+Halte an und rate:
+Wo im Gitter landet sie?
+
+56
+00:03:38,051 --> 00:03:40,142
+Überleg kurz, bevor ich sie eintrage.
+
+57
+00:03:45,042 --> 00:03:49,114
+1296/1728 ist drei Viertel.
+
+58
+00:03:49,134 --> 00:03:54,102
+1729 gesellt sich zu 65 und
+9 in Zeile 4, Spalte 3.
+
+59
+00:03:54,122 --> 00:03:58,013
+Man kann das schön sehen:
+Genau ein Viertel der Zahlen
+
+60
+00:03:58,033 --> 00:04:00,693
+unter jeder von ihnen hat einen
+gemeinsamen Faktor mit ihr.
+
+61
+00:04:01,093 --> 00:04:04,913
+Probier es selbst. Gib eine ungerade
+zusammengesetzte Zahl in die Adress-
+
+62
+00:04:04,933 --> 00:04:07,362
+maschine ein und schau, wo sie landet.
+
+63
+00:04:07,382 --> 00:04:10,102
+Probier 99, probier 341,
+
+64
+00:04:10,122 --> 00:04:13,548
+probier dein Geburtsjahr, falls es
+ungerade und zusammengesetzt ist.
+
+65
+00:04:19,300 --> 00:04:22,177
+65 sitzt in Zeile 4 des neuen Gitters.
+
+66
+00:04:22,197 --> 00:04:25,309
+Aber im λ-Spektrum ist ihr Index 16.
+
+67
+00:04:25,329 --> 00:04:28,057
+Zwei verschiedene Zahlen,
+beide Index genannt.
+
+68
+00:04:28,077 --> 00:04:32,195
+Was ist der Unterschied? Es ist der
+zwischen Elementen und Untergruppen.
+
+69
+00:04:32,595 --> 00:04:35,903
+Hier sind die 48 Einheiten modulo 65,
+
+70
+00:04:35,923 --> 00:04:38,824
+angeordnet nach dem Chinesischen Restsatz:
+
+71
+00:04:38,844 --> 00:04:41,678
+4 Spalten für den Rest modulo 5,
+
+72
+00:04:41,698 --> 00:04:45,050
+12 Zeilen für den Rest modulo 13.
+
+73
+00:04:45,070 --> 00:04:47,354
+Die Gruppe ist ein 4×12-Torus.
+
+74
+00:04:50,178 --> 00:04:55,508
+Ein Element der Ordnung k ist eine Einheit,
+deren Potenzen nach k Schritten 1 ergeben.
+
+75
+00:04:55,528 --> 00:04:57,765
+Hier ist die größte Ordnung 12.
+
+76
+00:04:57,785 --> 00:05:00,023
+Kein Element hat Ordnung 16.
+
+77
+00:05:00,043 --> 00:05:04,050
+64/16 ist 4, das Beste,
+was ein Element schaffen kann.
+
+78
+00:05:04,070 --> 00:05:07,100
+Deshalb ist d_λ(65) gleich 16.
+
+79
+00:05:07,500 --> 00:05:10,655
+Frag nun stattdessen nach einer
+Untergruppe der Ordnung 16.
+
+80
+00:05:10,675 --> 00:05:13,352
+16 teilt 48, also gibt es eine:
+
+81
+00:05:13,372 --> 00:05:16,304
+diese 16 Einheiten, ein 4×4-Block.
+
+82
+00:05:16,324 --> 00:05:18,987
+Jede von ihnen hat höchstens Ordnung 4.
+
+83
+00:05:19,007 --> 00:05:20,864
+Eine Untergruppe, aber kein Element.
+
+84
+00:05:21,318 --> 00:05:23,300
+Das ist der ganze Unterschied.
+
+85
+00:05:23,320 --> 00:05:28,842
+d_λ ist das kleinste d, bei dem ein
+Element die Ordnung (n − 1)/d hat.
+
+86
+00:05:28,862 --> 00:05:32,891
+d_φ ist das kleinste d, bei dem
+eine Untergruppe diese Ordnung hat.
+
+87
+00:05:32,911 --> 00:05:37,648
+Untergruppen sind leichter zu finden als
+Elemente, also teilt d_φ die Zahl d_λ.
+
+88
+00:05:38,973 --> 00:05:41,893
+Die genaue Beziehung ist
+eine einzige Formel.
+
+89
+00:05:41,913 --> 00:05:46,872
+Sei H = φ/λ. Dann ist d_φ
+gleich d_λ geteilt durch den
+
+90
+00:05:46,892 --> 00:05:50,337
+größten gemeinsamen Teiler von d_λ und H.
+
+91
+00:05:50,357 --> 00:05:54,240
+Bei 65 ist H gleich 4, und 16/4 ist 4.
+
+92
+00:05:54,640 --> 00:06:00,162
+Der Beweis sind drei Balken. Teile
+n − 1 in d_λ Stücke der Länge L.
+
+93
+00:06:00,182 --> 00:06:04,169
+λ ist κ Stücke, φ ist H mal κ Stücke.
+
+94
+00:06:04,189 --> 00:06:09,195
+Ihr gemeinsamer Teil ist L mal der
+größte gemeinsame Teiler von d_λ und H,
+
+95
+00:06:09,215 --> 00:06:12,275
+denn d_λ hat keinen
+gemeinsamen Faktor mit κ.
+
+96
+00:06:12,675 --> 00:06:17,891
+Erkunde die Einheiten selbst. Wähle einen Modul
+und ein Element, verfolge seine Potenzen,
+
+97
+00:06:17,911 --> 00:06:22,549
+und schalte die größte Untergruppe
+ein, deren Ordnung n − 1 teilt.
+
+98
+00:06:22,569 --> 00:06:25,919
+Sieh, wann die beiden Indizes
+übereinstimmen und wann nicht.
+
+99
+00:06:31,700 --> 00:06:35,790
+Zurück zur ersten Spalte. Bei einer
+zusammengesetzten Zahl in Spalte 1
+
+100
+00:06:35,810 --> 00:06:38,161
+würde φ(n) die Zahl n − 1 teilen.
+
+101
+00:06:38,181 --> 00:06:42,338
+1932 fragte Lehmer:
+Gibt es eine solche Zahl?
+
+102
+00:06:42,358 --> 00:06:46,818
+Primzahlen tun das trivialerweise.
+Zusammengesetzt ist kein Beispiel bekannt.
+
+103
+00:06:47,626 --> 00:06:51,548
+Was man weiß, folgt aus einfachen
+Tatsachen mit scharfen Konsequenzen.
+
+104
+00:06:51,568 --> 00:06:55,897
+Lehmer zeigte: Eine Lösung hat keinen
+quadratischen Faktor und mindestens sieben Prim-
+
+105
+00:06:55,917 --> 00:06:56,728
+faktoren.
+
+106
+00:06:56,748 --> 00:06:59,390
+Cohen und Hagis erhöhten das auf 14.
+
+107
+00:06:59,410 --> 00:07:03,586
+Teilt 3 die Zahl, so trieben Hagis und
+später Burcsi, Czirbusz und Farkas
+
+108
+00:07:03,606 --> 00:07:06,387
+es auf 40 Millionen Primfaktoren.
+
+109
+00:07:06,787 --> 00:07:10,936
+Es gibt auch Größenschranken: Burek und
+Żmija beschränken eine Lösung durch 2
+
+110
+00:07:10,956 --> 00:07:13,589
+hoch 2 hoch ω.
+
+111
+00:07:13,609 --> 00:07:17,086
+Und Luca und Pomerance zeigten,
+dass es bis x höchstens
+
+112
+00:07:17,106 --> 00:07:19,580
+etwa Wurzel x Lösungen gibt.
+
+113
+00:07:19,600 --> 00:07:21,819
+Schranken, aber kein einziges Beispiel.
+
+114
+00:07:22,219 --> 00:07:27,059
+Woher kommen sie? Aus drei elementaren
+Tatsachen, gültig in jedem Feld des Gitters.
+
+115
+00:07:27,079 --> 00:07:33,000
+Erstens: n ist teilerfremd zu d. Zweitens:
+Ein Primfaktor von n, der j nicht teilt,
+
+116
+00:07:33,020 --> 00:07:38,386
+kommt nur einmal vor, und kein anderer
+Primfaktor ist 1 plus ein Vielfaches davon.
+
+117
+00:07:38,786 --> 00:07:41,783
+Drittens: Das Produkt von 1 − 1/p
+
+118
+00:07:41,803 --> 00:07:45,396
+über die Primfaktoren ist kleiner als j/d.
+
+119
+00:07:45,416 --> 00:07:49,659
+Für Spalte 1, Zeile 2, muss das
+Produkt unter ein Halb fallen.
+
+120
+00:07:49,679 --> 00:07:51,959
+Kleine Primzahlen drücken
+es schnell nach unten.
+
+121
+00:07:51,979 --> 00:07:54,198
+Aber die zweite Regel
+verbietet sie immer wieder.
+
+122
+00:07:55,991 --> 00:07:59,796
+Halte an und rate: Kann 3 eine
+zusammengesetzte Zahl teilen, bei der
+
+123
+00:07:59,816 --> 00:08:02,367
+n − 1 gleich 2 · φ(n) ist?
+
+124
+00:08:02,387 --> 00:08:05,182
+Nutze die zweite Regel
+und rechne modulo 3.
+
+125
+00:08:10,082 --> 00:08:14,802
+Nein. Teilt 3 die Zahl n, so ist
+jeder andere Primfaktor 2 modulo 3,
+
+126
+00:08:14,822 --> 00:08:18,484
+also ist jeder davon,
+minus 1, gleich 1 modulo 3.
+
+127
+00:08:18,504 --> 00:08:21,467
+Dann ist 2 · φ(n) gleich 1 modulo 3.
+
+128
+00:08:21,487 --> 00:08:24,385
+Aber n − 1 ist 2 modulo 3.
+
+129
+00:08:24,405 --> 00:08:26,817
+In Zeile 2 kommt 3 also nie vor.
+
+130
+00:08:27,618 --> 00:08:32,052
+Nebenan liegt Spalte 2:
+φ(n) teilt 2 · (n − 1).
+
+131
+00:08:32,072 --> 00:08:37,936
+Eine Vermutung von Ordowski, in der OEIS
+vermerkt: Auch für ungerade n ist sie leer.
+
+132
+00:08:37,956 --> 00:08:41,639
+Dieselben Regeln gelten: In Spalte
+2 kommt man genauso schwer hinein,
+
+133
+00:08:41,659 --> 00:08:43,503
+und niemand ist hineingekommen.
+
+134
+00:08:43,972 --> 00:08:46,699
+Versuch nun selbst,
+eine Lehmer-Zahl zu bauen.
+
+135
+00:08:46,719 --> 00:08:51,666
+Wähle Primzahlen, beobachte die Anzeige
+und die roten Linien der verbotenen Paare.
+
+136
+00:08:51,686 --> 00:08:54,439
+Du wirst spüren, wie eng
+diese Ecke des Gitters ist.
+
+137
+00:09:00,200 --> 00:09:03,098
+Lehmers Ecke ist nur
+ein Gebiet des Gitters.
+
+138
+00:09:03,118 --> 00:09:06,145
+Arbeit D stellt dieselben Fragen überall.
+
+139
+00:09:06,165 --> 00:09:08,935
+Wie tief unter der Diagonale
+kann eine Zahl liegen?
+
+140
+00:09:08,955 --> 00:09:11,470
+Wie groß kann sie sein? Wie viele gibt es?
+
+141
+00:09:11,490 --> 00:09:13,432
+Drei Zäune, alle bewiesen.
+
+142
+00:09:13,832 --> 00:09:18,107
+Zaun eins. φ(n)/(n − 1)
+ist größer als φ(n)/n,
+
+143
+00:09:18,127 --> 00:09:21,829
+also als das Produkt von 1 − 1/p.
+
+144
+00:09:21,849 --> 00:09:25,765
+Bei s Primfaktoren ist dieses Produkt
+am kleinsten, wenn die Primzahlen
+
+145
+00:09:25,785 --> 00:09:28,267
+3, 5, 7 und so weiter sind.
+
+146
+00:09:28,287 --> 00:09:31,083
+Also bleibt j/d über
+einer festen Schranke.
+
+147
+00:09:31,483 --> 00:09:35,234
+Anders herum: d ist kleiner als c_s mal j.
+
+148
+00:09:35,254 --> 00:09:40,819
+Eine Zahl mit zwei Primfaktoren in
+Spalte 3 liegt in einer Zeile unter 5,6.
+
+149
+00:09:40,839 --> 00:09:43,290
+Zeilen 4 und 5, sonst nichts.
+
+150
+00:09:43,310 --> 00:09:45,401
+Die Spalte ist in einen Keil eingezäunt.
+
+151
+00:09:48,815 --> 00:09:54,000
+Zaun zwei: die Größe. Eine Zahl mit s
+Primfaktoren in Spalte j ist kleiner als
+
+152
+00:09:54,020 --> 00:09:57,175
+j + 1, hoch 2 hoch s.
+
+153
+00:09:57,195 --> 00:10:01,887
+Die Idee: Die nächste Primzahl steckt in
+einem Fenster, etwa so groß wie das bisherige
+
+154
+00:10:01,907 --> 00:10:04,897
+Produkt, also quadriert sich die
+Größe grob mit jedem Schritt.
+
+155
+00:10:05,301 --> 00:10:10,169
+Nimmt man beide Zäune zusammen, enthält
+jede Zeile und jede Spalte nur endlich
+
+156
+00:10:10,189 --> 00:10:13,639
+viele Zahlen mit gegebener
+Anzahl von Primfaktoren.
+
+157
+00:10:13,659 --> 00:10:19,249
+Nicht insgesamt endlich viele. Endlich
+viele mit zwei Primzahlen, mit drei usw.
+
+158
+00:10:19,933 --> 00:10:22,554
+Bei zwei Primzahlen wird die Decke scharf.
+
+159
+00:10:22,574 --> 00:10:28,076
+Liegt p · q in Zeile d,
+so ist p · q höchstens d³ + 1.
+
+160
+00:10:28,096 --> 00:10:31,065
+Und Gleichheit gilt genau dann, wenn d + 1
+
+161
+00:10:31,085 --> 00:10:34,496
+und d² − d + 1 beide prim sind.
+
+162
+00:10:34,896 --> 00:10:38,908
+Warum? Setze c = d − j.
+Die Gleichung wird zu:
+
+163
+00:10:38,928 --> 00:10:44,984
+q · (c · p − d) = d · (p − 1) − j.
+
+164
+00:10:45,004 --> 00:10:48,586
+Also ist q eine Funktion von p,
+das Produkt fällt, wenn p wächst,
+
+165
+00:10:48,606 --> 00:10:52,621
+und das größte Produkt kommt
+vom kleinsten erlaubten p.
+
+166
+00:10:53,021 --> 00:10:57,005
+Für c = 1 ist das kleinste
+erlaubte p gleich d + 1,
+
+167
+00:10:57,025 --> 00:11:00,271
+und dann ist q gleich d² − d + 1.
+
+168
+00:11:00,291 --> 00:11:03,552
+Zeile 4: 5 · 13, also 65.
+
+169
+00:11:03,572 --> 00:11:06,193
+Zeile 6: 7 · 31.
+
+170
+00:11:06,213 --> 00:11:09,858
+Zeile 16: 17 · 241.
+
+171
+00:11:09,878 --> 00:11:12,162
+Alle genau d³ + 1.
+
+172
+00:11:12,562 --> 00:11:15,340
+Spiel mit der Kurve. Wähle
+eine Zeile und eine Spalte
+
+173
+00:11:15,360 --> 00:11:18,258
+und sieh dir das Fenster der
+erlaubten Primzahlen an, die Kurve
+
+174
+00:11:18,278 --> 00:11:21,135
+und welche Kandidaten einen
+Primzahl-Partner liefern.
+
+175
+00:11:21,155 --> 00:11:25,358
+Dann suche Zeilen, in denen die
+Decke, d³ + 1, erreicht wird.
+
+176
+00:11:29,758 --> 00:11:35,035
+Zaun drei zählt. Bis x ist die Zahl der
+zusammengesetzten Zahlen in einer festen Zeile
+
+177
+00:11:35,055 --> 00:11:40,848
+oder Spalte höchstens eine Konstante
+mal x hoch 2/3, mal log x.
+
+178
+00:11:40,868 --> 00:11:44,581
+Unter x/2 ungeraden Zahlen ist das
+ein verschwindend dünner Splitter.
+
+179
+00:11:46,079 --> 00:11:48,167
+Wir unterscheiden nach
+der größten Primzahl p.
+
+180
+00:11:48,187 --> 00:11:54,337
+Übersteigt sie die Kubikwurzel aus x,
+dann teilt p − 1 die Zahl j · (m − 1),
+
+181
+00:11:54,357 --> 00:11:58,509
+wobei m der Rest ist, also
+legen m und ein Teiler p fest.
+
+182
+00:11:58,529 --> 00:12:03,991
+Sonst gibt es einen mittelgroßen Teiler m,
+und der Rest liegt in einer Restklasse.
+
+183
+00:12:07,767 --> 00:12:09,684
+Die Zäune sagen uns, wo wir suchen sollen.
+
+184
+00:12:09,704 --> 00:12:13,605
+Arbeit D sucht dann, mit zwei
+unabhängig geschriebenen Programmen.
+
+185
+00:12:13,625 --> 00:12:17,275
+Jedes durchsucht eine Klasse,
+j/d mit s Primzahlen, als Baum:
+
+186
+00:12:17,295 --> 00:12:21,072
+Wähle die kleinste Primzahl, dann
+die nächste, jede in einem Fenster,
+
+187
+00:12:21,092 --> 00:12:23,140
+und die letzte Primzahl ist erzwungen.
+
+188
+00:12:24,205 --> 00:12:26,442
+Erstes Ergebnis: vollständige Schichten.
+
+189
+00:12:26,462 --> 00:12:29,090
+Für jede Zeile bis 128
+
+190
+00:12:29,110 --> 00:12:33,751
+sind alle Mitglieder mit höchstens vier
+Primfaktoren bekannt: 35 Primzahlpotenzen,
+
+191
+00:12:33,771 --> 00:12:36,341
+373 mit zwei Primzahlen,
+
+192
+00:12:36,361 --> 00:12:38,873
+1290 mit drei
+
+193
+00:12:38,893 --> 00:12:42,036
+und 1852 mit vier.
+
+194
+00:12:42,436 --> 00:12:46,857
+Zweitens die Zählung: jede ungerade
+zusammengesetzte Zahl bis 10 hoch 16
+
+195
+00:12:46,877 --> 00:12:50,049
+mit Euler-Index höchstens 128.
+
+196
+00:12:50,069 --> 00:12:55,677
+Unter 5 Billiarden ungeraden
+Zahlen sind es genau 3851.
+
+197
+00:12:55,697 --> 00:12:58,215
+Sieh sie ankommen, Dekade für Dekade.
+
+198
+00:13:09,773 --> 00:13:14,058
+Achte auf die Farben. Zahlen mit zwei
+Primfaktoren verblassen bei 10 hoch 7.
+
+199
+00:13:14,078 --> 00:13:17,531
+Drei Primzahlen haben ihren Höhepunkt
+um 10 hoch 7, dann verblassen sie.
+
+200
+00:13:17,551 --> 00:13:20,023
+Vier Primzahlen übernehmen, dann fünf.
+
+201
+00:13:20,043 --> 00:13:23,222
+Jede Sorte bildet einen Buckel,
+und die nächste löst sie ab.
+
+202
+00:13:23,622 --> 00:13:27,819
+Halte an und rate. Die neuen Mitglieder
+pro Dekade bleiben zwischen etwa
+
+203
+00:13:27,839 --> 00:13:30,553
+250 und 350.
+
+204
+00:13:30,573 --> 00:13:34,392
+Wenn wir bis 10 hoch 30 weitermachen
+könnten, würde der Nachschub versiegen?
+
+205
+00:13:39,292 --> 00:13:43,611
+Das Modell des nächsten Kapitels
+sagt: ungefähr flach, sehr lange,
+
+206
+00:13:43,631 --> 00:13:47,716
+weil jede neue Anzahl von Primfaktoren
+ihren eigenen Buckel mitbringt.
+
+207
+00:13:47,736 --> 00:13:52,963
+Genau deshalb kann eine Zählung eine endliche
+Zeile nicht von einer unendlichen trennen.
+
+208
+00:13:53,363 --> 00:13:56,055
+Drittens die Spalten. Wegen Zaun eins
+
+209
+00:13:56,075 --> 00:14:00,208
+betrifft eine Spalte mit wenigen
+Primfaktoren nur wenige Zeilen.
+
+210
+00:14:00,228 --> 00:14:04,059
+Daher sind die Spalten bis 54
+vollständig für vier Primzahlen,
+
+211
+00:14:04,079 --> 00:14:07,628
+bis 25 für fünf, bis 7 für sechs.
+
+212
+00:14:07,648 --> 00:14:10,977
+Spalte 3 hat zehn Mitglieder mit
+höchstens sechs Primfaktoren.
+
+213
+00:14:11,377 --> 00:14:15,825
+Und Spalten 1 und 2? Beide Programme
+durchsuchten jede erreichbare Klasse
+
+214
+00:14:15,845 --> 00:14:19,139
+mit bis zu sieben Primfaktoren
+und fanden nichts.
+
+215
+00:14:19,159 --> 00:14:24,042
+Eine zusammengesetzte Zahl, bei der φ 2 · (n
+− 1) teilt, hat also mindestens acht Prim-
+
+216
+00:14:24,062 --> 00:14:27,373
+faktoren und ist größer als 10 hoch 16.
+
+217
+00:14:27,773 --> 00:14:30,437
+Nicht erledigt: acht Primfaktoren.
+
+218
+00:14:30,457 --> 00:14:34,333
+Keines der Programme beendete die
+Klassen ein Halb und zwei Drittel mit
+
+219
+00:14:34,353 --> 00:14:36,832
+acht Primzahlen, selbst
+nach vielen Stunden.
+
+220
+00:14:36,852 --> 00:14:38,858
+Das ist der ehrliche Rand der Karte.
+
+221
+00:14:39,258 --> 00:14:44,226
+Noch zwei Fakten. Jede Zeile von
+4 bis 4096 hat ein Mitglied.
+
+222
+00:14:44,246 --> 00:14:47,939
+Zeile 1170 war die letzte,
+die unter 10 hoch
+
+223
+00:14:47,959 --> 00:14:50,665
+11 leer blieb, und knapp
+darüber hat sie eins.
+
+224
+00:14:50,685 --> 00:14:54,141
+Und die Euler-Zeilen sind weit
+dichter besetzt als die λ-Zeilen.
+
+225
+00:14:54,541 --> 00:14:57,322
+Erkunde die Zählung.
+Fahre durch die Dekaden,
+
+226
+00:14:57,342 --> 00:15:02,254
+filtere nach Anzahl der Primfaktoren und
+sieh zu jedem Punkt die Faktorisierung
+
+227
+00:15:02,274 --> 00:15:03,605
+und die Adresse nach.
+
+228
+00:15:03,625 --> 00:15:05,439
+Finde das vollste Feld.
+
+229
+00:15:11,200 --> 00:15:14,866
+Im λ-Spektrum ist jede
+Zeile endlich: ein Satz.
+
+230
+00:15:14,886 --> 00:15:18,054
+Hier kann niemand beweisen, dass
+auch nur eine Zeile endlich ist,
+
+231
+00:15:18,074 --> 00:15:20,516
+noch dass eine einzige unendlich ist.
+
+232
+00:15:20,536 --> 00:15:23,050
+Arbeit D bietet stattdessen ein Modell.
+
+233
+00:15:23,070 --> 00:15:26,057
+Es ist eine Heuristik,
+und wir behandeln es als solche.
+
+234
+00:15:26,457 --> 00:15:29,121
+Stell dir den Suchbaum als Stammbaum vor.
+
+235
+00:15:29,141 --> 00:15:33,320
+Jeder Anfang aus Primzahlen hat Kinder:
+die nächsten Primzahlen in seinem Fenster.
+
+236
+00:15:33,340 --> 00:15:37,369
+Ein Mitglied wird geboren, wenn die
+erzwungene letzte Zahl zufällig prim ist.
+
+237
+00:15:37,389 --> 00:15:39,331
+Hier ist die Klasse fünf Sechstel.
+
+238
+00:15:39,731 --> 00:15:43,789
+Schritt eins ignoriert die Arithmetik
+und tut so, als wäre die erzwungene Zahl
+
+239
+00:15:43,809 --> 00:15:46,341
+mit der üblichen Wahrscheinlichkeit prim.
+
+240
+00:15:46,361 --> 00:15:51,474
+Dann passiert Bemerkenswertes: Die erwartete
+Zahl der Mitglieder mit s Primzahlen
+
+241
+00:15:51,494 --> 00:15:54,934
+strebt für jedes s gegen
+dieselbe positive Konstante.
+
+242
+00:15:54,954 --> 00:15:57,365
+Die Gleichung ist genau kritisch.
+
+243
+00:15:58,911 --> 00:16:02,086
+Schritt zwei fügt die Arithmetik
+hinzu: die zweite Regel.
+
+244
+00:16:02,106 --> 00:16:06,142
+Keine neue Primzahl darf
+1 plus ein Vielfaches
+
+245
+00:16:06,162 --> 00:16:08,802
+früherer Primzahlen sein,
+die j nicht teilen.
+
+246
+00:16:08,822 --> 00:16:11,294
+Das kostet bei jedem Schritt
+einen festen Anteil,
+
+247
+00:16:11,314 --> 00:16:14,071
+so wird der kritische Prozess subkritisch.
+
+248
+00:16:14,471 --> 00:16:18,820
+Taugt das Modell etwas?
+Es wurde an 170 Klassen getestet.
+
+249
+00:16:18,840 --> 00:16:22,272
+Für drei Primzahlen sagt es
+etwa 160 Mitglieder voraus,
+
+250
+00:16:22,292 --> 00:16:24,704
+und es sind 154.
+
+251
+00:16:24,724 --> 00:16:29,755
+Für vier Primzahlen etwa
+188, gegenüber 172.
+
+252
+00:16:29,775 --> 00:16:32,443
+Für zwei Primzahlen liegt
+es etwa doppelt zu hoch.
+
+253
+00:16:32,843 --> 00:16:36,744
+Es legt nahe: Jede Klasse,
+und damit jede Zeile, ist endlich.
+
+254
+00:16:36,764 --> 00:16:40,560
+Aber nahe der Diagonale,
+wo j/d nahe 1 ist,
+
+255
+00:16:40,580 --> 00:16:44,761
+beginnt der Abfall erst,
+wenn s etwa d/(d − j) ist.
+
+256
+00:16:44,781 --> 00:16:47,832
+Solche Zahlen haben viel zu
+viele Ziffern zum Berechnen.
+
+257
+00:16:48,232 --> 00:16:50,405
+Und Lehmers Spalte im Modell?
+
+258
+00:16:50,425 --> 00:16:53,251
+Entlang der günstigsten
+Kette von Primzahlen
+
+259
+00:16:53,271 --> 00:16:57,816
+liegt die erwartete Zahl der
+Lösungen von n − 1 = 2 · φ(n)
+
+260
+00:16:57,836 --> 00:17:02,433
+mit 14 oder mehr Primzahlen
+unter eins zu tausend.
+
+261
+00:17:02,453 --> 00:17:04,139
+Ein grober Hinweis, kein Beweis.
+
+262
+00:17:04,539 --> 00:17:06,435
+Lass nun selbst die Bäume wachsen.
+
+263
+00:17:06,455 --> 00:17:10,970
+Wähle eine Klasse, sieh die Fenster aufgehen
+und welche Blätter Mitglieder werden
+
+264
+00:17:10,990 --> 00:17:13,922
+und welche Äste die
+zweite Regel abschneidet.
+
+265
+00:17:19,700 --> 00:17:22,577
+Hier ist also die Karte,
+samt ihren weißen Flecken.
+
+266
+00:17:22,597 --> 00:17:25,581
+Ist eine Zeile endlich?
+Ist eine Klasse unendlich?
+
+267
+00:17:25,601 --> 00:17:27,689
+Sind die Spalten 1 und 2 leer?
+
+268
+00:17:27,709 --> 00:17:30,287
+Hat jede Zeile ab 4 ein Mitglied?
+
+269
+00:17:30,307 --> 00:17:33,593
+Und kann im Zählsatz aus zwei
+Dritteln ein Halb werden?
+
+270
+00:17:33,993 --> 00:17:36,486
+Kehren wir dorthin zurück,
+wo die Reihe begann.
+
+271
+00:17:36,506 --> 00:17:40,173
+Ein Siebtel: die Ziffern 142857.
+
+272
+00:17:40,193 --> 00:17:43,520
+Schriftliches Dividieren ist eine
+Maschine mit endlich vielen Zuständen,
+
+273
+00:17:43,540 --> 00:17:47,596
+also müssen sich die Ziffern wiederholen,
+und die Periode ist die Ordnung von 10.
+
+274
+00:17:47,996 --> 00:17:51,708
+Dann Fermat: Die Periode
+einer Primzahl teilt p − 1,
+
+275
+00:17:51,728 --> 00:17:55,417
+und zusammengesetzte Zahlen können
+das nachahmen, als Pseudoprimzahlen.
+
+276
+00:17:55,437 --> 00:17:59,205
+Jede ungerade zusammengesetzte Zahl täuscht
+eine Basis, und ihr kleinster Index,
+
+277
+00:17:59,225 --> 00:18:01,987
+d_λ, ordnet sie genau einer Zeile zu.
+
+278
+00:18:02,387 --> 00:18:06,639
+Diese Zeilen sind endlich und winzig
+neben den Primzahlen mit kleinem Index,
+
+279
+00:18:06,659 --> 00:18:10,192
+also spricht ein kleiner
+Index stark für Primalität.
+
+280
+00:18:10,212 --> 00:18:13,356
+Dann zählten wir die
+Zeilen und trieben sie bis
+
+281
+00:18:13,376 --> 00:18:16,079
+128, wo sieben Primfaktoren zu Hause sind.
+
+282
+00:18:16,479 --> 00:18:19,938
+Heute tauschten wir Elemente
+gegen Untergruppen, λ gegen φ,
+
+283
+00:18:19,958 --> 00:18:22,172
+und gewannen eine zweite Koordinate.
+
+284
+00:18:22,192 --> 00:18:27,206
+Und damit kam eine Frage von 1932,
+die still in der ersten Spalte sitzt.
+
+285
+00:18:27,606 --> 00:18:31,057
+Jede ungerade zusammengesetzte Zahl
+hat einen Platz in beiden Spektren:
+
+286
+00:18:31,077 --> 00:18:35,412
+eine Zeile im λ-Spektrum,
+ein Feld im φ-Spektrum.
+
+287
+00:18:35,432 --> 00:18:38,367
+Eine Zeile des λ-Spektrums
+ist immer endlich;
+
+288
+00:18:38,387 --> 00:18:41,701
+für das φ-Spektrum ist
+das eine offene Frage.
+
+289
+00:18:41,721 --> 00:18:44,064
+Nur Primzahlen sitzen bei Index 1.
+
+290
+00:18:44,084 --> 00:18:48,327
+Ob je eine zusammengesetzte Zahl in
+Lehmers Spalte sitzt, ist noch unbekannt.
+
+291
+00:18:48,347 --> 00:18:50,054
+Danke, dass du dabei warst.

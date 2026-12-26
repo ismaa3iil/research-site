@@ -1,0 +1,154 @@
+How rare? Counting on a spectral line
+how many pseudoprimes a line holds, how large they get, and the probability of being prime
+
+== 1. How rare? Counting on a spectral line  [0:00]
+
+[0:00] Here is a strange census. Take every odd number that is not prime, from nine up to infinity, and ask one question about each: how long is the period of its reciprocal, compared with the longest period a prime of that size could have?
+
+[0:16] Sort them by that ratio, the index. Something remarkable happens. Lines with a small index are almost empty. Through index sixty-four, only two hundred and thirty-four composites exist, in any number system, however far you search.
+
+[0:33] Primes, by contrast, flood those same lines. Today’s question is quantitative. How many composites have index at most D, how large can they be, and what is the chance that a number with a small index is prime?
+
+== 2. Recap: where every odd number lives  [0:49]
+
+[0:51] A thirty-second recap. One over seven in base ten repeats every six digits: the period L is the order of ten modulo seven. Divide n minus one by the period and you get the index. For seven it is one; for thirteen, period six, it is two.
+
+[1:11] A composite can play this game too, if we let the base vary. The smallest index any base can give an odd composite n is d lambda of n: n minus one, divided by its greatest common divisor with Carmichael’s lambda of n.
+
+[1:28] Every odd composite gets exactly one least index, so it sits on exactly one line, the row G of d. Somer proved that every row is finite. And the table through sixty-four, computed and checked by three independent programs, holds just two hundred and thirty-four numbers.
+
+[1:46] One more convention. The row G of d holds the numbers whose least index is exactly d. The bigger set E of d holds every composite that has index d in some base. Those are the numbers whose least index divides d, and for which d divides n minus one.
+
+== 3. Prime powers: the easy stratum  [2:05]
+
+[2:07] We count by the number of distinct prime factors, starting with the easiest: powers of one prime. Nine is three squared, and its least index is four, which is three plus one. Twenty-five gives six, forty-nine gives eight. Do you see the rule?
+
+[2:25] For a square, the index is p plus one. For higher powers it is one plus p plus p squared and so on. Twenty-seven lands on thirteen, one hundred and twenty-five on thirty-one, eighty-one on forty.
+
+[2:40] Why? Lambda of p to the a is p to the a minus one, times p minus one, and n minus one factors as p minus one times that sum. The sum is one more than a multiple of p, so the common part is exactly p minus one.
+
+[2:56] So up to D, the prime powers are essentially the prime squares: pi of D minus one, minus one, plus a sprinkle of higher powers, only of the order of square root of D. Up to sixteen thousand three hundred and eighty-four there are one thousand nine hundred and forty-six.
+
+[3:15] Can two prime powers share a row? That would need one plus p plus and so on to equal the same kind of sum for another prime, an old Diophantine puzzle. A direct search shows no such coincidence for any index below ten to the eighteenth.
+
+== 4. Two primes: a triple of integers  [3:32]
+
+[3:35] Now products of two distinct primes, p times q. The trick is to write p minus one and q minus one through their common part h: p is h u plus one, q is h v plus one, with u and v coprime.
+
+[3:50] Then the index has a clean formula: d equals h u v plus u plus v, and n equals h times d plus one. For ninety-one, h is six, u is one, v is two, so d is fifteen, and six times fifteen plus one is ninety-one.
+
+[4:08] Counting products of two primes in one row is now counting triples. Here is a first theorem: a single row never holds more than three times the square root of d of them. And in fact the record up to a hundred million is only twelve.
+
+[4:25] The proof idea fits on one card. Since d minus u equals p times v, the prime p divides d minus u, and p is one more than a multiple of two u. Also u is below the square root of d over two. For each u, few primes qualify.
+
+[4:42] Now add up all rows. Let N two star of D be the number of products of two primes with index at most D. Paper B proves that it grows linearly: between two constant multiples of D, for every D from seven on.
+
+[4:56] The upper bound splits the triples in two. When u and v are small, h u plus one and h v plus one must be prime together, like twin primes, and a sieve bounds such pairs. When v is large, the Brun-Titchmarsh inequality bounds primes in progressions.
+
+[5:13] The lower bound looks only at small h and small u, where the Bombieri-Vinogradov theorem says that primes are evenly spread across progressions on average. That corner alone already contributes a positive multiple of D.
+
+== 5. The constant 105 ζ(3) / (8π²)  [5:28]
+
+[5:31] Linear, but with which slope? Paper B conjectures one exact constant: zeta of two squared, times zeta of three, over twice zeta of six. That equals one hundred and five times zeta of three, over eight pi squared: about one point five nine eight five.
+
+[5:49] Where does each factor come from? Think of a triple h, u, v as random, and check divisibility by one small prime ell at a time. For each ell we ask: how many of the ell cubed residue classes survive?
+
+[6:02] The survivors number ell minus one, times ell squared minus ell plus one. Two random integers both escape ell with chance one minus one over ell, squared. Divide, and each prime contributes one plus one over ell times ell minus one.
+
+[6:20] Multiply over all primes and you get zeta of two, times zeta of three, over zeta of six, about one point nine four three six. It is the constant of Titchmarsh’s divisor problem, because small index means that p minus one and q minus one share a large divisor.
+
+[6:39] The second factor is pure geometry. Each prime is worth one over its logarithm, and the condition index at most D becomes a triangle of exponents. Integrating over that triangle gives pi squared over twelve, which is zeta of two over two.
+
+[6:56] Multiply the two factors: one point nine four three six times zero point eight two two five gives one point five nine eight five. It is a heuristic, not a proof: it needs twin-prime-type asymptotics and primes in progressions far beyond present reach.
+
+[7:15] Pause and predict. The exact count has been pushed to an index of one billion. At that height, how close is N two star of D over D to one point five nine eight five? Within one percent, five percent, or further?
+
+[7:34] Further. At one billion the ratio is only one point four zero seven five, twelve percent short. Watch it creep: one point one three at ten thousand, one point three at a million. The gap shrinks like one over the logarithm of D.
+
+[7:49] Fitting the data with a one over log D correction gives a limit of about one point six two; with two correction terms, about one point five nine. The conjectured constant sits right between them. Consistent, but the data cannot pin it down better than two percent.
+
+[8:07] About a quarter of all rows contain no product of two primes at all, and odd rows are fuller than even ones, because an even index needs u and v both odd. The model predicts the even rows get a third in the limit; so far, almost thirty-seven percent.
+
+== 6. Three primes and beyond  [8:24]
+
+[8:27] With three prime factors the rows fill up faster. Every row up to sixteen thousand three hundred and eighty-four was searched completely, by two programs. Three-prime members soon dwarf the rest: two hundred and eighty thousand, against nineteen thousand products of two primes.
+
+[8:44] How fast? Divide by D times the square of log D. The ratio creeps from zero point one four six at one hundred and twenty-eight to zero point one eight two. Nobody knows the true order: proving even D squared is all we can do today.
+
+[9:00] The reason we can bound one row is the Euler equation: d times phi of n equals j times n minus one, with j smaller than d. Fix j and the small primes, and the last two primes come from factoring one number into two pieces.
+
+== 7. How big can a member be?  [9:18]
+
+[9:20] Size. A product of two primes in row d is at most d minus one times d minus two, over two. Why? Because d is at least two h plus three, and n is h d plus one. Equality happens exactly when n is p times two p minus one.
+
+[9:37] How often is it touched? One hundred and fifty-six times below sixteen thousand three hundred and eighty-four. Typically the largest product of two primes in a row is a tiny fraction of the ceiling; it reaches half the ceiling in only three percent of rows, a share that keeps falling.
+
+[9:55] Yet the ceiling’s order is right. Using the Maynard-Tao theorem on primes in bounded clusters, paper B proves that infinitely many rows contain a product of two primes larger than a fixed constant times d squared.
+
+[10:10] For three primes, the general bound says a member is below d to the eighth. Can anything come close? Here is the construction. Ask each prime to be as small as the Euler equation allows, one after another, with j equal to d minus one.
+
+[10:26] Build it for d equals nine. Start a running number at nine; the first link is nine plus two, eleven. Multiply nine by ten: ninety. Half of it plus two is forty-seven. Multiply ninety by forty-six: four thousand one hundred and forty.
+
+[10:43] The last link closes the chain: four thousand one hundred and forty minus eight, divided by four, is one thousand and thirty-three. Eleven, forty-seven, one thousand and thirty-three are all prime, and their product, five hundred and thirty-four thousand and sixty-one, is the largest member of row nine.
+
+[11:03] In general the three links are d plus two, then d squared plus d plus four over two, then d to the fourth plus two d cubed plus three d squared plus two, over eight. For d one more than a multiple of four, they are whole numbers.
+
+[11:18] The identity that makes it work: d times p minus one, times q minus one, times r minus one, equals d minus one, times p q r minus one, exactly, as polynomials. Phi over lambda is four, dividing d minus one. So three primes put the product in row d.
+
+[11:38] And it is big. Sixteen times the product is larger than d to the seventh power, so these members sit just one power of d below the general ceiling of d to the eighth.
+
+[11:49] It works for d equals nine, sixty-nine, one hundred and twenty-nine, six hundred and forty-five, and five hundred and forty-seven values of d below a million. Infinitely many? Schinzel’s hypothesis H predicts so, but nobody can prove it.
+
+[12:07] The same recipe works with four links. The first success is the row two hundred and seventy thousand five hundred and sixty-one, and the product has seventy-nine digits, about d to the power fourteen point four.
+
+== 8. Counting everything: the bound for e(d)  [12:25]
+
+[12:27] All members of a line together, any number of prime factors. The size bound alone gives a weak count. Paper B and the toolbox do better: the logarithm of e of d is at most about d over two, times log d plus log log d, plus a constant.
+
+[12:44] The idea: walk through the primes from smallest to largest. Each new prime is bounded by roughly d times the product of those before, so the possible prefixes square at every step. The last two primes cost almost nothing: they come from a divisor pair.
+
+[13:00] Compare with the truth. Row sixty-one has twelve members. The bound, ignoring its constant, allows about ten to the thirty-eighth. Enormously generous, yet the bound has an exponent four times smaller than the size bound, and that factor four will matter in a minute.
+
+== 9. prob[n, d]: the probability of being prime  [13:18]
+
+[13:20] The author’s question: if a number has a small index d, how likely is it prime? There is no probability until we say how numbers are drawn. So here is the model: pick a number at random up to X, among all numbers that have index d in some base.
+
+[13:36] Two kinds of marbles fill the bag. The primes: any prime one more than a multiple of d has index d in a suitable base. And the composites: exactly the members of E of d up to X, a finite set.
+
+[13:50] The prime count is unconditional: by the prime number theorem for progressions, it is about X over phi of d, times log X. So the composite share on a fixed line is e of d, times phi of d, times log X over X, and the probability tends to one.
+
+[14:07] Pause and predict. Line sixty-one is the worst line below sixty-five: twelve composites, and phi of sixty-one is sixty. Among the numbers up to one million with index sixty-one in some base, what share is composite?
+
+[14:26] Open the bag: one thousand two hundred and seventy-six primes and eight composites. About one in a hundred and sixty is composite. At one billion, ten composites hide among eight hundred and forty-seven thousand primes: about one in eighty-five thousand.
+
+[14:43] Here is the meter for several lines. At X equal to one thousand, line sixty-one is nearly a coin toss, three primes against two composites. By a million every line below sixty-five is above ninety-nine percent, and the composites keep a fixed head count while the primes keep coming.
+
+[15:04] There is a second regime. Every line has a largest composite, n max of d. Beyond it no composite exists at all, so for n past n max the probability of being prime is not close to one. It is exactly one: a theorem, not a limit.
+
+[15:23] Line forty-nine shows the same picture, only much further out: its composites reach ten to the fifteenth, and past one point two times ten to the fifteenth the meter locks for good.
+
+[15:35] Through sixty-four the maxima are known exactly. Some rows stop very early: row four ends at nine, row ten at twenty-one. Others reach far: row forty-nine ends near one point two times ten to the fifteenth, a product of four primes, the largest of all.
+
+[15:52] Beyond sixty-four the picture is partial. Forty-six of the rows sixty-five to one hundred and twenty-eight are complete. In the other eighteen we know the largest member found so far, and that nothing else lies below ten to the twenty-eighth.
+
+[16:07] Now the proved estimates. Paper A bounds every member of a row by M plus one to the power two M, divided by M. For rows thirty-three to sixty-four that is about ten to the ninety-six, while the true maxima stay below two times ten to the fifteenth.
+
+[16:24] A better guide: the number of prime factors. Two primes stay below d squared over two; three primes below d to the eighth, and the chains reach d to the seventh; four primes, as the giant showed, can reach d to the fourteen. The true maxima live in that band.
+
+[16:42] Now let d grow with X. Paper B proves: for every d up to two minus epsilon, times log X over log log X, almost every number up to X with index d is prime; the composites number at most X to the one minus epsilon over three.
+
+[16:59] This explains the certain range. The theorem “if d is below one half, times log n over log log n, then n is prime” just says n is beyond the proved ceiling for n max of d. Counting instead of size gives a range four times wider.
+
+[17:15] So far the base was free. Fix base ten, and ask Artin’s question: which primes have index exactly d? Under the generalized Riemann hypothesis the shares are explicit. Below ten million, ninety-eight point four percent of primes have base-ten index at most sixty-four, against twenty-four composites of any size.
+
+[17:37] What if we know the period in two or three bases? Combine them: divide n minus one by the least common multiple of the periods. For a composite this combined index is always a multiple of d lambda of n, so the composites stay on the same finite rows.
+
+[17:54] The primes, though, slide down the ladder. Combined index one: thirty-seven percent of primes with base ten alone, seventy percent with bases two and ten, eighty-six percent with two, three and ten. With three bases, ninety-nine point four percent of primes have combined index at most four.
+
+[18:13] Composites with combined index at most sixteen? With base ten, three below ten million; with two, three and ten, just one: six thousand six hundred and one, on line five. The meter for “index at most four” reads exactly one in every case. The test itself is Lecture 2’s story.
+
+== 10. Questions, and the road to lecture 5  [18:34]
+
+[18:37] Still open: prove that N two star of D is asymptotic to one point five nine eight five times D. Find the true order of the three-prime count, and of all composites with index at most D. Are the row counts unbounded? Do chains of four primes keep coming?
+
+[18:56] Next time we climb past sixty-four, to rows sixty-five through one hundred and twenty-eight, where members can have up to seven prime factors and a search becomes a hunt. See you on the frontier.

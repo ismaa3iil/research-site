@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L &amp; Primality Explorer</title>
+<link rel="stylesheet" href="css/explorer.css">
+</head>
+<body>
+<header class="top">
+  <h1><a href="../" style="text-decoration:none">← L <span class="dim">&amp;</span> Primality</a> <span class="dim">Explorer</span></h1>
+  <nav class="tabs" aria-label="instruments"></nav>
+</header>
+<main id="main"></main>
+<footer>
+  <a href="../#papers">Read the papers</a> · All computations run in your browser.
+  Keys: <span class="mono">1</span>&ndash;<span class="mono">9</span> switch instruments, <span class="mono">?</span> opens the guide, <span class="mono">Enter</span> applies an input.
+  Labels: <span class="badge PROVED">PROVED</span> <span class="badge COMPUTED">COMPUTED</span> <span class="badge CONJECTURE">CONJECTURE</span> <span class="badge HEURISTIC">HEURISTIC</span> <span class="badge OPEN">OPEN</span> <span class="badge LITERATURE">LITERATURE</span>.
+  Every URL states its instrument and inputs, e.g. <span class="mono">#decimal&amp;n=91&amp;b=10</span>.
+</footer>
+<script src="../shared/nt.js"></script>
+<script src="../shared/data/lambda_spectrum.js"></script>
+<script src="../shared/data/phi_spectrum.js"></script>
+<script src="../shared/data/paper_numbers.js"></script>
+<script src="../shared/data/prime_index_counts.js"></script>
+<script src="../shared/data/cyclo10.js"></script>
+<script src="../shared/data/least_escapers.js"></script>
+<script src="js/core.js"></script>
+<script src="js/i1_decimal.js"></script>
+<script src="js/i2_live.js"></script>
+<script src="js/i3_atlas.js"></script>
+<script src="js/i4_spectra.js"></script>
+<script src="js/i5_bench.js"></script>
+<script src="js/i6_cyclo.js"></script>
+<script src="js/i7_phi.js"></script>
+<script src="js/i8_race.js"></script>
+<script src="js/i5b_sixth.js"></script>
+<script src="js/i9_escapers.js"></script>
+<script>document.addEventListener('DOMContentLoaded', () => EX.start());</script>
+</body>
+</html>

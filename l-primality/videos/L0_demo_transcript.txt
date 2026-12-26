@@ -1,0 +1,38 @@
+Engine showcase: the clockwork inside 1/7
+A two-minute tour of every picture the lecture engine can draw
+
+== 1. The clockwork inside 1/7  [0:00]
+
+[0:02] Divide one by seven. Each step multiplies the remainder by ten and keeps what is left over.
+
+[0:08] After six steps the remainder one comes back, so everything repeats. The period is six.
+
+[0:14] Put the remainders on a clock. The walk hops from one to three, two, six, four, five, and back to one.
+
+[0:22] In symbols: ten to the sixth is congruent to one, modulo seven, and six is the multiplicative order of ten.
+
+== 2. Midy's trick  [0:33]
+
+[0:33] Split the repetend of one seventh in half, and add the halves.
+
+[0:39] Nine nine nine. In thirds: fourteen plus twenty-eight plus fifty-seven is ninety-nine.
+
+[0:45] Your turn: one thirteenth repeats 076923. Predict the sum of its halves.
+
+[0:55] Nine nine nine. Multiply the cyclic number by three, and its necklace turns.
+
+[1:02] A table of period and index. Seven, seventeen and nineteen have index one. Here is the index for forty bases and a hundred and twenty primes.
+
+[1:12] Dim every row but base ten, and zoom in.
+
+== 3. Lines in the sky of primes  [1:18]
+
+[1:18] Plot the period of each prime below fifteen hundred. The points fall on lines: L equals p minus one, over the index d.
+
+[1:26] Index one wins, with thirty-eight percent of the primes.
+
+[1:30] Some composites pass the same test: below one hundred, nine, thirty-three, ninety-one and ninety-nine.
+
+[1:39] A computer finds periods by factoring: ten to the sixth, minus one, is three cubed times seven, eleven, thirteen and thirty-seven.
+
+[1:48] One idea runs through the series: a long period is evidence of a prime. How strong that evidence is, is the story of the six lectures.
