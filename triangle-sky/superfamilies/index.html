@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two tetrahedral superfamilies · Triangle Sky</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;color:#162f43;background:#faf9f5;font:16px/1.55 system-ui,sans-serif;max-width:1180px;padding:0 clamp(16px,4vw,64px) 54px}
+header,.row,nav,.range{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+header{padding:22px 0;border-bottom:1px solid #bfc9c9;font-size:14px}header b,.num{font-size:12px;letter-spacing:.15em;text-transform:uppercase}
+a,.num,summary{color:#006b65}a{text-underline-offset:3px}h1,h2,h3{font:normal 38px/1.07 Georgia,serif;margin:.55em 0 .42em}h1{font-size:clamp(35px,5vw,62px);letter-spacing:-.03em}h3{font-size:25px}p{margin:8px 0 16px}.intro{font:21px/1.5 Georgia,serif;max-width:830px}nav{justify-content:flex-start;padding:10px 0 14px;gap:7px}
+button,select{cursor:pointer;font:inherit;font-size:14px;border:1px solid #becbc9;padding:9px 13px;background:white;color:#173b4a;border-radius:5px}button:hover,select:hover{border-color:#006b65}button[aria-pressed=true]{background:#183b4a;color:#fff;border-color:#183b4a}
+.work{display:grid;grid-template-columns:1fr 1.25fr;background:white;border:1px solid #d1d9d8;border-radius:9px;overflow:hidden}
+.pane{min-width:0;padding:16px 20px}.geo{background:#eef4f2}.row{justify-content:flex-start;gap:8px;font-size:14px}svg{width:100%;display:block;overflow:visible;touch-action:pan-y}
+#solid{cursor:grab;touch-action:none}#plot{cursor:crosshair}.range{font-size:14px;gap:6px;margin:12px 0}.range input{flex:1;min-width:100px;width:100%;accent-color:#00776d}output,.value,td{font-variant-numeric:tabular-nums}
+.caption,small{font-size:14px;color:#435967}.teal{color:#006b65}.gold{color:#a44c1c}.value{font:bold 20px Georgia,serif}#line{min-height:3.2em;margin-bottom:0}.hint{font-size:13px}.guide{display:grid;grid-template-columns:1fr 1fr;gap:32px}section{border-top:1px solid #c1cecc;padding-top:20px;margin-top:32px}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:11px 8px;border-bottom:1px solid #d4dede}th{color:#42616c;font-weight:600}td button{padding:5px 8px}summary{cursor:pointer;font-weight:600}details{margin:18px 0}details p{max-width:850px}li{margin:10px 0}.equation{font:20px/1.6 Georgia,serif;color:#074f53}.tablewrap{overflow-x:auto}#features{margin-top:12px}#status{font-size:15px}button:focus-visible,select:focus-visible{outline:3px solid #bc641b} [hidden]{display:none!important}
+@media(max-width:800px){.work,.guide{grid-template-columns:1fr}.guide{gap:6px}.pane{padding:14px}#solid{max-height:300px}header{padding:15px 0}h2{font-size:31px}button{min-height:42px}.intro{font-size:19px}td,th{font-size:14px;padding:7px 5px}}
+.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,355px),1fr));gap:18px;margin-top:22px}
+.shelf article{padding:24px;background:white;border:1px solid #d4dede;border-top:3px solid #126c66;border-radius:5px}
+.shelf h3{line-height:1.17}#chi{cursor:crosshair}#curvature{border-top:3px solid #126c66}
+#split{background:#e7f1ef;padding:14px;font-variant-numeric:tabular-nums}#asym{color:#006b65}
+</style>
+<header><a href="../index.html"><b>← Triangle Sky</b></a><a href="#papers">Papers &amp; scripts</a><a href="#dimensions">Geometry guide</a><a href="../star-catalogue/">Open the fixed-base Explorer ↗</a></header>
+<main>
+<h1>Two tetrahedral superfamilies</h1>
+<p class="intro">When do the four cevians to a chosen center of each opposite face meet? When do the four normals through those centers meet? The same tetrahedra can answer both questions, even when the lines meet at different points.</p>
+<nav aria-label="Examples" id="modes">
+<button data-m="e">Isogonic · E₁</button><button data-m="p">Circumscriptible · P₁</button><button data-m="o">Orthocentric · P₂</button><button data-m="i">Isodynamic · k = 0</button><button data-m="s">Change of minimizer · k ≥ 10</button>
+</nav>
+<div class="work">
+<div class="pane geo">
+<div class="row"><strong id="shape"></strong><span class="caption">Drag to rotate</span></div>
+<svg id="solid" viewBox="0 0 360 266" role="img" aria-label="Rotatable tetrahedron"></svg>
+<div class="row" id="toggles"><label class="teal"><input type="checkbox" id="cevs" checked> Cevians (Q)</label><label class="gold"><input type="checkbox" id="norms" checked> Normals (P)</label><button id="reset">Reset view</button></div>
+<p id="why" class="caption"></p>
+<a class="caption" id="asym" href="../star-catalogue/?example=e">Try this family on a scalene base →</a>
+</div>
+<div class="pane">
+<div class="row"><strong>Dihedral sum relative to regular</strong><span class="caption">radians</span></div>
+<svg id="plot" role="img" aria-label="Dihedral sum minus the regular value against the edge ratio"></svg>
+<div class="range"><label for="ratio">Edge ratio <i>t</i></label><input type="range" id="ratio" min=".32" max="1" step=".00001" value=".6"><output id="rv"></output></div>
+<div id="advanced" hidden>
+<div class="range"><label for="exp">Exponent <i>k</i></label><input type="range" id="exp" min="10" max="16" step=".00001" value="11"><output id="kv"></output></div>
+<div class="row" id="powers"><button data-k="10">10</button><button data-k="10.386146261229164">κ ≈ 10.38615</button><button data-k="10.763529615700818">λ ≈ 10.76353</button><button data-k="11">11</button><button data-k="16">16</button></div>
+<div id="features" class="row"><button id="lower">Local minimum</button><button id="upper">Saddle</button><button id="regular">Regular</button></div>
+</div>
+<p class="caption" id="line"></p><div id="status" aria-live="polite"></div>
+</div></div>
+<section id="curvature" hidden>
+<div class="num">Eisenstein II &nbsp; / &nbsp; Beyond the curve</div>
+<h2>How can a maximum be a saddle?</h2>
+<p>At the upper stationary point the sum falls as we move along the two-pair curve. Separating either pair makes the sum rise locally. Compare the two directions with the graph above.</p><div class="row"><button id="seeSaddle">Saddle point</button><button id="seeMinimum">Inspect the local minimum</button></div>
+<div class="guide"><div>
+<h3>Splitting the smaller pair</h3>
+<p>Replace (r, r) by (r e<sup>z</sup>, r e<sup>−z</sup>) and leave the other two weights at 1. The product stays fixed. The curve below shows the scaled second derivative k²χ at z = 0 against the edge ratio t. Click it to move the tetrahedron.</p>
+<svg id="chi" role="img" aria-label="Scaled smaller-pair curvature against the edge ratio"></svg>
+<p class="caption" id="crossings"></p></div>
+<div><h3>Transverse derivatives</h3>
+<p id="split"></p>
+<p id="explain"></p><p id="peak"></p>
+<p class="caption">The first zero lies extremely close to the lower stationary ratio. Its separation is resolved in <a href="papers/Eisenstein_II_v1.pdf#page=20">Table 4</a>. Away from stationarity these derivatives depend on the choice of path.</p></div></div>
+</section>
+<section>
+<div class="num">01 &nbsp; / &nbsp; From faces to edges</div>
+<h2>What holds a family together?</h2>
+<div class="guide"><div><h3>Four face centers</h3>
+<p>Apply the same triangle-center rule Z separately to each face. Join the marked point to the opposite vertex for the <i>Z-Cevian</i> test. Draw the perpendicular to the face at the mark for the <i>Z-pedal</i> test. Each test asks whether all four lines pass through a common point. The two tests may use different rules.</p>
+<p>Choose the isogonic example above. Every mark is a first Fermat point. The three segments from it to the face vertices meet at 120°, so the cosine law gives a positive mixed term. The four normals meet at the incenter of the tetrahedron. The four cevians generally meet elsewhere. Try moving <i>t</i> to 1.</p>
+</div><div><h3>Four vertex parameters</h3>
+<p>Assign a positive length <i>x</i> to each vertex. For endpoints with lengths <i>x</i> and <i>y</i>, the two rules for the edge are</p>
+<div class="equation">P<sub>k</sub> &nbsp; M<sub>k</sub>(x, y)<br>E<sub>k</sub> &nbsp; M<sub>2k</sub>(x, √(xy), y).</div>
+<p>Here M<sub>s</sub> is the ordinary power mean of order <i>s</i>. The extra entry √(xy) gives the mixed term. Both means tend to √(xy) as <i>k</i> tends to zero. Then each product of opposite edges equals √(x₁x₂x₃x₄), the isodynamic condition. Only edge lists that realize a nondegenerate tetrahedron are admitted.</p></div></div>
+<div class="tablewrap"><table><thead><tr><th>Example</th><th>Face point for cevians</th><th>Face point for normals</th></tr></thead>
+<tbody><tr><td>Power 1 · circumscriptible</td><td>Gergonne point</td><td>Incenter</td></tr>
+<tr><td>Power 2 · positive branch</td><td>Orthocenter</td><td>Orthocenter</td></tr>
+<tr><td>Eisenstein 1 · isogonic</td><td>First Fermat point</td><td>First Fermat point</td></tr>
+<tr><td>Common limit · isodynamic</td><td>Symmedian point</td><td>Radical center X(58212)</td></tr></tbody></table></div>
+<p class="caption">These are representative choices on the indicated domains. The isodynamic row uses a separate choice of centers at the limiting edge law. Allowing signed parameters in the additive law dᵏ = pᵢ + pⱼ gives the full orthocentric family at k = 2.</p>
+<details><summary>How the two concurrence tests work</summary>
+<p>At fixed exponent the positive laws let us recover the vertex parameters on an admissible face. The three cevian weights on any face are restrictions of one global tuple. In the four classical examples above use vertex weights xᵢ<sup>−k</sup> for nonzero k and xᵢ<sup>−1</sup> at zero. Their weighted average of the four vertices is the spatial meeting point Q. Omitting one vertex and renormalizing gives the opposite face mark.</p>
+<p>For the second construction take vertex spheres of radii xᵢ/2<sup>1/k</sup> in the positive additive examples, xᵢ/3<sup>1/(2k)</sup> in the Eisenstein examples, and xᵢ at the common limit. Their radical center P has equal power, meaning that the squared distance to each vertex minus the corresponding squared radius is constant. Projecting P onto a face subtracts the same squared height from the three powers. Thus each projected point is the radical center of the three face circles, and the normals pass through P.</p>
+<p>For the high exponents the cevian weights are again xᵢ<sup>−k</sup>. To reconstruct them on a given face, raise its sides to the power k. The distances from the first Fermat point of this auxiliary triangle to its vertices are uᵢ = xᵢᵏ/√3. Their reciprocals give the required barycentric coordinates on the original face.</p></details>
+</section>
+<section id="dimensions"><div class="num">02 &nbsp; / &nbsp; From edges to angles</div>
+<h2>Where does the minimum go?</h2>
+<div class="guide"><div><h3>Two ways to take a section</h3>
+<p>With scale included, four vertex lengths give four dimensions. Varying the exponent generically gives a fifth. In the <a href="../star-catalogue/">fixed-base Explorer</a>, specifying three independent edges generally leaves a curve for one exponent or a surface for the superfamily. Try the 13–20–21 base. An equilateral base is exceptional.</p>
+<p>Here the base is free. We choose vertex lengths (t, t, 1, 1), so AB = t, CD = 1 and the four cross edges have the common length b = F<sub>k</sub>(t, 1). This is a single symmetric curve at each exponent. Restricting the first four examples to 0.32 ≤ t ≤ 1 keeps the common limit nondegenerate.</p></div>
+<div><h3>A change in the global minimum</h3>
+<p>The regular tetrahedron minimizes the sum for the full Power-<i>k</i> family precisely on [1, 2]. At k = 1 both families have the same angle-sum range, from 6 arccos(1/3) inclusive to 3π exclusive. In the Eisenstein family the regular shape keeps the minimum up to κ ≈ 10.3861462612.</p>
+<p><button id="tour">Compare k = 10, κ and 11 ↑</button> Select the local minimum at each exponent. The nonregular minimum first lies above the regular value, then ties it and finally falls below it. The second stationary point is a maximum along the curve and a saddle in the full family. The transverse Hessian establishes the saddle classification.</p></div></div>
+<details><summary>Geometry and numerical method</summary><p>The midpoints of the opposite edges are separated by H = √(b² − (1 + t²)/4). The vertices are (±t/2, 0, H) and (0, ±1/2, 0). The dihedrals along AB and CD are 2 arctan(1/(2H)) and 2 arctan(t/(2H)). Each of the other four angles has cosine t / √((4b² − t²)(4b² − 1)). The graph subtracts 6 arccos(1/3) from their sum.</p>
+<p>For 10 ≤ k ≤ 16 the two buttons locate stationary points by bisection of equation (1) in Eisenstein II, with weight ratio r = tᵏ. The plotted interval starts at t = 0.04. Values use floating-point arithmetic. The indicated tie uses the quoted approximation to κ. The transverse graph evaluates equation (16) of Eisenstein II twice, interchanging the two pairs for the larger split. Bisection finds the three roots in the intervals from Theorems 5 and 6. Numerical values illustrate the analytic results. Near the first root, rounding can hide the small separation from the stationary point.</p></details>
+</section>
+<section id="papers"><div class="num">03 &nbsp; / &nbsp; Reading room</div>
+<h2>Papers and verification</h2>
+<p>Ismail Hammoudeh · Four full preprints on tetrahedral families. The public editions below preserve their original pagination. The numerical demonstrations are illustrations of the theorems.</p>
+<div class="shelf">
+<article><span class="num">01 &nbsp; / &nbsp; September 2026</span><h3>Power-<i>k</i> Tetrahedra</h3><p>How a single law assigns all six edges and leads to two independent tests on the faces.</p><p><a href="papers/Power_k_Tetrahedra_v2.pdf">Full paper · PDF</a> &nbsp; <a href="papers/Power_k_Tetrahedra_v2.pdf#page=13">Eisenstein laws, §9</a></p><a href="../star-catalogue/?example=e">Construct the four Fermat points →</a></article>
+<article><span class="num">02 &nbsp; / &nbsp; Power-<i>k</i> · v1.3</span><h3>Dihedral-Angle Sums of Power-<i>k</i> Tetrahedra</h3><p>Why the regular minimum holds precisely on [1, 2] for the full additive law.</p><p><a href="papers/Power_k_Dihedral_Angle_Sums_v1_3.pdf">Full paper · PDF</a> &nbsp; <a href="https://doi.org/10.5281/zenodo.23749073">Zenodo</a></p><a href="../star-catalogue/?example=o">Inspect orthocentric tetrahedra →</a></article>
+<article><span class="num">03 &nbsp; / &nbsp; Eisenstein I · v1.0.0</span><h3>Dihedral-angle sums of powers of isogonic tetrahedra</h3><p>From <a href="papers/Eisenstein_I_v1.pdf#page=3">five dimensions</a> to the <a href="papers/Eisenstein_I_v1.pdf#page=18">two-pair reduction</a> and the sharp threshold κ.</p><p><a href="papers/Eisenstein_I_v1.pdf">Full paper · PDF</a> &nbsp; <a href="https://doi.org/10.5281/zenodo.25547654">Zenodo</a> &nbsp; <a href="papers/Eisenstein_I_verification.zip" download>2 scripts · ZIP</a></p><button data-stage="tie">See the tied minimizers</button></article>
+<article><span class="num">04 &nbsp; / &nbsp; Eisenstein II · v1.0.0</span><h3>Stationary shapes and transverse curvature of powers of isogonic tetrahedra</h3><p>Two stationary ratios, a <a href="papers/Eisenstein_II_v1.pdf#page=8">transverse Hessian</a> and three changes of sign.</p><p><a href="papers/Eisenstein_II_v1.pdf">Full paper · PDF</a> &nbsp; <a href="https://doi.org/10.5281/zenodo.25671368">Zenodo</a> &nbsp; <a href="papers/Eisenstein_II_verification.zip" download>8 scripts · ZIP</a></p><button data-stage="saddle">Inspect the saddle</button></article>
+</div>
+<p class="caption">Each script archive includes a README. The Eisenstein I scripts are licensed under CC BY 4.0 and the Eisenstein II scripts under the MIT License.</p><h3>Background reading</h3>
+<p><a href="https://doi.org/10.1007/s00022-019-0513-z">Concurrence of tetrahedral cevians associated with triangle centers</a> · Hajja, Hammoudeh, Hayajneh and Martini, <i>Journal of Geometry</i> (2020).</p>
+<p><a href="../triangle-sky.pdf">The Triangle Sky · research report</a> &nbsp; / &nbsp; <a href="../Triangle_Sky_Pilot.pdf">Canonical apices, triangle strands and orthocentric completions</a></p>
+<p class="caption">The three dihedral-sum preprints are shared under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The September paper retains its original terms. <a href="papers/README.md">Editions and file checksums</a></p></section>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), K=10.386146261229164, reg=6*Math.acos(1/3);
+const cases={
+ e:[1,'E','Isogonic','The two marks on each face coincide at its first Fermat point. The spatial meeting points usually differ.'],
+ p:[1,'P','Circumscriptible','Cevians use Gergonne points. Normals use incenters and meet at the center of the sphere tangent to all six edges.'],
+ o:[2,'P','Orthocentric','Every mark is a face orthocenter. Both constructions give the same four altitudes.'],
+ i:[0,'E','Isodynamic','The three products of opposite edges all equal t. The face marks are symmedian points and radical centers.'],
+ s:[11,'E','Eisenstein','The opposite edges AB and CD have lengths t and 1. The ratio of the two vertex weights is r = tᵏ.']
+};
+let mode='e',k=1,t=.6,f='E',lo=.32,yaw=.67,pitch=.36,follow='',roots=[],vertices=[],Q,P,feet,marks;
+const fmt=(a,n=6)=>a.toFixed(n).replace('-','−'),signed=a=>(a>5e-9?'+':'')+fmt(Math.abs(a)<5e-9?0:a,8);
+function crossLen(t,k,f){
+ if(k===0)return Math.sqrt(t);
+ const u=t**k;
+ return f==='E'?((1+u+u*u)/3)**(.5/k):((1+u)/2)**(1/k);
+}
+function sum(t,k,f){
+ const b=crossLen(t,k,f),v=4*b*b,h2=Math.sqrt(v-t*t-1);
+ return 2*Math.atan2(1,h2)+2*Math.atan2(t,h2)+4*Math.acos(t/Math.sqrt((v-t*t)*(v-1)));
+}
+function z(t,k){
+ const u=t**k,g=1+u+u*u,c=1/crossLen(t,k,'E'),a=c*t,T=(4-a*a)/(4-c*c);
+ return c*c*t*(1-t)-4*(c-1)-2*t**(k-1)*(1+2*u)/g*(1-a-t*(c-1)*T);
+}
+function root(a,b,k){
+ const neg=z(a,k)<0;
+ if(neg===(z(b,k)<0))throw Error('Stationary point outside bracket');
+ for(let j=0;j<53;j++){const m=(a+b)/2;if((z(m,k)<0)===neg)a=m;else b=m}
+ return (a+b)/2;
+}
+const sub=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
+function geometry(t,k,f){
+ const b=crossLen(t,k,f),h=Math.sqrt(b*b-(t*t+1)/4),v=[[-t/2,0,h],[t/2,0,h],[0,-.5,0],[0,.5,0]];
+ const w=t**(k||1),weights=[1,1,w,w],R2=k===0?1:f==='E'?3**(-1/k):2**(-2/k);
+ const p=[0,0,(h*h+(t*t-1)/4+R2*(1-t*t))/(2*h)],q=[0,0,h/(1+w)];
+ const centers=v.map((a,i)=>a.map((_,j)=>v.reduce((s,u,l)=>l===i?s:s+u[j]*weights[l],0)/weights.reduce((s,c,l)=>l===i?s:s+c,0)));
+ const projections=v.map((a,i)=>{
+  const [x,y,z]=v.filter((_,l)=>i!==l),r=sub(y,x),s=sub(z,x);
+  const n=r.map((_,j)=>r[(j+1)%3]*s[(j+2)%3]-r[(j+2)%3]*s[(j+1)%3]);
+  return p.map((d,j)=>d-n[j]*dot(sub(p,x),n)/dot(n,n));
+ });
+ return [v,q,p,projections,centers];
+}
+const line=(a,b,col,width=1.4,dash='')=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+col+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>',
+ dotAt=(a,col,r)=>'<circle cx="'+a[0]+'" cy="'+a[1]+'" r="'+r+'" fill="'+col+'"/>',
+ label=(x,y,s,c='#214454',size=13,al='middle')=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+c+'" text-anchor="'+al+'">'+s+'</text>';
+const teal='#00766e',gold='#ae4b14',ink='#193d54';
+function draw(){
+ const sn=Math.sin(yaw),cs=Math.cos(yaw),sp=Math.sin(pitch),cp=Math.cos(pitch);
+ const points=vertices.concat($('cevs').checked?[Q,...marks]:[],$('norms').checked?[P,...feet]:[]);
+ const project=([x,y,z])=>[x*cs+y*sn,(y*cs-x*sn)*sp-z*cp,(y*cs-x*sn)*cp+z*sp];
+ const ranges=[0,1].map(i=>{const a=points.map(p=>project(p)[i]);return [Math.min(...a),Math.max(...a)]});
+ const scale=Math.min(282,286/(ranges[0][1]-ranges[0][0]),205/(ranges[1][1]-ranges[1][0]));
+ const xy=p=>project(p).slice(0,2).map((x,i)=>[180,133][i]+scale*(x-(ranges[i][0]+ranges[i][1])/2));
+ const v=vertices.map(xy),faces=v.map((_,i)=>[0,1,2,3].filter(j=>i!==j)),depth=ids=>ids.reduce((s,i)=>s+project(vertices[i])[2],0);
+ let s=faces.sort((a,b)=>depth(a)-depth(b)).map((ids,i)=>'<polygon points="'+ids.map(j=>v[j].join(',')).join(' ')+'" fill="'+['#e1f1ed','#b7d5d6','#bbddd8','#78a4ba'][i]+'" opacity=".38"/>').join('');
+ v.forEach((a,i)=>v.slice(i+1).forEach((b,j)=>s+=line(a,b,ink,(i===0||i===2)&&j===0?2.6:1.25)));
+ if($('cevs').checked)marks.forEach((m,i)=>s+=line(v[i],xy(m),teal,1.8)+dotAt(xy(m),teal,3));
+ if($('norms').checked)feet.forEach(m=>s+=line(xy(m),xy(P),gold,2.2,'5 3')+dotAt(xy(m),gold,2.7));
+ v.forEach(([x,y],i)=>{s+=dotAt([x,y],ink,3.7)+label(x+(x<180?-12:12),y+(y<133?-7:15),'ABCD'[i],ink,15)});
+ const same=Math.abs(Q[2]-P[2])<1e-9&&$('cevs').checked&&$('norms').checked;
+ for(const [p,show,c,d,l] of [[P,$('norms').checked,gold,1,same?'P = Q':'P'],[Q,$('cevs').checked,teal,-1,'Q']]){
+  if(!show||(same&&l==='Q'))continue;
+  const [x,y]=xy(p),tx=same?323:d>0?341:19;
+  let ty=Math.min(243,Math.max(22,y+d*17));
+  for(const [vx,vy] of v)if(Math.abs(vx-tx)<48&&Math.abs(vy-ty)<29)ty=vy<133?vy+32:vy-32;
+  s+=line([x,y],[tx-d*(same?24:10),ty],c,1,'2 2')+dotAt([x,y],'white',4.1)+dotAt([x,y],c,3.1)+label(tx,ty+4,l,c,14);
+ }
+ $('solid').innerHTML=s;
+}
+function graph(){
+ const el=$('plot'),W=Math.max(240,el.clientWidth),L=51,R=W-14,H=191,advanced=mode==='s';
+ el.setAttribute('viewBox','0 0 '+W+' 228');
+ const data=Array.from({length:361},(_,i)=>{const x=lo+(1-lo)*i/360;return [x,sum(x,k,f)-reg]});
+ const vals=data.map(d=>d[1]),bot=Math.min(...vals,0),top=Math.max(...vals,0),pad=.12*(top-bot);
+ const X=x=>L+(R-L)*(x-lo)/(1-lo),Y=y=>H-(H-21)*(y-bot+pad)/(top-bot+2*pad);
+ let s='',step=10**Math.floor(Math.log10((top-bot)/3));
+ if((top-bot)/step>12)step*=5;else if((top-bot)/step>5)step*=2;
+ for(let i=Math.ceil((bot-pad)/step);i<=(top+pad)/step+1e-8;i++){
+  const y=Y(i*step);s+=line([L,y],[R,y],i?'#dce5e4':'#697e8a',i?1:1.3,i?'':'4 3')+label(L-6,y+4,fmt(i*step,Math.max(0,-Math.floor(Math.log10(step)))),ink,11,'end');
+ }
+ for(const x of (advanced?[.2,.4,.6,.8,1]:[.4,.6,.8,1]))s+=label(X(x),H+20,x.toFixed(1),ink,12);
+ s+='<polyline points="'+data.map(([x,y])=>X(x)+','+Y(y)).join(' ')+'" fill="none" stroke="'+ink+'" stroke-width="2.4"/>';
+ if(advanced)roots.forEach((r,i)=>{
+  const x=X(r),y=Y(sum(r,k,f)-reg);
+  s+=dotAt([x,y],i?gold:teal,4.4)+label(x,y+(i?-10:18),i?'Saddle':'Min',i?gold:teal,12);
+ });
+ const pos=[X(t),Y(sum(t,k,f)-reg)];
+ s+=line(pos,[pos[0],H],'#59798a',1,'3 3')+dotAt(pos,ink,6)+dotAt(pos,'white',3);
+ el.innerHTML=s;
+ el.setAttribute('aria-label','Dihedral sum minus regular in radians. Edge ratio '+fmt(t,5)+', difference '+signed(sum(t,k,f)-reg));
+}
+function update(){
+ const a=mode==='s',d=sum(t,k,f)-reg,b=crossLen(t,k,f);
+ [vertices,Q,P,feet,marks]=geometry(t,k,f);
+ $('shape').textContent=cases[mode][2];$('why').textContent=cases[mode][3]+' Distance PQ = '+fmt(Math.abs(Q[2]-P[2]))+'.';
+ $('rv').textContent=fmt(t,5);$('kv').textContent=fmt(k,5);$('ratio').value=t;$('exp').value=k;
+ $('line').innerHTML='Σ − Σ<sub>reg</sub> &nbsp; <span class="value">'+signed(d)+'</span><br>Σ = '+fmt(d+reg,8)+' &nbsp; · &nbsp; b = '+fmt(b,7)+(a?' &nbsp; · &nbsp; r = '+(t**k).toPrecision(5):'');
+ $('status').textContent=a?(k===K?'The regular and lower stationary shapes tie at κ.':k<K?'The regular shape is the unique global minimum.':'The lower stationary shape is the unique global minimum.'):'AB = '+fmt(t,4)+' and CD = 1. The other four edges have length b.';
+ for(const el of document.querySelectorAll('[data-k]'))el.setAttribute('aria-pressed',String(+el.dataset.k===k));
+ for(const id of ['lower','upper','regular'])$(id).setAttribute('aria-pressed',String(follow===id));
+ $('asym').hidden=a;$('asym').href='../star-catalogue/'+(location.protocol==='file:'?'offline.html':'')+'?example='+mode;
+ $('curvature').hidden=!a;
+ draw();graph();if(a)drawCurvature();
+}
+function choose(which){
+ follow=which;t=which==='lower'?roots[0]:which==='upper'?roots[1]:1;update();
+}
+function exponent(v){
+ k=v;roots=[root(.04,.4,k),root(.6,.9999,k)];
+ if(follow)choose(follow);else update();
+}
+function change(m){
+ const was=mode;mode=m;[k,f]=cases[m];const a=m==='s';
+ for(const el of document.querySelectorAll('[data-m]'))el.setAttribute('aria-pressed',String(el.dataset.m===m));
+ $('advanced').hidden=!a;lo=a?.04:.32;$('ratio').min=lo;
+ if(a){follow='lower';exponent(k)}else{follow='';if(was==='s')t=.6;update()}
+}
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>change(b.dataset.m));
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{follow=+b.dataset.k===10.763529615700818?'upper':'lower';exponent(+b.dataset.k)});
+for(const id of ['lower','upper','regular'])$(id).onclick=()=>choose(id);
+$('ratio').oninput=e=>{follow='';t=+e.target.value;update()};$('exp').oninput=e=>exponent(+e.target.value);
+$('plot').onclick=e=>{const r=$('plot').getBoundingClientRect();follow='';t=Math.min(1,Math.max(lo,lo+(1-lo)*(e.clientX-r.left-51)/(r.width-65)));update()};
+$('tour').onclick=()=>{change('s');exponent(10);$('modes').scrollIntoView({block:'start'})};
+$('cevs').onchange=$('norms').onchange=draw;
+let drag=null;
+$('solid').onpointerdown=e=>{drag=[e.clientX,e.clientY,yaw,pitch];$('solid').setPointerCapture(e.pointerId)};
+$('solid').onpointermove=e=>{if(drag){yaw=drag[2]+.012*(e.clientX-drag[0]);pitch=Math.min(1.5,Math.max(-1.5,drag[3]+.012*(e.clientY-drag[1])));draw()}};
+$('solid').onlostpointercapture=()=>{drag=null};
+$('reset').onclick=()=>{yaw=.67;pitch=.36;draw()};
+// Formula (16), normalized to unit cross edges. Returns k² times the derivative.
+function curvature(x,k,big=false){
+ const q=1/k,u=x**k,g=1+u+u*u,w=(big?2+u:u*(2*u+1))/g,v=u*(u*u+4*u+1)/(g*g);
+ const inv=1/crossLen(x,k,'E'),a=big?inv:inv*x,c=big?inv*x:inv;
+ const h=Math.sqrt(4-a*a-c*c)/2,sa=(4*(1-c)+a*(c-a))/(h*(4-a*a));
+ const sc=(4*(1-a)+c*(a-c))/(h*(4-c*c)),F=a*sa+c*sc;
+ const rho=c*((c-1)**2+3)/(2*(4-c*c)**2);
+ return (4*k*a/3-2*w*w/a)*sa-(k*v-2*w*w/(a*a))*F/2+8*h*w*w*rho/a;
+}
+function zeroChi(l,h,k){
+ const neg=curvature(l,k)<0;
+ for(let j=0;j<52;j++){const m=(l+h)/2;if((curvature(m,k)<0)===neg)l=m;else h=m}
+ return (l+h)/2;
+}
+function drawCurvature(){
+ const el=$('chi'),W=Math.max(240,el.clientWidth),L=45,R=W-16,H=183;
+ el.setAttribute('viewBox','0 0 '+W+' 228');
+ const pts=Array.from({length:501},(_,i)=>{const x=lo+(1-lo)*i/500;return [x,curvature(x,k)]});
+ const low=Math.min(...pts.map(p=>p[1]))-.06,high=Math.max(...pts.map(p=>p[1]))+.08;
+ const X=x=>L+(x-lo)/(1-lo)*(R-L),Y=y=>H-(H-10)*(y-low)/(high-low);
+ let s='';
+ for(let j=Math.ceil(low*4);j<=Math.floor(high*4);j++){
+  const y=Y(j/4);s+=line([L,y],[R,y],j?'#dce5e4':ink,1,j?'':'4 3')+label(L-5,y+4,fmt(j/4,2),ink,11,'end');
+ }
+ for(const x of [.2,.4,.6,.8,1])s+=label(X(x),H+22,x.toFixed(1),ink,12);
+ s+='<polyline fill="none" stroke="'+teal+'" stroke-width="2.4" points="'+pts.map(([x,y])=>X(x)+','+Y(y)).join(' ')+'"/>';
+ const ta=zeroChi(roots[1],.125**(1/k),k),tb=zeroChi((1/3)**(1/k),1,k),tx=zeroChi(lo,roots[0],k);
+ for(const u of [tx,ta,tb])s+=dotAt([X(u),Y(0)],gold,4);
+ const small=curvature(t,k),large=curvature(t,k,true);
+ s+=line([X(t),Y(small)],[X(t),H],ink,1,'3 3')+dotAt([X(t),Y(small)],ink,6)+dotAt([X(t),Y(small)],Math.min(...[tx,ta,tb].map(a=>Math.abs(X(t)-X(a))))<5?gold:'white',4);
+ el.innerHTML=s;
+ $('crossings').textContent='The orange dots mark zero curvature. In weight coordinates r = tᵏ, ξ ≈ '+(tx**k).toExponential(5)+', α ≈ '+fmt(ta**k)+', β ≈ '+fmt(tb**k)+'.';
+ const show=n=>Math.abs(n)<1e-5?n.toExponential(4):fmt(n,7);
+ $('split').innerHTML='At t = '+fmt(t,6)+' and k ≈ '+fmt(k,5)+'<br>Smaller pair &nbsp; k²χ = <b>'+show(small)+'</b><br>Larger pair &nbsp; k²χ<sub>L</sub> = <b>'+show(large)+'</b>';
+ $('explain').textContent=follow==='upper'?'At the saddle both splits have positive curvature, while the two-pair direction has negative curvature. This gives index one.':follow==='lower'?'Both splits have positive curvature at this strict local minimum. Compare the value of Σ at the regular tetrahedron to decide which shape minimizes globally.':t===1?'At the regular shape the two choices agree. Both scaled curvatures equal 2√2/3.':'The larger pair always has positive curvature here. The smaller pair has negative curvature before the first zero and between the other two zeros.';
+ const peak=sum(roots[1],k,'E')-sum(0,k,'E');
+ $('peak').textContent='The second threshold λ ≈ 10.7635296 occurs when the maximum along the curve equals the limit as t tends to zero. The saddle value minus that limit is '+signed(peak)+' radians.';
+}
+$('chi').onclick=e=>{const rect=$('chi').getBoundingClientRect();follow='';t=Math.max(lo,Math.min(1,lo+(1-lo)*(e.clientX-rect.left-45)/(rect.width-61)));update()};
+$('seeMinimum').onclick=()=>choose('lower');$('seeSaddle').onclick=()=>choose('upper');
+document.querySelectorAll('[data-stage]').forEach(btn=>btn.onclick=()=>{
+ change('s');if(btn.dataset.stage==='tie')exponent(K);else choose('upper');
+ $('modes').scrollIntoView({block:'start'});
+});
+if(location.protocol==='file:'){
+ for(const a of document.querySelectorAll('a[href^="../star-catalogue/"]'))a.href=a.getAttribute('href').replace('../star-catalogue/','../star-catalogue/offline.html');
+}
+window.addEventListener('resize',()=>{graph();if(mode==='s')drawCurvature()});
+const start=new URLSearchParams(location.search).get('example');
+change(Object.hasOwn(cases,start)?start:'e');
+
+</script>
+</html>

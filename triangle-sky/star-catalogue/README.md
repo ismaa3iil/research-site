@@ -120,3 +120,13 @@ Every displayed constant-k strand on a sheet uses the same vertices as the corre
 The white scientific view uses dark curve and marker colors. An optional square Cartesian grid is anchored at A, with u parallel to AB and v perpendicular to AB within the ABC plane; it rotates correctly with tilted triangles. Grid spacing is equal in both directions and ticks give actual lengths. Sheet opacity, height contours and labels remain independently adjustable.
 
 Regression test: `node tests/height-mesh.test.mjs` checks the height equations at mesh vertices, containment of displayed strand vertices in the mesh, shared edges along the folds of both families, and a bound on unresolved long mesh edges for the supplied 13–20–21 base. The atlas remains a finite numerical approximation; it does not certify arbitrarily small components near singular parameter values.
+
+## Face centers and angles
+
+Select an example on the current base to show one connected strand and its movable apex D. For the four classical families, the app constructs the face marks from each triangle independently and fits two sets of lines. It reports the largest perpendicular residual in each set divided by the longest edge. A numerically singular or inconsistent configuration may suppress the overlay. On some bases or within a limited sampling window no admissible segment exists. Try the scalene 13–20–21 preset.
+
+For each edge, the normals to the two incident faces point outwards. The interior dihedral angle is atan2 of the norm of their cross product and the negative of their dot product. The six-angle table is available for all nondegenerate selected tetrahedra, including the original catalogue. The relative determinant cutoff is 1e-11 after normalization by the longest edge. This is a display tolerance.
+
+[Two-pair geometry and the reading room](../superfamilies/index.html) follow the regular and nonregular shapes as k varies. The fixed-base tool restricts the exponent to the original plotting range. The two-pair experiment varies the base for exponents 10 through 16, evaluating equations (1) and (16) in Eisenstein II and bisecting within the intervals established in the paper. The guide explains the normalization and the two thresholds.
+
+Run `node tests/dihedrals.test.mjs` for independent edge-angle projections and concurrency checks. Run `node tests/two-pair.test.mjs` for the stationary and transverse tests over 61 exponents.

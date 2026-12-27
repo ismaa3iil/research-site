@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="The Triangle Sky by Ismail Hammoudeh — a two-paper project and interactive star catalogue on triangle centers lifted to tetrahedral apices.">
-  <title>The Triangle Sky (2 papers) — Ismail Hammoudeh</title>
+  <title>The Triangle Sky — Ismail Hammoudeh</title>
   <style>
     :root { color-scheme:light; --ink:#17233a; --muted:#5f6b7b; --line:#dfe5ec; --accent:#b95321; --paper:#fff; --wash:#f5f7fa; }
     * { box-sizing:border-box; }
@@ -25,17 +25,22 @@
 </head>
 <body>
   <main>
-    <nav><a href="../">← All research</a></nav>
-    <h1>The Triangle Sky (2 papers)</h1>
+    <nav><a href="https://ismaa3iil.fyi/">← All research</a></nav>
+    <h1>The Triangle Sky</h1>
     <p class="subtitle">Triangle centers lifted to tetrahedral apices</p>
-    <p class="meta">Ismail Hammoudeh · 6 September 2026 · 2 papers + interactive catalogue</p>
+    <p class="meta">Ismail Hammoudeh · Two interactive views · Six papers</p>
     <section class="panel" style="margin-bottom:18px">
-      <h2>Triangle Sky: stars, strands and sheets</h2>
+      <h2>Stars, strands and sheets</h2>
       <p>Explore 16 triangle presets or move the base freely. Add prekite and symmetrical-apex strands, power-k and Eisenstein sheets with strands drawn on them, and relevant triangle centers. Inspect individual apices alongside the 167 constructive and six optimization stars.</p>
       <div class="actions">
-        <a class="button primary" href="star-catalogue/">Explore the Triangle Sky</a>
+        <a class="button primary" id="open-sky" href="star-catalogue/">Explore the Triangle Sky</a>
         <a class="button" href="https://github.com/ismaa3iil/research-site/tree/main/triangle-sky/star-catalogue">Free software &amp; Julia source</a>
       </div>
+    </section>
+    <section class="panel" style="margin-bottom:18px">
+      <h2>Power-<i>k</i> and Eisenstein tetrahedra</h2>
+      <p>Compare the classical face centers and see why one tetrahedron can have two different points of concurrence. On the two-pair curve, follow the stationary shapes as the regular tetrahedron loses the minimum. The reading room contains the four preprints behind these examples.</p>
+      <div class="actions"><a class="button primary" href="superfamilies/index.html">Explore the two families</a><a class="button" href="superfamilies/index.html?example=s">Compare 10, κ and 11</a><a class="button" href="superfamilies/index.html#papers">Read the papers</a></div>
     </section>
     <section class="panel">
       <h2>The Triangle Sky</h2>
@@ -55,8 +60,9 @@
         <a class="button" href="Triangle_Sky_Pilot.pdf" download>Download PDF</a>
       </div>
     </section>
-    <footer>The two papers and dynamic star catalogue are available here. The interactive software port is MIT licensed. No DOI is claimed at present.</footer>
+    <footer>The interactive software port is MIT licensed. Each paper retains its own terms.</footer>
   </main>
+<script>if(location.protocol==='file:')document.getElementById('open-sky').href='star-catalogue/offline.html';</script>
 </body>
 </html>
 
