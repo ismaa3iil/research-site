@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="The Triangle Sky by Ismail Hammoudeh — a two-paper project and interactive star catalogue on triangle centers lifted to tetrahedral apices.">
+  <meta name="description" content="The Triangle Sky by Ismail Hammoudeh — manuscripts, interactive geometry explorers, and twelve lectures on triangle centers and tetrahedra.">
   <title>The Triangle Sky — Ismail Hammoudeh</title>
   <style>
     :root { color-scheme:light; --ink:#17233a; --muted:#5f6b7b; --line:#dfe5ec; --accent:#b95321; --paper:#fff; --wash:#f5f7fa; }
@@ -17,6 +17,13 @@
     .actions { display:flex; flex-wrap:wrap; gap:12px; margin:30px 0 44px; }
     .button { display:inline-block; padding:10px 15px; border:1px solid var(--accent); border-radius:8px; text-decoration:none; }
     .primary { color:white; background:var(--accent); }
+    .jump { display:flex; flex-wrap:wrap; gap:10px 18px; padding:0; list-style:none; margin:16px 0 24px; }
+    .library { margin:20px 0 0; padding:0; list-style:none; }
+    .library li { padding:16px 0; border-top:1px solid var(--line); }
+    .library p { margin:3px 0 0; }
+    .lecture-titles { columns:2; padding-inline-start:1.55em; }
+    .lecture-titles li { break-inside:avoid; padding:3px 0; }
+    @media (max-width:620px) { .lecture-titles { columns:1; } }
     .panel { background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:clamp(22px,5vw,38px); box-shadow:0 12px 34px rgba(25,42,67,.08); }
     h2 { margin-top:0; }
     a { color:var(--accent); text-underline-offset:3px; }
@@ -28,7 +35,12 @@
     <nav><a href="https://ismaa3iil.fyi/">← All research</a></nav>
     <h1>The Triangle Sky</h1>
     <p class="subtitle">Triangle centers lifted to tetrahedral apices</p>
-    <p class="meta">Ismail Hammoudeh · Two interactive views · Six papers</p>
+    <p class="meta">Ismail Hammoudeh · Manuscripts, explorers, and twelve lectures</p>
+    <ul class="jump" aria-label="On this page">
+      <li><a href="#recent-papers">Recent papers</a></li>
+      <li><a href="#lectures">Lectures and companion</a></li>
+      <li><a href="#research-report">Research report and pilot</a></li>
+    </ul>
     <section class="panel" style="margin-bottom:18px">
       <h2>Stars, strands and sheets</h2>
       <p>Explore 16 triangle presets or move the base freely. Add prekite and symmetrical-apex strands, power-k and Eisenstein sheets with strands drawn on them, and relevant triangle centers. Inspect individual apices alongside the 167 constructive and six optimization stars.</p>
@@ -39,10 +51,65 @@
     </section>
     <section class="panel" style="margin-bottom:18px">
       <h2>Power-<i>k</i> and Eisenstein tetrahedra</h2>
-      <p>Compare the classical face centers and see why one tetrahedron can have two different points of concurrence. On the two-pair curve, follow the stationary shapes as the regular tetrahedron loses the minimum. The reading room contains the four preprints behind these examples.</p>
+      <p>Compare the classical face centers and see why one tetrahedron can have two different points of concurrence. On the two-pair curve, follow the stationary shapes as the regular tetrahedron loses the minimum. The reading room includes the preprints behind these examples and the December revision of Eisenstein II.</p>
       <div class="actions"><a class="button primary" href="superfamilies/index.html">Explore the two families</a><a class="button" href="superfamilies/index.html?example=s">Compare 10, κ and 11</a><a class="button" href="superfamilies/index.html#papers">Read the papers</a></div>
     </section>
-    <section class="panel">
+    <section class="panel" id="recent-papers" style="margin-bottom:18px">
+      <h2>Recent manuscripts</h2>
+      <ul class="library">
+        <li>
+          <a href="/triangle-sky/superfamilies/papers/Eisenstein_II.pdf"><strong>Stationary shapes and transverse curvature of powers of isogonic tetrahedra</strong></a>
+          <p class="meta">December 2026 · 23 pages · <a href="/triangle-sky/superfamilies/papers/Eisenstein_II_v1.pdf">Earlier PDF</a></p>
+          <p>The Eisenstein II draft on stationary shapes and transverse curvature.</p>
+        </li>
+        <li>
+          <a href="/tetrahedral-sections/Tetrahedral_Sections.pdf"><strong>Plane sections of symmetric tetrahedral cones: inverse fibers, Poncelet 3-porisms, phase transitions, and triangle loci</strong></a>
+          <p class="meta">December 2026 · 38 pages · <a href="/tetrahedral-sections/tetrahedral-sections.pdf">Earlier PDF</a></p>
+          <p>A revised study of the inverse problem and the shapes of triangular cone sections.</p>
+        </li>
+        <li>
+          <a href="/triangle-sky/papers/Edge_Laws.pdf"><strong>Edge laws for tetrahedra with concurrent cevians or concurrent face normals</strong></a>
+          <p class="meta">December 2026 · 33 pages</p>
+          <p>Edge-length conditions for concurrence of face-center cevians and normals.</p>
+        </li>
+        <li>
+          <a href="/tetrahedral-families/face-constrained-zcevian/Dimensions_of_Z_Cevian_Families.pdf"><strong>Dimensions of Tetrahedral Z-Cevian Families: The possible dimensions, face constraints, jaws and tripods</strong></a>
+          <p class="meta">December 2026 · 15 pages · <a href="/tetrahedral-families/face-constrained-zcevian/Face_Constrained_Tetrahedra_and_ZCevians.pdf">Earlier PDF</a></p>
+          <p>A revised study of the possible dimensions of Z-cevian families.</p>
+        </li>
+        <li>
+          <a href="/triangle-sky/papers/Projection_Lines_of_Simplices.pdf"><strong>Simplices whose Euler lines and edge-centroid lines project to those of the facets</strong></a>
+          <p class="meta">December 2026 · 8 pages</p>
+          <p>When Euler lines and weighted edge-centroid lines project to the corresponding lines in the facets.</p>
+        </li>
+        <li>
+          <a href="/triangle-sky/papers/Privileged_Vertices.pdf"><strong>Privileged vertices of a simplex: greatest height for given edge sums or facet areas</strong></a>
+          <p class="meta">December 2026 · 7 pages</p>
+          <p>The height-maximizing vertex over a fixed facet under edge-sum or face-area constraints.</p>
+        </li>
+      </ul>
+    </section>
+    <section class="panel" id="lectures" style="margin-bottom:18px">
+      <h2>Twelve interactive lectures</h2>
+      <p>Work through tetrahedra, triangle centers, and triangle stars with narrated activities. The download includes the interactive lessons, subtitles, transcripts, and a companion page.</p>
+      <div class="actions"><a class="button primary" href="https://github.com/ismaa3iil/research-site/releases/download/triangle-sky-lectures-2026-12/triangle-sky-lectures.zip">Download lecture ZIP · 243 MB</a></div>
+      <p>Extract the ZIP and open <code>triangle-sky-lectures/index.html</code>. Use the <strong>Interactive</strong> link for each lesson. The archive includes chapter audio. Its MP4 links require separate video files.</p>
+      <ol class="lecture-titles">
+        <li>The sky above a triangle</li>
+        <li>Centers and coordinates</li>
+        <li>The anatomy of a tetrahedron</li>
+        <li>Three primitive stars</li>
+        <li>Traces: lines between stars</li>
+        <li>Stars that win a contest</li>
+        <li>Families and strands</li>
+        <li>The power family</li>
+        <li>The Fermat family</li>
+        <li>Adding up the angles</li>
+        <li>Slicing a cone</li>
+        <li>The discovery laboratory</li>
+      </ol>
+    </section>
+    <section class="panel" id="research-report">
       <h2>The Triangle Sky</h2>
       <p class="meta">Living research report · Version 0.2.0 · 71 pages</p>
       <p>This living report develops the Triangle Sky: a framework in which triangle centers are lifted to tetrahedral apices and organized into triangle stars. It studies best-sphere-approximation and dihedral optimization stars, isotropic normal frames, hyperstars in higher dimensions, face-constrained tetrahedra, and the cascade of feet and traces that reproduce known and candidate centers in the Encyclopedia of Triangle Centers.</p>
