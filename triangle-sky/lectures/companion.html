@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Triangle Sky: companion</title>
+<style>
+:root{--bg:#0d1326;--panel:#151d38;--line:#26315a;--text:#e8ecf4;--dim:#9aa5bd;--b:#58c4dd;--n:#ffd866;--g:#83c167;--d:#ff8c42}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 "Segoe UI",system-ui,sans-serif}main{max-width:900px;margin:0 auto;padding:48px 24px 80px}
+h1{font-size:40px;line-height:1.1;margin:0 0 10px}h2{font-size:26px;margin:48px 0 12px;color:var(--n)}h3{font-size:18px;margin:26px 0 6px}a{color:var(--b)}p{margin:0 0 12px}
+table{border-collapse:collapse;width:100%;font-size:15.5px}td,th{border-bottom:1px solid var(--line);padding:9px 10px 9px 0;text-align:left;vertical-align:top}th{color:var(--dim);font-weight:600}
+.wrap{overflow-x:auto}code{background:#1d274a;border-radius:4px;padding:1px 5px;font:14px Consolas,monospace}details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:0 0 10px}summary{cursor:pointer;font-weight:600}details p{margin:10px 0 4px}
+.dim{color:var(--dim)}@media print{body{background:#fff;color:#000}details{border-color:#aaa;background:#fff}h2,a{color:#000}}
+</style></head><body><main>
+<p><a href="index.html">All lectures</a></p>
+<h1>Companion to the lectures</h1>
+<p class="dim">Answers to the exercises, the state of every result, the programs, and where to read more. The base triangle is A = (0, 0), B = (21, 0), C = (16, 12) with sides 13, 20, 21, unless something else is said. X(n) is center number n of the Encyclopedia of Triangle Centers, O = X(3) is the circumcenter, H = X(4) the orthocenter.</p>
+
+<h2>Answers to the exercises</h2>
+<h3>Lecture 2, Centers and coordinates</h3>
+<details><summary>Weights of the midpoint of AB, and of C</summary><p>1 : 1 : 0, and 0 : 0 : 1.</p></details>
+<details><summary>X(20) on the triangle 25, 34, 39</summary><p>With A = (0, 0), B = (39, 0), C = (26.3077, 21.5385) we get O = (19.5, 3.0179) and H = (26.3077, 15.5027). X(20) = 2O &minus; H = (12.6923, &minus;9.4670).</p></details>
+<details><summary>Where does a<sup>t</sup> : b<sup>t</sup> : c<sup>t</sup> go for large t?</summary><p>To the corner opposite the longest side. This is a point chosen by a fair rule, but it jumps when two sides change places.</p></details>
+<h3>Lecture 3, The anatomy of a tetrahedron</h3>
+<details><summary>Sticks 10, 10, 10 and 6, 6, 6</summary><p>The circumradius of the base is 10/&radic;3, so h&sup2; = 36 &minus; 100/3 = 8/3 and h = 1.633.</p></details>
+<details><summary>Boxes and acute triangles</summary><p>All boxes. With a&sup2; = q&sup2; + r&sup2;, b&sup2; = r&sup2; + p&sup2;, c&sup2; = p&sup2; + q&sup2; we have b&sup2; + c&sup2; &minus; a&sup2; = 2p&sup2; &gt; 0, and the same for the other corners.</p></details>
+<details><summary>Monge point of a room corner</summary><p>The corner of the room itself. With legs p, q, r: O = (p, q, r)/2, G = (p, q, r)/4, and M = 2G &minus; O = 0.</p></details>
+<h3>Lecture 4, Three primitive stars</h3>
+<details><summary>1/h&sup2; = 1/p&sup2; + 1/q&sup2; + 1/r&sup2;</summary><p>The plane through the ends of the legs is x/p + y/q + z/r = 1. Its distance from the origin is 1/&radic;(1/p&sup2; + 1/q&sup2; + 1/r&sup2;), and this distance is h.</p></details>
+<details><summary>The three stars over an equilateral triangle of side s</summary><p>All stand over the center. Heights: S<sub>1</sub> 0.8165 s (the regular tetrahedron), S<sub>2</sub> 0.4082 s, S<sub>3</sub> 0.2041 s.</p></details>
+<h3>Lecture 5, Traces</h3>
+<details><summary>Trace of S<sub>1</sub> and S<sub>3</sub>*</summary><p>S<sub>1</sub> stands over 2O &minus; H at height 4h<sub>0</sub>, S<sub>3</sub>* hangs under O at depth h<sub>0</sub>. The line hits the plane after 4/5 of the way: (2O &minus; H)/5 + 4O/5 = (6O &minus; H)/5.</p></details>
+<details><summary>Prove (x &minus; 1)(y &minus; 1) = 2</summary><p>Put P<sub>1</sub> at 0 and Q<sub>1</sub> at 1. The inner trace is B = x/(x + 1), the outer one is D = x/(x &minus; 1). The new pair stands over D and B, and its outer trace D + (y/(y &minus; 1))(B &minus; D) must be 0. This gives y/(y &minus; 1) = (x + 1)/2, and that is xy &minus; x &minus; y = 1.</p></details>
+<details><summary>Four spheres</summary><p>The six outer similarity centers of the pairs of four spheres lie in one plane.</p></details>
+<h3>Lecture 6, Stars that win a contest</h3>
+<details><summary>Only the three sloping faces</summary><p>For a fixed height the three sloping heights are shortest in sum over the incenter, as in the lecture. Then minimize (h&sup2; + r&sup2;)<sup>3/2</sup>/h&sup2;: 3h&sup2; = 2(h&sup2; + r&sup2;), so h = &radic;2 r. This is S<sub>15</sub>.</p></details>
+<details><summary>Six edges as equal as possible</summary><p>The three upper edges are all (a + b + c)/3. A real star needs (a + b + c)/3 &gt; R.</p></details>
+<h3>Lecture 7, Families and strands</h3>
+<details><summary>Balloons over 25, 34, 39</summary><p>Half the perimeter is 49, so the radii are 24, 15 and 10.</p></details>
+<details><summary>Two strands at once?</summary><p>Not over a triangle with three different sides. A tetrahedron in two of the classical families is a kite: one face is equilateral, and the other three edges are equal (Hajja, Hammoudeh, Hayajneh).</p></details>
+<h3>Lecture 8, The power family</h3>
+<details><summary>Corner numbers of 13, 20, 21 for k = 2</summary><p>336 at A, 105 at B, 64 at C. For an obtuse triangle the number at the wide corner is negative.</p></details>
+<details><summary>Corner numbers 2, 3, 4, 5</summary><p>&radic;5, &radic;6, &radic;7, &radic;7, &radic;8, &radic;9. Opposite squares add up to 14 each time.</p></details>
+<details><summary>Incenters as targets of the four lines</summary><p>They meet for the isodynamic family (gap 10<sup>&minus;16</sup> in our test), and not for balloons (0.0023) or the orthocentric family (0.0011).</p></details>
+<h3>Lecture 9, The Fermat family</h3>
+<details><summary>Roads 3 and 5</summary><p>9 + 15 + 25 = 49, so the side is 7.</p></details>
+<details><summary>The masses 1/u balance at X(13)</summary><p>The vector from F to a corner is u times a unit vector. So the sum of (1/u) times these vectors is the sum of three unit vectors at angles of 120&deg;, which is zero.</p></details>
+<h3>Lecture 10, Adding up the angles</h3>
+<details><summary>Corner of a room, legs 1, 1, 1</summary><p>Three angles of 90&deg; and three of 54.74&deg;, together 434.21&deg;. The share of quadrilateral shadows is (540 &minus; 434.21)/180 = 0.588.</p></details>
+<details><summary>The cube</summary><p>Every edge is in the outline with probability 1/2, and there are twelve edges, so the average is 6. In fact almost every shadow of a cube is a hexagon.</p></details>
+<h3>Lecture 11, Slicing a cone</h3>
+<details><summary>Legs for the cut 13, 20, 21</summary><p>x&sup2; = (b&sup2; + c&sup2; &minus; a&sup2;)/2 and so on: &radic;336 = 18.33, &radic;105 = 10.25, and 8.</p></details>
+<details><summary>A right triangle from a 60&deg; corner</summary><p>Yes. Mark the distances 2, 1 and 6 on the three edges. The squares of the sides are 3, 28 and 31.</p></details>
+<details><summary>Equilateral base: from one place to four</summary><p>At 60&deg;. Just above it there is one place, just below it there are four. At 60&deg; the three new places start at the corners.</p></details>
+
+<h2>What is proved, and what is only computed</h2>
+<div class="wrap"><table>
+<tr><th>Result</th><th>State</th></tr>
+<tr><td>S<sub>1</sub>, S<sub>2</sub>, S<sub>3</sub>: heights 4h<sub>0</sub>, 2h<sub>0</sub>, h<sub>0</sub> over X(20), X(4), X(3) (Lecture 4)</td><td>proved in the lecture</td></tr>
+<tr><td>88 constructed stars have an address that does not depend on the triangle (Lectures 5, 12)</td><td>checked on five acute triangles, no written proof</td></tr>
+<tr><td>Contest stars S<sub>4</sub>, S<sub>5</sub>, S<sub>6</sub> (Lecture 6)</td><td>proved</td></tr>
+<tr><td>S<sub>10</sub> to S<sub>16</sub> (Lecture 6)</td><td>derived by hand, waiting for an independent check; S<sub>10</sub>, S<sub>12</sub>, S<sub>15</sub> agree with a numerical search on three triangles</td></tr>
+<tr><td>S<sub>7</sub>, S<sub>8</sub>, S<sub>9</sub>, S<sub>17</sub> to S<sub>20</sub></td><td>numerical; existence and uniqueness of the best apex not proved</td></tr>
+<tr><td>Power and Eisenstein families, concurrent lines, two self-dual rules (Lectures 8, 9)</td><td>proved in the author's papers</td></tr>
+<tr><td>Border 4R + r = a + b + c for the balloon strand (Lecture 8)</td><td>checked numerically on five triangles</td></tr>
+<tr><td>Three common points of the two sheets in the plane, for a generic triangle (Lecture 9)</td><td>proved in the author's paper on intersections</td></tr>
+<tr><td>Ranges of the angle sum, window 1 &le; k &le; 2, jump at 10.3861 (Lecture 10)</td><td>proved in the author's papers; the shadow argument is proved in the lecture</td></tr>
+<tr><td>Triangle between two conics (Lecture 11)</td><td>proved in the author's paper</td></tr>
+<tr><td>Strands of equal angles, their number and their ends (Lecture 11)</td><td>computed; partly a conjecture</td></tr>
+<tr><td>Opposite angle sums of balloon tetrahedra are equal (Lecture 12)</td><td>proved in the lecture</td></tr>
+</table></div>
+<p class="dim">The author's papers were not yet published in a journal when these lectures were made.</p>
+
+<h2 id="programs">The programs</h2>
+<p>Every number that is called computed in lectures 4 to 12 comes from a short Python program. You need Python with numpy and scipy. Change the three sides, and run them again.</p>
+<div class="wrap"><table>
+<tr><td><a href="https://ismaa3iil.github.io/triangle-sky-lectures/checks/L03_thirty.py">L03_thirty.py</a></td><td>the thirty tetrahedra from six sticks, and the regions of a disc in lecture 12</td></tr>
+<tr><td><a href="https://ismaa3iil.github.io/triangle-sky-lectures/checks/L04_ladder.py">L04_ladder.py</a></td><td>the heights 4 : 2 : 1 on a thousand random acute triangles</td></tr>
+<tr><td><a href="https://ismaa3iil.github.io/triangle-sky-lectures/checks/L05_traces.py">L05_traces.py</a></td><td>traces of the first stars and their ratios</td></tr>
+<tr><td><a href="https://ismaa3iil.github.io/triangle-sky-lectures/checks/L06_contests.py">L06_contests.py</a></td><td>the winners of the contests, found by search</td></tr>
+<tr><td><a href="https://ismaa3iil.github.io/triangle-sky-lectures/checks/L07_strands.py">L07_strands.py</a></td><td>walks along the three classical strands</td></tr>
+<tr><td><a href="https://ismaa3iil.github.io/triangle-sky-lectures/checks/L08_concurrence.py">L08_concurrence.py</a></td><td>do four lines meet?</td></tr>
+<tr><td><a href="https://ismaa3iil.github.io/triangle-sky-lectures/checks/L09_fermat.py">L09_fermat.py</a></td><td>touching points of the ball against Fermat points</td></tr>
+<tr><td><a href="https://ismaa3iil.github.io/triangle-sky-lectures/checks/L10_angles.py">L10_angles.py</a></td><td>angle sums, random shadows, the jump</td></tr>
+<tr><td><a href="https://ismaa3iil.github.io/triangle-sky-lectures/checks/L11_sections.py">L11_sections.py</a>, <a href="https://ismaa3iil.github.io/triangle-sky-lectures/checks/L11_strands.py">L11_strands.py</a></td><td>places of the camera, and the strands of equal angles</td></tr>
+<tr><td><a href="https://ismaa3iil.github.io/triangle-sky-lectures/checks/L12_needle.py">L12_needle.py</a></td><td>the area of a needle, with two orders of calculation</td></tr>
+<tr><td><a href="https://ismaa3iil.github.io/triangle-sky-lectures/checks/L12_lab.py">L12_lab.py</a></td><td>opposite angles of balloon tetrahedra</td></tr>
+</table></div>
+
+<h2>Where to read more</h2>
+<ul>
+<li>H. S. M. Coxeter, S. L. Greitzer, <i>Geometry Revisited</i>.</li>
+<li>C. Kimberling, <i>Encyclopedia of Triangle Centers</i>, online.</li>
+<li>N. Altshiller-Court, <i>Modern Pure Solid Geometry</i>.</li>
+<li>G. P&oacute;lya, <i>How to Solve It</i>.</li>
+<li>J. W. Gaddum, The sums of the dihedral and trihedral angles in a tetrahedron, <i>Amer. Math. Monthly</i>, 1952.</li>
+<li>H. Katsuura, Solid angle sum of a tetrahedron, <i>J. Geometry and Graphics</i>, 2020.</li>
+<li>S. Korotov, M. K&#345;&iacute;&#382;ek, Two-sided bounds for dihedral angle sums of path and 4-ball tetrahedra, <a href="https://arxiv.org/abs/2601.08304">arXiv:2601.08304</a>.</li>
+<li>I. Hammoudeh: Power-k tetrahedra; Dihedral-angle sums of Power-k tetrahedra; Dihedral-angle sums of powers of isogonic tetrahedra; Edge laws; Intersections of the Power and Eisenstein families; Plane sections of symmetric tetrahedral cones.</li>
+</ul>
+</main></body></html>

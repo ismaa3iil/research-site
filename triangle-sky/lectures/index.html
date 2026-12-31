@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Triangle Sky: twelve lectures</title>
+<link rel="canonical" href="https://ismaa3iil.fyi/triangle-sky/lectures/">
+<style>
+  :root { --bg: #0d1326; --panel: #151d38; --line: #26315a; --text: #e8ecf4; --dim: #9aa5bd; --b: #58c4dd; --n: #ffd866; --L: #83c167; --d: #ff8c42; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.55 "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 48px 24px 80px; }
+  h1 { font-size: 44px; line-height: 1.1; margin: 0 0 12px; letter-spacing: -0.5px; }
+  h1 span { color: var(--L); }
+  .lead { color: var(--dim); font-size: 19px; max-width: 760px; margin: 0 0 8px; }
+  .how { color: var(--dim); font-size: 15px; margin: 18px 0 36px; }
+  .how b { color: var(--text); font-weight: 600; }
+  kbd { background: #1d274a; border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; font: 13px Consolas, monospace; color: var(--text); }
+  h3 { font-size: 15px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--dim); margin: 44px 0 14px; font-weight: 600; }
+  .lec { display: flex; gap: 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px 26px; margin: 0 0 16px; }
+  .num { font-size: 54px; font-weight: 700; color: var(--n); line-height: 1; min-width: 44px; text-align: center; padding-top: 2px; }
+  .body { min-width: 0; flex: 1; }
+  .lec h2 { font-size: 25px; margin: 0 0 2px; }
+  .meta { color: var(--b); font-size: 14px; margin: 0 0 8px; }
+  .lec p { margin: 0 0 10px; }
+  .links { margin-top: 14px !important; display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-block; padding: 8px 16px; border-radius: 8px; border: 1px solid var(--line); color: var(--text); text-decoration: none; font-weight: 600; font-size: 15px; }
+  .btn.main { background: var(--L); color: #0d1326; border-color: var(--L); }
+  .btn small { font-weight: 400; opacity: .75; margin-left: 4px; }
+  .btn:hover { border-color: var(--b); }
+  .btn:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--n); outline-offset: 2px; }
+  .extra { font-size: 14px; color: var(--dim); }
+  a { color: var(--b); }
+  details { font-size: 15px; color: var(--dim); }
+  summary { cursor: pointer; }
+  details ol { margin: 8px 0 0; padding-left: 22px; columns: 2; column-gap: 32px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; }
+  .tile { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; text-decoration: none; color: var(--text); }
+  .tile:hover { border-color: var(--b); }
+  .tile b { display: block; font-size: 17px; }
+  .tile span { color: var(--dim); font-size: 14px; }
+  .tile i { font-style: normal; color: var(--d); font-weight: 700; margin-right: 6px; }
+  footer { color: var(--dim); font-size: 14px; margin-top: 48px; border-top: 1px solid var(--line); padding-top: 18px; }
+  @media (max-width: 640px) { .lec { flex-direction: column; gap: 6px; } details ol { columns: 1; } h1 { font-size: 34px; } }
+</style>
+</head>
+<body>
+<main>
+  <p><a href="https://ismaa3iil.fyi/triangle-sky/#lectures">← Triangle Sky project</a></p>
+  <h1>The Triangle <span>Sky</span></h1>
+  <p class="lead">Twelve animated lectures on tetrahedra, triangle centers and the stars above a triangle, for undergraduates. School geometry is enough to begin. By Ismail Hammoudeh. About 185 minutes in all.</p>
+  <p class="how"><b>Choose an interactive lecture or presenter mode.</b> The interactive player pauses at activities so you can work through them. Presenter mode steps through the lecture with speaker notes. You can turn the three-dimensional pictures with the mouse, and a double click puts them back. In the player: <kbd>space</kbd> play, <kbd>←</kbd> <kbd>→</kbd> 5 s, <kbd>[</kbd> <kbd>]</kbd> beats, <kbd>PgUp</kbd> <kbd>PgDn</kbd> chapters, <kbd>c</kbd> captions, <kbd>p</kbd> presenter, <kbd>f</kbd> full screen, <kbd>?</kbd> help.</p>
+
+  <p><a href="companion.html">Companion and worked answers</a> · <a href="https://github.com/ismaa3iil/research-site/releases/download/triangle-sky-lectures-2026-12/triangle-sky-lectures.zip">Download the offline ZIP</a></p>
+  <h3>The lectures</h3>
+<article class="lec">
+  <div class="num">1</div>
+  <div class="body">
+    <h2>The sky above a triangle</h2>
+    <p class="meta">15:32 min · 4 activities · 10 chapters</p>
+    <p>What a triangle star is, why a tetrahedron is a triangle with a point above it, and a tour of the whole subject.</p>
+    <p class="links"><a class="btn main" href="L01_sky/">Open interactive lecture</a> <a class="btn" href="L01_sky/?present=1">Presenter mode</a></p>
+    <p class="extra"><a href="https://ismaa3iil.github.io/triangle-sky-lectures/videos/L01_sky_transcript.txt">transcript</a> · subtitles: <a href="https://ismaa3iil.github.io/triangle-sky-lectures/videos/L01_sky.srt">English</a></p>
+    <details><summary>Chapters</summary><ol><li>A folded piece of paper</li><li>The shadow of the tip</li><li>What makes a point special?</li><li>Lifting the idea</li><li>Why should anyone care?</li><li>Checking with numbers</li><li>When a star goes out</li><li>Stars give birth to stars</li><li>A first visit to the Explorer</li><li>The map of the journey</li></ol></details>
+  </div>
+</article>
+<article class="lec">
+  <div class="num">2</div>
+  <div class="body">
+    <h2>Centers and coordinates</h2>
+    <p class="meta">15:21 min · 3 activities · 12 chapters</p>
+    <p>Centers as balance points: masses at the corners, barycentric coordinates, the Euler line, and the Encyclopedia of Triangle Centers.</p>
+    <p class="links"><a class="btn main" href="L02_centers/">Open interactive lecture</a> <a class="btn" href="L02_centers/?present=1">Presenter mode</a></p>
+    <p class="extra"><a href="https://ismaa3iil.github.io/triangle-sky-lectures/videos/L02_centers_transcript.txt">transcript</a> · subtitles: <a href="https://ismaa3iil.github.io/triangle-sky-lectures/videos/L02_centers.srt">English</a></p>
+    <details><summary>Chapters</summary><ol><li>A point without a name</li><li>Weighing a point</li><li>Three famous recipes</li><li>Why Euler was right</li><li>One idea, two theorems</li><li>The recipe of the orthocenter</li><li>A center that refuses the line</li><li>Euler by numbers</li><li>From a position to its weights</li><li>Fingerprints</li><li>In the Explorer</li><li>What we can do now</li></ol></details>
+  </div>
+</article>
+<article class="lec">
+  <div class="num">3</div>
+  <div class="body">
+    <h2>The anatomy of a tetrahedron</h2>
+    <p class="meta">16:04 min · 3 activities · 12 chapters</p>
+    <p>Six edges, four faces, volume from six numbers, the spheres inside and outside, and how to compute the apex from three distances.</p>
+    <p class="links"><a class="btn main" href="L03_tetra/">Open interactive lecture</a> <a class="btn" href="L03_tetra/?present=1">Presenter mode</a></p>
+    <p class="extra"><a href="https://ismaa3iil.github.io/triangle-sky-lectures/videos/L03_tetra_transcript.txt">transcript</a> · subtitles: <a href="https://ismaa3iil.github.io/triangle-sky-lectures/videos/L03_tetra.srt">English</a></p>
+    <details><summary>Chapters</summary><ol><li>Six sticks</li><li>Why six?</li><li>Thirty solids from one box of sticks</li><li>Where is the top?</li><li>Three spheres and a satellite</li><li>Volume, three ways</li><li>The most perfect one</li><li>Two spheres</li><li>Centers of a tetrahedron</li><li>Angles between faces</li><li>The data sheet</li><li>The toolbox</li></ol></details>
+  </div>
+</article>
+<article class="lec">
+  <div class="num">4</div>
+  <div class="body">
+    <h2>Three primitive stars</h2>
+    <p class="meta">15:09 min · 2 activities · 12 chapters</p>
+    <p>Equal faces, the corner of a room, and equal edges: the stars S1, S2, S3 and their heights 4 : 2 : 1 above the Euler line.</p>
+    <p class="links"><a class="btn main" href="L04_primitive/">Open interactive lecture</a> <a class="btn" href="L04_primitive/?present=1">Presenter mode</a></p>
+    <p class="extra"><a href="https://ismaa3iil.github.io/triangle-sky-lectures/videos/L04_primitive_transcript.txt">transcript</a> · subtitles: <a href="https://ismaa3iil.github.io/triangle-sky-lectures/videos/L04_primitive.srt">English</a></p>
+    <details><summary>Chapters</summary><ol><li>A triangle in the corner of a room</li><li>The orthostar</li><li>Pythagoras in space</li><li>The corner that sends light home</li><li>The box</li><li>Eight corners, one sphere</li><li>Four equal faces</li><li>The yardstick of the sky</li><li>A thousand triangles</li><li>A chart for all triangles</li><li>Three stars in the Explorer</li><li>One box, three stars</li></ol></details>
+  </div>
+</article>
+<article class="lec">
+  <div class="num">5</div>
+  <div class="body">
+    <h2>Traces: lines between stars</h2>
+    <p class="meta">15:32 min · 2 activities · 14 chapters</p>
+    <p>Join two stars and look where the line hits the table. Similar triangles, musical ratios, dual pairs, and Desargues.</p>
+    <p class="links"><a class="btn main" href="L05_traces/">Open interactive lecture</a> <a class="btn" href="L05_traces/?present=1">Presenter mode</a></p>
+    <p class="extra"><a href="https://ismaa3iil.github.io/triangle-sky-lectures/videos/L05_traces_transcript.txt">transcript</a> · subtitles: <a href="https://ismaa3iil.github.io/triangle-sky-lectures/videos/L05_traces.srt">English</a></p>
+    <details><summary>Chapters</summary><ol><li>A lamp and a bird</li><li>A stick and a pyramid</li><li>The formula of the shadow</li><li>Where do they point?</li><li>The second trace</li><li>Why harmonic?</li><li>Three circles on a sheet of paper</li><li>A theorem for painters</li><li>Incircle and circumcircle</li><li>When the lamps are off</li><li>Pairs that answer each other</li><li>Hunting traces</li><li>Three hundred triangles</li><li>What the lines have told us</li></ol></details>
+  </div>
+</article>
+<article class="lec">
+  <div class="num">6</div>
+  <div class="body">
+    <h2>Stars that win a contest</h2>
+    <p class="meta">15:04 min · 2 activities · 13 chapters</p>
+    <p>The best tetrahedron over a triangle: least surface, smallest ball, shortest edges. Three clean proofs and one star without a name.</p>
+    <p class="links"><a class="btn main" href="L06_contests/">Open interactive lecture</a> <a class="btn" href="L06_contests/?present=1">Presenter mode</a></p>
+    <p class="extra"><a href="https://ismaa3iil.github.io/triangle-sky-lectures/videos/L06_contests_transcript.txt">transcript</a> · subtitles: <a href="https://ismaa3iil.github.io/triangle-sky-lectures/videos/L06_contests.srt">English</a></p>
+    <details><summary>Chapters</summary><ol><li>What is the best tetrahedron?</li><li>Keep it warm</li><li>Fill the ball</li><li>Short edges</li><li>As equal as possible</li><li>The landscape of a contest</li><li>Light chooses the best way</li><li>A Viennese inequality</li><li>The contest nobody has solved</li><li>Your own contest</li><li>A small constellation</li><li>Judges in the Explorer</li><li>Judges and winners</li></ol></details>
+  </div>
+</article>
+<article class="lec">
+  <div class="num">7</div>
+  <div class="body">
+    <h2>Families and strands</h2>
+    <p class="meta">15:32 min · 2 activities · 14 chapters</p>
+    <p>When stars move: a line, a hyperbola and a circle, from orthocentric, balloon and isodynamic tetrahedra.</p>
+    <p class="links"><a class="btn main" href="L07_families/">Open interactive lecture</a> <a class="btn" href="L07_families/?present=1">Presenter mode</a></p>
+    <p class="extra"><a href="https://ismaa3iil.github.io/triangle-sky-lectures/videos/L07_families_transcript.txt">transcript</a> · subtitles: <a href="https://ismaa3iil.github.io/triangle-sky-lectures/videos/L07_families.srt">English</a></p>
+    <details><summary>Chapters</summary><ol><li>Loosen one screw</li><li>Counting freedom</li><li>The line</li><li>A leaning box</li><li>The hyperbola</li><li>Two stones in a pond</li><li>The kiss precise</li><li>The circle</li><li>The chase</li><li>Line, hyperbola, circle</li><li>The same family, another window</li><li>Walking along a strand</li><li>Strands in the Explorer</li><li>Three threads</li></ol></details>
+  </div>
+</article>
+<article class="lec">
+  <div class="num">8</div>
+  <div class="body">
+    <h2>The power family</h2>
+    <p class="meta">16:35 min · 3 activities · 14 chapters</p>
+    <p>One exponent k joins the classical families. Corner numbers, Ceva, and four lines that always meet.</p>
+    <p class="links"><a class="btn main" href="L08_power/">Open interactive lecture</a> <a class="btn" href="L08_power/?present=1">Presenter mode</a></p>
+    <p class="extra"><a href="https://ismaa3iil.github.io/triangle-sky-lectures/videos/L08_power_transcript.txt">transcript</a> · subtitles: <a href="https://ismaa3iil.github.io/triangle-sky-lectures/videos/L08_power.srt">English</a></p>
+    <details><summary>Chapters</summary><ol><li>A knob in the sky</li><li>A family of averages</li><li>A number at every corner</li><li>Reading the numbers off a face</li><li>What is the power zero?</li><li>From strands to a sheet</li><li>Does the thread come back?</li><li>Ceva and the balance</li><li>Four lines, one point</li><li>Standing on the faces</li><li>Which center goes with which family?</li><li>Do four lines really meet?</li><li>The sheet in the Explorer</li><li>One knob</li></ol></details>
+  </div>
+</article>
+<article class="lec">
+  <div class="num">9</div>
+  <div class="body">
+    <h2>The Fermat family</h2>
+    <p class="meta">15:14 min · 2 activities · 14 chapters</p>
+    <p>Three villages and one well, the ball inside a tetrahedron, and the family with angles of 120 degrees.</p>
+    <p class="links"><a class="btn main" href="L09_fermat/">Open interactive lecture</a> <a class="btn" href="L09_fermat/?present=1">Presenter mode</a></p>
+    <p class="extra"><a href="https://ismaa3iil.github.io/triangle-sky-lectures/videos/L09_fermat_transcript.txt">transcript</a> · subtitles: <a href="https://ismaa3iil.github.io/triangle-sky-lectures/videos/L09_fermat.srt">English</a></p>
+    <details><summary>Chapters</summary><ol><li>The shortest road</li><li>One turn solves it</li><li>Three towers on the sides</li><li>Ask the soap</li><li>A sum with a guest</li><li>The ball inside</li><li>When all angles are equal</li><li>A thread that grows from Fermat's point</li><li>One center, two jobs</li><li>The knob again</li><li>Where two sheets touch the table</li><li>A test with a ball</li><li>The second sheet in the Explorer</li><li>What the ball knows</li></ol></details>
+  </div>
+</article>
+<article class="lec">
+  <div class="num">10</div>
+  <div class="body">
+    <h2>Adding up the angles</h2>
+    <p class="meta">14:59 min · 2 activities · 14 chapters</p>
+    <p>What the sum of the six edge angles measures: random shadows. Then a sudden jump of the best shape at k = 10.386.</p>
+    <p class="links"><a class="btn main" href="L10_angles/">Open interactive lecture</a> <a class="btn" href="L10_angles/?present=1">Presenter mode</a></p>
+    <p class="extra"><a href="https://ismaa3iil.github.io/triangle-sky-lectures/videos/L10_angles_transcript.txt">transcript</a> · subtitles: <a href="https://ismaa3iil.github.io/triangle-sky-lectures/videos/L10_angles.srt">English</a></p>
+    <details><summary>Chapters</summary><ol><li>The angles of a triangle</li><li>The angle at an edge</li><li>Two ways to be flat</li><li>A sum that never moves</li><li>A tetrahedron and a lamp</li><li>Counting outlines</li><li>What the sum measures</li><li>Throwing tetrahedra</li><li>Back to the families</li><li>A window between one and two</li><li>The jump</li><li>A tenth of a degree</li><li>The jump in the Explorer</li><li>Angles and shadows</li></ol></details>
+  </div>
+</article>
+<article class="lec">
+  <div class="num">11</div>
+  <div class="body">
+    <h2>Slicing a cone</h2>
+    <p class="meta">15:23 min · 3 activities · 14 chapters</p>
+    <p>Cuts of a three-sided cone, a triangle that rolls between two conics, and the problem of the lost camera.</p>
+    <p class="links"><a class="btn main" href="L11_cone/">Open interactive lecture</a> <a class="btn" href="L11_cone/?present=1">Presenter mode</a></p>
+    <p class="extra"><a href="https://ismaa3iil.github.io/triangle-sky-lectures/videos/L11_cone_transcript.txt">transcript</a> · subtitles: <a href="https://ismaa3iil.github.io/triangle-sky-lectures/videos/L11_cone.srt">English</a></p>
+    <details><summary>Chapters</summary><ol><li>One cut</li><li>A square inside a tetrahedron</li><li>The corner of a room</li><li>A map of all triangles</li><li>A triangle between two conics</li><li>The rolling triangle</li><li>Two towers and a map</li><li>The lost camera</li><li>How many places?</li><li>Equal angles, moving</li><li>Looking along the axis</li><li>Finding all places</li><li>The strands in the Explorer</li><li>From cheese to cameras</li></ol></details>
+  </div>
+</article>
+<article class="lec">
+  <div class="num">12</div>
+  <div class="body">
+    <h2>The discovery laboratory</h2>
+    <p class="meta">15:02 min · 3 activities · 14 chapters</p>
+    <p>One small discovery from the first suspicion to the proof, the traps of accidental matches, and open questions.</p>
+    <p class="links"><a class="btn main" href="L12_laboratory/">Open interactive lecture</a> <a class="btn" href="L12_laboratory/?present=1">Presenter mode</a></p>
+    <p class="extra"><a href="https://ismaa3iil.github.io/triangle-sky-lectures/videos/L12_laboratory_transcript.txt">transcript</a> · subtitles: <a href="https://ismaa3iil.github.io/triangle-sky-lectures/videos/L12_laboratory.srt">English</a></p>
+    <details><summary>Chapters</summary><ol><li>A match that was not a match</li><li>Five steps</li><li>Ask, compute, notice</li><li>Doubt</li><li>A pattern that breaks</li><li>Why?</li><li>Choose honest examples</li><li>How many digits are enough?</li><li>When the computer is wrong</li><li>Words of honesty</li><li>Your instruments</li><li>Open doors</li><li>Where to read more</li><li>The sky is yours</li></ol></details>
+  </div>
+</article>
+
+  <h3>The small labels in the lectures</h3>
+  <div class="grid">
+    <div class="tile"><b>PROVED</b><span>There is a written proof, in the lecture or in one of the papers.</span></div>
+    <div class="tile"><b>COMPUTED</b><span>Checked numerically. See the <a href="companion.html#programs">verification programs</a>.</span></div>
+    <div class="tile"><b>LITERATURE</b><span>A known result, with its author or year.</span></div>
+    <div class="tile"><b>OPEN</b><span>Nobody has published an answer yet.</span></div>
+  </div>
+
+  <h3>More</h3>
+  <div class="grid">
+    <a class="tile" href="companion.html"><b>Companion</b><span>answers to the exercises, what is proved and what is only computed, programs, books</span></a>
+    <a class="tile" href="https://ismaa3iil.fyi/triangle-sky/#recent-papers"><b>Triangle Sky manuscripts</b><span>papers on tetrahedra, projection lines and triangle centers</span></a>
+  </div>
+
+  <footer>The narration is a synthetic voice.</footer>
+</main>
+</body>
+</html>
