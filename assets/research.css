@@ -106,6 +106,7 @@ img { display: block; max-width: 100%; }
 .result-row summary { cursor: pointer; width: fit-content; color: var(--dark); font-weight: 600; }
 .result-row ul { margin: .35rem 0 0; padding-inline-start: 1.25rem; overflow-wrap: anywhere; }
 .file-link { white-space: nowrap; font-size: .79rem; min-height: 40px; }
+.result-files { display: grid; gap: .4rem; justify-items: stretch; }
 .site-foot { border-top: 1px solid var(--line); margin-top: 2.7rem; padding-block: 1.55rem 2.3rem; font-size: .85rem; color: var(--muted); }
 .site-foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .65rem 1.4rem; }
 .site-foot a { font-weight: 650; }
@@ -136,4 +137,5 @@ img { display: block; max-width: 100%; }
 @media (max-width: 360px) {
   .result-row { grid-template-columns: 1fr; }
   .file-link { justify-self: start; }
+  .result-files { display: flex; flex-wrap: wrap; }
 }
