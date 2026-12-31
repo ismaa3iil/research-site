@@ -3,312 +3,92 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ismaa3iil — Research</title>
-  <style>
-    :root { color-scheme: light; --ink:#17233a; --muted:#5f6b7b; --line:#dfe5ec; --accent:#b95321; --paper:#fff; --wash:#f5f7fa; }
-    * { box-sizing: border-box; }
-    body { margin:0; font:17px/1.6 Georgia, serif; color:var(--ink); background:var(--wash); }
-    main { width:min(880px, calc(100% - 32px)); margin:64px auto; }
-    h1,h2 { line-height:1.15; }
-    h1 { font-size:clamp(2.25rem, 6vw, 4rem); margin:0 0 8px; }
-    .lead { color:var(--muted); margin:0 0 42px; }
-    .paper { background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:28px; box-shadow:0 12px 34px rgba(25,42,67,.08); }
-    .paper h2 { margin:0 0 10px; font-size:1.6rem; }
-    .meta { color:var(--muted); }
-    a { color:var(--accent); text-underline-offset:3px; }
-    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:22px; }
-    .button { display:inline-block; padding:9px 14px; border:1px solid var(--accent); border-radius:8px; text-decoration:none; }
-    .primary { color:white; background:var(--accent); }
-    .series { margin-bottom:42px; }
-  </style>
+  <meta name="description" content="Papers, interactive explorers, lectures, and Arabic writing by Ismail Hammoudeh.">
+  <title>Ismail Hammoudeh — Ismaa3iil</title>
+  <link rel="canonical" href="https://ismaa3iil.fyi/">
+  <link rel="icon" href="/assets/research-icon.png" type="image/png">
+  <link rel="stylesheet" href="/assets/research.css">
+  <script src="/assets/home-links.js" defer></script>
 </head>
 <body>
-  <main>
-    <h1>Ismaa3iil</h1>
-    <p class="lead">Mathematical and physical investigations.</p>
-    <section class="series" aria-labelledby="l-primality">
-      <h2 id="l-primality">Number theory</h2>
-      <article class="paper">
-        <h2>L &amp; Primality</h2>
-        <p class="meta">Six interactive lectures · English, Arabic and German subtitles</p>
-        <p>What can the repeating digits of 1/<i>n</i> tell us about <i>n</i>? Follow the remainders through long division, test examples in the Explorer and read the five papers behind the series.</p>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <a class="brand" href="/" aria-label="Ismaa3iil home"><span class="brand-mark" aria-hidden="true">IH</span> Ismaa3iil</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="/math/">Mathematics</a>
+        <a href="/islamic-themes/">Islamic Themes</a>
+        <a href="/writing-culture/">Writing & Culture</a>
+        <a href="/manuscripts/" class="archive-nav">Manuscripts</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="home-hero" aria-labelledby="home-title">
+      <div>
+        <p class="kicker">Papers · Explorers · Lectures</p>
+        <h1 id="home-title" class="home-title"><span>Ismail</span> <span>Hammoudeh</span></h1>
+        <p class="lead">Research in geometry and number theory, interactive work on Islamic themes, and essays in Arabic.</p>
         <div class="actions">
-          <a class="button primary" href="l-primality/">Watch the lectures</a>
-          <a class="button" href="l-primality/explorer/">Open the Explorer</a>
-          <a class="button" href="l-primality/#papers">Read the papers</a>
+          <a class="button primary" href="/manuscripts/">Find a manuscript <span aria-hidden="true">↗</span></a>
+          <a class="button" href="#subjects">Browse subjects <span aria-hidden="true">↓</span></a>
         </div>
-      </article>
+      </div>
+      <figure class="hero-image">
+        <img src="/assets/tetrahedral-apices.webp" width="1400" height="1080" alt="Three tetrahedra with different apices share a triangular base.">
+        <figcaption><a href="/triangle-sky/">Triangle Sky</a> · Tetrahedral apices over a common base</figcaption>
+      </figure>
     </section>
-    <section class="series" aria-labelledby="coastal-integrals">
-      <h2 id="coastal-integrals">Spherical geography</h2>
-      <article class="paper">
-        <h2>Land Center on Earth’s Surface</h2>
-        <p class="meta">Interactive research app</p>
-        <p>Compare the landmass centroid, mean distance to land, and other definitions of Earth’s land centre. Explore the results on a 3D globe or 2D map, with worked examples in English, Arabic, and German.</p>
-        <div class="actions">
-          <a class="button primary" href="coastal-land-integral-explorer/">Open the Land Center Explorer</a>
-        </div>
-      </article>
-    </section>
-    <section class="series" aria-labelledby="quran-patterns">
-      <h2 id="quran-patterns">Qur’an verse counts and patterns</h2>
-      <article class="paper">
-        <h2>Qur’an Mathematical Patterns Explorer</h2>
-        <p class="meta">Interactive research app · English, Arabic, and German</p>
-        <p>Compare chapter and verse parity across 12 verse-count variants, explore proposed patterns involving the number 19, and inspect the Arabic text of surahs 74 and 96.</p>
-        <div class="actions">
-          <a class="button primary" href="quran-patterns-explorer/">Open the Qur’an Patterns Explorer</a>
-          <a class="button" href="quran-patterns-explorer/data/verse_counts_12_variants.csv" download>Download verse counts (CSV)</a>
-        </div>
-      </article>
-    </section>
-    <section class="series" aria-labelledby="dawani-craig">
-      <h2 id="dawani-craig">Comparative philosophy</h2>
-      <article class="paper">
-        <h2>Al-Dawānī &amp; William Lane Craig: Philosophical Explorer</h2>
-        <p class="meta">Interactive research app</p>
-        <p>Compare arguments about infinity, geometry, the kalām cosmological argument, and divine omniscience in Arabic, English, and German.</p>
-        <div class="actions">
-          <a class="button primary" href="dawani-craig-explorer/">Open the Philosophical Explorer</a>
-        </div>
-      </article>
-    </section>
-    <section class="series" aria-labelledby="mudawwana">
-      <h2 id="mudawwana">Early Arabic poetry · <span lang="ar" dir="rtl">الشعر العربي المبكر</span></h2>
-      <article class="paper">
-        <h2>Al-Mudawwana · <span lang="ar" dir="rtl">مستكشف المدوّنة</span></h2>
-        <p lang="ar" dir="rtl">تصفّح التجميعات العروضية من العصر الجاهلي إلى نهاية العصر الأموي، واقرأ الشواهد وساهم في مراجعة التشكيل.</p>
-        <div class="actions">
-          <a class="button primary" href="mudawwana/" lang="ar" dir="rtl">افتح مستكشف المدوّنة</a>
-          <a class="button" href="mudawwana/#review" lang="ar" dir="rtl">ساهم في التشكيل</a>
-        </div>
-      </article>
-    </section>
-    <section class="series" aria-labelledby="isnad-explorer">
-      <h2 id="isnad-explorer">Historical transmission · الرواية التاريخية</h2>
-      <article class="paper">
-        <h2>Isnād Explorer · مستكشف الأسانيد</h2>
-        <p class="meta">Ismail Hammoudeh · 1 December 2026 · Arabic–English research app</p>
-        <p>Explore 380 catalogue entries and 32 transmission models concerning ʿAmmār, ʿUthmān’s garment, Ibn Sabaʾ, and reports of burning attributed to ʿAlī. Read original source passages, inspect shared narrators, compare texts, and test explicit reliability assumptions.</p>
-        <div class="actions">
-          <a class="button primary" href="isnad-explorer/?lang=en">Explore in English</a>
-          <a class="button" href="isnad-explorer/?lang=ar" lang="ar" dir="rtl">استكشف بالعربية</a>
-          <a class="button" href="isnad-explorer/isnad-explorer.zip" download>Offline app and data</a>
-        </div>
-      </article>
-      <article class="paper" style="margin-top:18px">
-        <h2>Isnād DAG &amp; Bayesian Historiography Explorer</h2>
-        <p class="meta">Interactive research app</p>
-        <p>Explore chains of transmission as directed graphs and test how Bayesian assumptions affect historical inference. Available in Arabic, English, and German.</p>
-        <div class="actions">
-          <a class="button primary" href="isnad-bayesian-explorer/">Open the Bayesian Historiography Explorer</a>
-        </div>
-      </article>
-      <article class="paper" style="margin-top:18px">
-        <h2>Talibid and ’Alid Representation Explorer</h2>
-        <p class="meta">Ismail Hammoudeh · Interactive research app</p>
-        <p>Compare the roles of Talibid and ’Alid authorities and transmitters across hadith collections and biographical dictionaries. Inspect the archived reports, chains, and lineage records behind the study.</p>
-        <div class="actions">
-          <a class="button primary" href="talibid-explorer/">Open the Talibid and ’Alid Representation Explorer</a>
-        </div>
-      </article>
-    </section>
-    <section class="series" aria-labelledby="salat-fiqh">
-      <h2 id="salat-fiqh">Comparative fiqh of prayer · <span lang="ar" dir="rtl">فقه الصلاة المقارن</span></h2>
-      <article class="paper">
-        <h2>Comparative Salat Fiqh Explorer</h2>
-        <p class="meta">Interactive study app</p>
-        <p>Compare rulings on prayer across schools of Islamic law and test your understanding with a 240-question bank. Available in Arabic, English, German, and French.</p>
-        <div class="actions">
-          <a class="button primary" href="salat-fiqh-explorer/">Open the Salat Fiqh Explorer</a>
-          <a class="button" href="salat-fiqh-explorer/salat_question_bank.json" download>Download the question bank (JSON)</a>
-        </div>
-      </article>
-    </section>
-    <section class="series" aria-labelledby="historical-qibla">
-      <h2 id="historical-qibla">Historical qibla</h2>
-      <article class="paper">
-        <h2>Historical Qibla Explorer</h2>
-        <p class="meta">Interactive research app</p>
-        <p>Compare reported mosque orientations with the great-circle direction to Makka on a 3D globe and 2D maps.</p>
-        <div class="actions">
-          <a class="button primary" href="qibla-explorer/">Open the historical qibla explorer</a>
-        </div>
-      </article>
-    </section>
-    <section class="series" aria-labelledby="prayer-models">
-      <h2 id="prayer-models">Prayer time models</h2>
-      <article class="paper">
-        <h2>Shadow Rules and Fractional Time Explorer</h2>
-        <p class="meta">Ismail Hammoudeh · November 2026 · Interactive research app</p>
-        <p>Compare fractional and solar-angle models for Fajr and the two afternoon shadow thresholds at any latitude and longitude. Explore horizon conventions, Makka calibration, fitted shadow coefficients, and compatibility counts across six time tolerances for 2026–2030.</p>
-        <div class="actions">
-          <a class="button primary" href="prayer-explorer/">Open the prayer time explorer</a>
-          <a class="button" href="prayer-explorer/Prayer_Time_Explorer.zip" download>Offline app and source</a>
-        </div>
-      </article>
-    </section>
-    <section class="series" aria-labelledby="al-wahbeh" dir="rtl" lang="ar">
-      <h2 id="al-wahbeh">شجرة آل وهبة</h2>
-      <article class="paper">
-        <h2>مستكشف شجرة آل وهبة</h2>
-        <p>استكشف شجرة العائلة والأنساب والسير، مع ملفات للتحميل.</p>
-        <div class="actions"><a class="button primary" href="al-wahbeh/">فتح المستكشف</a></div>
-      </article>
-    </section>
-    <section class="series" aria-labelledby="triangle-center-rankings">
-      <h2 id="triangle-center-rankings">Triangle Center Rankings</h2>
-      <article class="paper">
-        <h2>Interactive Rankings Explorer</h2>
-        <p class="meta">Ismail Hammoudeh · November 2026 · Interactive research app</p>
-        <p>Compare triangle centers across 41 measures of simplicity, documented richness, connections, and diagram properties. Browse leaderboards, inspect individual centers and correlations, and explore 82 physical experiments with accompanying research papers.</p>
-        <div class="actions">
-          <a class="button primary" href="Triangle-Centers-Ranking/explorer/">Open the rankings explorer</a>
-          <a class="button" href="Triangle-Centers-Ranking/taste/">Personal Taste Studio</a>
-        </div>
-      </article>
-    </section>
-    <section class="series" aria-labelledby="attractive-centers">
-      <h2 id="attractive-centers">Attractive Centers</h2>
-      <article class="paper">
-        <h2>Attractive Centers (4 papers)</h2>
-        <p class="meta">Ismail Hammoudeh · September 2026 · PDF-only collection</p>
-        <p>Three current papers on attractive means, triangle geometry, and the common boundary of hearts and chests, with an interactive explorer and a PDF archive.</p>
-        <div class="actions">
-          <a class="button primary" href="attractive-centers/">PDF downloads</a>
-        </div>
-      </article>
-    </section>
-    <section class="series" aria-labelledby="tajweed-study">
-      <h2 id="tajweed-study">Recitation timing</h2>
-      <article class="paper">
-        <h2>Tajweed timing study</h2>
-        <p class="meta">Murattal recitation · Invited expert measurements · Pilot</p>
-        <p>A study of qalqala, ghunna, madd wajib, and madd lazim in Al-Maida, Fatir, and Qaf. Invited experts mark sound boundaries and local timing references in a private measurement room.</p>
-        <div class="actions">
-          <a class="button primary" href="tajweed-measure/">Measurement room</a>
-          <a class="button" href="tajweed-measure/guide.html">Study and measurement guide</a>
-        </div>
-      </article>
-    </section>
-    <section aria-labelledby="papers">
-      <h2 id="papers">Other papers</h2>
-      <article class="paper" style="margin-bottom:18px">
-        <h2>Power Centers and Hull-Power Centers</h2>
-        <p class="meta">Ismail Hammoudeh · 6 October 2026 · Free interactive explorer</p>
-        <p>Drag the vertices of a triangle or tetrahedron and compare vertex power centers with uniform-solid hull-power centers. Explore p = 1.01 to 24.99 for triangles or 4 − 2√2 to 19.95 for tetrahedra. Overlay nearby ETC centers, inspect their independent attractivity certificates, and export the curves. Research and authorship by Ismail Hammoudeh, with extensive use of ChatGPT acknowledged.</p>
-        <div class="actions">
-          <a class="button primary" href="power-centers-explorer/">Open the explorer</a>
-          <a class="button" href="https://github.com/ismaa3iil/research-site/tree/main/power-centers-explorer">Free software and source</a>
-        </div>
-      </article>
-      <article class="paper">
-        <h2>Triangle Centers Inspired by Physics</h2>
-          <p class="meta">Ismail Hammoudeh · 274-page monograph · 3 October 2026 · Explorer &amp; teaching materials</p>
-          <p>Explore physical laws and measurement protocols that select natural points of a triangle through a 274-page research monograph, a free 66-entry geometry explorer, the updated atlas, lecture notes, and 102 editable PowerPoint slides.</p>
-        <div class="actions">
-            <a class="button primary" href="physically-inspired-triangle-centers/">Project page</a>
-            <a class="button" href="physically-inspired-triangle-centers/monograph/PITC_Monograph.pdf">Research monograph</a>
-            <a class="button" href="physically-inspired-triangle-centers/monograph/PITC_Monograph_Source_and_Evidence.zip" download>Book source &amp; evidence</a>
-          <a class="button" href="physically-inspired-triangle-centers/explorer/">Explorer</a>
-          <a class="button" href="physically-inspired-triangle-centers/Triangle_Centers_Inspired_by_Physics.pdf?v=2">Atlas · Version 2</a>
-            <a class="button" href="physically-inspired-triangle-centers/lecture-notes/PITC_Lecture_Notes.pdf">Lecture notes</a>
-            <a class="button" href="physically-inspired-triangle-centers/lectures/Triangle_Centers_Physics_Miniseries_Improved.pptx" download>PowerPoint lectures</a>
-        </div>
-      </article>
-      <article class="paper">
-        <h2>Tetrahedral Families (4 papers)</h2>
-        <p class="meta">Ismail Hammoudeh · 6 September 2026 · Version 2.0.0</p>
-        <p>Four papers on power families, face constraints, Euler projection, and skeletal-centroid projection in tetrahedral geometry.</p>
-        <div class="actions">
-          <a class="button primary" href="tetrahedral-families/">Collection page</a>
-        </div>
-      </article>
-      <article class="paper" style="margin-top:18px">
-        <h2>Dihedral-Angle Sums in Orthocentric, Power-k, and Isodynamic Tetrahedra</h2>
-        <p class="meta">Ismail Hammoudeh · 6 September 2026 · Version 2.0.0 · 24 pages</p>
-        <p>A publication-oriented study of dihedral-angle sums, rigorous ranges for several tetrahedral families, and explicitly labelled open conjectures.</p>
-        <div class="actions">
-          <a class="button primary" href="orthocentric-powerk-dihedral-sums/">Paper page</a>
-          <a class="button" href="orthocentric-powerk-dihedral-sums/Orthocentric_PowerK_Dihedral_Sums_submission.pdf">PDF</a>
 
-        </div>
-      </article>
-      <article class="paper">
-        <h2>Plane Sections of Symmetric Tetrahedral Cones</h2>
-        <p class="meta">Ismail Hammoudeh · August 2026 · Version 1.0.0</p>
-        <p>Inverse fibers, Poncelet 3-porisms, phase transitions, and triangle loci in a one-parameter family of symmetric trihedral cones.</p>
-        <div class="actions">
-          <a class="button primary" href="tetrahedral-sections/">Paper page</a>
-          <a class="button" href="tetrahedral-sections/tetrahedral-sections.pdf">PDF</a>
-          <a class="button" href="https://github.com/ismaa3iil/tetrahedral-sections">Source archive</a>
-        </div>
-      </article>
-      <article class="paper" style="margin-top:18px">
-        <h2>Reciprocal Periods and Primality</h2>
-        <p class="meta">Ismail Hammoudeh · September 2026 · Version 2.0.0 · 63 pages</p>
-        <p>A period-primality toolbox and an investigation of the rarity of small-index pseudoprimes.</p>
-        <div class="actions">
-          <a class="button primary" href="reciprocal-periods-and-primality/">Paper page</a>
-          <a class="button" href="reciprocal-periods-and-primality/Reciprocal%20Periods%20and%20Primality.pdf">PDF</a>
-          <a class="button" href="https://github.com/ismaa3iil/reciprocal-periods-and-primality">Source archive</a>
-        </div>
-      </article>
-      <article class="paper" style="margin-top:18px">
-        <h2>Supercenter–Soddy Project (2 papers)</h2>
-        <p class="meta">Ismail Hammoudeh · 6 September 2026 · PDF-only project</p>
-        <p>Two companion papers on the in-excentral supercenter, equal-detour points, and Soddy–orthocenter specializations.</p>
-        <div class="actions">
-          <a class="button primary" href="supercenter-soddy/">Project page</a>
-        </div>
-      </article>
-      <article class="paper" style="margin-top:18px">
-        <h2>The Triangle Sky (2 papers)</h2>
-        <p class="meta">Ismail Hammoudeh · 6 September 2026 · PDF-only project</p>
-        <p>A two-paper project on triangle centers lifted to tetrahedral apices, triangle stars, hyperstars, and the reproduction of ETC centers.</p>
-        <div class="actions">
-          <a class="button primary" href="triangle-sky/">Paper page</a>
-          <a class="button" href="triangle-sky/triangle-sky.pdf">PDF</a>
-        </div>
-      </article>
-      <article class="paper" style="margin-top:18px">
-        <h2>Beauty of Triangle Centers</h2>
-        <p class="meta">Ismail Hammoudeh · September 2026 · Interactive atlas · 360 ranked positions</p>
-        <p>Explore and rank fractal attractors in the barycentric space of triangles through equal-position comparisons of neural interestingness, raw quadtree compressibility, and modified compressibility, with downloadable current and historical atlases.</p>
-        <div class="actions">
-          <a class="button primary" href="beauty-of-triangle-centers/">Open the web atlas</a>
-          <a class="button" href="beauty-of-triangle-centers/downloads/Combined_Maps_57_Centers.pdf">Combined maps of 57 centers</a>
-          <a class="button" href="beauty-of-triangle-centers/downloads/three-triangle-compressibility-interestingness-top120.pdf">Three-way Top-120 atlas</a>
-        </div>
-      </article>
-      <article class="paper" style="margin-top:18px">
-        <h2>Triangle Centers Relative to Their Cevian, Circumcevian, and Pedal Triangles</h2>
-        <p class="meta">Ismail Hammoudeh · 7 September 2026 · Version 1.1.0 · 15 pages</p>
-        <p>An algebraic and computational study of how triangle centers are reclassified when the reference triangle is replaced by a cevian, circumcevian, or pedal triangle.</p>
-        <div class="actions">
-          <a class="button primary" href="triangle-centers/">Paper page</a>
-          <a class="button" href="triangle-centers/M1M2M3.pdf">PDF</a>
+    <section id="subjects" class="section-block" aria-labelledby="subjects-title">
+      <div class="section-heading"><h2 id="subjects-title">Browse by subject</h2></div>
+      <div class="subjects">
+        <a class="subject-card" href="/math/">
+          <h3>Mathematics</h3>
+          <p>Triangle Sky, triangle and attractive centers, and reciprocal periods and primality.</p>
+          <span class="text-link">Browse mathematics <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="subject-card islamic" href="/islamic-themes/">
+          <h3>Islamic Themes</h3>
+          <p>Conference explorers, the Mudawwana theory of poetry, kalām, and mathematical studies.</p>
+          <span class="text-link">Browse Islamic themes <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="subject-card writing" href="/writing-culture/">
+          <h3>Writing &amp; Culture</h3>
+          <p>Arabic articles, reflections, chess, music, cinema, and literature.</p>
+          <span class="text-link">Browse writing and culture <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+    </section>
 
+    <section id="l-primality" class="section-block" aria-labelledby="feature-title">
+      <div class="home-feature">
+        <div>
+          <p class="kicker">Lecture series</p>
+          <h2 id="feature-title">L &amp; Primality</h2>
         </div>
-      </article>
-      <article class="paper" style="margin-top:18px" dir="rtl">
-        <h2>مقالات ومحاضرات ومناقشات</h2>
-        <p class="meta">أرشيف عربي · ٨ نصوص</p>
-        <p>مجموعة من المقالات والمحاضرات والمناقشات العربية، مع حفظ الملفات الأصلية وإمكانية إضافة مقدمات تعريفية لاحقًا.</p>
-        <div class="actions">
-          <a class="button primary" href="articles-lectures-discussions/">فتح القسم</a>
+        <div class="feature-copy">
+          <p>What can the repeating digits of 1/<i>n</i> tell us about <i>n</i>? Follow the remainders through six interactive lectures with English, Arabic, and German subtitles.</p>
+          <div class="actions">
+            <a class="button primary" href="/l-primality/#lectures">Browse lectures</a>
+            <a class="button" href="https://youtu.be/iGVEPk0DQus">YouTube preview <span aria-hidden="true">↗</span></a>
+            <a class="button" href="/l-primality/explorer/">Open the explorer</a>
+          </div>
         </div>
-      </article>
-      <article class="paper" style="margin-top:18px" dir="rtl">
-        <h2>مقالات وعروض ومحاضرات جديدة</h2>
-        <p class="meta">أرشيف عربي · ٨ نصوص وعروض</p>
-        <p>مجموعة جديدة من المقالات والعروض التقديمية، مع حفظ الملفات الأصلية وإتاحة PDF للعروض.</p>
-        <div class="actions">
-          <a class="button primary" href="new/">فتح القسم</a>
-        </div>
-      </article>
+      </div>
+    </section>
+
+    <section id="papers" class="section-block index-intro" aria-labelledby="index-title">
+      <div>
+        <h2 id="index-title">Manuscript index</h2>
+        <p class="lead">Search papers and source documents by title, project, subject, or language.</p>
+        <div class="actions"><a class="text-link" href="/manuscripts/">Search the index <span aria-hidden="true">→</span></a></div>
+      </div>
+      <p class="index-note">The index links directly to manuscripts and lists older editions alongside newer ones.</p>
     </section>
   </main>
+  <footer class="site-foot">
+    <div class="wrap"><span>Ismail Hammoudeh</span><a href="/manuscripts/">Manuscript index</a></div>
+  </footer>
 </body>
 </html>
-
